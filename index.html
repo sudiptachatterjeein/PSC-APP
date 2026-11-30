@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<title>SSC English Mock</title>
+<title>SSC Mock Tests</title>
 <style>
 :root{--bg:#f4f5fb;--card:#fff;--tx:#161a2e;--mu:#6b7194;--pr:#4f46e5;--pr2:#7c3aed;--ok:#16a34a;--bad:#e11d48;--wn:#f59e0b;--bd:#e4e6f2;--sh:0 6px 24px rgba(40,44,100,.08)}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1020;--card:#181b32;--tx:#eef0ff;--mu:#9aa0c8;--bd:#2a2e50;--sh:none}}
@@ -38,6 +38,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px
 nav button{background:none;border:0;color:var(--mu);font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px;border-radius:12px}
 nav button span{font-size:21px}nav button.on{color:var(--pr);font-weight:700}
 input,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin:5px 0}
+.sc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.sc .chip{white-space:nowrap;flex:none}
 .tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mu)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:20;font-size:14px}
 @media print{nav,.noprint,.top{display:none!important}body{background:#fff;padding:0}.card{box-shadow:none}}
@@ -45,8 +46,8 @@ input,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(-
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='sscq_v2',L='ABCD',IC={prepositions:'🧭',homonyms:'🔤',idioms:'💬',ows:'🎯',phrasal:'🔗'};
-let DB=[],CATS=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,cfg={cat:'all',n:50,neg:.25,mist:false};
+const KEY='sscq_v2',L='ABCD';
+let DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,cfg={g:'all',t:'all',n:50,neg:.25,mist:false};
 const blank=()=>({name:'',history:[],wrong:{},upd:0});
 try{S=JSON.parse(localStorage[KEY])}catch{S=blank()}
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)};
@@ -65,15 +66,16 @@ async function push(){if(!user||!fb)return;try{await fb.db.doc('users/'+user.uid
 async function login(kind){try{if(kind==='g')await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());else{const e=$('#em').value,p=$('#pw').value;if(kind==='new')await fb.auth.createUserWithEmailAndPassword(e,p);else await fb.auth.signInWithEmailAndPassword(e,p)}}catch(e){toast(e.message.replace('Firebase: ',''))}}
 /* ---- test engine ---- */
 function start(){let pool=DB.map((_,i)=>i);
- if(cfg.mist)pool=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0).map(Number);else if(cfg.cat!=='all')pool=pool.filter(i=>DB[i].c===cfg.cat);
+ if(cfg.mist)pool=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0).map(Number);else pool=pool.filter(poolOk);
  pool=shuffle(pool).slice(0,cfg.n);if(!pool.length)return toast('No questions yet');
- T={ids:pool,ch:pool.map(()=>-1),mk:{},i:0,t0:Date.now(),dur:pool.length*24,neg:cfg.neg,cat:cfg.mist?'mist':cfg.cat,pal:0};
+ T={ids:pool,ch:pool.map(()=>-1),mk:{},i:0,t0:Date.now(),dur:pool.length*24,neg:cfg.neg,cat:catKey(),pal:0};
  T.tid=setInterval(()=>{const l=T.dur-Math.floor((Date.now()-T.t0)/1000);const e=$('#tm');if(e)e.textContent=fmt(l);if(l<=0)submit()},500);v='test';render();scrollTo(0,0)}
 function submit(){clearInterval(T.tid);const a={t:Date.now(),cat:T.cat,ids:T.ids,ch:T.ch,neg:T.neg,sec:Math.min(T.dur,Math.floor((Date.now()-T.t0)/1000))};
  a.ids.forEach((id,k)=>{const c=a.ch[k];if(c<0)return;const w=S.wrong[id]||{n:0};if(c!==DB[id].a)S.wrong[id]={n:w.n+1,ts:Date.now()};else if(a.cat==='mist'&&w.n)S.wrong[id]={n:0,ts:Date.now()}});
  S.history.unshift(a);S.history=S.history.slice(0,150);save();T=null;R=a;H='all';v='result';render();scrollTo(0,0)}
 const calc=a=>{let r=0,w=0,s=0;a.ids.forEach((id,k)=>{const c=a.ch[k];c<0?s++:c===DB[id].a?r++:w++});return{r,w,s,n:a.ids.length,sc:+(r-w*a.neg).toFixed(2)}};
-const cname=c=>c==='all'?'Full Mix':c==='mist'?'My Mistakes':CATS.find(x=>x.id===c)?.name||c;
+const gOf=id=>CATS.find(x=>x.id===id)?.g,poolOk=i=>(cfg.g==='all'||gOf(DB[i].c)===cfg.g)&&(cfg.t==='all'||DB[i].c===cfg.t),poolSize=()=>DB.reduce((n,_,i)=>n+(poolOk(i)?1:0),0),catKey=()=>cfg.mist?'mist':cfg.t!=='all'?cfg.t:cfg.g==='all'?'all':'g:'+cfg.g;
+const cname=c=>c==='all'?'Full Mix (all subjects)':c==='mist'?'My Mistakes':c.startsWith('g:')?(GR.find(g=>g.id===c.slice(2))?.name||c)+' · all topics':(()=>{const x=CATS.find(x=>x.id===c);return x?(GR.find(g=>g.id===x.g)?.name||'')+' · '+x.name:c})();
 function report(a){const c=calc(a),d=new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
  let t=`SSC English Mock Report — ${d}\n${S.name?'Student: '+S.name+'\n':''}Test: ${cname(a.cat)} (${c.n} Qs)\nScore: ${c.sc}/${c.n} | Correct ${c.r} | Wrong ${c.w} | Skipped ${c.s} | Time ${fmt(a.sec)}\n\nWRONG QUESTIONS (${c.w}):\n`;
  let k=0;a.ids.forEach((id,j)=>{const ch=a.ch[j],q=DB[id];if(ch>=0&&ch!==q.a){k++;t+=`\n${k}. ${q.q}\n   Your answer: ${q.o[ch]}\n   Correct: ${q.o[q.a]}\n`}});return t}
@@ -86,12 +88,12 @@ function qCard(id,ch,rev){const q=DB[id];return`<div class="q">${esc(q.q)}</div>
 function pick(i){T.ch[T.i]=T.ch[T.i]===i?-1:i;render()}
 const go=i=>{T.i=i;T.pal=0;render();scrollTo(0,0)};
 function vHome(){const m=nWrong(),last=S.history[0];
- return`<div class="hero"><p class="mu">Welcome${S.name?', '+esc(S.name):''} 👋</p><h1>SSC MTS / CHSL English</h1><p class="mu">${DB.length} MCQs · mock tests · mistake reports</p>${last?`<p>Last: <b>${calc(last).sc}/${last.ids.length}</b> in ${esc(cname(last.cat))}</p>`:''}</div>
-<div class="card"><h2 style="margin-top:0">Start a mock test</h2><p class="mu">Topic</p><div class="row">${chips([['all','🎲 Full Mix'],...CATS.map(c=>[c.id,IC[c.id]+' '+c.name])],cfg.mist?'':cfg.cat,'setCat')}</div>
-<p class="mu">Questions (time = 20 min per 50)</p><div class="row">${chips([[10,'10'],[25,'25'],[50,'50'],[100,'100']].map(x=>[x[0],x[1]]),cfg.n,'setN')}</div>
+ return`<div class="hero"><p class="mu">Welcome${S.name?', '+esc(S.name):''} 👋</p><h1>SSC MTS / CHSL Mock Tests</h1><p class="mu">${DB.length} MCQs · mock tests · mistake reports</p>${last?`<p>Last: <b>${calc(last).sc}/${last.ids.length}</b> in ${esc(cname(last.cat))}</p>`:''}</div>
+<div class="card"><h2 style="margin-top:0">Start a mock test</h2><p class="mu">Subject</p><div class="row sc">${chips([['all','🎲 All subjects'],...GR.map(g=>[g.id,g.icon+' '+g.name])],cfg.g,'setG')}</div>${(cfg.g!=='all'&&CATS.filter(c=>c.g===cfg.g).length>1)?`<p class="mu">Topic</p><div class="row sc">${chips([['all','All topics'],...CATS.filter(c=>c.g===cfg.g).map(c=>[c.id,c.name])],cfg.t,'setT')}</div>`:''}<p class="mu" style="margin-top:10px">${poolSize()} questions in this selection</p>
+<p class="mu">Questions (time = 20 min per 50)</p><div class="row">${chips([[10,'10'],[25,'25'],[50,'50'],[100,'100'],[200,'200']],cfg.n,'setN')}</div>
 <p class="mu">Negative marking</p><div class="row">${chips([[0,'None'],[.25,'−0.25'],[.5,'−0.50']],cfg.neg,'setNeg')}</div><br><button class="btn" onclick="cfg.mist=false;start()">Start Test →</button></div>
 <div class="card row sp"><div><b>🛠 Mistake Practice</b><p class="mu">${m} wrong questions saved</p></div><button class="btn s" ${m?'':'disabled'} onclick="cfg.mist=true;start()">Practice</button></div>`}
-const setCat=c=>{cfg.cat=c;cfg.mist=false;render()},setN=n=>{cfg.n=+n;render()},setNeg=n=>{cfg.neg=+n;render()};
+const setG=g=>{cfg.g=g;cfg.t='all';cfg.mist=false;render()},setT=t=>{cfg.t=t;render()},setN=n=>{cfg.n=+n;render()},setNeg=n=>{cfg.neg=+n;render()};
 function vTest(){const n=T.ids.length,k=T.i,l=T.dur-Math.floor((Date.now()-T.t0)/1000),done=T.ch.filter(x=>x>=0).length;
  return`<div class="top"><div class="row sp"><b>Q ${k+1}/${n}</b><span class="tm" id="tm">${fmt(l)}</span><button class="btn s r" onclick="if(confirm('Submit test? Answered ${done}/${n}'))submit()">Submit</button></div><div class="bar" style="margin-top:8px"><i style="width:${done/n*100}%"></i></div></div>
 <div class="card"><span class="tag">${esc(cname(DB[T.ids[k]].c))}</span>${qCard(T.ids[k],T.ch[k])}</div>
@@ -124,6 +126,6 @@ function render(){const tabs=[['home','🏠','Home'],['mist','🛠','Mistakes'],
  $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('');
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
  $('#app').innerHTML={home:vHome,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe}[v]()}
-fetch('questions.json').then(r=>r.json()).then(d=>{DB=d.qs;CATS=d.cats;render()}).catch(()=>$('#app').innerHTML='<p>Could not load questions.</p>');
+fetch('questions.json').then(r=>r.json()).then(d=>{DB=d.qs;CATS=d.cats;GR=d.groups||[];render()}).catch(()=>$('#app').innerHTML='<p>Could not load questions.</p>');
 render();initFb();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

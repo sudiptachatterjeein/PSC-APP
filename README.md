@@ -1,4 +1,4 @@
-# SSC English Mock — deploy on Netlify
+# SSC Mock Tests (English, Physics, Environment, Chemistry, Biology, Geography) — deploy on Netlify
 
 1. Go to https://app.netlify.com/drop and drag this whole folder (or the zip, unzipped) in. Done — you get a live link.
 2. On Android: open the link in Chrome → menu → "Install app" / "Add to Home screen".
