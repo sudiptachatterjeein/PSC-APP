@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>SSC English Mock</title>
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--tx:#161a2e;--mu:#6b7194;--pr:#4f46e5;--pr2:#7c3aed;--ok:#16a34a;--bad:#e11d48;--wn:#f59e0b;--bd:#e4e6f2;--sh:0 6px 24px rgba(40,44,100,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1020;--card:#181b32;--tx:#eef0ff;--mu:#9aa0c8;--bd:#2a2e50;--sh:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-top:env(safe-area-inset-top);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#app{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:4px 0}h2{font-size:18px;margin:20px 0 10px}p{margin:6px 0}.mu{color:var(--mu);font-size:14px}
+.hero{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;border-radius:24px;padding:22px;box-shadow:var(--sh)}
+.hero .mu{color:#ddd9ff}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--sh);border:1px solid var(--bd)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.chip{border:1.5px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.btn{border:0;background:var(--pr);color:#fff;padding:13px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer;width:100%}
+.btn.s{width:auto;padding:10px 14px;font-size:14px}.btn.g{background:var(--card);color:var(--pr);border:1.5px solid var(--bd)}.btn.r{background:var(--bad)}.btn.k{background:var(--ok)}
+.btn:disabled{opacity:.5}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:14px;margin:9px 0;font:inherit;cursor:pointer}
+.opt b{min-width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px}
+.opt.sel{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 10%,var(--card))}.opt.sel b{background:var(--pr);color:#fff}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--card))}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}.opt.no b{background:var(--bad);color:#fff}
+.q{font-size:19px;font-weight:600;margin:8px 0}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tm{font-weight:700;font-variant-numeric:tabular-nums;color:var(--pr)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.pal button{height:40px;border-radius:10px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:13px}
+.pal .a{background:var(--pr);color:#fff;border-color:var(--pr)}.pal .m{border-color:var(--wn);box-shadow:inset 0 0 0 2px var(--wn)}.pal .c{outline:2px solid var(--tx)}
+.ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff var(--p),rgba(255,255,255,.25) 0)}
+.ring div{width:100px;height:100px;border-radius:50%;background:var(--pr2);display:grid;place-items:center;font-weight:800;font-size:22px;text-align:center;line-height:1.1}
+.st{flex:1;min-width:90px;text-align:center;padding:12px;border-radius:16px;background:var(--bg)}.st b{display:block;font-size:22px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:9}
+nav button{background:none;border:0;color:var(--mu);font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 14px;border-radius:12px}
+nav button span{font-size:21px}nav button.on{color:var(--pr);font-weight:700}
+input,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin:5px 0}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:20;font-size:14px}
+@media print{nav,.noprint,.top{display:none!important}body{background:#fff;padding:0}.card{box-shadow:none}}
+</style></head><body><div id="app"></div><nav id="nav"></nav>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='sscq_v2',L='ABCD',IC={prepositions:'🧭',homonyms:'🔤',idioms:'💬',ows:'🎯',phrasal:'🔗'};
+let DB=[],CATS=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,cfg={cat:'all',n:50,neg:.25,mist:false};
+const blank=()=>({name:'',history:[],wrong:{},upd:0});
+try{S=JSON.parse(localStorage[KEY])}catch{S=blank()}
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)};
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const nWrong=()=>Object.values(S.wrong).filter(w=>w.n>0).length;
+function save(){S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);push()}
+function merge(o){const h=new Map();[...S.history,...(o.history||[])].forEach(a=>h.set(a.t,a));S.history=[...h.values()].sort((a,b)=>b.t-a.t).slice(0,150);
+ for(const[k,w]of Object.entries(o.wrong||{}))if(!S.wrong[k]||S.wrong[k].ts<w.ts)S.wrong[k]=w;if(!S.name)S.name=o.name||'';localStorage[KEY]=JSON.stringify(S)}
+/* ---- cloud sync (Firebase, optional) ---- */
+async function initFb(){if(!window.FIREBASE_CONFIG)return;const b='https://www.gstatic.com/firebasejs/10.12.2/';
+ try{for(const f of['app','auth','firestore'])await new Promise((r,j)=>{const s=document.createElement('script');s.src=b+'firebase-'+f+'-compat.js';s.onload=r;s.onerror=j;document.head.append(s)});
+ firebase.initializeApp(FIREBASE_CONFIG);fb={auth:firebase.auth(),db:firebase.firestore()};
+ fb.auth.onAuthStateChanged(async u=>{user=u;if(u){try{const d=await fb.db.doc('users/'+u.uid).get();if(d.exists)merge(JSON.parse(d.data().json));await push()}catch(e){toast('Sync error')}}render()})}catch(e){fb=null}}
+async function push(){if(!user||!fb)return;try{await fb.db.doc('users/'+user.uid).set({json:JSON.stringify(S),upd:S.upd})}catch(e){}}
+async function login(kind){try{if(kind==='g')await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());else{const e=$('#em').value,p=$('#pw').value;if(kind==='new')await fb.auth.createUserWithEmailAndPassword(e,p);else await fb.auth.signInWithEmailAndPassword(e,p)}}catch(e){toast(e.message.replace('Firebase: ',''))}}
+/* ---- test engine ---- */
+function start(){let pool=DB.map((_,i)=>i);
+ if(cfg.mist)pool=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0).map(Number);else if(cfg.cat!=='all')pool=pool.filter(i=>DB[i].c===cfg.cat);
+ pool=shuffle(pool).slice(0,cfg.n);if(!pool.length)return toast('No questions yet');
+ T={ids:pool,ch:pool.map(()=>-1),mk:{},i:0,t0:Date.now(),dur:pool.length*24,neg:cfg.neg,cat:cfg.mist?'mist':cfg.cat,pal:0};
+ T.tid=setInterval(()=>{const l=T.dur-Math.floor((Date.now()-T.t0)/1000);const e=$('#tm');if(e)e.textContent=fmt(l);if(l<=0)submit()},500);v='test';render();scrollTo(0,0)}
+function submit(){clearInterval(T.tid);const a={t:Date.now(),cat:T.cat,ids:T.ids,ch:T.ch,neg:T.neg,sec:Math.min(T.dur,Math.floor((Date.now()-T.t0)/1000))};
+ a.ids.forEach((id,k)=>{const c=a.ch[k];if(c<0)return;const w=S.wrong[id]||{n:0};if(c!==DB[id].a)S.wrong[id]={n:w.n+1,ts:Date.now()};else if(a.cat==='mist'&&w.n)S.wrong[id]={n:0,ts:Date.now()}});
+ S.history.unshift(a);S.history=S.history.slice(0,150);save();T=null;R=a;H='all';v='result';render();scrollTo(0,0)}
+const calc=a=>{let r=0,w=0,s=0;a.ids.forEach((id,k)=>{const c=a.ch[k];c<0?s++:c===DB[id].a?r++:w++});return{r,w,s,n:a.ids.length,sc:+(r-w*a.neg).toFixed(2)}};
+const cname=c=>c==='all'?'Full Mix':c==='mist'?'My Mistakes':CATS.find(x=>x.id===c)?.name||c;
+function report(a){const c=calc(a),d=new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+ let t=`SSC English Mock Report — ${d}\n${S.name?'Student: '+S.name+'\n':''}Test: ${cname(a.cat)} (${c.n} Qs)\nScore: ${c.sc}/${c.n} | Correct ${c.r} | Wrong ${c.w} | Skipped ${c.s} | Time ${fmt(a.sec)}\n\nWRONG QUESTIONS (${c.w}):\n`;
+ let k=0;a.ids.forEach((id,j)=>{const ch=a.ch[j],q=DB[id];if(ch>=0&&ch!==q.a){k++;t+=`\n${k}. ${q.q}\n   Your answer: ${q.o[ch]}\n   Correct: ${q.o[q.a]}\n`}});return t}
+async function share(a){const t=report(a);try{if(navigator.share)return await navigator.share({title:'My SSC Mock Report',text:t})}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t);toast('Report copied — paste anywhere')}catch(e){open('https://wa.me/?text='+encodeURIComponent(t))}}
+function dl(name,txt,type='text/plain'){const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([txt],{type}));x.download=name;x.click()}
+/* ---- views ---- */
+const chips=(items,cur,fn)=>items.map(([k,l])=>`<button class="chip ${cur===k?'on':''}" onclick="${fn}('${k}')">${l}</button>`).join('');
+function qCard(id,ch,rev){const q=DB[id];return`<div class="q">${esc(q.q)}</div>`+q.o.map((o,i)=>`<button class="opt ${rev?(i===q.a?'ok':i===ch?'no':''):(i===ch?'sel':'')}" ${rev?'disabled':`onclick="pick(${i})"`}><b>${L[i]}</b><span>${esc(o)}</span></button>`).join('')}
+function pick(i){T.ch[T.i]=T.ch[T.i]===i?-1:i;render()}
+const go=i=>{T.i=i;T.pal=0;render();scrollTo(0,0)};
+function vHome(){const m=nWrong(),last=S.history[0];
+ return`<div class="hero"><p class="mu">Welcome${S.name?', '+esc(S.name):''} 👋</p><h1>SSC MTS / CHSL English</h1><p class="mu">${DB.length} MCQs · mock tests · mistake reports</p>${last?`<p>Last: <b>${calc(last).sc}/${last.ids.length}</b> in ${esc(cname(last.cat))}</p>`:''}</div>
+<div class="card"><h2 style="margin-top:0">Start a mock test</h2><p class="mu">Topic</p><div class="row">${chips([['all','🎲 Full Mix'],...CATS.map(c=>[c.id,IC[c.id]+' '+c.name])],cfg.mist?'':cfg.cat,'setCat')}</div>
+<p class="mu">Questions (time = 20 min per 50)</p><div class="row">${chips([[10,'10'],[25,'25'],[50,'50'],[100,'100']].map(x=>[x[0],x[1]]),cfg.n,'setN')}</div>
+<p class="mu">Negative marking</p><div class="row">${chips([[0,'None'],[.25,'−0.25'],[.5,'−0.50']],cfg.neg,'setNeg')}</div><br><button class="btn" onclick="cfg.mist=false;start()">Start Test →</button></div>
+<div class="card row sp"><div><b>🛠 Mistake Practice</b><p class="mu">${m} wrong questions saved</p></div><button class="btn s" ${m?'':'disabled'} onclick="cfg.mist=true;start()">Practice</button></div>`}
+const setCat=c=>{cfg.cat=c;cfg.mist=false;render()},setN=n=>{cfg.n=+n;render()},setNeg=n=>{cfg.neg=+n;render()};
+function vTest(){const n=T.ids.length,k=T.i,l=T.dur-Math.floor((Date.now()-T.t0)/1000),done=T.ch.filter(x=>x>=0).length;
+ return`<div class="top"><div class="row sp"><b>Q ${k+1}/${n}</b><span class="tm" id="tm">${fmt(l)}</span><button class="btn s r" onclick="if(confirm('Submit test? Answered ${done}/${n}'))submit()">Submit</button></div><div class="bar" style="margin-top:8px"><i style="width:${done/n*100}%"></i></div></div>
+<div class="card"><span class="tag">${esc(cname(DB[T.ids[k]].c))}</span>${qCard(T.ids[k],T.ch[k])}</div>
+<div class="row"><button class="btn g s" ${k?'':'disabled'} onclick="go(${k-1})">← Prev</button><button class="btn g s" onclick="T.mk[k]=!T.mk[k];render()">${T.mk[k]?'★ Marked':'☆ Mark'}</button><button class="btn g s" onclick="T.ch[${k}]=-1;render()">Clear</button><button class="btn s" style="margin-left:auto" onclick="${k<n-1?`go(${k+1})`:`T.pal=1;render()`}">${k<n-1?'Next →':'Review'}</button></div>
+<div class="card"><div class="row sp" onclick="T.pal=!T.pal;render()"><b>Question palette</b><span class="mu">${done} answered · ${Object.values(T.mk).filter(Boolean).length} marked ${T.pal?'▲':'▼'}</span></div>${T.pal?`<br><div class="pal">${T.ids.map((_,i)=>`<button class="${T.ch[i]>=0?'a':''} ${T.mk[i]?'m':''} ${i===k?'c':''}" onclick="go(${i})">${i+1}</button>`).join('')}</div>`:''}</div>`}
+function vResult(){const a=R,c=calc(a),pct=Math.max(0,c.sc/c.n*100),acc=c.r+c.w?Math.round(c.r/(c.r+c.w)*100):0,by={};
+ a.ids.forEach((id,k)=>{const q=DB[id],b=by[q.c]=by[q.c]||{r:0,t:0};b.t++;if(a.ch[k]===q.a)b.r++});
+ const list=a.ids.map((id,k)=>({id,k,ch:a.ch[k]})).filter(x=>H==='all'||(H==='wrong'&&x.ch>=0&&x.ch!==DB[x.id].a)||(H==='skip'&&x.ch<0));
+ return`<div class="hero row" style="gap:18px"><div class="ring" style="--p:${pct}%"><div>${c.sc}<br><small>/ ${c.n}</small></div></div><div><h1>${pct>=70?'Great work! 🎉':pct>=40?'Good effort 💪':'Keep practising 📚'}</h1><p class="mu">${esc(cname(a.cat))} · ${fmt(a.sec)}</p></div></div>
+<div class="row" style="margin:12px 0"><div class="st"><b style="color:var(--ok)">${c.r}</b>Correct</div><div class="st"><b style="color:var(--bad)">${c.w}</b>Wrong</div><div class="st"><b style="color:var(--wn)">${c.s}</b>Skipped</div><div class="st"><b>${acc}%</b>Accuracy</div></div>
+<div class="card noprint"><b>📤 Wrong-question report</b><p class="mu">Share with your teacher or friends, or keep a copy.</p><div class="row"><button class="btn s k" onclick="share(R)">Share</button><button class="btn s g" onclick="dl('ssc-mock-report.txt',report(R))">Download</button><button class="btn s g" onclick="print()">Print / PDF</button></div></div>
+${Object.keys(by).length>1?`<div class="card"><b>By topic</b>${Object.entries(by).map(([k,b])=>`<p class="mu" style="margin-bottom:2px">${esc(cname(k))} — ${b.r}/${b.t}</p><div class="bar"><i style="width:${b.r/b.t*100}%"></i></div>`).join('')}</div>`:''}
+<div class="row noprint" style="margin:14px 0">${chips([['all','All'],['wrong','Wrong ('+c.w+')'],['skip','Skipped ('+c.s+')']],H,'setH')}</div>
+${list.map(x=>`<div class="card"><span class="tag">#${x.k+1} · ${x.ch<0?'Skipped':x.ch===DB[x.id].a?'✓ Correct':'✗ Wrong'}</span>${qCard(x.id,x.ch,1)}</div>`).join('')||'<p class="mu">Nothing here 🎯</p>'}
+<button class="btn noprint" onclick="v='home';render()">Back to Home</button>`}
+const setH=h=>{H=h;render()};
+function vHist(){return`<h1>History</h1>${S.history.length?S.history.map((a,i)=>{const c=calc(a);return`<div class="card row sp" onclick="R=S.history[${i}];H='wrong';v='result';render()" style="cursor:pointer"><div><b>${esc(cname(a.cat))}</b><p class="mu">${new Date(a.t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</p></div><div style="text-align:right"><b>${c.sc}/${c.n}</b><p class="mu">${c.w} wrong</p></div></div>`}).join(''):'<p class="mu">No tests yet — take your first mock!</p>'}`}
+function vMist(){const ids=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0).sort((a,b)=>S.wrong[b].n-S.wrong[a].n);
+ const a={t:Date.now(),cat:'mist',ids:ids.map(Number),ch:ids.map(()=>-1),neg:0,sec:0};
+ return`<h1>Mistake Bank</h1><p class="mu">${ids.length} questions you got wrong. Answer them correctly in Mistake Practice to clear them.</p><div class="row noprint"><button class="btn s" ${ids.length?'':'disabled'} onclick="cfg.mist=true;start()">Practice</button><button class="btn s g" ${ids.length?'':'disabled'} onclick="shareMB()">Share list</button></div>
+${ids.slice(0,60).map(k=>{const q=DB[k];return`<div class="card"><span class="tag">${esc(cname(q.c))} · missed ${S.wrong[k].n}×</span><div class="q">${esc(q.q)}</div><p style="color:var(--ok)"><b>✓ ${esc(q.o[q.a])}</b></p></div>`}).join('')}${ids.length>60?'<p class="mu">Showing top 60.</p>':''}`}
+async function shareMB(){const ids=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0);const t='My SSC English mistakes ('+ids.length+')\n'+ids.map((k,i)=>`\n${i+1}. ${DB[k].q}\n   Correct: ${DB[k].o[DB[k].a]}`).join('');try{if(navigator.share)return await navigator.share({title:'My mistakes',text:t})}catch(e){return}try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){dl('mistakes.txt',t)}}
+function vMe(){const cl=!!window.FIREBASE_CONFIG;
+ return`<h1>Profile & Backup</h1><div class="card"><b>Your name</b><input id="nm" value="${esc(S.name)}" placeholder="Name (shown on reports)" onchange="S.name=this.value;save()"></div>
+<div class="card"><b>☁️ Cloud sync</b>${!cl?'<p class="mu">Not configured yet. Add your free Firebase keys in <code>config.js</code> (see README) to sync progress across phone and laptop.</p>':user?`<p>Signed in as <b>${esc(user.email||user.displayName)}</b></p><p class="mu">Progress syncs automatically.</p><div class="row"><button class="btn s" onclick="push().then(()=>toast('Synced ✓'))">Sync now</button><button class="btn s g" onclick="fb.auth.signOut()">Sign out</button></div>`:`<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password (6+ chars)"><div class="row"><button class="btn s" onclick="login('in')">Sign in</button><button class="btn s g" onclick="login('new')">Create account</button><button class="btn s g" onclick="login('g')">Google</button></div>`}</div>
+<div class="card"><b>💾 Backup</b><p class="mu">Download your data (history + mistakes) as a file, or restore it.</p><div class="row"><button class="btn s" onclick="dl('ssc-quiz-backup.json',JSON.stringify(S),'application/json')">Download backup</button><button class="btn s g" onclick="$('#fi').click()">Restore</button></div><input id="fi" type="file" accept=".json" hidden onchange="restore(this)"></div>
+<div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
+function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
+function render(){const tabs=[['home','🏠','Home'],['mist','🛠','Mistakes'],['hist','📊','History'],['me','👤','Profile']];
+ $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('');
+ if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
+ $('#app').innerHTML={home:vHome,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe}[v]()}
+fetch('questions.json').then(r=>r.json()).then(d=>{DB=d.qs;CATS=d.cats;render()}).catch(()=>$('#app').innerHTML='<p>Could not load questions.</p>');
+render();initFb();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
