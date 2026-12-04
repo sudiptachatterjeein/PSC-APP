@@ -102,12 +102,66 @@ nav button.on{background:linear-gradient(135deg,#8b5cf6,#4f46e5);color:#fff}
 @media(min-width:620px){.dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topic-stack{gap:12px}.topic-card{padding:16px}}
 @media(max-width:380px){.podium{gap:5px}.podium-item{padding:10px 4px}.podium-item strong{font-size:11px}.topic-count{font-size:11px}}
 
+
+/* v9 responsive and local-first refinements */
+html{scroll-behavior:smooth;overscroll-behavior-y:contain}
+body{min-height:100dvh;overflow-x:hidden}
+#app{width:min(100%,1120px);padding:clamp(12px,2.8vw,28px)}
+button,input,select{touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b69aff;outline-offset:3px}
+.installbar{position:relative;z-index:2;flex-wrap:wrap}
+.installbar .btn{min-height:42px}
+.mission{margin-top:16px;padding:14px;border-radius:17px;background:#171f3a;border:1px solid #2b3658}
+.mission-track{height:9px;border-radius:99px;background:#2b3658;overflow:hidden;margin:10px 0}
+.mission-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#b69aff);transition:width .35s}
+.guest-sync{border-color:#55438a;background:linear-gradient(135deg,#211c42,#151d36)}
+.guest-sync .btn{margin-top:8px}
+.q{overflow-wrap:anywhere}
+.topic-card{min-height:72px}
+.topic-copy strong,.topic-copy small{overflow-wrap:anywhere}
+@media(min-width:700px){
+ #app{padding:24px 30px}
+ .hero{padding:clamp(24px,4vw,40px)}
+ .hero h1{font-size:clamp(30px,4vw,42px)}
+ .card{padding:clamp(18px,2.4vw,26px)}
+ .topic-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .topic-card{height:100%;min-height:88px}
+ nav{bottom:18px;width:min(520px,calc(100% - 40px))}
+}
+@media(min-width:1050px){
+ #app{max-width:1180px}
+ .dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .topic-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:430px){
+ #app{padding:10px}
+ .hero{padding:19px;border-radius:22px}
+ .hero h1{font-size:26px}
+ .card{padding:15px;border-radius:19px}
+ .topic-card{gap:9px;padding:12px}
+ .topic-icon{width:39px;height:39px;font-size:19px}
+ .topic-count{font-size:10px}
+ .dashboard-grid{gap:8px}
+ .metric{padding:11px}
+ .metric strong{font-size:22px}
+ .q{font-size:18px}
+ nav{width:calc(100% - 16px);bottom:calc(7px + env(safe-area-inset-bottom));padding:5px}
+ nav button{padding:6px 10px}
+}
+@media(max-width:340px){
+ .topic-count{display:none}
+ .topic-arrow{font-size:20px}
+ .metric span{font-size:11px}
+ .metric small{font-size:10px}
+ nav button{padding:6px 7px;font-size:10px}
+}
+
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='sscq_v2',L='ABCD';
-let DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,authReady=false,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',n:50,neg:.25,mist:false};
+let DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,authReady=true,guestMode=true,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',n:50,neg:.25,mist:false};
 const blank=()=>({name:'',history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],upd:0});
 try{S=JSON.parse(localStorage[KEY])}catch{S=blank()} S.coinLog=S.coinLog||[];S.answerLog=S.answerLog||[];
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)};
@@ -260,9 +314,10 @@ function vHome() {
       <span class="topic-icon">${c.id==="idioms-advanced"?"🧠":c.id==="subject-verb-agreement-advanced"?"✍️":"📘"}</span>
       <span class="topic-copy"><strong>${esc(c.name)}</strong><small>${c.id==="idioms-advanced"||c.id==="subject-verb-agreement-advanced"?"Source-based advanced practice set":"Focused practice topic"}</small></span>
       <span class="topic-count">${(countByCat[c.id]||0).toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`).join("")}</div>`;
+  const dailyGoal=30,goalPct=Math.min(100,Math.round(ds.attempted/dailyGoal*100));
   const maxWeek=Math.max(1,...ds.week.map(x=>x.n));
   const weekBars=ds.week.map(d=>`<div class="week-col"><span>${d.n}</span><div class="week-track"><div class="week-fill" style="height:${d.n?Math.max(8,d.n/maxWeek*100):3}%"></div></div><small>${d.label}</small></div>`).join("");
-  return `${installAvailable?'<div class="installbar show"><div style="flex:1;min-width:0"><b>📲 Install Quiz Arena</b><p class="mu">Add the app to your Android home screen.</p></div><button class="btn s" onclick="installApp()">Install</button></div>':""}
+  return `${!isInstalled()?'<div class="installbar show"><div style="flex:1;min-width:0"><b>📲 Install Quiz Arena</b><p class="mu">'+(installAvailable?'Ready to install on this device.':'Add this app to your home screen for a full-screen experience.')+'</p></div><button class="btn s" onclick="installApp()">'+(installAvailable?'Install app':'How to install')+'</button></div>':""}
     <div class="hero"><div class="row sp"><div><p class="mu">WELCOME BACK${S.name?", "+esc(S.name).toUpperCase():""} 👋</p>
       <h1>Your next rank starts today.</h1><p class="mu">A sharper practice space for PSC and SSC preparation.</p></div><span class="coin">🪙 ${S.coins||0} coins</span></div>
       <p class="mu">${DB.length.toLocaleString("en-IN")} questions · instant solutions · active student leaderboard</p>
@@ -284,8 +339,10 @@ function vHome() {
         <div class="metric"><span>Accuracy today</span><strong>${ds.accuracy}%</strong><small>Correct ÷ attempted</small></div>
         <div class="metric"><span>🔥 Practice streak</span><strong>${S.streak||0}</strong><small>Consecutive practice days</small></div>
       </div>
+      <div class="mission"><div class="row sp"><b>🎯 Daily practice mission</b><span class="tag">${Math.min(ds.attempted,dailyGoal)} / ${dailyGoal}</span></div><div class="mission-track"><i style="width:${goalPct}%"></i></div><p class="mu">${ds.attempted>=dailyGoal?'Daily target completed — excellent work!':`${dailyGoal-ds.attempted} more questions to reach today’s goal.`}</p></div>
       <div class="week-head"><b>Last 7 days</b><span class="mu">Questions attempted</span></div><div class="week-bars">${weekBars}</div>
     </div>
+    ${!user?'<div class="card guest-sync"><b>☁️ Save your progress across devices</b><p class="mu">You can practise now without signing in. Sign in from Profile whenever you want cloud backup and leaderboard participation.</p><button class="btn s" onclick="v=\'me\';render()">Sign in / Sync</button></div>':''}
     <div class="card"><div class="row sp"><div><b>🏆 Student leaderboard</b><p class="mu">Top coin earners · active in the last 7 days</p></div><button class="btn s g" onclick="loadLeaderboard()">Refresh</button></div><div id="leaderboard">${leaderHtml()}</div></div>
     <div class="row"><div class="streak"><b>🔥 ${S.streak||0}</b>Day streak</div><div class="streak"><b>${S.quizzes||S.history.length}</b>Quizzes</div><div class="streak"><b>${S.correct||0}</b>Correct answers</div></div>
     <div class="card row sp"><div><b>🛠 Mistake Practice</b><p class="mu">${m} wrong questions saved</p></div><button class="btn s" ${m?"":"disabled"} onclick="cfg.mist=true;start()">Practice</button></div>`;
@@ -319,14 +376,18 @@ function vMe(){const cl=!!window.FIREBASE_CONFIG;
 <div class="card"><b>💾 Backup</b><p class="mu">Download your data (history + mistakes) as a file, or restore it.</p><div class="row"><button class="btn s" onclick="dl('ssc-quiz-backup.json',JSON.stringify(S),'application/json')">Download backup</button><button class="btn s g" onclick="$('#fi').click()">Restore</button></div><input id="fi" type="file" accept=".json" hidden onchange="restore(this)"></div>
 <div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
 function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
-function render(){if(!authReady||!user){$('#nav').style.display='none';$('#app').innerHTML=!authReady?'<div class="login-wrap"><div class="card">Connecting securely…</div></div>':vLogin();return}const tabs=[['home','🏠','Home'],['mist','🛠','Mistakes'],['hist','📊','History'],['me','👤','Profile']];
+function render(){if(!authReady||(!user&&!guestMode)){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['mist','🛠','Mistakes'],['hist','📊','History'],['me','👤','Profile']];
  $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('');
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
  $('#app').innerHTML={home:vHome,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe}[v]()}
 let deferredInstallPrompt=null,installAvailable=false;
+window.addEventListener('online',()=>{toast('You are back online');if(user)push()});
+window.addEventListener('offline',()=>toast('Offline mode — your local practice is still available'));
+window.addEventListener('pageshow',()=>{if(isInstalled()&&installAvailable){installAvailable=false;deferredInstallPrompt=null}});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;installAvailable=true;if(v==='home')render()});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;installAvailable=false;toast('Quiz Arena installed successfully!')});
-async function installApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installAvailable=false;if(choice.outcome==='accepted')toast('Installing Quiz Arena…');render();}else{toast('In Chrome, tap ⋮ then choose Install app or Add to Home screen.')}}
+async function isInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+async function installApp(){if(isInstalled()){toast('Quiz Arena is already installed');return}if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installAvailable=false;if(choice.outcome==='accepted')toast('Installing Quiz Arena…');else toast('You can install it any time from the browser menu');render();return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);alert(ios?'To install Quiz Arena:\n1. Tap Share in Safari.\n2. Choose Add to Home Screen.\n3. Tap Add.':'To install Quiz Arena:\n1. Open this site in Google Chrome.\n2. Tap the ⋮ menu.\n3. Choose Install app (or Add to Home screen).\n4. Confirm Install.\n\nIf Install app is not shown, refresh the page once and try again.');}
 fetch('questions.json').then(r=>r.json()).then(async d=>{DB=d.qs;CATS=d.cats;GR=d.groups||[];try{const p=await fetch('english_advanced_packs.json').then(r=>{if(!r.ok)throw Error('pack unavailable');return r.json()});DB=DB.concat(p.qs||[]);CATS=CATS.concat(p.cats||[])}catch(e){console.warn('Advanced English packs could not be loaded',e)}render()}).catch(()=>$('#app').innerHTML='<p>Could not load questions.</p>');
-render();initFb();let touchX=0,touchY=0;document.addEventListener('touchstart',e=>{if(v==='test'&&e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}},{passive:true});document.addEventListener('touchend',e=>{if(v!=='test'||!T||!touchX)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=0;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.3){if(dx<0&&T.i<T.ids.length-1)go(T.i+1);else if(dx>0&&T.i>0)go(T.i-1)}},{passive:true});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();initFb();let touchX=0,touchY=0;document.addEventListener('touchstart',e=>{if(v==='test'&&e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}},{passive:true});document.addEventListener('touchend',e=>{if(v!=='test'||!T||!touchX)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=0;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.3){if(dx<0&&T.i<T.ids.length-1)go(T.i+1);else if(dx>0&&T.i>0)go(T.i-1)}},{passive:true});if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('App update ready — reopen for the latest version')})})}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__appReloaded){window.__appReloaded=true;location.reload()}})}
 </script></body></html>
