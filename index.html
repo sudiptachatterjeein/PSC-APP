@@ -1,6 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f7fb"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#f6f7fb"><script>var PREF=localStorage.getItem('pscTheme')||'auto',QS=localStorage.getItem('pscQS')||'m';
+function applyTheme(){var d=PREF==='dark'||(PREF==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement;r.dataset.theme=d?'dark':'light';r.dataset.qs=QS;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#0d1220':'#f6f7fb'}
+applyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}</script><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <title>Grammar Master · Mock Test Centre</title>
 <style>
 :root{--bg:#f5f2ea;--card:#fffdf8;--tx:#15171c;--mu:#6f6c62;--pr:#15171c;--pr2:#c8f03c;--ok:#16a34a;--bad:#e5484d;--wn:#f59e0b;--bd:#e8e3d6;--sh:0 1px 2px rgba(30,25,10,.04),0 14px 34px -10px rgba(40,35,15,.16);--glass:rgba(255,253,248,.8);--oksoft:#ecf8ef;--okbd:#b5e3c3;--okt:#14532d;--coin:#fff3cf;--coint:#7a5200;--soft:#efeadb;--lime:#c8f03c;--on:#c8f03c;--grad:linear-gradient(135deg,#15171c,#2b2e38)}
@@ -186,31 +188,33 @@ body{padding-bottom:28px}
  .topic-card{border-radius:12px}
 }
 @media(max-width:899px){nav{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));justify-content:space-around;border-radius:26px}nav button{flex-direction:column;gap:1px;padding:6px 14px;font-size:11px}nav button span{font-size:20px}body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}#app{padding:16px}.top{top:0}}
-/* v10.1 — force consistent light desktop palette regardless of OS dark-mode preference */
-:root{color-scheme:light!important}
-body{background:#f6f7fb!important;color:#172033!important;background-image:none!important}
-.card,.metric{background:#fff!important;color:#172033!important;border-color:#e5e8f0!important}
-.topic-card{background:#fff!important;color:#172033!important;border-color:#e5e8f0!important}
-.topic-card.selected{background:#eef2ff!important;border-color:#a5b4fc!important}
-.topic-icon{background:#f0f2f8!important;color:#4f46e5!important}
-.topic-copy small,.topic-count,.topic-arrow{color:#697386!important}
-.metric span,.metric small,.week-col,.podium-item small{color:#697386!important}
-.metric strong{color:#172033!important}
-.week-track{background:#e9edf5!important}
-.week-fill{background:linear-gradient(180deg,#818cf8,#4f46e5)!important}
-.podium-item,.podium-item:first-child{background:#fff!important;color:#172033!important;border-color:#e5e8f0!important}
-.mission{background:#f8fafc!important;border-color:#e5e8f0!important;color:#172033!important}
-.mission-track{background:#e9edf5!important}
-.guest-sync{background:#f5f3ff!important;border-color:#ddd6fe!important}
-.top{background:rgba(255,255,255,.96)!important}
-nav{background:rgba(255,255,255,.97)!important;border-color:#e5e8f0!important}
-.btn.g{background:#fff!important;color:#172033!important;border-color:#e5e8f0!important}
-.chip{background:#fff!important;color:#172033!important;border-color:#e5e8f0!important}
-.chip.on{background:#4f46e5!important;color:#fff!important}
-.opt{background:#fff!important;color:#172033!important;border-color:#e5e8f0!important}
-.opt b{background:#f0f2f8!important;color:#172033!important}
-.streak{background:#fff7e6!important;color:#854d0e!important}
-.tag{background:#f0f2f8!important;color:#697386!important}
+/* v12 — light/dark theme system (replaces forced light palette) */
+:root{--bg:#f6f7fb;--card:#fff;--tx:#172033;--mu:#697386;--bd:#e5e8f0;--soft:#f0f2f8;--pr:#4f46e5;--selbg:#eef2ff;--selbd:#a5b4fc;--glass:rgba(255,255,255,.96);--track:#e9edf5;--mis:#f8fafc;--guest:#f5f3ff;--guestbd:#ddd6fe;--stk:#fff7e6;--stkt:#854d0e;--oksoft:#ecf8ef;--okbd:#b5e3c3;--okt:#14532d;--coin:#fff3cf;--coint:#7a5200;--fill:linear-gradient(180deg,#818cf8,#4f46e5);color-scheme:light}
+:root[data-theme=dark]{--bg:#0d1220;--card:#151c30;--tx:#e8ecf8;--mu:#9aa5c0;--bd:#273252;--soft:#1e2740;--pr:#8b93ff;--selbg:#222a55;--selbd:#6366f1;--glass:rgba(16,22,40,.94);--track:#232d4b;--mis:#182038;--guest:#1d1a3d;--guestbd:#463b86;--stk:#2b2414;--stkt:#ffe08a;--oksoft:#0f2a22;--okbd:#1d684d;--okt:#bbf1d0;--coin:#352a13;--coint:#ffe08a;--fill:linear-gradient(180deg,#a5b4fc,#6366f1);color-scheme:dark}
+body{background:var(--bg)!important;color:var(--tx)!important;background-image:none!important}
+.card,.metric,.topic-card,.podium-item,.podium-item:first-child,.opt,.chip,.btn.g,.installbar{background:var(--card)!important;color:var(--tx)!important;border-color:var(--bd)!important}
+.topic-card.selected{background:var(--selbg)!important;border-color:var(--selbd)!important}
+.topic-icon,.opt b,.tag{background:var(--soft)!important;color:var(--tx)!important}.tag{color:var(--mu)!important}.topic-icon{color:var(--pr)!important}
+.topic-copy small,.topic-count,.topic-arrow,.metric span,.metric small,.week-col,.podium-item small{color:var(--mu)!important}.metric strong{color:var(--tx)!important}
+.week-track,.mission-track{background:var(--track)!important}.week-fill{background:var(--fill)!important}
+.mission{background:var(--mis)!important;border-color:var(--bd)!important;color:var(--tx)!important}
+.guest-sync{background:var(--guest)!important;border-color:var(--guestbd)!important}
+.top,nav{background:var(--glass)!important;border-color:var(--bd)!important}
+.chip.on{background:var(--pr)!important;color:#fff!important}
+.streak{background:var(--stk)!important;color:var(--stkt)!important}
+input,select{background:var(--bg)!important;color:var(--tx)!important;border-color:var(--bd)!important}
+:root[data-theme=dark] .hero{border:1px solid var(--bd)}
+:root[data-theme=dark] .opt.ok{background:color-mix(in srgb,var(--ok) 20%,var(--card))!important}:root[data-theme=dark] .opt.no{background:color-mix(in srgb,var(--bad) 20%,var(--card))!important}
+.opt.ok{border-color:var(--ok)!important}.opt.no{border-color:var(--bad)!important}.opt.ok b{background:var(--ok)!important;color:#fff!important}.opt.no b{background:var(--bad)!important;color:#fff!important}
+.q{white-space:pre-line}
+html[data-qs=s] .q{font-size:16px!important}html[data-qs=l] .q{font-size:24px!important}html[data-qs=l] .opt{font-size:18px}
+nav .tb{margin-left:auto}
+@media(max-width:899px){nav .tb{margin-left:0}nav button{padding:6px 8px!important}}
+.ex{margin:5px 0;padding:8px 12px;border-radius:10px;font-size:15px}.ex.x{background:color-mix(in srgb,var(--bad) 13%,var(--card))}.ex.o{background:color-mix(in srgb,var(--ok) 14%,var(--card))}.ex.n{color:var(--mu)}
+details.gc{border:1px solid var(--bd);border-radius:14px;margin:10px 0;background:var(--card)}details.gc>summary{padding:14px 16px;cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:10px}details.gc>summary::-webkit-details-marker{display:none}details.gc .gb{padding:0 16px 16px}
+.rl{padding:12px 0;border-top:1px solid var(--bd)}.rl b.n{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--soft);font-size:12px;margin-right:8px}
+.vt{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px;font-size:14px}.vt span.h{font-weight:700;color:var(--mu)}
+.dc{border-color:var(--selbd)!important}
 
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
@@ -256,10 +260,11 @@ function start(){let pool=DB.map((_,i)=>i);
  T.tid=setInterval(()=>{const l=T.dur-Math.floor((Date.now()-T.t0)/1000);const e=$('#tm');if(e)e.textContent=fmt(l);if(l<=0)submit()},500);v='test';render();scrollTo(0,0)}
 function submit(){clearInterval(T.tid);const a={t:Date.now(),cat:T.cat,ids:T.ids,ch:T.ch,neg:T.neg,sec:Math.min(T.dur,Math.floor((Date.now()-T.t0)/1000))};
  a.ids.forEach((id,k)=>{const c=a.ch[k];if(c<0)return;const w=S.wrong[id]||{n:0};if(c!==DB[id].a)S.wrong[id]={n:w.n+1,ts:Date.now()};else if(a.cat==='mist'&&w.n)S.wrong[id]={n:0,ts:Date.now()}});
+ if(a.cat==='daily'&&S.dailyDone!==todayKey()){S.dailyDone=todayKey();const c0=calc(a),b=c0.r>=7?25:10;S.coins=(S.coins||0)+b;S.coinLog.push({t:Date.now(),delta:b,kind:'bonus'});setTimeout(()=>toast('Daily Challenge bonus +'+b+' coins 🎉'),400)}
  S.history.unshift(a);S.history=S.history.slice(0,150);S.quizzes=(S.quizzes||0)+1;save();syncLeaderboard();T=null;R=a;H='all';v='result';render();scrollTo(0,0)}
 const calc=a=>{let r=0,w=0,s=0;a.ids.forEach((id,k)=>{const c=a.ch[k];c<0?s++:c===DB[id].a?r++:w++});return{r,w,s,n:a.ids.length,sc:+(r-w*a.neg).toFixed(2)}};
 const gOf=id=>CATS.find(x=>x.id===id)?.g,poolOk=i=>(cfg.g==='all'||gOf(DB[i].c)===cfg.g)&&(cfg.t==='all'||DB[i].c===cfg.t),poolSize=()=>DB.reduce((n,_,i)=>n+(poolOk(i)?1:0),0),catKey=()=>cfg.mist?'mist':cfg.t!=='all'?cfg.t:cfg.g==='all'?'all':'g:'+cfg.g;
-const cname=c=>c==='all'?'Full Mix (all subjects)':c==='mist'?'My Mistakes':c.startsWith('g:')?(GR.find(g=>g.id===c.slice(2))?.name||c)+' · all topics':(()=>{const x=CATS.find(x=>x.id===c);return x?(GR.find(g=>g.id===x.g)?.name||'')+' · '+x.name:c})();
+const cname=c=>c==='all'?'Full Mix (all subjects)':c==='mist'?'My Mistakes':c==='daily'?'Daily Challenge':c.startsWith('g:')?(GR.find(g=>g.id===c.slice(2))?.name||c)+' · all topics':(()=>{const x=CATS.find(x=>x.id===c);return x?(GR.find(g=>g.id===x.g)?.name||'')+' · '+x.name:c})();
 function report(a){const c=calc(a),d=new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
  let t=`SSC English Mock Report — ${d}\n${S.name?'Student: '+S.name+'\n':''}Test: ${cname(a.cat)} (${c.n} Qs)\nScore: ${c.sc}/${c.n} | Correct ${c.r} | Wrong ${c.w} | Skipped ${c.s} | Time ${fmt(a.sec)}\n\nWRONG QUESTIONS (${c.w}):\n`;
  let k=0;a.ids.forEach((id,j)=>{const ch=a.ch[j],q=DB[id];if(ch>=0&&ch!==q.a){k++;t+=`\n${k}. ${q.q}\n   Your answer: ${q.o[ch]}\n   Correct: ${q.o[q.a]}\n`}});return t}
@@ -379,7 +384,7 @@ function vHome() {
       <p class="mu">${DB.length.toLocaleString("en-IN")} questions · instant solutions · active student leaderboard</p>
       ${last?`<p>Last test: <b>${calc(last).sc}/${last.ids.length}</b> · ${esc(cname(last.cat))}</p>`:""}
     </div>
-    <div class="card"><div class="row sp"><div><h2 style="margin:0">Choose your subject</h2><p class="mu">Full-width subject cards · topics open vertically</p></div><span class="tag">${cfg.g==="all"?"All subjects":esc(GR.find(g=>g.id===cfg.g)?.name||"Selected subject")}</span></div>
+    ${extraCards()}<div class="card"><div class="row sp"><div><h2 style="margin:0">Choose your subject</h2><p class="mu">Full-width subject cards · topics open vertically</p></div><span class="tag">${cfg.g==="all"?"All subjects":esc(GR.find(g=>g.id===cfg.g)?.name||"Selected subject")}</span></div>
       <div class="topic-stack">${groupCards}</div>${topicCards}
       <p class="mu" style="margin-top:16px">${poolSize().toLocaleString("en-IN")} questions in this selection</p>
       <p class="mu">Questions per test · time = 20 min per 50</p><div class="row">${chips([[10,"10"],[25,"25"],[50,"50"],[100,"100"],[200,"200"]],cfg.n,"setN")}</div>
@@ -427,16 +432,16 @@ function vMist(){const ids=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0).sort((
 ${ids.slice(0,60).map(k=>{const q=DB[k];return`<div class="card"><span class="tag">${esc(cname(q.c))} · missed ${S.wrong[k].n}×</span><div class="q">${esc(q.q)}</div><p style="color:var(--ok)"><b>✓ ${esc(q.o[q.a])}</b></p></div>`}).join('')}${ids.length>60?'<p class="mu">Showing top 60.</p>':''}`}
 async function shareMB(){const ids=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0);const t='My SSC English mistakes ('+ids.length+')\n'+ids.map((k,i)=>`\n${i+1}. ${DB[k].q}\n   Correct: ${DB[k].o[DB[k].a]}`).join('');try{if(navigator.share)return await navigator.share({title:'My mistakes',text:t})}catch(e){return}try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){dl('mistakes.txt',t)}}
 function vMe(){const cl=!!window.FIREBASE_CONFIG;
- return`<h1>Profile & Backup</h1><div class="card"><b>Your name</b><input id="nm" value="${esc(S.name)}" placeholder="Name (shown on reports)" onchange="S.name=this.value;save();syncLeaderboard()"></div>
+ return`<h1>Profile & Backup</h1>${appearanceCard()}<div class="card"><b>Your name</b><input id="nm" value="${esc(S.name)}" placeholder="Name (shown on reports)" onchange="S.name=this.value;save();syncLeaderboard()"></div>
 <div class="card"><b>☁️ Account</b>${user?`<p>Signed in as <b>${esc(user.email||user.displayName||'Student')}</b></p><button class="btn s g" onclick="fb.auth.signOut()">Sign out</button>`:''}</div><div class="card"><b>☁️ Cloud sync</b>${!cl?'<p class="mu">Not configured yet. Add your free Firebase keys in <code>config.js</code> (see README) to sync progress across phone and laptop.</p>':user?`<p>Signed in as <b>${esc(user.email||user.displayName)}</b></p><p class="mu">Progress syncs automatically.</p><div class="row"><button class="btn s" onclick="push().then(()=>toast('Synced ✓'))">Sync now</button><button class="btn s g" onclick="fb.auth.signOut()">Sign out</button></div>`:`<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password (6+ chars)"><div class="row"><button class="btn s" onclick="login('in')">Sign in</button><button class="btn s g" onclick="login('new')">Create account</button><button class="btn s g" onclick="login('g')">Google</button></div>`}</div>
 <div class="card install-profile"><div class="row sp"><div><b>Install application</b><p class="mu">Add Grammar Master to your device for quick, app-like access.</p></div><span class="profile-icon">⇩</span></div><button class="btn s" onclick="installApp()">${isInstalled()?'Already installed':installAvailable?'Install app':'Installation instructions'}</button></div>
 <div class="card"><b>💾 Backup</b><p class="mu">Download your data (history + mistakes) as a file, or restore it.</p><div class="row"><button class="btn s" onclick="dl('ssc-quiz-backup.json',JSON.stringify(S),'application/json')">Download backup</button><button class="btn s g" onclick="$('#fi').click()">Restore</button></div><input id="fi" type="file" accept=".json" hidden onchange="restore(this)"></div>
 <div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
 function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
-function render(){if(!authReady||(!user&&!guestMode)){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['mist','🛠','Mistakes'],['hist','📊','History'],['me','👤','Profile']];
- $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('');
+function render(){if(!authReady||(!user&&!guestMode)){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['guide','📖','Guide'],['mist','🛠','Mistakes'],['hist','📊','History'],['me','👤','Profile']];
+ $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('')+`<button class="tb" onclick="cycleTheme()" title="Theme: ${PREF}"><span>${{auto:'🌓',light:'☀️',dark:'🌙'}[PREF]}</span>Theme</button>`;
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
- $('#app').innerHTML={home:vHome,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe}[v]()}
+ $('#app').innerHTML={home:vHome,guide:vGuide,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe}[v]()}
 let deferredInstallPrompt=null,installAvailable=false;
 window.addEventListener('online',()=>{toast('You are back online');if(user)push()});
 window.addEventListener('offline',()=>toast('Offline mode — your local practice is still available'));
@@ -445,6 +450,38 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;installAvailable=false;toast('Quiz Arena installed successfully!')});
 function isInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
 async function installApp(){if(isInstalled()){toast('Quiz Arena is already installed');return}if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installAvailable=false;if(choice.outcome==='accepted')toast('Installing Quiz Arena…');else toast('You can install it any time from the browser menu');render();return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);alert(ios?'To install Quiz Arena:\n1. Tap Share in Safari.\n2. Choose Add to Home Screen.\n3. Tap Add.':'To install Quiz Arena:\n1. Open this site in Google Chrome.\n2. Tap the ⋮ menu.\n3. Choose Install app (or Add to Home screen).\n4. Confirm Install.\n\nIf Install app is not shown, refresh the page once and try again.');}
-fetch('questions.json').then(r=>r.json()).then(async d=>{DB=d.qs;CATS=d.cats;GR=d.groups||[];try{const p=await fetch('english_advanced_packs.json').then(r=>{if(!r.ok)throw Error('pack unavailable');return r.json()});DB=DB.concat(p.qs||[]);CATS=CATS.concat(p.cats||[])}catch(e){console.warn('Advanced English packs could not be loaded',e)}render()}).catch(()=>$('#app').innerHTML='<p>Could not load questions.</p>');
+
+/* ---- v12: theme, guide, daily challenge, weak areas ---- */
+let GUIDE=null,gq='';
+const todayKey=()=>dayKey(Date.now());
+function cycleTheme(){PREF={auto:'light',light:'dark',dark:'auto'}[PREF];localStorage.setItem('pscTheme',PREF);applyTheme();render();toast('Theme: '+PREF)}
+function setTheme(t){PREF=t;localStorage.setItem('pscTheme',t);applyTheme();render()}
+function setQS(s){QS=s;localStorage.setItem('pscQS',s);applyTheme();render()}
+function appearanceCard(){return `<div class="card"><b>🎨 Appearance</b><p class="mu">Light, dark, or follow your device.</p><div class="row">${chips([['auto','🌓 Auto'],['light','☀️ Light'],['dark','🌙 Dark']],PREF,'setTheme')}</div><p class="mu" style="margin-top:12px">Question text size</p><div class="row">${chips([['s','Small'],['m','Normal'],['l','Large']],QS,'setQS')}</div></div>`}
+function seeded(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function startDaily(){const r=seeded(+todayKey().replace(/-/g,'')),p=DB.map((_,i)=>i);for(let i=p.length-1;i>0;i--){const j=r()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}
+ const ids=p.slice(0,10);T={ids,ch:ids.map(()=>-1),mk:{},revealed:{},rewarded:{},i:0,t0:Date.now(),dur:ids.length*30,neg:0,cat:'daily',pal:0};
+ T.tid=setInterval(()=>{const l=T.dur-Math.floor((Date.now()-T.t0)/1000);const e=$('#tm');if(e)e.textContent=fmt(l);if(l<=0)submit()},500);v='test';render();scrollTo(0,0)}
+function weakAreas(){const m={};S.history.forEach(a=>a.ids.forEach((id,k)=>{const c=a.ch[k],q=DB[id];if(!q||c<0)return;const b=m[q.c]=m[q.c]||{r:0,t:0};b.t++;if(c===q.a)b.r++}));
+ return Object.entries(m).filter(([,b])=>b.t>=5&&b.r/b.t<.7).sort((a,b)=>a[1].r/a[1].t-b[1].r/b[1].t).slice(0,3)}
+function ruleOfDay(){if(!GUIDE)return'';const all=[];GUIDE.chapters.forEach(c=>c.rules.forEach(r=>{if(r.ex.some(e=>e.k==='X')&&r.ex.some(e=>e.k==='OK'))all.push([c,r])}));
+ const [c,r]=all[Math.floor(Date.now()/864e5)%all.length],x=r.ex.find(e=>e.k==='X'),o=r.ex.find(e=>e.k==='OK');
+ return `<div class="card"><div class="row sp"><b>💡 Rule of the day</b><span class="tag">${esc(c.title)}</span></div><p style="margin:10px 0">${esc(r.text)}</p><p class="ex x">✗ ${esc(x.t)}</p><p class="ex o">✓ ${esc(o.t)}</p><button class="btn s g" onclick="v='guide';render();scrollTo(0,0)">Open Study Guide →</button></div>`}
+function extraCards(){const done=S.dailyDone===todayKey(),w=weakAreas();
+ return `<div class="card dc"><div class="row sp"><div><b>⚡ Daily Challenge</b><p class="mu">10 questions · same set for every student today · bonus coins for finishing</p></div><button class="btn s" onclick="startDaily()">${done?'Play again':'Start'}</button></div>${done?'<p class="mu">✓ Today\'s bonus already collected.</p>':''}</div>`
+ +ruleOfDay()
+ +(w.length?`<div class="card"><b>🎯 Focus areas</b><p class="mu">Topics where your accuracy is below 70%</p>${w.map(([c,b])=>`<div class="row sp" style="margin:8px 0"><span>${esc(cname(c))} <span class="tag">${Math.round(b.r/b.t*100)}%</span></span><button class="btn s g" onclick="cfg.g='${gOf(c)}';cfg.t='${c}';cfg.mist=false;start()">Practise</button></div>`).join('')}</div>`:'')}
+function exH(e){return e.k==='X'?`<p class="ex x">✗ ${esc(e.t)}</p>`:e.k==='OK'?`<p class="ex o">✓ ${esc(e.t)}</p>`:`<p class="ex n">${esc(e.t)}</p>`}
+function gPractice(id){cfg.g='err';cfg.t=GUIDE.cat[id];cfg.mist=false;cfg.n=Math.min(25,poolSize());start()}
+function gList(){if(!GUIDE)return'<p class="mu">Loading guide…</p>';const q=gq.trim().toLowerCase(),hit=s=>!q||s.toLowerCase().includes(q);let n=0;
+ const out=GUIDE.chapters.map(c=>{const rs=c.rules.filter(r=>hit(r.text)||r.ex.some(e=>hit(e.t)));if(!rs.length)return'';n++;
+  return `<details class="gc" ${q?'open':''}><summary><span>Ch ${c.n} · ${esc(c.title)}</span><span class="tag">${rs.length} rules</span></summary><div class="gb">${rs.map(r=>`<div class="rl"><p><b class="n">${r.n}</b>${esc(r.text)}</p>${r.ex.map(exH).join('')}</div>`).join('')}<button class="btn s" style="margin-top:12px" onclick="gPractice('${c.id}')">Practise this chapter →</button></div></details>`}).join('');
+ const vb=GUIDE.verbs.filter(r=>r.some(hit)),pl=GUIDE.plurals.filter(r=>r.some(hit));
+ const tb=(t,rows,cols,hd)=>rows.length?`<details class="gc" ${q?'open':''}><summary><span>${t}</span><span class="tag">${rows.length}</span></summary><div class="gb"><div class="vt" style="grid-template-columns:repeat(${cols},1fr)">${hd.map(x=>`<span class="h">${x}</span>`).join('')}${rows.map(r=>r.map(x=>`<span>${esc(x)}</span>`).join('')).join('')}</div><button class="btn s" style="margin-top:12px" onclick="cfg.g='err';cfg.t='${cols===3?'ec-verbs':'ec-plurals'}';cfg.mist=false;cfg.n=25;start()">Practise →</button></div></details>`:'';
+ return (out+tb('Part C · Irregular Verbs',vb,3,['V1','V2','V3'])+tb('Part D · Tricky Plurals',pl,2,['Singular','Plural']))||'<p class="mu">No rule matches your search.</p>'}
+function vGuide(){return `<h1>Study Guide</h1><p class="mu">Error Spotting &amp; Correction — chapter-wise rules for WBPSC, SSC, CHSL, MTS, Banking and WBCS.</p><input id="gs" type="search" placeholder="Search rules, e.g. since, each, lest…" value="${esc(gq)}" oninput="gq=this.value;$('#glist').innerHTML=gList()"><div id="glist">${gList()}</div><div class="card"><b>8-step method</b><p class="mu">1 Read for meaning · 2 Subject &amp; verb · 3 Tense &amp; time words · 4 Prepositions · 5 Articles · 6 Pronouns · 7 Adjective/adverb, comparison, conjunction pairs · 8 Special structures. Some sentences have no error — do not force one.</p></div>`}
+document.addEventListener('keydown',e=>{if(v!=='test'||!T||e.target.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase(),q=DB[T.ids[T.i]];let ix=k.length===1?'abcd'.indexOf(k):-1;if(ix<0&&k.length===1)ix='1234'.indexOf(k);
+ if(ix>=0&&ix<q.o.length){if(!T.revealed[T.i])pick(ix)}else if(k==='arrowright'&&T.i<T.ids.length-1)go(T.i+1);else if(k==='arrowleft'&&T.i>0)go(T.i-1);else if(k==='m'){T.mk[T.i]=!T.mk[T.i];render()}});
+fetch('questions.json').then(r=>r.json()).then(async d=>{DB=d.qs;CATS=d.cats;GR=d.groups||[];try{const p=await fetch('english_advanced_packs.json').then(r=>{if(!r.ok)throw Error('pack unavailable');return r.json()});DB=DB.concat(p.qs||[]);CATS=CATS.concat(p.cats||[])}catch(e){console.warn('Advanced English packs could not be loaded',e)}try{const p=await fetch('error_correction_pack.json').then(r=>{if(!r.ok)throw Error('x');return r.json()});DB=DB.concat(p.qs||[]);CATS=CATS.concat(p.cats||[]);GR=GR.concat(p.groups||[])}catch(e){console.warn('Error-correction pack could not be loaded',e)}render();fetch('guide.json').then(r=>r.json()).then(g=>{GUIDE=g;if(v==='home'||v==='guide')render()}).catch(()=>{})}).catch(()=>$('#app').innerHTML='<p>Could not load questions.</p>');
 render();initFb();let touchX=0,touchY=0;document.addEventListener('touchstart',e=>{if(v==='test'&&e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}},{passive:true});document.addEventListener('touchend',e=>{if(v!=='test'||!T||!touchX)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=0;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.3){if(dx<0&&T.i<T.ids.length-1)go(T.i+1);else if(dx>0&&T.i>0)go(T.i-1)}},{passive:true});if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('App update ready — reopen for the latest version')})})}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__appReloaded){window.__appReloaded=true;location.reload()}})}
 </script></body></html>

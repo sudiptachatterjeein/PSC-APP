@@ -81,3 +81,13 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 - Removed the persistent install banner from the dashboard and placed installation controls inside Profile.
 - Preserved existing question banks, test engine, history, mistake bank, leaderboard, account sync and offline/PWA behavior.
 - Service-worker cache bumped to `psc-quiz-arena-v10`.
+
+
+## v12 — Error Correction pack, Study Guide, dark mode and extras
+- **Dark mode**: Auto / Light / Dark (🌓 button in the navigation, and Profile → Appearance). Choice is remembered on the device. Question text size (Small / Normal / Large) is also in Profile.
+- **Error Correction** (new subject, 779 questions) generated from *Error_Correction_Guide.pdf*: chapter-wise "choose the correct sentence" and "spot the error" questions with the rule as the explanation, the 100 most common errors, irregular verbs (V2/V3) and tricky plurals. Stored in `error_correction_pack.json`; existing question IDs are unchanged.
+- **Study Guide tab**: all 20 chapters of rules with wrong/correct examples, irregular-verb and plural tables, instant search, and a "Practise this chapter" button.
+- **Daily Challenge**: 10 questions, the same set for every student each day, with a once-a-day bonus of coins.
+- **Rule of the day** and **Focus areas** (topics below 70% accuracy, one-tap practice) on Home.
+- **Keyboard shortcuts** in a test: A–D or 1–4 to answer, ← / → to move, M to mark for review.
+- Service-worker cache bumped to `psc-quiz-arena-v12`.
