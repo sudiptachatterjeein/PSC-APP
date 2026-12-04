@@ -98,3 +98,7 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 - Tapping an option locks it: the right answer turns **green (✓)**, a wrong tap turns **red (✕)**, and all four options explain themselves.
 - New test screen: back button, topic title with SET pill, session coins, correct count and accuracy, progress bar with "N left", Q-number badge, star to mark, and a **Prev / count / Next bar fixed over the app** at the bottom.
 - Dark theme is now the default (Light/Auto remain in Profile → Appearance). Cache bumped to `psc-quiz-arena-v13`.
+
+## v14 — Theme gallery
+- Seven themes in **Profile → Themes** (also the Theme button in the navigation and ⚙ on the test screen cycles them): Classic (Auto/Light/Dark), **Aurora** (glass + drifting gradient), **Sunset**, **Forest**, **Neon** (cyber grid + glow), **Ocean** (light), **Paper** (sepia, serif questions).
+- Green for right and red for wrong answers stays the same in every theme. Choice is remembered on the device. Cache bumped to `psc-quiz-arena-v14`.
