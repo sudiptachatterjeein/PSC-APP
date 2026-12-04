@@ -1,6 +1,6 @@
 # PSC Quiz Arena — Android-installable PWA
 
-Mobile-first quiz app with sign-in, instant answer solutions, coins, question navigation, offline caching and an active-student leaderboard. The current question bank is preserved.
+Mobile-first quiz app with sign-in, instant answer solutions, coins, question navigation, offline caching and an active-student leaderboard. The question bank has 12,733 questions (7,500 original + 5,233 added in v5).
 
 ## Deploy and install on Android
 1. Deploy the complete `PSC-APP-main` folder to Netlify (or another HTTPS static host). Do not open `index.html` as a local file.
@@ -41,3 +41,12 @@ The leaderboard is a client-written scoreboard. The Firestore rules restrict eac
 
 ## Offline
 The service worker caches the app shell and question bank. Authentication and live leaderboard require an internet connection.
+
+## Question bank (v5 update)
+Added from the practice PDFs (duplicates of existing questions removed, original questions and their IDs untouched):
+- **General Science** (new subject): 6 sets, 1,093 unique questions
+- **Synonyms** (1,054) and **Antonyms** (1,042): new English topics, with explanations
+- **Prepositions**: +1,957 (now 2,457) with explanations
+- **Phrasal Verbs**: +87 (now 587) with explanations
+
+New questions are appended at the end of `questions.json`, so students' saved "My Mistakes" history stays valid. The service-worker cache was bumped to `psc-quiz-arena-v5` so installed apps pick up the new bank after one refresh. Keep your existing `icons/` folder (192/512 PNG) in the deployed folder.
