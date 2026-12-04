@@ -169,7 +169,7 @@ function pick(i) {
   S.coinLog=(S.coinLog||[]).concat({t:ts,delta,kind:"earn"}).slice(-2000);
   S.answerLog=(S.answerLog||[]).concat({t:ts,correct,questionId:DB[id].id||id}).slice(-2000);
   if(correct) S.correct=(S.correct||0)+1;
-  const today=dayKey(ts),y=dayKey(ts-86400000);
+  const today=new Date(ts).toISOString().slice(0,10),y=new Date(ts-86400000).toISOString().slice(0,10);
   if(S.lastPractice!==today){S.streak=S.lastPractice===y?(S.streak||0)+1:1;S.lastPractice=today;}
   save();syncLeaderboard();render();
 }
