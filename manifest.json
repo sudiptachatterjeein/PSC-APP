@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "PSC Quiz Arena",
-  "short_name": "Quiz Arena",
+  "name": "Grammar Master \u2014 Mock Test Centre",
+  "short_name": "Grammar Master",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#090d1b",
-  "theme_color": "#090d1b",
-  "description": "Local-first PSC and SSC exam practice with offline question banks, daily goals, coins and student rankings.",
+  "background_color": "#f6f7fb",
+  "theme_color": "#4f46e5",
+  "description": "Minimal desktop-first grammar mock tests and competitive exam practice.",
   "icons": [
     {
       "src": "/icons/icon-192.png",

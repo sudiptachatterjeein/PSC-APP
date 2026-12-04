@@ -72,3 +72,12 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 - Bumped the service-worker cache to `psc-quiz-arena-v9`.
 
 **Install limitation:** browsers require an explicit user gesture and confirmation to install a PWA. The app cannot silently install itself. On Android, use the in-app Install button when Chrome offers it, or Chrome menu → Install app / Add to Home screen.
+
+
+## v10 — Desktop-first Mock Test Centre refresh
+- Desktop opens on a dedicated Mock Test Centre dashboard with a wider, calmer exam-preparation layout.
+- Desktop navigation becomes a compact top navigation; mobile retains the bottom navigation.
+- Updated the visual system to restrained surfaces, modern compact controls, consistent spacing and responsive layouts.
+- Removed the persistent install banner from the dashboard and placed installation controls inside Profile.
+- Preserved existing question banks, test engine, history, mistake bank, leaderboard, account sync and offline/PWA behavior.
+- Service-worker cache bumped to `psc-quiz-arena-v10`.

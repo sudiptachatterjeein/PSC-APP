@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090d1b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<title>PSC Quiz Arena</title>
+<title>Grammar Master · Mock Test Centre</title>
 <style>
 :root{--bg:#f5f2ea;--card:#fffdf8;--tx:#15171c;--mu:#6f6c62;--pr:#15171c;--pr2:#c8f03c;--ok:#16a34a;--bad:#e5484d;--wn:#f59e0b;--bd:#e8e3d6;--sh:0 1px 2px rgba(30,25,10,.04),0 14px 34px -10px rgba(40,35,15,.16);--glass:rgba(255,253,248,.8);--oksoft:#ecf8ef;--okbd:#b5e3c3;--okt:#14532d;--coin:#fff3cf;--coint:#7a5200;--soft:#efeadb;--lime:#c8f03c;--on:#c8f03c;--grad:linear-gradient(135deg,#15171c,#2b2e38)}
 @media(prefers-color-scheme:dark){:root{--bg:#0c0d10;--card:#16181d;--tx:#f1f1ea;--mu:#9a9a90;--bd:#262830;--pr:#c8f03c;--sh:0 14px 34px -12px rgba(0,0,0,.7);--glass:rgba(22,24,29,.82);--oksoft:#0f2a1a;--okbd:#1d5a35;--okt:#b7f0c8;--coin:#2b2410;--coint:#fcd34d;--soft:#1f2128;--on:#15171c;--grad:linear-gradient(135deg,#c8f03c,#8fe05a)}}
@@ -156,6 +156,37 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  nav button{padding:6px 7px;font-size:10px}
 }
 
+
+/* v10 — desktop-first exam-centre layout and minimal responsive shell */
+:root{--bg:#f6f7fb;--card:#fff;--tx:#172033;--mu:#697386;--pr:#4f46e5;--bd:#e5e8f0;--soft:#f0f2f8;--glass:rgba(255,255,255,.94);--grad:linear-gradient(135deg,#4f46e5,#6366f1);--sh:0 8px 28px rgba(22,34,60,.06)}
+body{background:var(--bg);background-image:none;color:var(--tx)}
+#app{max-width:1180px;padding:24px}
+.hero{border-radius:18px;background:linear-gradient(115deg,#18233f,#263b68);box-shadow:none;border:0;padding:30px}
+.card{border-radius:16px;box-shadow:0 4px 18px rgba(22,34,60,.045);border:1px solid var(--bd);background:var(--card)}
+.btn{border-radius:10px;box-shadow:none}.btn.g{background:#fff;border:1px solid var(--bd);color:var(--tx)}
+.chip{border-radius:10px}.chip.on{box-shadow:none}
+.opt{border-radius:12px}.opt:hover:not(:disabled){transform:none}
+nav{border-radius:14px;width:min(1180px,calc(100% - 48px));bottom:auto;top:10px;left:50%;transform:translateX(-50%);justify-content:flex-start;gap:6px;padding:7px 12px;box-shadow:0 4px 16px rgba(22,34,60,.08)}
+nav button{flex-direction:row;gap:8px;padding:9px 15px;border-radius:9px;font-size:13px}
+nav button span{font-size:16px}
+body{padding-bottom:28px}
+.top{top:66px;border:1px solid var(--bd);border-radius:12px;padding:12px 16px}
+.qnav{bottom:12px;border-radius:12px}
+.install-profile .profile-icon{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:22px;color:var(--pr)}
+.metric{border-radius:12px}
+@media(min-width:900px){
+ #app{padding-top:86px}
+ #app:has(.hero) .hero{margin-bottom:20px}
+ #app:has(.top){max-width:1180px}
+ #app:has(.top) .card{max-width:900px;margin-left:auto;margin-right:auto}
+ #app:has(.top) .qnav{max-width:900px;margin:12px auto}
+ #app:has(.top) .pal{grid-template-columns:repeat(10,minmax(34px,1fr))}
+ #app:has(.top) .top{max-width:900px;margin:0 auto}
+ .topic-stack{gap:10px}
+ .topic-card{border-radius:12px}
+}
+@media(max-width:899px){nav{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));justify-content:space-around;border-radius:26px}nav button{flex-direction:column;gap:1px;padding:6px 14px;font-size:11px}nav button span{font-size:20px}body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}#app{padding:16px}.top{top:0}}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1220;--card:#141c2d;--tx:#eef2ff;--mu:#9ba8c0;--bd:#28344c;--soft:#1b2740;--glass:rgba(16,24,40,.96);--sh:0 8px 28px rgba(0,0,0,.22)}body{background:var(--bg)}.btn.g{background:var(--card);color:var(--tx);border-color:var(--bd)}}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script>
@@ -317,9 +348,9 @@ function vHome() {
   const dailyGoal=30,goalPct=Math.min(100,Math.round(ds.attempted/dailyGoal*100));
   const maxWeek=Math.max(1,...ds.week.map(x=>x.n));
   const weekBars=ds.week.map(d=>`<div class="week-col"><span>${d.n}</span><div class="week-track"><div class="week-fill" style="height:${d.n?Math.max(8,d.n/maxWeek*100):3}%"></div></div><small>${d.label}</small></div>`).join("");
-  return `${!isInstalled()?'<div class="installbar show"><div style="flex:1;min-width:0"><b>📲 Install Quiz Arena</b><p class="mu">'+(installAvailable?'Ready to install on this device.':'Add this app to your home screen for a full-screen experience.')+'</p></div><button class="btn s" onclick="installApp()">'+(installAvailable?'Install app':'How to install')+'</button></div>':""}
+  return `
     <div class="hero"><div class="row sp"><div><p class="mu">WELCOME BACK${S.name?", "+esc(S.name).toUpperCase():""} 👋</p>
-      <h1>Your next rank starts today.</h1><p class="mu">A sharper practice space for PSC and SSC preparation.</p></div><span class="coin">🪙 ${S.coins||0} coins</span></div>
+      <h1>Mock Test Centre</h1><p class="mu">Exam-focused practice for PSC, SSC and other competitive examinations.</p></div><span class="coin">🪙 ${S.coins||0} coins</span></div>
       <p class="mu">${DB.length.toLocaleString("en-IN")} questions · instant solutions · active student leaderboard</p>
       ${last?`<p>Last test: <b>${calc(last).sc}/${last.ids.length}</b> · ${esc(cname(last.cat))}</p>`:""}
     </div>
@@ -373,6 +404,7 @@ async function shareMB(){const ids=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0
 function vMe(){const cl=!!window.FIREBASE_CONFIG;
  return`<h1>Profile & Backup</h1><div class="card"><b>Your name</b><input id="nm" value="${esc(S.name)}" placeholder="Name (shown on reports)" onchange="S.name=this.value;save();syncLeaderboard()"></div>
 <div class="card"><b>☁️ Account</b>${user?`<p>Signed in as <b>${esc(user.email||user.displayName||'Student')}</b></p><button class="btn s g" onclick="fb.auth.signOut()">Sign out</button>`:''}</div><div class="card"><b>☁️ Cloud sync</b>${!cl?'<p class="mu">Not configured yet. Add your free Firebase keys in <code>config.js</code> (see README) to sync progress across phone and laptop.</p>':user?`<p>Signed in as <b>${esc(user.email||user.displayName)}</b></p><p class="mu">Progress syncs automatically.</p><div class="row"><button class="btn s" onclick="push().then(()=>toast('Synced ✓'))">Sync now</button><button class="btn s g" onclick="fb.auth.signOut()">Sign out</button></div>`:`<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password (6+ chars)"><div class="row"><button class="btn s" onclick="login('in')">Sign in</button><button class="btn s g" onclick="login('new')">Create account</button><button class="btn s g" onclick="login('g')">Google</button></div>`}</div>
+<div class="card install-profile"><div class="row sp"><div><b>Install application</b><p class="mu">Add Grammar Master to your device for quick, app-like access.</p></div><span class="profile-icon">⇩</span></div><button class="btn s" onclick="installApp()">${isInstalled()?'Already installed':installAvailable?'Install app':'Installation instructions'}</button></div>
 <div class="card"><b>💾 Backup</b><p class="mu">Download your data (history + mistakes) as a file, or restore it.</p><div class="row"><button class="btn s" onclick="dl('ssc-quiz-backup.json',JSON.stringify(S),'application/json')">Download backup</button><button class="btn s g" onclick="$('#fi').click()">Restore</button></div><input id="fi" type="file" accept=".json" hidden onchange="restore(this)"></div>
 <div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
 function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
