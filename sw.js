@@ -1,4 +1,4 @@
-const C='psc-quiz-arena-v5',F=['/','/index.html','/questions.json','/config.js','/icon.svg','/manifest.json','/icons/icon-192.png','/icons/icon-512.png'];
+const C='psc-quiz-arena-v6',F=['/','/index.html','/questions.json','/config.js','/icon.svg','/manifest.json','/icons/icon-192.png','/icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('psc-quiz-arena-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.location.origin))return;
