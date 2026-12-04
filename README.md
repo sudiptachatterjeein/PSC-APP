@@ -60,3 +60,15 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 - Added two selectable English topics from the supplied PDFs: **Idioms & Phrases · Advanced (200 questions)** and **Subject–Verb Agreement · Advanced (200 questions)**. The original option order and answer-key letters are preserved. The PDFs provide answer keys but do not provide full grammar-rule explanations for the subject–verb questions.
 - The new questions live in `english_advanced_packs.json`; the original `questions.json` and its existing question IDs are unchanged.
 - Service-worker cache bumped to `psc-quiz-arena-v8` and the new question pack is cached for offline practice.
+
+
+## v9 — Local-first startup, install guidance and responsive layout
+- The app now opens directly into the practice dashboard as a guest; Firebase sign-in and cloud sync are optional from Profile.
+- Removed the blocking "Connecting securely…" startup screen. Firebase connection can complete in the background.
+- Added a persistent install card. When Chrome supplies the install prompt, the button opens it; otherwise, the app shows the correct browser steps. iOS Safari gets the Share → Add to Home Screen steps.
+- Added a daily practice mission with a 30-question target and progress indicator.
+- Added online/offline feedback, service-worker update checks and an app refresh when a newly installed service worker takes control.
+- Improved small-phone, tablet and desktop layouts, safe-area spacing, tap targets, keyboard focus states and reduced-motion compatibility.
+- Bumped the service-worker cache to `psc-quiz-arena-v9`.
+
+**Install limitation:** browsers require an explicit user gesture and confirmation to install a PWA. The app cannot silently install itself. On Android, use the in-app Install button when Chrome offers it, or Chrome menu → Install app / Add to Home screen.
