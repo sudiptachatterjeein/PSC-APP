@@ -40,7 +40,7 @@ nav button span{font-size:21px}nav button.on{color:var(--pr);font-weight:700}
 input,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin:5px 0}
 .sc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.sc .chip{white-space:nowrap;flex:none}
 .tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mu)}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:20;font-size:14px}
+.installbar{display:none;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:12px 0;box-shadow:var(--sh)}.installbar.show{display:flex}.installbar .btn{width:auto;white-space:nowrap}.qnav{position:sticky;bottom:78px;z-index:4;background:var(--bg);padding:9px 0;display:flex;gap:8px}.qnav .btn{flex:1}.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:20;font-size:14px}
 @media print{nav,.noprint,.top{display:none!important}body{background:#fff;padding:0}.card{box-shadow:none}}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
@@ -89,11 +89,35 @@ function solutionBox(id,ch){const q=DB[id],ex=q.explanation||q.exp||'';return `<
 function pick(i){if(T.revealed[T.i])return;T.ch[T.i]=i;T.revealed[T.i]=true;const id=T.ids[T.i],correct=i===DB[id].a;S.answered=(S.answered||0)+1;S.coins=(S.coins||0)+(correct?5:1);if(correct)S.correct=(S.correct||0)+1;const today=new Date().toISOString().slice(0,10);if(S.lastPractice!==today){const y=new Date(Date.now()-86400000).toISOString().slice(0,10);S.streak=S.lastPractice===y?(S.streak||0)+1:1;S.lastPractice=today;}save();syncLeaderboard();render()}
 const go=i=>{T.i=i;T.pal=0;render();scrollTo(0,0)};
 function vLogin(){return `<div class="login-wrap"><div class="login-logo">✦</div><p class="mu">WELCOME TO YOUR STUDY ARENA</p><h1 style="font-size:30px">Learn. Play. Rank.</h1><p class="mu">Sign in to save your progress, earn coins and compete with active students.</p><div class="card"><h2 style="margin-top:0">Sign in to continue</h2>${authError?`<p style="color:var(--bad)">${esc(authError)}</p>`:''}<button class="btn" onclick="login('g')">Continue with Google</button><div class="row" style="gap:10px;margin:15px 0"><span style="height:1px;background:var(--bd);flex:1;margin:auto"></span><span class="mu">or email</span><span style="height:1px;background:var(--bd);flex:1;margin:auto"></span></div><input id="em" type="email" placeholder="Email address" autocomplete="email"><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><div class="row"><button class="btn" onclick="login('in')">Sign in</button><button class="btn g" onclick="login('new')">Create account</button></div><p class="mu" style="margin-top:14px">Your quiz history and rewards sync to your account.</p></div><p class="mu" style="text-align:center">Built to make daily practice rewarding ✨</p></div>`}
-function leaderHtml(){if(leaderLoading)return '<p class="mu">Loading active students…</p>';if(!user)return '<p class="mu">Sign in to join the leaderboard.</p>';if(!leaderRows.length)return '<p class="mu">You are ready to claim the first place. Start practising!</p>';return leaderRows.slice(0,10).map((x,i)=>`<div class="rank ${x.uid===user.uid?'me':''}"><div class="rank-no">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div><div style="flex:1;min-width:0"><b>${esc(x.name||'Student')}${x.uid===user.uid?' · You':''}</b><p class="mu">${x.quizzes||0} quizzes · ${x.accuracy||0}% accuracy</p></div><span class="coin">🪙 ${x.coins||0}</span></div>`).join('')}
-async function loadLeaderboard(){if(!fb||!user)return;leaderLoading=true;const el=$('#leaderboard');if(el)el.innerHTML=leaderHtml();try{const snap=await fb.db.collection('leaderboard').orderBy('coins','desc').limit(50).get();const cutoff=Date.now()-7*86400000;leaderRows=snap.docs.map(d=>({uid:d.id,...d.data()})).filter(x=>(x.activeAt||0)>=cutoff).sort((a,b)=>(b.coins||0)-(a.coins||0));}catch(e){leaderRows=[];toast('Leaderboard needs Firestore rules setup')}leaderLoading=false;const out=$('#leaderboard');if(out)out.innerHTML=leaderHtml()}
-async function syncLeaderboard(){if(!fb||!user)return;const answered=S.answered||0;try{await fb.db.doc('leaderboard/'+user.uid).set({name:S.name||user.displayName||((user.email||'Student').split('@')[0]),coins:S.coins||0,quizzes:S.quizzes||S.history.length,accuracy:answered?Math.round((S.correct||0)/answered*100):0,activeAt:Date.now()}, {merge:true})}catch(e){}}
+function leaderHtml(){
+ if(leaderLoading)return '<p class="mu">Loading active students…</p>';
+ if(!user)return '<p class="mu">Sign in to join the leaderboard.</p>';
+ if(!leaderRows.length)return '<p class="mu">No active students yet. Start practising to claim the first place!</p>';
+ const mine=leaderRows.findIndex(x=>x.uid===user.uid);
+ const rows=leaderRows.slice(0,10);
+ if(mine>=10)rows.push(leaderRows[mine]);
+ return rows.map((x)=>{const i=leaderRows.findIndex(y=>y.uid===x.uid);return `<div class="rank ${x.uid===user.uid?'me':''}"><div class="rank-no">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div><div style="flex:1;min-width:0"><b>${esc(x.name||'Student')}${x.uid===user.uid?' · You':''}</b><p class="mu">${x.quizzes||0} quizzes · ${x.accuracy||0}% accuracy · active recently</p></div><span class="coin">🪙 ${x.coins||0}</span></div>`}).join('')+(mine<0?'<p class="mu">Your rank will appear after your first quiz syncs.</p>':'');
+}
+async function loadLeaderboard(){
+ if(!fb||!user)return;
+ leaderLoading=true;const el=$('#leaderboard');if(el)el.innerHTML=leaderHtml();
+ try{
+  const cutoff=Date.now()-7*86400000;
+  // Query recent activity first, then rank the complete active cohort by coins.
+  const snap=await fb.db.collection('leaderboard').where('activeAt','>=',cutoff).orderBy('activeAt','desc').limit(500).get();
+  leaderRows=snap.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>(b.coins||0)-(a.coins||0)||(b.activeAt||0)-(a.activeAt||0));
+ }catch(e){leaderRows=[];console.error('Leaderboard load failed',e);toast('Could not load leaderboard. Check Firestore rules and index.');}
+ leaderLoading=false;const out=$('#leaderboard');if(out)out.innerHTML=leaderHtml();
+}
+async function syncLeaderboard(){
+ if(!fb||!user)return;
+ const answered=S.answered||0;
+ const row={name:(S.name||user.displayName||((user.email||'Student').split('@')[0])).slice(0,40),coins:Math.max(0,Number(S.coins)||0),quizzes:Math.max(0,Number(S.quizzes)||S.history.length),accuracy:answered?Math.round((S.correct||0)/answered*100):0,activeAt:Date.now()};
+ try{await fb.db.doc('leaderboard/'+user.uid).set(row);leaderRows=[{uid:user.uid,...row},...leaderRows.filter(x=>x.uid!==user.uid)].sort((a,b)=>(b.coins||0)-(a.coins||0));const el=$('#leaderboard');if(el)el.innerHTML=leaderHtml();}catch(e){console.error('Leaderboard sync failed',e);}
+}
+
 function vHome(){const m=nWrong(),last=S.history[0];
- return`<div class="hero"><div class="row sp"><div><p class="mu">WELCOME BACK${S.name?', '+esc(S.name).toUpperCase():''} 👋</p><h1>Level up your preparation.</h1><p class="mu">Small practice every day. Big results over time.</p></div><span class="coin">🪙 ${S.coins||0} coins</span></div><p class="mu">${DB.length} questions · instant solutions · competitive leaderboard</p>${last?`<p>Last: <b>${calc(last).sc}/${last.ids.length}</b> in ${esc(cname(last.cat))}</p>`:''}</div>
+ return`${installAvailable?'<div class="installbar show"><div style="flex:1;min-width:0"><b>📲 Install Quiz Arena</b><p class="mu">Add the app to your Android home screen.</p></div><button class="btn s" onclick="installApp()">Install</button></div>':''}<div class="hero"><div class="row sp"><div><p class="mu">WELCOME BACK${S.name?', '+esc(S.name).toUpperCase():''} 👋</p><h1>Level up your preparation.</h1><p class="mu">Small practice every day. Big results over time.</p></div><span class="coin">🪙 ${S.coins||0} coins</span></div><p class="mu">${DB.length} questions · instant solutions · competitive leaderboard</p>${last?`<p>Last: <b>${calc(last).sc}/${last.ids.length}</b> in ${esc(cname(last.cat))}</p>`:''}</div>
 <div class="card"><h2 style="margin-top:0">Start a mock test</h2><p class="mu">Subject</p><div class="row sc">${chips([['all','🎲 All subjects'],...GR.map(g=>[g.id,g.icon+' '+g.name])],cfg.g,'setG')}</div>${(cfg.g!=='all'&&CATS.filter(c=>c.g===cfg.g).length>1)?`<p class="mu">Topic</p><div class="row sc">${chips([['all','All topics'],...CATS.filter(c=>c.g===cfg.g).map(c=>[c.id,c.name])],cfg.t,'setT')}</div>`:''}<p class="mu" style="margin-top:10px">${poolSize()} questions in this selection</p>
 <p class="mu">Questions (time = 20 min per 50)</p><div class="row">${chips([[10,'10'],[25,'25'],[50,'50'],[100,'100'],[200,'200']],cfg.n,'setN')}</div>
 <p class="mu">Negative marking</p><div class="row">${chips([[0,'None'],[.25,'−0.25'],[.5,'−0.50']],cfg.neg,'setNeg')}</div><br><button class="btn" onclick="cfg.mist=false;start()">Start Test →</button></div>
@@ -102,7 +126,7 @@ const setG=g=>{cfg.g=g;cfg.t='all';cfg.mist=false;render()},setT=t=>{cfg.t=t;ren
 function vTest(){const n=T.ids.length,k=T.i,l=T.dur-Math.floor((Date.now()-T.t0)/1000),done=T.ch.filter(x=>x>=0).length;
  return`<div class="top"><div class="row sp"><b>Q ${k+1}/${n}</b><span class="tm" id="tm">${fmt(l)}</span><button class="btn s r" onclick="if(confirm('Submit test? Answered ${done}/${n}'))submit()">Submit</button></div><div class="bar" style="margin-top:8px"><i style="width:${done/n*100}%"></i></div></div>
 <div class="card"><div class="row sp"><span class="tag">${esc(cname(DB[T.ids[k]].c))}</span><span class="coin">🪙 ${S.coins||0}</span></div>${qCard(T.ids[k],T.ch[k],!!T.revealed[k])}${T.revealed[k]?solutionBox(T.ids[k],T.ch[k]):'<p class="mu">Choose an option to reveal the solution and earn coins.</p>'}</div>
-<div class="row"><button class="btn g s" ${k?'':'disabled'} onclick="go(${k-1})">← Prev</button><button class="btn g s" onclick="T.mk[k]=!T.mk[k];render()">${T.mk[k]?'★ Marked':'☆ Mark'}</button><button class="btn g s" onclick="if(!T.revealed[${k}]){T.ch[${k}]=-1;render()}" ${T.revealed[k]?'disabled':''}>Clear</button><button class="btn s" style="margin-left:auto" onclick="${k<n-1?`go(${k+1})`:`T.pal=1;render()`}">${k<n-1?'Next →':'Review'}</button></div>
+<div class="row"><button class="btn g s" onclick="T.mk[k]=!T.mk[k];render()">${T.mk[k]?'★ Marked':'☆ Mark for review'}</button><button class="btn g s" onclick="if(!T.revealed[${k}]){T.ch[${k}]=-1;render()}" ${T.revealed[k]?'disabled':''}>Clear answer</button></div><div class="qnav"><button class="btn g" ${k?'':'disabled'} onclick="go(${k-1})">← Previous</button><button class="btn" onclick="${k<n-1?`go(${k+1})`:`T.pal=1;render();scrollTo(0,document.body.scrollHeight)`}">${k<n-1?'Next question →':'Review answers →'}</button></div>
 <div class="card"><div class="row sp" onclick="T.pal=!T.pal;render()"><b>Question palette</b><span class="mu">${done} answered · ${Object.values(T.mk).filter(Boolean).length} marked ${T.pal?'▲':'▼'}</span></div>${T.pal?`<br><div class="pal">${T.ids.map((_,i)=>`<button class="${T.ch[i]>=0?'a':''} ${T.mk[i]?'m':''} ${i===k?'c':''}" onclick="go(${i})">${i+1}</button>`).join('')}</div>`:''}</div>`}
 function vResult(){const a=R,c=calc(a),pct=Math.max(0,c.sc/c.n*100),acc=c.r+c.w?Math.round(c.r/(c.r+c.w)*100):0,by={};
  a.ids.forEach((id,k)=>{const q=DB[id],b=by[q.c]=by[q.c]||{r:0,t:0};b.t++;if(a.ch[k]===q.a)b.r++});
@@ -131,6 +155,10 @@ function render(){if(!authReady||!user){$('#nav').style.display='none';$('#app')
  $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('');
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
  $('#app').innerHTML={home:vHome,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe}[v]()}
+let deferredInstallPrompt=null,installAvailable=false;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;installAvailable=true;if(v==='home')render()});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;installAvailable=false;toast('Quiz Arena installed successfully!')});
+async function installApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installAvailable=false;if(choice.outcome==='accepted')toast('Installing Quiz Arena…');render();}else{toast('In Chrome, tap ⋮ then choose Install app or Add to Home screen.')}}
 fetch('questions.json').then(r=>r.json()).then(d=>{DB=d.qs;CATS=d.cats;GR=d.groups||[];render()}).catch(()=>$('#app').innerHTML='<p>Could not load questions.</p>');
-render();initFb();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();initFb();let touchX=0,touchY=0;document.addEventListener('touchstart',e=>{if(v==='test'&&e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}},{passive:true});document.addEventListener('touchend',e=>{if(v!=='test'||!T||!touchX)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=0;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.3){if(dx<0&&T.i<T.ids.length-1)go(T.i+1);else if(dx>0&&T.i>0)go(T.i-1)}},{passive:true});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
