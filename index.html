@@ -317,8 +317,7 @@ function vHome() {
   const dailyGoal=30,goalPct=Math.min(100,Math.round(ds.attempted/dailyGoal*100));
   const maxWeek=Math.max(1,...ds.week.map(x=>x.n));
   const weekBars=ds.week.map(d=>`<div class="week-col"><span>${d.n}</span><div class="week-track"><div class="week-fill" style="height:${d.n?Math.max(8,d.n/maxWeek*100):3}%"></div></div><small>${d.label}</small></div>`).join("");
-  return `${!isInstalled()?'<div class="installbar show"><div style="flex:1;min-width:0"><b>📲 Install Quiz Arena</b><p class="mu">'+(installAvailable?'Ready to install on this device.':'Add this app to your home screen for a full-screen experience.')+'</p></div><button class="btn s" onclick="installApp()">'+(installAvailable?'Install app':'How to install')+'</button></div>':""}
-    <div class="hero"><div class="row sp"><div><p class="mu">WELCOME BACK${S.name?", "+esc(S.name).toUpperCase():""} 👋</p>
+  return `<div class="hero"><div class="row sp"><div><p class="mu">WELCOME BACK${S.name?", "+esc(S.name).toUpperCase():""} 👋</p>
       <h1>Your next rank starts today.</h1><p class="mu">A sharper practice space for PSC and SSC preparation.</p></div><span class="coin">🪙 ${S.coins||0} coins</span></div>
       <p class="mu">${DB.length.toLocaleString("en-IN")} questions · instant solutions · active student leaderboard</p>
       ${last?`<p>Last test: <b>${calc(last).sc}/${last.ids.length}</b> · ${esc(cname(last.cat))}</p>`:""}
@@ -384,7 +383,14 @@ let deferredInstallPrompt=null,installAvailable=false;
 window.addEventListener('online',()=>{toast('You are back online');if(user)push()});
 window.addEventListener('offline',()=>toast('Offline mode — your local practice is still available'));
 window.addEventListener('pageshow',()=>{if(isInstalled()&&installAvailable){installAvailable=false;deferredInstallPrompt=null}});
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;installAvailable=true;if(v==='home')render()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;installAvailable=true});
+let installPromptAttempted=false;
+document.addEventListener('click',async function promptInstallOnFirstTap(){
+ if(installPromptAttempted||!deferredInstallPrompt||isInstalled())return;
+ installPromptAttempted=true;
+ const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;installAvailable=false;
+ try{await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice.outcome==='accepted')toast('Installing Quiz Arena…')}catch(e){}
+},{capture:true,once:false});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;installAvailable=false;toast('Quiz Arena installed successfully!')});
 function isInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
 async function installApp(){if(isInstalled()){toast('Quiz Arena is already installed');return}if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installAvailable=false;if(choice.outcome==='accepted')toast('Installing Quiz Arena…');else toast('You can install it any time from the browser menu');render();return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);alert(ios?'To install Quiz Arena:\n1. Tap Share in Safari.\n2. Choose Add to Home Screen.\n3. Tap Add.':'To install Quiz Arena:\n1. Open this site in Google Chrome.\n2. Tap the ⋮ menu.\n3. Choose Install app (or Add to Home screen).\n4. Confirm Install.\n\nIf Install app is not shown, refresh the page once and try again.');}
