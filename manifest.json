@@ -5,10 +5,10 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#090d1b",
   "theme_color": "#090d1b",
-  "description": "Premium daily competitive practice for PSC and SSC exams, with advanced English quiz packs.",
+  "description": "Local-first PSC and SSC exam practice with offline question banks, daily goals, coins and student rankings.",
   "icons": [
     {
       "src": "/icons/icon-192.png",
@@ -22,5 +22,13 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "categories": [
+    "education",
+    "utilities"
   ]
 }
