@@ -91,3 +91,10 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 - **Rule of the day** and **Focus areas** (topics below 70% accuracy, one-tap practice) on Home.
 - **Keyboard shortcuts** in a test: A–D or 1–4 to answer, ← / → to move, M to mark for review.
 - Service-worker cache bumped to `psc-quiz-arena-v12`.
+
+
+## v13 — Prepositions MCQ pack and reference-style test screen
+- **Prepositions · Sets 1–10** (1,000 MCQs from *Appropriate_Prepositions_Notes_and_1000_Practice_Set.pdf*), stored in `prepositions_pack.json`. Correct answers follow the PDF answer key. Every option carries its own explanation after you tap.
+- Tapping an option locks it: the right answer turns **green (✓)**, a wrong tap turns **red (✕)**, and all four options explain themselves.
+- New test screen: back button, topic title with SET pill, session coins, correct count and accuracy, progress bar with "N left", Q-number badge, star to mark, and a **Prev / count / Next bar fixed over the app** at the bottom.
+- Dark theme is now the default (Light/Auto remain in Profile → Appearance). Cache bumped to `psc-quiz-arena-v13`.
