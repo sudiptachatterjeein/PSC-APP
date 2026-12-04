@@ -50,3 +50,13 @@ Added from the practice PDFs (all questions included, original questions and the
 - **Phrasal Verbs**: +90 (now 590) with explanations
 
 New questions are appended at the end of `questions.json`, so students' saved "My Mistakes" history stays valid. The service-worker cache was bumped to `psc-quiz-arena-v5` so installed apps pick up the new bank after one refresh. Keep your existing `icons/` folder (192/512 PNG) in the deployed folder.
+
+
+## v8 — Premium dashboard and advanced English packs
+- Updated the interface to a dark navy and electric-violet theme with gold coin accents.
+- Replaced horizontal subject/topic chip navigation with full-width vertical subject and topic cards.
+- Added a daily dashboard for total coins, coins earned today, coins spent today, questions attempted, daily accuracy and a seven-day activity chart. Coin spending is tracked in the transaction ledger when a redemption is made.
+- Added a leaderboard podium for the top three active students, while retaining the signed-in user's rank.
+- Added two selectable English topics from the supplied PDFs: **Idioms & Phrases · Advanced (200 questions)** and **Subject–Verb Agreement · Advanced (200 questions)**. The original option order and answer-key letters are preserved. The PDFs provide answer keys but do not provide full grammar-rule explanations for the subject–verb questions.
+- The new questions live in `english_advanced_packs.json`; the original `questions.json` and its existing question IDs are unchanged.
+- Service-worker cache bumped to `psc-quiz-arena-v8` and the new question pack is cached for offline practice.
