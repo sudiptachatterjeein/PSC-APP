@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f7fb"><script>var PREF=localStorage.getItem('pscTheme')||'dark',QS=localStorage.getItem('pscQS')||'m',SKIN=localStorage.getItem('pscSkin')||'midnight',SKINMODE={midnight:'dark',graphite:'dark',indigo:'dark',amoled:'dark',daylight:'light',cream:'light'},SKINBG={midnight:'#0e1318',graphite:'#121212',indigo:'#0b1020',amoled:'#000000',daylight:'#f3f5f9',cream:'#f7f2e9'};
+if(!SKINMODE[SKIN]&&SKIN!=='classic'){SKIN='midnight';try{localStorage.setItem('pscSkin',SKIN)}catch(e){}}
 function applyTheme(){var d=SKINMODE[SKIN]?SKINMODE[SKIN]==='dark':(PREF==='dark'||(PREF==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)),r=document.documentElement;r.dataset.theme=d?'dark':'light';r.dataset.skin=SKINMODE[SKIN]?SKIN:'classic';r.dataset.qs=QS;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=SKINBG[SKIN]||(d?'#0f1318':'#f6f7fb')}
 applyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}</script><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <title>Grammar Master · Mock Test Centre</title>
@@ -497,7 +498,7 @@ function vMe(){const cl=!!window.FIREBASE_CONFIG;
 <div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
 function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
 function render(){if(!authReady||(!user&&!guestMode)){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['guide','📖','Guide'],['mist','🛠','Mistakes'],['hist','📊','History'],['me','👤','Profile']];
- $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('')+`<button class="tb" onclick="cycleTheme()" title="Change theme"><span>${SKINS.find(s=>s[0]===SKIN)[2]}</span>Theme</button>`;
+ $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('')+`<button class="tb" onclick="cycleTheme()" title="Change theme"><span>${(SKINS.find(s=>s[0]===SKIN)||SKINS[0])[2]}</span>Theme</button>`;
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
  $('#app').innerHTML={home:vHome,guide:vGuide,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe}[v]()}
 let deferredInstallPrompt=null,installAvailable=false;
@@ -514,7 +515,7 @@ let GUIDE=null,gq='',PU={};
 const todayKey=()=>dayKey(Date.now());
 const SKINS=[['midnight','Midnight','🌙','linear-gradient(160deg,#2c8c96,#171d24 70%)'],['graphite','Graphite','⬛','linear-gradient(160deg,#4a4a50,#1c1c1e 70%)'],['indigo','Indigo','🔷','linear-gradient(160deg,#5b5ce6,#141a2e 70%)'],['amoled','AMOLED','🟢','linear-gradient(160deg,#10b981,#000 70%)'],['daylight','Daylight','☀️','linear-gradient(160deg,#93c5fd,#ffffff 70%)'],['cream','Cream','🍂','linear-gradient(160deg,#f2b48a,#fffdf8 70%)'],['classic','Classic','🎛️','linear-gradient(135deg,#0f1318,#2a7ea0)']];
 function setSkin(k){SKIN=k;localStorage.setItem('pscSkin',k);applyTheme();render()}
-function cycleTheme(){const ks=SKINS.map(s=>s[0]);setSkin(ks[(ks.indexOf(SKIN)+1)%ks.length]);toast('Theme: '+SKINS.find(s=>s[0]===SKIN)[1])}
+function cycleTheme(){const ks=SKINS.map(s=>s[0]);setSkin(ks[(ks.indexOf(SKIN)+1)%ks.length]);toast('Theme: '+(SKINS.find(s=>s[0]===SKIN)||SKINS[0])[1])}
 function setTheme(t){PREF=t;localStorage.setItem('pscTheme',t);applyTheme();render()}
 function setQS(s){QS=s;localStorage.setItem('pscQS',s);applyTheme();render()}
 function appearanceCard(){return `<div class="card"><b>🎨 Themes</b><p class="mu">Pick a look for the whole app.</p><div class="sg">${SKINS.map(([k,n,e,g])=>`<button class="sk ${SKIN===k?'on':''}" onclick="setSkin('${k}')"><i style="background:${g}"></i><b>${e} ${n}</b></button>`).join('')}</div>${SKIN==='classic'?`<p class="mu" style="margin-top:14px">Classic mode</p><div class="row">${chips([['auto','🌓 Auto'],['light','☀️ Light'],['dark','🌙 Dark']],PREF,'setTheme')}</div>`:''}<p class="mu" style="margin-top:14px">Question text size</p><div class="row">${chips([['s','Small'],['m','Normal'],['l','Large']],QS,'setQS')}</div></div>`}

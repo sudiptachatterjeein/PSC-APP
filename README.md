@@ -109,3 +109,6 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 
 ## v17 — Stability fix
 - Saved data from older versions (or incomplete cloud-sync data) is now cleaned on load, so it can no longer crash the Home screen with "Could not load questions". Real errors are now shown with their message and a Reload button.
+
+## v18 — Theme migration fix
+- A theme name saved by an older version (e.g. aurora, neon) now falls back to Midnight instead of crashing the navigation.
