@@ -115,3 +115,18 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 
 ## v19 — More questions
 - Added 237 questions in `more_pack.json`: Subject-Verb Agreement Practice Sets 1–2, Tenses Practice Sets 1–2 (English), History · Art, Culture & Monuments, History · Freedom Movement II, General Science Sets 9–10. Each has an explanation.
+
+## v20 — Docked bottom bar, no repeated questions, real-quiz features
+- **Bottom bar fixed**: on phones the tab bar is now docked to the bottom edge with six equal-width tabs (Theme is no longer cut off) and content no longer slides underneath it. Desktop keeps the top navigation.
+- **No repeated questions**:
+  - 555 duplicate copies of the same question (same wording appearing in several packs) are now skipped automatically. Nothing was deleted, so saved mistakes and history stay valid.
+  - The app remembers which questions you have answered (`seen`). New tests pick **unseen** questions first and only reuse the ones you saw longest ago when a topic runs out. Home shows "N new (not seen yet)"; Profile → Question history can reset it.
+- **Exam mode** (Home → Mode): no answers shown until you submit, change or clear answers freely, coins/stats awarded at submit. **Practice mode** keeps instant answers + explanations.
+- **50:50 lifeline** in Practice mode (3 per test).
+- **Resume unfinished test**: leaving a test or closing the app keeps your progress; a Resume card appears on Home.
+- **🔖 Saved questions**: bookmark any question; the Review tab (formerly Mistakes) has Mistakes and Saved lists, each with a practice button.
+- **Result screen**: "Retry missed" and "Next set" buttons, average time per question.
+- **Levels, XP and 11 badges** (Home + Profile).
+- **Quiz settings** (Profile): default mode, vibration, sound effects, auto-next.
+- Submit confirmation shows answered / unanswered / marked counts; timer turns red in the last minute.
+- Service-worker cache bumped to `psc-quiz-arena-v20`.
