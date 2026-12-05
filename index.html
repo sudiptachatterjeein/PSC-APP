@@ -1,7 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#15171c"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<title>PSC Quiz Arena</title>
+<meta name="theme-color" content="#f6f7fb"><script>var PREF=localStorage.getItem('pscTheme')||'dark',QS=localStorage.getItem('pscQS')||'m',SKIN=localStorage.getItem('pscSkin')||'midnight',SKINMODE={midnight:'dark',graphite:'dark',indigo:'dark',amoled:'dark',daylight:'light',cream:'light'},SKINBG={midnight:'#0e1318',graphite:'#121212',indigo:'#0b1020',amoled:'#000000',daylight:'#f3f5f9',cream:'#f7f2e9'};
+function applyTheme(){var d=SKINMODE[SKIN]?SKINMODE[SKIN]==='dark':(PREF==='dark'||(PREF==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)),r=document.documentElement;r.dataset.theme=d?'dark':'light';r.dataset.skin=SKINMODE[SKIN]?SKIN:'classic';r.dataset.qs=QS;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=SKINBG[SKIN]||(d?'#0f1318':'#f6f7fb')}
+applyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}</script><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>Grammar Master · Mock Test Centre</title>
 <style>
 :root{--bg:#f5f2ea;--card:#fffdf8;--tx:#15171c;--mu:#6f6c62;--pr:#15171c;--pr2:#c8f03c;--ok:#16a34a;--bad:#e5484d;--wn:#f59e0b;--bd:#e8e3d6;--sh:0 1px 2px rgba(30,25,10,.04),0 14px 34px -10px rgba(40,35,15,.16);--glass:rgba(255,253,248,.8);--oksoft:#ecf8ef;--okbd:#b5e3c3;--okt:#14532d;--coin:#fff3cf;--coint:#7a5200;--soft:#efeadb;--lime:#c8f03c;--on:#c8f03c;--grad:linear-gradient(135deg,#15171c,#2b2e38)}
 @media(prefers-color-scheme:dark){:root{--bg:#0c0d10;--card:#16181d;--tx:#f1f1ea;--mu:#9a9a90;--bd:#262830;--pr:#c8f03c;--sh:0 14px 34px -12px rgba(0,0,0,.7);--glass:rgba(22,24,29,.82);--oksoft:#0f2a1a;--okbd:#1d5a35;--okt:#b7f0c8;--coin:#2b2410;--coint:#fcd34d;--soft:#1f2128;--on:#15171c;--grad:linear-gradient(135deg,#c8f03c,#8fe05a)}}
@@ -52,21 +54,248 @@ input,select{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid 
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#12142b;color:#fff;padding:11px 18px;border-radius:14px;z-index:20;font-size:14px;box-shadow:0 12px 28px rgba(0,0,0,.3);animation:up .25s both}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{nav,.noprint,.top,.qnav{display:none!important}body{background:#fff;padding:0}.card{box-shadow:none}}
+
+:root{color-scheme:dark;--bg:#f6f7fb;--card:#11182c;--tx:#f4f5ff;--mu:#a2accb;--pr:#8b5cf6;--pr2:#a78bfa;--ok:#22c55e;--bad:#fb7185;--wn:#fbbf24;--bd:#273252;--sh:0 18px 48px -18px rgba(0,0,0,.72);--glass:rgba(12,17,34,.92);--oksoft:#102c25;--okbd:#1d684d;--okt:#c0f3d1;--coin:#352a13;--coint:#ffe08a;--soft:#1a2342;--lime:#a78bfa;--on:#fff;--grad:linear-gradient(135deg,#8b5cf6,#4f46e5)}
+body{background:var(--bg);background-image:radial-gradient(55% 35% at 100% 0,rgba(139,92,246,.20),transparent),radial-gradient(45% 30% at 0 100%,rgba(59,130,246,.13),transparent);background-attachment:fixed}
+.hero{background:radial-gradient(circle at 92% 0,rgba(139,92,246,.38),transparent 45%),radial-gradient(circle at 0 105%,rgba(59,130,246,.25),transparent 48%),#111a35;border:1px solid #303b63}
+.card{background:linear-gradient(145deg,rgba(20,29,54,.98),rgba(14,20,39,.98));border-color:#273252}
+.btn{background:linear-gradient(135deg,#8b5cf6,#4f46e5);color:#fff}
+.btn.g{background:#151e38;color:#dfe4ff;border-color:#344166}
+.chip{background:#141d36;border-color:#303b5d;color:#e5e9ff}
+.chip.on{background:linear-gradient(135deg,#8b5cf6,#4f46e5);color:#fff}
+.streak{background:#2b2414;color:#ffe08a}
+.tag{background:#202b4c;color:#b9c6ed}
+.opt{background:#141d36;border-color:#2b3657}
+.opt b{background:#202b4c;color:#e6eaff}
+.top{background:rgba(10,15,31,.88)}
+nav{background:rgba(13,19,38,.92);border-color:#2c385b}
+nav button.on{background:linear-gradient(135deg,#8b5cf6,#4f46e5);color:#fff}
+.topic-stack{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.topic-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border:1px solid #2b3658;border-radius:18px;background:linear-gradient(135deg,#17213f,#121a32);color:var(--tx);font:inherit;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.topic-card:active{transform:scale(.985)}
+.topic-card.selected{border-color:#9b7bff;box-shadow:0 0 0 1px rgba(167,139,250,.3),0 12px 28px -18px rgba(139,92,246,.8);background:linear-gradient(135deg,#28214f,#17213f)}
+.topic-icon{width:44px;height:44px;flex:none;border-radius:14px;background:#25254d;display:grid;place-items:center;font-size:22px}
+.topic-copy{flex:1;min-width:0}
+.topic-copy strong{display:block;font-size:15px;line-height:1.35}
+.topic-copy small{display:block;color:#9eabd0;font-size:12px;margin-top:3px}
+.topic-count{font-size:12px;color:#c5ccef;white-space:nowrap;font-weight:700}
+.topic-arrow{font-size:24px;color:#a78bfa;line-height:1}
+.topic-heading,.week-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.topic-heading h3{font-size:16px;margin:0}
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.metric{padding:14px;border-radius:17px;background:linear-gradient(145deg,#1a2545,#141d37);border:1px solid #2a3658;min-width:0}
+.metric span{display:block;color:#aeb9dc;font-size:12px}
+.metric strong{display:block;font-size:25px;line-height:1.2;margin:7px 0;color:#fff;font-variant-numeric:tabular-nums}
+.metric small{display:block;color:#8e9bbf;font-size:11px;line-height:1.3}
+.week-head{margin:18px 0 8px}
+.week-bars{height:112px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.week-col{height:100%;display:flex;flex-direction:column;align-items:center;gap:5px;color:#aab5d6;font-size:11px}
+.week-col>span{font-size:10px}
+.week-track{flex:1;width:100%;display:flex;align-items:flex-end;background:#202a49;border-radius:9px;overflow:hidden}
+.week-fill{width:100%;min-height:3px;background:linear-gradient(180deg,#b69aff,#6847d9);border-radius:9px 9px 0 0}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.podium-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;text-align:center;padding:12px 6px;border:1px solid #354166;border-radius:17px;background:linear-gradient(145deg,#222b4b,#151e38)}
+.podium-item:first-child{background:linear-gradient(145deg,#3c321b,#211e2c);border-color:#6a572a}
+.podium-item.me{border-color:#a78bfa}
+.podium-item .medal{font-size:22px}
+.podium-item strong{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.podium-item small{font-size:10px;color:#aab5d6;line-height:1.3}
+.podium-item .coin{font-size:11px;padding:5px 8px}
+@media(min-width:620px){.dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topic-stack{gap:12px}.topic-card{padding:16px}}
+@media(max-width:380px){.podium{gap:5px}.podium-item{padding:10px 4px}.podium-item strong{font-size:11px}.topic-count{font-size:11px}}
+
+
+/* v9 responsive and local-first refinements */
+html{scroll-behavior:smooth;overscroll-behavior-y:contain}
+body{min-height:100dvh;overflow-x:hidden}
+#app{width:min(100%,1120px);padding:clamp(12px,2.8vw,28px)}
+button,input,select{touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b69aff;outline-offset:3px}
+.installbar{position:relative;z-index:2;flex-wrap:wrap}
+.installbar .btn{min-height:42px}
+.mission{margin-top:16px;padding:14px;border-radius:17px;background:#171f3a;border:1px solid #2b3658}
+.mission-track{height:9px;border-radius:99px;background:#2b3658;overflow:hidden;margin:10px 0}
+.mission-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#b69aff);transition:width .35s}
+.guest-sync{border-color:#55438a;background:linear-gradient(135deg,#211c42,#151d36)}
+.guest-sync .btn{margin-top:8px}
+.q{overflow-wrap:anywhere}
+.topic-card{min-height:72px}
+.topic-copy strong,.topic-copy small{overflow-wrap:anywhere}
+@media(min-width:700px){
+ #app{padding:24px 30px}
+ .hero{padding:clamp(24px,4vw,40px)}
+ .hero h1{font-size:clamp(30px,4vw,42px)}
+ .card{padding:clamp(18px,2.4vw,26px)}
+ .topic-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .topic-card{height:100%;min-height:88px}
+ nav{bottom:18px;width:min(520px,calc(100% - 40px))}
+}
+@media(min-width:1050px){
+ #app{max-width:1180px}
+ .dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .topic-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:430px){
+ #app{padding:10px}
+ .hero{padding:19px;border-radius:22px}
+ .hero h1{font-size:26px}
+ .card{padding:15px;border-radius:19px}
+ .topic-card{gap:9px;padding:12px}
+ .topic-icon{width:39px;height:39px;font-size:19px}
+ .topic-count{font-size:10px}
+ .dashboard-grid{gap:8px}
+ .metric{padding:11px}
+ .metric strong{font-size:22px}
+ .q{font-size:18px}
+ nav{width:calc(100% - 16px);bottom:calc(7px + env(safe-area-inset-bottom));padding:5px}
+ nav button{padding:6px 10px}
+}
+@media(max-width:340px){
+ .topic-count{display:none}
+ .topic-arrow{font-size:20px}
+ .metric span{font-size:11px}
+ .metric small{font-size:10px}
+ nav button{padding:6px 7px;font-size:10px}
+}
+
+
+/* v10 — desktop-first exam-centre layout and minimal responsive shell */
+:root{color-scheme:light;--bg:#f6f7fb;--card:#fff;--tx:#172033;--mu:#697386;--pr:#4f46e5;--bd:#e5e8f0;--soft:#f0f2f8;--glass:rgba(255,255,255,.94);--grad:linear-gradient(135deg,#4f46e5,#6366f1);--sh:0 8px 28px rgba(22,34,60,.06)}
+body{background:var(--bg);background-image:none;color:var(--tx)}
+#app{max-width:1180px;padding:24px}
+.hero{border-radius:18px;background:linear-gradient(115deg,#18233f,#263b68);box-shadow:none;border:0;padding:30px}
+.card{border-radius:16px;box-shadow:0 4px 18px rgba(22,34,60,.045);border:1px solid var(--bd);background:var(--card)}
+.btn{border-radius:10px;box-shadow:none}.btn.g{background:#fff;border:1px solid var(--bd);color:var(--tx)}
+.chip{border-radius:10px}.chip.on{box-shadow:none}
+.opt{border-radius:12px}.opt:hover:not(:disabled){transform:none}
+nav{border-radius:14px;width:min(1180px,calc(100% - 48px));bottom:auto;top:10px;left:50%;transform:translateX(-50%);justify-content:flex-start;gap:6px;padding:7px 12px;box-shadow:0 4px 16px rgba(22,34,60,.08)}
+nav button{flex-direction:row;gap:8px;padding:9px 15px;border-radius:9px;font-size:13px}
+nav button span{font-size:16px}
+body{padding-bottom:28px}
+.top{top:66px;border:1px solid var(--bd);border-radius:12px;padding:12px 16px}
+.qnav{bottom:12px;border-radius:12px}
+.install-profile .profile-icon{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:22px;color:var(--pr)}
+.metric{border-radius:12px}
+@media(min-width:900px){
+ #app{padding-top:86px}
+ #app:has(.hero) .hero{margin-bottom:20px}
+ #app:has(.top){max-width:1180px}
+ #app:has(.top) .card{max-width:900px;margin-left:auto;margin-right:auto}
+ #app:has(.top) .qnav{max-width:900px;margin:12px auto}
+ #app:has(.top) .pal{grid-template-columns:repeat(10,minmax(34px,1fr))}
+ #app:has(.top) .top{max-width:900px;margin:0 auto}
+ .topic-stack{gap:10px}
+ .topic-card{border-radius:12px}
+}
+@media(max-width:899px){nav{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));justify-content:space-around;border-radius:26px}nav button{flex-direction:column;gap:1px;padding:6px 14px;font-size:11px}nav button span{font-size:20px}body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}#app{padding:16px}.top{top:0}}
+/* v12 — light/dark theme system (replaces forced light palette) */
+:root{--onpr:#fff;--btn:linear-gradient(135deg,#4f46e5,#6366f1);--onbtn:#fff;--okbg:#e6f6ec;--nobg:#fdeaea;--bg:#f6f7fb;--card:#fff;--tx:#172033;--mu:#697386;--bd:#e5e8f0;--soft:#f0f2f8;--pr:#4f46e5;--selbg:#eef2ff;--selbd:#a5b4fc;--glass:rgba(255,255,255,.96);--track:#e9edf5;--mis:#f8fafc;--guest:#f5f3ff;--guestbd:#ddd6fe;--stk:#fff7e6;--stkt:#854d0e;--oksoft:#ecf8ef;--okbd:#b5e3c3;--okt:#14532d;--coin:#fff3cf;--coint:#7a5200;--fill:linear-gradient(180deg,#818cf8,#4f46e5);color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1318;--card:#181d24;--tx:#eef1f6;--mu:#8f9aab;--bd:#272e38;--soft:#212833;--pr:#38bdf8;--onpr:#04202c;--btn:linear-gradient(135deg,#2a7ea0,#3a93b6);--onbtn:#fff;--okbg:#10311f;--nobg:#3a171b;--selbg:#16303d;--selbd:#38bdf8;--glass:rgba(15,19,24,.95);--track:#262e3a;--mis:#1c222b;--guest:#1d1a3d;--guestbd:#463b86;--stk:#2b2414;--stkt:#ffe08a;--oksoft:#0f2a22;--okbd:#1d684d;--okt:#bbf1d0;--coin:#352a13;--coint:#ffe08a;--fill:linear-gradient(180deg,#7dd3fc,#0ea5e9);color-scheme:dark}
+body{background:var(--bg)!important;color:var(--tx)!important;background-image:none!important}
+.card,.metric,.topic-card,.podium-item,.podium-item:first-child,.opt,.chip,.btn.g,.installbar{background:var(--card)!important;color:var(--tx)!important;border-color:var(--bd)!important}
+.topic-card.selected{background:var(--selbg)!important;border-color:var(--selbd)!important}
+.topic-icon,.opt b,.tag{background:var(--soft)!important;color:var(--tx)!important}.tag{color:var(--mu)!important}.topic-icon{color:var(--pr)!important}
+.topic-copy small,.topic-count,.topic-arrow,.metric span,.metric small,.week-col,.podium-item small{color:var(--mu)!important}.metric strong{color:var(--tx)!important}
+.week-track,.mission-track{background:var(--track)!important}.week-fill{background:var(--fill)!important}
+.mission{background:var(--mis)!important;border-color:var(--bd)!important;color:var(--tx)!important}
+.guest-sync{background:var(--guest)!important;border-color:var(--guestbd)!important}
+.top,nav{background:var(--glass)!important;border-color:var(--bd)!important}
+.chip.on{background:var(--pr)!important;color:var(--onpr)!important}
+.streak{background:var(--stk)!important;color:var(--stkt)!important}
+input,select{background:var(--bg)!important;color:var(--tx)!important;border-color:var(--bd)!important}
+:root[data-theme=dark] .hero{border:1px solid var(--bd)}
+:root[data-theme=dark] .opt.ok{background:color-mix(in srgb,var(--ok) 20%,var(--card))!important}:root[data-theme=dark] .opt.no{background:color-mix(in srgb,var(--bad) 20%,var(--card))!important}
+.opt.ok{border-color:var(--ok)!important}.opt.no{border-color:var(--bad)!important}.opt.ok b{background:var(--ok)!important;color:#fff!important}.opt.no b{background:var(--bad)!important;color:#fff!important}
+.q{white-space:pre-line}
+html[data-qs=s] .q{font-size:16px!important}html[data-qs=l] .q{font-size:24px!important}html[data-qs=l] .opt{font-size:18px}
+nav .tb{margin-left:auto}
+@media(max-width:899px){nav .tb{margin-left:0}nav button{padding:6px 8px!important}}
+.ex{margin:5px 0;padding:8px 12px;border-radius:10px;font-size:15px}.ex.x{background:color-mix(in srgb,var(--bad) 13%,var(--card))}.ex.o{background:color-mix(in srgb,var(--ok) 14%,var(--card))}.ex.n{color:var(--mu)}
+details.gc{border:1px solid var(--bd);border-radius:14px;margin:10px 0;background:var(--card)}details.gc>summary{padding:14px 16px;cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:10px}details.gc>summary::-webkit-details-marker{display:none}details.gc .gb{padding:0 16px 16px}
+.rl{padding:12px 0;border-top:1px solid var(--bd)}.rl b.n{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--soft);font-size:12px;margin-right:8px}
+.vt{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px;font-size:14px}.vt span.h{font-weight:700;color:var(--mu)}
+.dc{border-color:var(--selbd)!important}
+
+
+/* v13 — reference-style test screen */
+.btn{background:var(--btn)!important;color:var(--onbtn)!important}.btn.g{background:var(--card)!important;color:var(--tx)!important}.btn.r{background:var(--bad)!important;color:#fff!important}.btn.k{background:var(--ok)!important;color:#fff!important}
+nav button.on{background:var(--btn)!important;color:var(--onbtn)!important}.pal .a{background:var(--btn)!important;color:var(--onbtn)!important}.bar i{background:var(--pr)!important}
+.opt.ok{background:var(--okbg)!important}.opt.no{background:var(--nobg)!important}
+.opt{align-items:flex-start;border-width:2px!important;border-radius:18px!important;padding:15px!important}.opt b{flex:none}.opt span{flex:1;font-weight:600}
+.oex{display:block;font-style:normal;font-weight:400;font-size:13px;line-height:1.45;color:var(--mu);margin-top:6px}
+.opt.ok .oex{color:#4ade80}.opt.no .oex{color:#f87171}:root[data-theme=light] .opt.ok .oex{color:#15803d}:root[data-theme=light] .opt.no .oex{color:#b91c1c}
+.opt.ok span,.opt.no span{color:var(--tx)}
+.thead{top:0!important;padding:12px 14px!important;border-radius:0 0 20px 20px!important;border-top:0!important}
+.thead .tt{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.thead .tt b{font-size:18px}
+.pill{font-size:12px;font-weight:700;padding:3px 12px;border-radius:8px;background:var(--selbg);color:var(--pr);letter-spacing:.04em}
+.ibtn{width:44px;height:44px;flex:none;border-radius:14px;border:0;background:var(--soft);color:var(--tx);font-size:20px;cursor:pointer;display:grid;place-items:center}.ibtn.s{width:40px;height:40px}
+.qb{background:var(--pr);color:var(--onpr);font-weight:800;border-radius:12px;padding:8px 16px}
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bbar .bin{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px}.bbar .btn{flex:1;padding:14px}.bbar .cnt{font-weight:800;color:var(--mu);min-width:64px;text-align:center}
+#app:has(.bbar){padding-bottom:120px;padding-top:0}#app:has(.bbar) .thead{margin:0 -12px;max-width:none}
+@media(min-width:900px){#app:has(.bbar) .thead{max-width:900px;margin:0 auto;border-radius:0 0 20px 20px}}
+
+/* v14 — refined themes */
+:root[data-skin=midnight]{--bg:#0e1318;--glow:radial-gradient(90% 100% at 50% 0,rgba(44,140,150,.34),transparent);--card:#171d24;--tx:#eef2f6;--mu:#8d99a8;--bd:#242c36;--soft:#1f2630;--pr:#5ccfc4;--onpr:#04211f;--btn:linear-gradient(135deg,#2c7f95,#3592ab);--onbtn:#fff;--hero:linear-gradient(135deg,#1d4552,#16262e);--glass:#0e1318ee;--selbg:color-mix(in srgb,#5ccfc4 16%,#171d24);--selbd:#5ccfc4;--track:#1f2630;--mis:#1f2630;--guest:#1f2630;--guestbd:#242c36;--fill:#5ccfc4;--stk:rgba(251,191,36,.13);--stkt:#fcd34d;--oksoft:#0f2a22;--okbd:#1d684d;--okt:#bbf1d0;--coin:rgba(251,191,36,.14);--coint:#fcd34d;color-scheme:dark}
+:root[data-skin=graphite]{--bg:#121212;--glow:radial-gradient(90% 100% at 50% 0,rgba(255,255,255,.07),transparent);--card:#1c1c1e;--tx:#f5f5f5;--mu:#9a9a9f;--bd:#2c2c2f;--soft:#262629;--pr:#f5b942;--onpr:#241800;--btn:#f5b942;--onbtn:#241800;--hero:linear-gradient(135deg,#2b2b2f,#1d1d20);--glass:#121212ee;--selbg:color-mix(in srgb,#f5b942 16%,#1c1c1e);--selbd:#f5b942;--track:#262629;--mis:#262629;--guest:#262629;--guestbd:#2c2c2f;--fill:#f5b942;--stk:rgba(251,191,36,.13);--stkt:#fcd34d;--oksoft:#0f2a22;--okbd:#1d684d;--okt:#bbf1d0;--coin:rgba(251,191,36,.14);--coint:#fcd34d;color-scheme:dark}
+:root[data-skin=indigo]{--bg:#0b1020;--glow:radial-gradient(90% 100% at 50% 0,rgba(99,102,241,.38),transparent);--card:#141a2e;--tx:#eef0ff;--mu:#96a0c4;--bd:#232b4a;--soft:#1c2340;--pr:#8b93ff;--onpr:#0b0f2e;--btn:linear-gradient(135deg,#5b5ce6,#7c6df2);--onbtn:#fff;--hero:linear-gradient(135deg,#2c3186,#1b2050);--glass:#0b1020ee;--selbg:color-mix(in srgb,#8b93ff 16%,#141a2e);--selbd:#8b93ff;--track:#1c2340;--mis:#1c2340;--guest:#1c2340;--guestbd:#232b4a;--fill:#8b93ff;--stk:rgba(251,191,36,.13);--stkt:#fcd34d;--oksoft:#0f2a22;--okbd:#1d684d;--okt:#bbf1d0;--coin:rgba(251,191,36,.14);--coint:#fcd34d;color-scheme:dark}
+:root[data-skin=amoled]{--bg:#000000;--glow:radial-gradient(90% 100% at 50% 0,rgba(34,197,94,.20),transparent);--card:#0d0d0d;--tx:#f2f2f2;--mu:#8a8a8a;--bd:#1f1f1f;--soft:#171717;--pr:#34d399;--onpr:#02221a;--btn:linear-gradient(135deg,#059669,#10b981);--onbtn:#fff;--hero:linear-gradient(135deg,#0c3024,#07150f);--glass:#000000ee;--selbg:color-mix(in srgb,#34d399 16%,#0d0d0d);--selbd:#34d399;--track:#171717;--mis:#171717;--guest:#171717;--guestbd:#1f1f1f;--fill:#34d399;--stk:rgba(251,191,36,.13);--stkt:#fcd34d;--oksoft:#0f2a22;--okbd:#1d684d;--okt:#bbf1d0;--coin:rgba(251,191,36,.14);--coint:#fcd34d;color-scheme:dark}
+:root[data-skin=daylight]{--bg:#f3f5f9;--glow:radial-gradient(90% 100% at 50% 0,rgba(59,130,246,.16),transparent);--card:#ffffff;--tx:#131a2a;--mu:#667085;--bd:#e4e8f0;--soft:#eef1f7;--pr:#2563eb;--onpr:#fff;--btn:linear-gradient(135deg,#2563eb,#3b82f6);--onbtn:#fff;--hero:linear-gradient(135deg,#1e3a8a,#2563eb);--glass:#f3f5f9ee;--selbg:color-mix(in srgb,#2563eb 16%,#ffffff);--selbd:#2563eb;--track:#eef1f7;--mis:#eef1f7;--guest:#eef1f7;--guestbd:#e4e8f0;--fill:#2563eb;--stk:#fff3d1;--stkt:#854d0e;--oksoft:#e6f6ec;--okbd:#b5e3c3;--okt:#14532d;--coin:#fff3cf;--coint:#7a5200;color-scheme:light}
+:root[data-skin=cream]{--bg:#f7f2e9;--glow:radial-gradient(90% 100% at 50% 0,rgba(234,88,12,.14),transparent);--card:#fffdf8;--tx:#2a2118;--mu:#7c6e5d;--bd:#e8dfcf;--soft:#f1e9db;--pr:#c2410c;--onpr:#fff;--btn:linear-gradient(135deg,#c2410c,#ea580c);--onbtn:#fff;--hero:linear-gradient(135deg,#7c2d12,#c2410c);--glass:#f7f2e9ee;--selbg:color-mix(in srgb,#c2410c 16%,#fffdf8);--selbd:#c2410c;--track:#f1e9db;--mis:#f1e9db;--guest:#f1e9db;--guestbd:#e8dfcf;--fill:#c2410c;--stk:#fff3d1;--stkt:#854d0e;--oksoft:#e6f6ec;--okbd:#b5e3c3;--okt:#14532d;--coin:#fff3cf;--coint:#7a5200;color-scheme:light}
+:root[data-skin=cream] h1,:root[data-skin=cream] h2,:root[data-skin=cream] .q{font-family:Georgia,"Times New Roman",serif}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:340px;z-index:-1;pointer-events:none;background:var(--glow,none)}
+html[data-skin] .hero{background:var(--hero)!important;border:0!important}
+html[data-skin] .card{border-radius:22px!important;box-shadow:none!important}
+:root[data-theme=light][data-skin] .card{box-shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px -12px rgba(20,30,50,.12)!important}
+html[data-skin] .btn{border-radius:14px!important;font-weight:700}
+html[data-skin] nav button.on{background:var(--selbg)!important;color:var(--pr)!important;box-shadow:none!important}
+html[data-skin] .btn.g{color:var(--tx)!important}
+html[data-skin] .qb{box-shadow:none}
+.topic-stack .topic-card:nth-child(6n+1) .topic-icon{background:linear-gradient(135deg,#6366f1,#8b5cf6)!important}
+.topic-stack .topic-card:nth-child(6n+2) .topic-icon{background:linear-gradient(135deg,#f59e0b,#f97316)!important}
+.topic-stack .topic-card:nth-child(6n+3) .topic-icon{background:linear-gradient(135deg,#10b981,#14b8a6)!important}
+.topic-stack .topic-card:nth-child(6n+4) .topic-icon{background:linear-gradient(135deg,#f43f5e,#ec4899)!important}
+.topic-stack .topic-card:nth-child(6n+5) .topic-icon{background:linear-gradient(135deg,#a855f7,#d946ef)!important}
+.topic-stack .topic-card:nth-child(6n+6) .topic-icon{background:linear-gradient(135deg,#0ea5e9,#06b6d4)!important}
+.topic-icon{color:#fff!important;border-radius:16px!important;width:48px!important;height:48px!important}
+.hrow{display:flex;gap:12px;margin:14px 0}.hrow .card{margin:0!important}
+.streakc{flex:2;display:flex;gap:14px;align-items:center}.flame{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#fb923c,#f43f5e);display:grid;place-items:center;font-size:26px;flex:none}
+.coinc{flex:1;display:grid;place-content:center;text-align:center}.gold{font-size:24px;color:var(--coint);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--mu)}.pillo{background:linear-gradient(135deg,#fb923c,#f43f5e);color:#fff;border-radius:99px;padding:3px 10px;margin-left:8px;letter-spacing:.02em}
+.dc{background:linear-gradient(135deg,color-mix(in srgb,var(--pr) 20%,var(--card)),var(--card))!important;border-color:color-mix(in srgb,var(--pr) 40%,var(--bd))!important}
+.dc h2{margin:8px 0 2px}.dc .play{padding:14px 26px;font-size:16px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
+.sk{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:8px;font:inherit;cursor:pointer;text-align:center}.sk i{display:block;height:58px;border-radius:11px;margin-bottom:7px}.sk b{font-size:13px}.sk.on{border-color:var(--pr);box-shadow:0 0 0 3px color-mix(in srgb,var(--pr) 25%,transparent)}
+
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='sscq_v2',L='ABCD';
-let DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,authReady=false,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',n:50,neg:.25,mist:false};
-const blank=()=>({name:'',history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',upd:0});
-try{S=JSON.parse(localStorage[KEY])}catch{S=blank()}
+let DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,authReady=true,guestMode=true,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',n:50,neg:.25,mist:false};
+const blank=()=>({name:'',history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],upd:0});
+try{S=JSON.parse(localStorage[KEY])}catch{S=blank()} S.coinLog=S.coinLog||[];S.answerLog=S.answerLog||[];
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)};
 const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const nWrong=()=>Object.values(S.wrong).filter(w=>w.n>0).length;
 function save(){S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);push()}
-function merge(o){const h=new Map();[...S.history,...(o.history||[])].forEach(a=>h.set(a.t,a));S.history=[...h.values()].sort((a,b)=>b.t-a.t).slice(0,150);
- for(const[k,w]of Object.entries(o.wrong||{}))if(!S.wrong[k]||S.wrong[k].ts<w.ts)S.wrong[k]=w;if(!S.name)S.name=o.name||'';for(const k of ['coins','quizzes','correct','answered','streak'])S[k]=Math.max(S[k]||0,o[k]||0);if(!S.lastPractice||((o.lastPractice||'')>S.lastPractice))S.lastPractice=o.lastPractice;localStorage[KEY]=JSON.stringify(S)}
+function merge(o) {
+  const h=new Map();
+  [...S.history,...(o.history||[])].forEach(a=>h.set(a.t,a));
+  S.history=[...h.values()].sort((a,b)=>b.t-a.t).slice(0,150);
+  for(const[k,w]of Object.entries(o.wrong||{}))
+    if(!S.wrong[k]||S.wrong[k].ts<w.ts) S.wrong[k]=w;
+  for(const k of ["coinLog","answerLog"]) {
+    const map=new Map();
+    [...(S[k]||[]),...(o[k]||[])].forEach(a=>map.set(k==="coinLog"?`${a.t}:${a.delta}:${a.kind||""}`:`${a.t}:${a.correct}`,a));
+    S[k]=[...map.values()].sort((a,b)=>a.t-b.t).slice(-2000);
+  }
+  if(!S.name) S.name=o.name||"";
+  for(const k of ["coins","quizzes","correct","answered","streak"]) S[k]=Math.max(S[k]||0,o[k]||0);
+  if(!S.lastPractice||((o.lastPractice||"")>S.lastPractice)) S.lastPractice=o.lastPractice;
+  localStorage[KEY]=JSON.stringify(S);
+}
 /* ---- cloud sync (Firebase, optional) ---- */
 async function initFb(){if(!window.FIREBASE_CONFIG){authError='Authentication is not configured. Add Firebase settings to config.js.';authReady=true;render();return;}const b='https://www.gstatic.com/firebasejs/10.12.2/';
  try{for(const f of['app','auth','firestore'])await new Promise((r,j)=>{const s=document.createElement('script');s.src=b+'firebase-'+f+'-compat.js';s.onload=r;s.onerror=j;document.head.append(s)});
@@ -82,10 +311,11 @@ function start(){let pool=DB.map((_,i)=>i);
  T.tid=setInterval(()=>{const l=T.dur-Math.floor((Date.now()-T.t0)/1000);const e=$('#tm');if(e)e.textContent=fmt(l);if(l<=0)submit()},500);v='test';render();scrollTo(0,0)}
 function submit(){clearInterval(T.tid);const a={t:Date.now(),cat:T.cat,ids:T.ids,ch:T.ch,neg:T.neg,sec:Math.min(T.dur,Math.floor((Date.now()-T.t0)/1000))};
  a.ids.forEach((id,k)=>{const c=a.ch[k];if(c<0)return;const w=S.wrong[id]||{n:0};if(c!==DB[id].a)S.wrong[id]={n:w.n+1,ts:Date.now()};else if(a.cat==='mist'&&w.n)S.wrong[id]={n:0,ts:Date.now()}});
+ if(a.cat==='daily'&&S.dailyDone!==todayKey()){S.dailyDone=todayKey();const c0=calc(a),b=c0.r>=7?25:10;S.coins=(S.coins||0)+b;S.coinLog.push({t:Date.now(),delta:b,kind:'bonus'});setTimeout(()=>toast('Daily Challenge bonus +'+b+' coins 🎉'),400)}
  S.history.unshift(a);S.history=S.history.slice(0,150);S.quizzes=(S.quizzes||0)+1;save();syncLeaderboard();T=null;R=a;H='all';v='result';render();scrollTo(0,0)}
 const calc=a=>{let r=0,w=0,s=0;a.ids.forEach((id,k)=>{const c=a.ch[k];c<0?s++:c===DB[id].a?r++:w++});return{r,w,s,n:a.ids.length,sc:+(r-w*a.neg).toFixed(2)}};
 const gOf=id=>CATS.find(x=>x.id===id)?.g,poolOk=i=>(cfg.g==='all'||gOf(DB[i].c)===cfg.g)&&(cfg.t==='all'||DB[i].c===cfg.t),poolSize=()=>DB.reduce((n,_,i)=>n+(poolOk(i)?1:0),0),catKey=()=>cfg.mist?'mist':cfg.t!=='all'?cfg.t:cfg.g==='all'?'all':'g:'+cfg.g;
-const cname=c=>c==='all'?'Full Mix (all subjects)':c==='mist'?'My Mistakes':c.startsWith('g:')?(GR.find(g=>g.id===c.slice(2))?.name||c)+' · all topics':(()=>{const x=CATS.find(x=>x.id===c);return x?(GR.find(g=>g.id===x.g)?.name||'')+' · '+x.name:c})();
+const cname=c=>c==='all'?'Full Mix (all subjects)':c==='mist'?'My Mistakes':c==='daily'?'Daily Challenge':c.startsWith('g:')?(GR.find(g=>g.id===c.slice(2))?.name||c)+' · all topics':(()=>{const x=CATS.find(x=>x.id===c);return x?(GR.find(g=>g.id===x.g)?.name||'')+' · '+x.name:c})();
 function report(a){const c=calc(a),d=new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
  let t=`SSC English Mock Report — ${d}\n${S.name?'Student: '+S.name+'\n':''}Test: ${cname(a.cat)} (${c.n} Qs)\nScore: ${c.sc}/${c.n} | Correct ${c.r} | Wrong ${c.w} | Skipped ${c.s} | Time ${fmt(a.sec)}\n\nWRONG QUESTIONS (${c.w}):\n`;
  let k=0;a.ids.forEach((id,j)=>{const ch=a.ch[j],q=DB[id];if(ch>=0&&ch!==q.a){k++;t+=`\n${k}. ${q.q}\n   Your answer: ${q.o[ch]}\n   Correct: ${q.o[q.a]}\n`}});return t}
@@ -94,19 +324,51 @@ async function share(a){const t=report(a);try{if(navigator.share)return await na
 function dl(name,txt,type='text/plain'){const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([txt],{type}));x.download=name;x.click()}
 /* ---- views ---- */
 const chips=(items,cur,fn)=>items.map(([k,l])=>`<button class="chip ${cur===k?'on':''}" onclick="${fn}('${k}')">${l}</button>`).join('');
-function qCard(id,ch,rev){const q=DB[id];return`<div class="q">${esc(q.q)}</div>`+q.o.map((o,i)=>`<button class="opt ${rev?(i===q.a?'ok':i===ch?'no':''):(i===ch?'sel':'')}" ${rev?'disabled':`onclick="pick(${i})"`}><b>${L[i]}</b><span>${esc(o)}</span></button>`).join('')}
+function oexText(q,i){const ex=q.ex;if(!ex||!ex[i])return'';const o=q.o[i],key=o.toLowerCase(),u=PU[key]||'',ok=i===q.a;return ok?`✓ Correct. “${ex[i]}” fits here — ${u}.`:`✕ “${ex[i]}” is not right here — ${u||'this preposition does not fit this context'}. The sentence needs “${q.o[q.a]}”.`}
+function qCard(id,ch,rev){const q=DB[id];return`<div class="q">${esc(q.q)}</div>`+q.o.map((o,i)=>`<button class="opt ${rev?(i===q.a?'ok':i===ch?'no':''):(i===ch?'sel':'')}" ${rev?'disabled':`onclick="pick(${i})"`}><b>${rev?(i===q.a?'✓':i===ch?'✕':L[i]):L[i]}</b><span>${esc(o)}${rev&&q.ex?`<em class="oex">${esc(oexText(q,i))}</em>`:''}</span></button>`).join('')}
 function solutionBox(id,ch){const q=DB[id],ex=q.explanation||q.exp||'';return `<div class="solution"><b>✓ Solution · Correct answer: ${L[q.a]}. ${esc(q.o[q.a])}</b><p class="mu">${ex?esc(ex):'Answer verified against the question bank. A written explanation has not yet been supplied for this question.'}</p>${ch===q.a?'<b>+5 coins · Correct answer!</b>':'<b>Keep going — learn from this answer.</b>'}</div>`}
-function pick(i){if(T.revealed[T.i])return;T.ch[T.i]=i;T.revealed[T.i]=true;const id=T.ids[T.i],correct=i===DB[id].a;S.answered=(S.answered||0)+1;S.coins=(S.coins||0)+(correct?5:1);if(correct)S.correct=(S.correct||0)+1;const today=new Date().toISOString().slice(0,10);if(S.lastPractice!==today){const y=new Date(Date.now()-86400000).toISOString().slice(0,10);S.streak=S.lastPractice===y?(S.streak||0)+1:1;S.lastPractice=today;}save();syncLeaderboard();render()}
+function pick(i) {
+  if(T.revealed[T.i]) return;
+  T.ch[T.i]=i; T.revealed[T.i]=true;
+  const id=T.ids[T.i], correct=i===DB[id].a, ts=Date.now(), delta=correct?5:1;T.sc=(T.sc||0)+delta;if(correct)T.cor=(T.cor||0)+1;
+  S.answered=(S.answered||0)+1;
+  S.coins=(S.coins||0)+delta;
+  S.coinLog=(S.coinLog||[]).concat({t:ts,delta,kind:"earn"}).slice(-2000);
+  S.answerLog=(S.answerLog||[]).concat({t:ts,correct,questionId:DB[id].id||id}).slice(-2000);
+  if(correct) S.correct=(S.correct||0)+1;
+  const today=new Date(ts).toISOString().slice(0,10),y=new Date(ts-86400000).toISOString().slice(0,10);
+  if(S.lastPractice!==today){S.streak=S.lastPractice===y?(S.streak||0)+1:1;S.lastPractice=today;}
+  save();syncLeaderboard();render();
+}
 const go=i=>{T.i=i;T.pal=0;render();scrollTo(0,0)};
 function vLogin(){return `<div class="login-wrap"><div class="login-logo">✦</div><p class="mu">WELCOME TO YOUR STUDY ARENA</p><h1 style="font-size:30px">Learn. Play. Rank.</h1><p class="mu">Sign in to save your progress, earn coins and compete with active students.</p><div class="card"><h2 style="margin-top:0">Sign in to continue</h2>${authError?`<p style="color:var(--bad)">${esc(authError)}</p>`:''}<button class="btn" onclick="login('g')">Continue with Google</button><div class="row" style="gap:10px;margin:15px 0"><span style="height:1px;background:var(--bd);flex:1;margin:auto"></span><span class="mu">or email</span><span style="height:1px;background:var(--bd);flex:1;margin:auto"></span></div><input id="em" type="email" placeholder="Email address" autocomplete="email"><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><div class="row"><button class="btn" onclick="login('in')">Sign in</button><button class="btn g" onclick="login('new')">Create account</button></div><p class="mu" style="margin-top:14px">Your quiz history and rewards sync to your account.</p></div><p class="mu" style="text-align:center">Built to make daily practice rewarding ✨</p></div>`}
-function leaderHtml(){
- if(leaderLoading)return '<p class="mu">Loading active students…</p>';
- if(!user)return '<p class="mu">Sign in to join the leaderboard.</p>';
- if(!leaderRows.length)return '<p class="mu">No active students yet. Start practising to claim the first place!</p>';
- const mine=leaderRows.findIndex(x=>x.uid===user.uid);
- const rows=leaderRows.slice(0,10);
- if(mine>=10)rows.push(leaderRows[mine]);
- return rows.map((x)=>{const i=leaderRows.findIndex(y=>y.uid===x.uid);return `<div class="rank ${x.uid===user.uid?'me':''}"><div class="rank-no">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div><div style="flex:1;min-width:0"><b>${esc(x.name||'Student')}${x.uid===user.uid?' · You':''}</b><p class="mu">${x.quizzes||0} quizzes · ${x.accuracy||0}% accuracy · active recently</p></div><span class="coin">🪙 ${x.coins||0}</span></div>`}).join('')+(mine<0?'<p class="mu">Your rank will appear after your first quiz syncs.</p>':'');
+function leaderHtml() {
+  if(leaderLoading) return '<p class="mu">Loading active students…</p>';
+  if(!user) return '<p class="mu">Sign in to join the leaderboard.</p>';
+  if(!leaderRows.length) return '<p class="mu">No active students yet. Start practising to claim the first place!</p>';
+  const mine=leaderRows.findIndex(x=>x.uid===user.uid);
+  const top=leaderRows.slice(0,3), others=leaderRows.slice(3,10);
+  if(mine>=10) others.push(leaderRows[mine]);
+  const medals=["🥇","🥈","🥉"];
+  const podium=top.map(x=>{
+    const i=leaderRows.findIndex(y=>y.uid===x.uid);
+    return `<div class="podium-item ${x.uid===user.uid?"me":""}">
+      <div class="medal">${medals[i]||"🏅"}</div>
+      <strong>${esc(x.name||"Student")}${x.uid===user.uid?" · You":""}</strong>
+      <small>${x.quizzes||0} quizzes · ${x.accuracy||0}% accuracy</small>
+      <span class="coin">🪙 ${x.coins||0}</span>
+    </div>`;
+  }).join("");
+  const rows=others.map(x=>{
+    const i=leaderRows.findIndex(y=>y.uid===x.uid);
+    return `<div class="rank ${x.uid===user.uid?"me":""}">
+      <div class="rank-no">${i+1}</div>
+      <div style="flex:1;min-width:0"><b>${esc(x.name||"Student")}${x.uid===user.uid?" · You":""}</b>
+      <p class="mu">${x.quizzes||0} quizzes · ${x.accuracy||0}% accuracy · active recently</p></div>
+      <span class="coin">🪙 ${x.coins||0}</span>
+    </div>`;
+  }).join("");
+  return `<div class="podium">${podium}</div>${rows}${mine<0?'<p class="mu">Your rank will appear after your first quiz syncs.</p>':""}`;
 }
 async function loadLeaderboard(){
  if(!fb||!user)return;
@@ -126,18 +388,88 @@ async function syncLeaderboard(){
  try{await fb.db.doc('leaderboard/'+user.uid).set(row);leaderRows=[{uid:user.uid,...row},...leaderRows.filter(x=>x.uid!==user.uid)].sort((a,b)=>(b.coins||0)-(a.coins||0));const el=$('#leaderboard');if(el)el.innerHTML=leaderHtml();}catch(e){console.error('Leaderboard sync failed',e);}
 }
 
-function vHome(){const m=nWrong(),last=S.history[0];
- return`${installAvailable?'<div class="installbar show"><div style="flex:1;min-width:0"><b>📲 Install Quiz Arena</b><p class="mu">Add the app to your Android home screen.</p></div><button class="btn s" onclick="installApp()">Install</button></div>':''}<div class="hero"><div class="row sp"><div><p class="mu">WELCOME BACK${S.name?', '+esc(S.name).toUpperCase():''} 👋</p><h1>Level up your preparation.</h1><p class="mu">Small practice every day. Big results over time.</p></div><span class="coin">🪙 ${S.coins||0} coins</span></div><p class="mu">${DB.length} questions · instant solutions · competitive leaderboard</p>${last?`<p>Last: <b>${calc(last).sc}/${last.ids.length}</b> in ${esc(cname(last.cat))}</p>`:''}</div>
-<div class="card"><h2 style="margin-top:0">Start a mock test</h2><p class="mu">Subject</p><div class="row sc">${chips([['all','🎲 All subjects'],...GR.map(g=>[g.id,g.icon+' '+g.name])],cfg.g,'setG')}</div>${(cfg.g!=='all'&&CATS.filter(c=>c.g===cfg.g).length>1)?`<p class="mu">Topic</p><div class="row sc">${chips([['all','All topics'],...CATS.filter(c=>c.g===cfg.g).map(c=>[c.id,c.name])],cfg.t,'setT')}</div>`:''}<p class="mu" style="margin-top:10px">${poolSize()} questions in this selection</p>
-<p class="mu">Questions (time = 20 min per 50)</p><div class="row">${chips([[10,'10'],[25,'25'],[50,'50'],[100,'100'],[200,'200']],cfg.n,'setN')}</div>
-<p class="mu">Negative marking</p><div class="row">${chips([[0,'None'],[.25,'−0.25'],[.5,'−0.50']],cfg.neg,'setNeg')}</div><br><button class="btn" onclick="cfg.mist=false;start()">Start Test →</button></div>
-<div class="row"><div class="streak"><b>🔥 ${S.streak||0}</b>Day streak</div><div class="streak"><b>${S.quizzes||S.history.length}</b>Quizzes</div><div class="streak"><b>${S.correct||0}</b>Correct answers</div></div><div class="card"><div class="row sp"><div><b>🏆 Student leaderboard</b><p class="mu">Active learners · top coin earners</p></div><button class="btn s g" onclick="loadLeaderboard()">Refresh</button></div><div id="leaderboard">${leaderHtml()}</div></div><div class="card row sp"><div><b>🛠 Mistake Practice</b><p class="mu">${m} wrong questions saved</p></div><button class="btn s" ${m?'':'disabled'} onclick="cfg.mist=true;start()">Practice</button></div>`}
+function dayKey(ts) {
+  const d=new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function todayStats() {
+  const today=dayKey(Date.now());
+  const logs=(S.coinLog||[]).filter(x=>dayKey(x.t)===today);
+  const answers=(S.answerLog||[]).filter(x=>dayKey(x.t)===today);
+  const correct=answers.filter(x=>x.correct).length;
+  const week=[];
+  for(let i=6;i>=0;i--) {
+    const d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-i);
+    const key=dayKey(d.getTime()), list=(S.answerLog||[]).filter(x=>dayKey(x.t)===key);
+    week.push({label:d.toLocaleDateString("en-IN",{weekday:"short"}),n:list.length,correct:list.filter(x=>x.correct).length});
+  }
+  return {
+    earned:logs.filter(x=>x.delta>0).reduce((n,x)=>n+x.delta,0),
+    spent:logs.filter(x=>x.delta<0).reduce((n,x)=>n+Math.abs(x.delta),0),
+    attempted:answers.length,
+    accuracy:answers.length?Math.round(correct/answers.length*100):0,
+    week
+  };
+}
+function vHome() {
+  const m=nWrong(),last=S.history[0],ds=todayStats();
+  const countByCat={}; DB.forEach(q=>countByCat[q.c]=(countByCat[q.c]||0)+1);
+  const groupCount=id=>CATS.filter(c=>c.g===id).reduce((n,c)=>n+(countByCat[c.id]||0),0);
+  const allCard=`<button class="topic-card ${cfg.g==="all"?"selected":""}" onclick="setG('all')">
+    <span class="topic-icon">🎯</span><span class="topic-copy"><strong>All subjects</strong><small>Mixed practice across the complete question bank</small></span>
+    <span class="topic-count">${DB.length.toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`;
+  const groupCards=allCard+GR.map(g=>`<button class="topic-card ${cfg.g===g.id?"selected":""}" onclick="setG('${g.id}')">
+    <span class="topic-icon">${g.icon||"📚"}</span><span class="topic-copy"><strong>${esc(g.name)}</strong><small>${CATS.filter(c=>c.g===g.id).length} topics available</small></span>
+    <span class="topic-count">${groupCount(g.id).toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`).join("");
+  const topicCards=cfg.g==="all"?"":`<div class="topic-heading"><div><h3>Choose a topic</h3><p class="mu">Select one topic or keep All topics.</p></div>
+    <button class="chip ${cfg.t==="all"?"on":""}" onclick="setT('all')">All topics</button></div>
+    <div class="topic-stack">${CATS.filter(c=>c.g===cfg.g).map(c=>`<button class="topic-card ${cfg.t===c.id?"selected":""}" onclick="setT('${c.id}')">
+      <span class="topic-icon">${c.id==="idioms-advanced"?"🧠":c.id==="subject-verb-agreement-advanced"?"✍️":"📘"}</span>
+      <span class="topic-copy"><strong>${esc(c.name)}</strong><small>${c.id==="idioms-advanced"||c.id==="subject-verb-agreement-advanced"?"Source-based advanced practice set":"Focused practice topic"}</small></span>
+      <span class="topic-count">${(countByCat[c.id]||0).toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`).join("")}</div>`;
+  const dailyGoal=30,goalPct=Math.min(100,Math.round(ds.attempted/dailyGoal*100));
+  const maxWeek=Math.max(1,...ds.week.map(x=>x.n));
+  const weekBars=ds.week.map(d=>`<div class="week-col"><span>${d.n}</span><div class="week-track"><div class="week-fill" style="height:${d.n?Math.max(8,d.n/maxWeek*100):3}%"></div></div><small>${d.label}</small></div>`).join("");
+  return `
+    <div class="hero"><div class="row sp"><div><p class="mu">WELCOME BACK${S.name?", "+esc(S.name).toUpperCase():""} 👋</p>
+      <h1>Mock Test Centre</h1><p class="mu">Exam-focused practice for PSC, SSC and other competitive examinations.</p></div><span class="coin">🪙 ${S.coins||0} coins</span></div>
+      <p class="mu">${DB.length.toLocaleString("en-IN")} questions · instant solutions · active student leaderboard</p>
+      ${last?`<p>Last test: <b>${calc(last).sc}/${last.ids.length}</b> · ${esc(cname(last.cat))}</p>`:""}
+    </div>
+    ${extraCards()}<div class="card"><div class="row sp"><div><h2 style="margin:0">Choose your subject</h2><p class="mu">Full-width subject cards · topics open vertically</p></div><span class="tag">${cfg.g==="all"?"All subjects":esc(GR.find(g=>g.id===cfg.g)?.name||"Selected subject")}</span></div>
+      <div class="topic-stack">${groupCards}</div>${topicCards}
+      <p class="mu" style="margin-top:16px">${poolSize().toLocaleString("en-IN")} questions in this selection</p>
+      <p class="mu">Questions per test · time = 20 min per 50</p><div class="row">${chips([[10,"10"],[25,"25"],[50,"50"],[100,"100"],[200,"200"]],cfg.n,"setN")}</div>
+      <p class="mu">Negative marking</p><div class="row">${chips([[0,"None"],[.25,"−0.25"],[.5,"−0.50"]],cfg.neg,"setNeg")}</div>
+      <br><button class="btn" onclick="cfg.mist=false;start()">Start Test →</button>
+    </div>
+    <div class="card"><div class="row sp"><div><h2 style="margin:0">Today's dashboard</h2><p class="mu">Live totals from your practice activity</p></div><span class="tag">${new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</span></div>
+      <div class="dashboard-grid">
+        <div class="metric"><span>🪙 Total coins</span><strong>${S.coins||0}</strong><small>Available balance</small></div>
+        <div class="metric"><span>↗ Coins earned today</span><strong>${ds.earned}</strong><small>From correct and attempted answers</small></div>
+        <div class="metric"><span>↘ Coins spent today</span><strong>${ds.spent}</strong><small>Coin redemptions recorded today</small></div>
+        <div class="metric"><span>Questions attempted</span><strong>${ds.attempted}</strong><small>Today's answered questions</small></div>
+        <div class="metric"><span>Accuracy today</span><strong>${ds.accuracy}%</strong><small>Correct ÷ attempted</small></div>
+        <div class="metric"><span>🔥 Practice streak</span><strong>${S.streak||0}</strong><small>Consecutive practice days</small></div>
+      </div>
+      <div class="mission"><div class="row sp"><b>🎯 Daily practice mission</b><span class="tag">${Math.min(ds.attempted,dailyGoal)} / ${dailyGoal}</span></div><div class="mission-track"><i style="width:${goalPct}%"></i></div><p class="mu">${ds.attempted>=dailyGoal?'Daily target completed — excellent work!':`${dailyGoal-ds.attempted} more questions to reach today’s goal.`}</p></div>
+      <div class="week-head"><b>Last 7 days</b><span class="mu">Questions attempted</span></div><div class="week-bars">${weekBars}</div>
+    </div>
+    ${!user?'<div class="card guest-sync"><b>☁️ Save your progress across devices</b><p class="mu">You can practise now without signing in. Sign in from Profile whenever you want cloud backup and leaderboard participation.</p><button class="btn s" onclick="v=\'me\';render()">Sign in / Sync</button></div>':''}
+    <div class="card"><div class="row sp"><div><b>🏆 Student leaderboard</b><p class="mu">Top coin earners · active in the last 7 days</p></div><button class="btn s g" onclick="loadLeaderboard()">Refresh</button></div><div id="leaderboard">${leaderHtml()}</div></div>
+    <div class="row"><div class="streak"><b>🔥 ${S.streak||0}</b>Day streak</div><div class="streak"><b>${S.quizzes||S.history.length}</b>Quizzes</div><div class="streak"><b>${S.correct||0}</b>Correct answers</div></div>
+    <div class="card row sp"><div><b>🛠 Mistake Practice</b><p class="mu">${m} wrong questions saved</p></div><button class="btn s" ${m?"":"disabled"} onclick="cfg.mist=true;start()">Practice</button></div>`;
+}
 const setG=g=>{cfg.g=g;cfg.t='all';cfg.mist=false;render()},setT=t=>{cfg.t=t;render()},setN=n=>{cfg.n=+n;render()},setNeg=n=>{cfg.neg=+n;render()};
-function vTest(){const n=T.ids.length,k=T.i,l=T.dur-Math.floor((Date.now()-T.t0)/1000),done=T.ch.filter(x=>x>=0).length;
- return`<div class="top"><div class="row sp"><b>Q ${k+1}/${n}</b><span class="tm" id="tm">${fmt(l)}</span><button class="btn s r" onclick="if(confirm('Submit test? Answered ${done}/${n}'))submit()">Submit</button></div><div class="bar" style="margin-top:8px"><i style="width:${done/n*100}%"></i></div></div>
-<div class="card"><div class="row sp"><span class="tag">${esc(cname(DB[T.ids[k]].c))}</span><span class="coin">🪙 ${S.coins||0}</span></div>${qCard(T.ids[k],T.ch[k],!!T.revealed[k])}${T.revealed[k]?solutionBox(T.ids[k],T.ch[k]):'<p class="mu">Choose an option to reveal the solution and earn coins.</p>'}</div>
-<div class="row"><button class="btn g s" onclick="T.mk[k]=!T.mk[k];render()">${T.mk[k]?'★ Marked':'☆ Mark for review'}</button><button class="btn g s" onclick="if(!T.revealed[${k}]){T.ch[${k}]=-1;render()}" ${T.revealed[k]?'disabled':''}>Clear answer</button></div><div class="qnav"><button class="btn g" ${k?'':'disabled'} onclick="go(${k-1})">← Previous</button><button class="btn" onclick="${k<n-1?`go(${k+1})`:`T.pal=1;render();scrollTo(0,document.body.scrollHeight)`}">${k<n-1?'Next question →':'Review answers →'}</button></div>
-<div class="card"><div class="row sp" onclick="T.pal=!T.pal;render()"><b>Question palette</b><span class="mu">${done} answered · ${Object.values(T.mk).filter(Boolean).length} marked ${T.pal?'▲':'▼'}</span></div>${T.pal?`<br><div class="pal">${T.ids.map((_,i)=>`<button class="${T.ch[i]>=0?'a':''} ${T.mk[i]?'m':''} ${i===k?'c':''}" onclick="go(${i})">${i+1}</button>`).join('')}</div>`:''}</div>`}
+function leaveTest(){if(confirm('Leave the test? Your progress in this test will be lost.')){clearInterval(T.tid);T=null;v='home';render();scrollTo(0,0)}}
+function vTest(){const n=T.ids.length,k=T.i,id=T.ids[k],q=DB[id],l=T.dur-Math.floor((Date.now()-T.t0)/1000),done=T.ch.filter(x=>x>=0).length,rev=!!T.revealed[k],nr=Object.keys(T.revealed).length;
+ const c=CATS.find(x=>x.id===q.c)||{name:''},m=c.name.match(/^(.*?)\s*·\s*(Set \d+)/i),title=m?m[1]:c.name.replace(/\s*\(\d+\)$/,''),pill=m?m[2].toUpperCase():(GR.find(g=>g.id===c.g)?.name||''),acc=nr?Math.round((T.cor||0)/nr*100):0;
+ return`<div class="top thead"><div class="row" style="flex-wrap:nowrap;gap:10px"><button class="ibtn" onclick="leaveTest()" aria-label="Back">‹</button><div class="tt"><b>${esc(title)}</b>${pill?`<span class="pill">${esc(pill)}</span>`:''}</div><button class="ibtn" onclick="T.pal=!T.pal;render()" aria-label="Palette">▦</button><button class="ibtn" onclick="cycleTheme()" aria-label="Theme">⚙</button></div>
+<div class="row sp" style="margin-top:10px"><span class="coin">🪙 +${T.sc||0}</span><span class="mu"><b>✅ ${T.cor||0}</b> &nbsp; 🎯 ${acc}% &nbsp; ⏱ <span class="tm" id="tm">${fmt(l)}</span></span></div>
+<div class="row" style="flex-wrap:nowrap;margin-top:8px"><div class="bar" style="flex:1"><i style="width:${done/n*100}%"></i></div><span class="mu">${n-done} left</span></div></div>
+<div class="card"><div class="row sp" style="flex-wrap:nowrap"><span class="qb">Q${k+1}</span><span class="mu" style="flex:1;margin-left:8px">of ${n}</span><button class="ibtn s" onclick="T.mk[${k}]=!T.mk[${k}];render()" aria-label="Mark">${T.mk[k]?'★':'☆'}</button></div>${qCard(id,T.ch[k],rev)}${rev?solutionBox(id,T.ch[k]):'<p class="mu">Tap an option — the right answer turns green, a wrong one turns red.</p>'}</div>
+${T.pal?`<div class="card"><div class="row sp"><b>Question palette</b><button class="btn s r" onclick="if(confirm('Submit test? Answered ${done}/${n}'))submit()">Submit</button></div><br><div class="pal">${T.ids.map((_,i)=>`<button class="${T.ch[i]>=0?'a':''} ${T.mk[i]?'m':''} ${i===k?'c':''}" onclick="go(${i})">${i+1}</button>`).join('')}</div></div>`:''}
+<div class="bbar"><div class="bin"><button class="btn g" ${k?'':'disabled'} onclick="go(${k-1})">‹ Prev</button><span class="cnt">${k+1} / ${n}</span><button class="btn" onclick="${k<n-1?`go(${k+1})`:`if(confirm('Submit test? Answered ${done}/${n}'))submit()`}">${k<n-1?'Next ›':'Finish ✓'}</button></div></div>`}
 function vResult(){const a=R,c=calc(a),pct=Math.max(0,c.sc/c.n*100),acc=c.r+c.w?Math.round(c.r/(c.r+c.w)*100):0,by={};
  a.ids.forEach((id,k)=>{const q=DB[id],b=by[q.c]=by[q.c]||{r:0,t:0};b.t++;if(a.ch[k]===q.a)b.r++});
  const list=a.ids.map((id,k)=>({id,k,ch:a.ch[k]})).filter(x=>H==='all'||(H==='wrong'&&x.ch>=0&&x.ch!==DB[x.id].a)||(H==='skip'&&x.ch<0));
@@ -156,19 +488,59 @@ function vMist(){const ids=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0).sort((
 ${ids.slice(0,60).map(k=>{const q=DB[k];return`<div class="card"><span class="tag">${esc(cname(q.c))} · missed ${S.wrong[k].n}×</span><div class="q">${esc(q.q)}</div><p style="color:var(--ok)"><b>✓ ${esc(q.o[q.a])}</b></p></div>`}).join('')}${ids.length>60?'<p class="mu">Showing top 60.</p>':''}`}
 async function shareMB(){const ids=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0);const t='My SSC English mistakes ('+ids.length+')\n'+ids.map((k,i)=>`\n${i+1}. ${DB[k].q}\n   Correct: ${DB[k].o[DB[k].a]}`).join('');try{if(navigator.share)return await navigator.share({title:'My mistakes',text:t})}catch(e){return}try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){dl('mistakes.txt',t)}}
 function vMe(){const cl=!!window.FIREBASE_CONFIG;
- return`<h1>Profile & Backup</h1><div class="card"><b>Your name</b><input id="nm" value="${esc(S.name)}" placeholder="Name (shown on reports)" onchange="S.name=this.value;save();syncLeaderboard()"></div>
+ return`<h1>Profile & Backup</h1>${appearanceCard()}<div class="card"><b>Your name</b><input id="nm" value="${esc(S.name)}" placeholder="Name (shown on reports)" onchange="S.name=this.value;save();syncLeaderboard()"></div>
 <div class="card"><b>☁️ Account</b>${user?`<p>Signed in as <b>${esc(user.email||user.displayName||'Student')}</b></p><button class="btn s g" onclick="fb.auth.signOut()">Sign out</button>`:''}</div><div class="card"><b>☁️ Cloud sync</b>${!cl?'<p class="mu">Not configured yet. Add your free Firebase keys in <code>config.js</code> (see README) to sync progress across phone and laptop.</p>':user?`<p>Signed in as <b>${esc(user.email||user.displayName)}</b></p><p class="mu">Progress syncs automatically.</p><div class="row"><button class="btn s" onclick="push().then(()=>toast('Synced ✓'))">Sync now</button><button class="btn s g" onclick="fb.auth.signOut()">Sign out</button></div>`:`<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password (6+ chars)"><div class="row"><button class="btn s" onclick="login('in')">Sign in</button><button class="btn s g" onclick="login('new')">Create account</button><button class="btn s g" onclick="login('g')">Google</button></div>`}</div>
+<div class="card install-profile"><div class="row sp"><div><b>Install application</b><p class="mu">Add Grammar Master to your device for quick, app-like access.</p></div><span class="profile-icon">⇩</span></div><button class="btn s" onclick="installApp()">${isInstalled()?'Already installed':installAvailable?'Install app':'Installation instructions'}</button></div>
 <div class="card"><b>💾 Backup</b><p class="mu">Download your data (history + mistakes) as a file, or restore it.</p><div class="row"><button class="btn s" onclick="dl('ssc-quiz-backup.json',JSON.stringify(S),'application/json')">Download backup</button><button class="btn s g" onclick="$('#fi').click()">Restore</button></div><input id="fi" type="file" accept=".json" hidden onchange="restore(this)"></div>
 <div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
 function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
-function render(){if(!authReady||!user){$('#nav').style.display='none';$('#app').innerHTML=!authReady?'<div class="login-wrap"><div class="card">Connecting securely…</div></div>':vLogin();return}const tabs=[['home','🏠','Home'],['mist','🛠','Mistakes'],['hist','📊','History'],['me','👤','Profile']];
- $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('');
+function render(){if(!authReady||(!user&&!guestMode)){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['guide','📖','Guide'],['mist','🛠','Mistakes'],['hist','📊','History'],['me','👤','Profile']];
+ $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('')+`<button class="tb" onclick="cycleTheme()" title="Change theme"><span>${SKINS.find(s=>s[0]===SKIN)[2]}</span>Theme</button>`;
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
- $('#app').innerHTML={home:vHome,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe}[v]()}
+ $('#app').innerHTML={home:vHome,guide:vGuide,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe}[v]()}
 let deferredInstallPrompt=null,installAvailable=false;
+window.addEventListener('online',()=>{toast('You are back online');if(user)push()});
+window.addEventListener('offline',()=>toast('Offline mode — your local practice is still available'));
+window.addEventListener('pageshow',()=>{if(isInstalled()&&installAvailable){installAvailable=false;deferredInstallPrompt=null}});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;installAvailable=true;if(v==='home')render()});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;installAvailable=false;toast('Quiz Arena installed successfully!')});
-async function installApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installAvailable=false;if(choice.outcome==='accepted')toast('Installing Quiz Arena…');render();}else{toast('In Chrome, tap ⋮ then choose Install app or Add to Home screen.')}}
-fetch('questions.json').then(r=>r.json()).then(d=>{DB=d.qs;CATS=d.cats;GR=d.groups||[];render()}).catch(()=>$('#app').innerHTML='<p>Could not load questions.</p>');
-render();initFb();let touchX=0,touchY=0;document.addEventListener('touchstart',e=>{if(v==='test'&&e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}},{passive:true});document.addEventListener('touchend',e=>{if(v!=='test'||!T||!touchX)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=0;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.3){if(dx<0&&T.i<T.ids.length-1)go(T.i+1);else if(dx>0&&T.i>0)go(T.i-1)}},{passive:true});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function isInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+async function installApp(){if(isInstalled()){toast('Quiz Arena is already installed');return}if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installAvailable=false;if(choice.outcome==='accepted')toast('Installing Quiz Arena…');else toast('You can install it any time from the browser menu');render();return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);alert(ios?'To install Quiz Arena:\n1. Tap Share in Safari.\n2. Choose Add to Home Screen.\n3. Tap Add.':'To install Quiz Arena:\n1. Open this site in Google Chrome.\n2. Tap the ⋮ menu.\n3. Choose Install app (or Add to Home screen).\n4. Confirm Install.\n\nIf Install app is not shown, refresh the page once and try again.');}
+
+/* ---- v12: theme, guide, daily challenge, weak areas ---- */
+let GUIDE=null,gq='',PU={};
+const todayKey=()=>dayKey(Date.now());
+const SKINS=[['midnight','Midnight','🌙','linear-gradient(160deg,#2c8c96,#171d24 70%)'],['graphite','Graphite','⬛','linear-gradient(160deg,#4a4a50,#1c1c1e 70%)'],['indigo','Indigo','🔷','linear-gradient(160deg,#5b5ce6,#141a2e 70%)'],['amoled','AMOLED','🟢','linear-gradient(160deg,#10b981,#000 70%)'],['daylight','Daylight','☀️','linear-gradient(160deg,#93c5fd,#ffffff 70%)'],['cream','Cream','🍂','linear-gradient(160deg,#f2b48a,#fffdf8 70%)'],['classic','Classic','🎛️','linear-gradient(135deg,#0f1318,#2a7ea0)']];
+function setSkin(k){SKIN=k;localStorage.setItem('pscSkin',k);applyTheme();render()}
+function cycleTheme(){const ks=SKINS.map(s=>s[0]);setSkin(ks[(ks.indexOf(SKIN)+1)%ks.length]);toast('Theme: '+SKINS.find(s=>s[0]===SKIN)[1])}
+function setTheme(t){PREF=t;localStorage.setItem('pscTheme',t);applyTheme();render()}
+function setQS(s){QS=s;localStorage.setItem('pscQS',s);applyTheme();render()}
+function appearanceCard(){return `<div class="card"><b>🎨 Themes</b><p class="mu">Pick a look for the whole app.</p><div class="sg">${SKINS.map(([k,n,e,g])=>`<button class="sk ${SKIN===k?'on':''}" onclick="setSkin('${k}')"><i style="background:${g}"></i><b>${e} ${n}</b></button>`).join('')}</div>${SKIN==='classic'?`<p class="mu" style="margin-top:14px">Classic mode</p><div class="row">${chips([['auto','🌓 Auto'],['light','☀️ Light'],['dark','🌙 Dark']],PREF,'setTheme')}</div>`:''}<p class="mu" style="margin-top:14px">Question text size</p><div class="row">${chips([['s','Small'],['m','Normal'],['l','Large']],QS,'setQS')}</div></div>`}
+function seeded(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function startDaily(){const r=seeded(+todayKey().replace(/-/g,'')),p=DB.map((_,i)=>i);for(let i=p.length-1;i>0;i--){const j=r()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}
+ const ids=p.slice(0,10);T={ids,ch:ids.map(()=>-1),mk:{},revealed:{},rewarded:{},i:0,t0:Date.now(),dur:ids.length*30,neg:0,cat:'daily',pal:0};
+ T.tid=setInterval(()=>{const l=T.dur-Math.floor((Date.now()-T.t0)/1000);const e=$('#tm');if(e)e.textContent=fmt(l);if(l<=0)submit()},500);v='test';render();scrollTo(0,0)}
+function weakAreas(){const m={};S.history.forEach(a=>a.ids.forEach((id,k)=>{const c=a.ch[k],q=DB[id];if(!q||c<0)return;const b=m[q.c]=m[q.c]||{r:0,t:0};b.t++;if(c===q.a)b.r++}));
+ return Object.entries(m).filter(([,b])=>b.t>=5&&b.r/b.t<.7).sort((a,b)=>a[1].r/a[1].t-b[1].r/b[1].t).slice(0,3)}
+function ruleOfDay(){if(!GUIDE)return'';const all=[];GUIDE.chapters.forEach(c=>c.rules.forEach(r=>{if(r.ex.some(e=>e.k==='X')&&r.ex.some(e=>e.k==='OK'))all.push([c,r])}));
+ const [c,r]=all[Math.floor(Date.now()/864e5)%all.length],x=r.ex.find(e=>e.k==='X'),o=r.ex.find(e=>e.k==='OK');
+ return `<div class="card"><div class="row sp"><b>💡 Rule of the day</b><span class="tag">${esc(c.title)}</span></div><p style="margin:10px 0">${esc(r.text)}</p><p class="ex x">✗ ${esc(x.t)}</p><p class="ex o">✓ ${esc(o.t)}</p><button class="btn s g" onclick="v='guide';render();scrollTo(0,0)">Open Study Guide →</button></div>`}
+function extraCards(){const done=S.dailyDone===todayKey(),w=weakAreas(),ds=todayStats(),gp=Math.min(100,Math.round(ds.attempted/30*100));
+ return `<div class="hrow"><div class="card streakc"><span class="flame">🔥</span><div style="flex:1;min-width:0"><b>${S.streak||0}-day streak</b><div class="bar" style="margin:8px 0"><i style="width:${gp}%"></i></div><p class="mu" style="margin:0">${Math.min(ds.attempted,30)} of 30 questions today</p></div></div><div class="card coinc"><b class="gold">${(S.coins||0).toLocaleString('en-IN')}</b><span class="mu">coins</span></div></div>
+ <div class="card dc"><div class="row sp" style="flex-wrap:nowrap"><div><span class="eyebrow">TODAY<span class="pillo">+${done?0:25} COINS</span></span><h2>Daily Challenge</h2><p class="mu">10 questions · same set for every student${done?' · ✓ bonus collected':''}</p></div><button class="btn s play" onclick="startDaily()">${done?'Again':'Play'}</button></div></div>`
+ +ruleOfDay()
+ +(w.length?`<div class="card"><b>🎯 Focus areas</b><p class="mu">Topics where your accuracy is below 70%</p>${w.map(([c,b])=>`<div class="row sp" style="margin:8px 0"><span>${esc(cname(c))} <span class="tag">${Math.round(b.r/b.t*100)}%</span></span><button class="btn s g" onclick="cfg.g='${gOf(c)}';cfg.t='${c}';cfg.mist=false;start()">Practise</button></div>`).join('')}</div>`:'')}
+function exH(e){return e.k==='X'?`<p class="ex x">✗ ${esc(e.t)}</p>`:e.k==='OK'?`<p class="ex o">✓ ${esc(e.t)}</p>`:`<p class="ex n">${esc(e.t)}</p>`}
+function gPractice(id){cfg.g='err';cfg.t=GUIDE.cat[id];cfg.mist=false;cfg.n=Math.min(25,poolSize());start()}
+function gList(){if(!GUIDE)return'<p class="mu">Loading guide…</p>';const q=gq.trim().toLowerCase(),hit=s=>!q||s.toLowerCase().includes(q);let n=0;
+ const out=GUIDE.chapters.map(c=>{const rs=c.rules.filter(r=>hit(r.text)||r.ex.some(e=>hit(e.t)));if(!rs.length)return'';n++;
+  return `<details class="gc" ${q?'open':''}><summary><span>Ch ${c.n} · ${esc(c.title)}</span><span class="tag">${rs.length} rules</span></summary><div class="gb">${rs.map(r=>`<div class="rl"><p><b class="n">${r.n}</b>${esc(r.text)}</p>${r.ex.map(exH).join('')}</div>`).join('')}<button class="btn s" style="margin-top:12px" onclick="gPractice('${c.id}')">Practise this chapter →</button></div></details>`}).join('');
+ const vb=GUIDE.verbs.filter(r=>r.some(hit)),pl=GUIDE.plurals.filter(r=>r.some(hit));
+ const tb=(t,rows,cols,hd)=>rows.length?`<details class="gc" ${q?'open':''}><summary><span>${t}</span><span class="tag">${rows.length}</span></summary><div class="gb"><div class="vt" style="grid-template-columns:repeat(${cols},1fr)">${hd.map(x=>`<span class="h">${x}</span>`).join('')}${rows.map(r=>r.map(x=>`<span>${esc(x)}</span>`).join('')).join('')}</div><button class="btn s" style="margin-top:12px" onclick="cfg.g='err';cfg.t='${cols===3?'ec-verbs':'ec-plurals'}';cfg.mist=false;cfg.n=25;start()">Practise →</button></div></details>`:'';
+ return (out+tb('Part C · Irregular Verbs',vb,3,['V1','V2','V3'])+tb('Part D · Tricky Plurals',pl,2,['Singular','Plural']))||'<p class="mu">No rule matches your search.</p>'}
+function vGuide(){return `<h1>Study Guide</h1><p class="mu">Error Spotting &amp; Correction — chapter-wise rules for WBPSC, SSC, CHSL, MTS, Banking and WBCS.</p><input id="gs" type="search" placeholder="Search rules, e.g. since, each, lest…" value="${esc(gq)}" oninput="gq=this.value;$('#glist').innerHTML=gList()"><div id="glist">${gList()}</div><div class="card"><b>8-step method</b><p class="mu">1 Read for meaning · 2 Subject &amp; verb · 3 Tense &amp; time words · 4 Prepositions · 5 Articles · 6 Pronouns · 7 Adjective/adverb, comparison, conjunction pairs · 8 Special structures. Some sentences have no error — do not force one.</p></div>`}
+document.addEventListener('keydown',e=>{if(v!=='test'||!T||e.target.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase(),q=DB[T.ids[T.i]];let ix=k.length===1?'abcd'.indexOf(k):-1;if(ix<0&&k.length===1)ix='1234'.indexOf(k);
+ if(ix>=0&&ix<q.o.length){if(!T.revealed[T.i])pick(ix)}else if(k==='arrowright'&&T.i<T.ids.length-1)go(T.i+1);else if(k==='arrowleft'&&T.i>0)go(T.i-1);else if(k==='m'){T.mk[T.i]=!T.mk[T.i];render()}});
+fetch('questions.json').then(r=>r.json()).then(async d=>{DB=d.qs;CATS=d.cats;GR=d.groups||[];try{const p=await fetch('english_advanced_packs.json').then(r=>{if(!r.ok)throw Error('pack unavailable');return r.json()});DB=DB.concat(p.qs||[]);CATS=CATS.concat(p.cats||[])}catch(e){console.warn('Advanced English packs could not be loaded',e)}try{const p=await fetch('error_correction_pack.json').then(r=>{if(!r.ok)throw Error('x');return r.json()});DB=DB.concat(p.qs||[]);CATS=CATS.concat(p.cats||[]);GR=GR.concat(p.groups||[])}catch(e){console.warn('Error-correction pack could not be loaded',e)}try{const p=await fetch('prepositions_pack.json').then(r=>{if(!r.ok)throw Error('x');return r.json()});DB=DB.concat(p.qs||[]);CATS=CATS.concat(p.cats||[]);PU=p.u||{}}catch(e){console.warn('Prepositions pack could not be loaded',e)}try{const p=await fetch('history_science_pack.json').then(r=>{if(!r.ok)throw Error('x');return r.json()});DB=DB.concat(p.qs||[]);CATS=CATS.concat(p.cats||[]);GR=GR.concat(p.groups||[])}catch(e){console.warn('History/Science pack could not be loaded',e)}render();fetch('guide.json').then(r=>r.json()).then(g=>{GUIDE=g;if(v==='home'||v==='guide')render()}).catch(()=>{})}).catch(()=>$('#app').innerHTML='<p>Could not load questions.</p>');
+render();initFb();let touchX=0,touchY=0;document.addEventListener('touchstart',e=>{if(v==='test'&&e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}},{passive:true});document.addEventListener('touchend',e=>{if(v!=='test'||!T||!touchX)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=0;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.3){if(dx<0&&T.i<T.ids.length-1)go(T.i+1);else if(dx>0&&T.i>0)go(T.i-1)}},{passive:true});if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('App update ready — reopen for the latest version')})})}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__appReloaded){window.__appReloaded=true;location.reload()}})}
 </script></body></html>
