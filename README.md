@@ -1,6 +1,6 @@
 # PSC Quiz Arena — Android-installable PWA
 
-Mobile-first quiz app with sign-in, instant answer solutions, coins, question navigation, offline caching and an active-student leaderboard. The question bank has 13,000 questions (7,500 original + 5,500 added in v5).
+Mobile-first quiz app with sign-in, instant answer solutions, coins, question navigation, offline caching and an active-student leaderboard. The question bank has 15,452 questions.
 
 ## Deploy and install on Android
 1. Deploy the complete `PSC-APP-main` folder to Netlify (or another HTTPS static host). Do not open `index.html` as a local file.
@@ -51,54 +51,7 @@ Added from the practice PDFs (all questions included, original questions and the
 
 New questions are appended at the end of `questions.json`, so students' saved "My Mistakes" history stays valid. The service-worker cache was bumped to `psc-quiz-arena-v5` so installed apps pick up the new bank after one refresh. Keep your existing `icons/` folder (192/512 PNG) in the deployed folder.
 
-
-## v8 — Premium dashboard and advanced English packs
-- Updated the interface to a dark navy and electric-violet theme with gold coin accents.
-- Replaced horizontal subject/topic chip navigation with full-width vertical subject and topic cards.
-- Added a daily dashboard for total coins, coins earned today, coins spent today, questions attempted, daily accuracy and a seven-day activity chart. Coin spending is tracked in the transaction ledger when a redemption is made.
-- Added a leaderboard podium for the top three active students, while retaining the signed-in user's rank.
-- Added two selectable English topics from the supplied PDFs: **Idioms & Phrases · Advanced (200 questions)** and **Subject–Verb Agreement · Advanced (200 questions)**. The original option order and answer-key letters are preserved. The PDFs provide answer keys but do not provide full grammar-rule explanations for the subject–verb questions.
-- The new questions live in `english_advanced_packs.json`; the original `questions.json` and its existing question IDs are unchanged.
-- Service-worker cache bumped to `psc-quiz-arena-v8` and the new question pack is cached for offline practice.
-
-
-## v9 — Local-first startup, install guidance and responsive layout
-- The app now opens directly into the practice dashboard as a guest; Firebase sign-in and cloud sync are optional from Profile.
-- Removed the blocking "Connecting securely…" startup screen. Firebase connection can complete in the background.
-- Added a persistent install card. When Chrome supplies the install prompt, the button opens it; otherwise, the app shows the correct browser steps. iOS Safari gets the Share → Add to Home Screen steps.
-- Added a daily practice mission with a 30-question target and progress indicator.
-- Added online/offline feedback, service-worker update checks and an app refresh when a newly installed service worker takes control.
-- Improved small-phone, tablet and desktop layouts, safe-area spacing, tap targets, keyboard focus states and reduced-motion compatibility.
-- Bumped the service-worker cache to `psc-quiz-arena-v9`.
-
-**Install limitation:** browsers require an explicit user gesture and confirmation to install a PWA. The app cannot silently install itself. On Android, use the in-app Install button when Chrome offers it, or Chrome menu → Install app / Add to Home screen.
-
-
-## v10 — Desktop-first Mock Test Centre refresh
-- Desktop opens on a dedicated Mock Test Centre dashboard with a wider, calmer exam-preparation layout.
-- Desktop navigation becomes a compact top navigation; mobile retains the bottom navigation.
-- Updated the visual system to restrained surfaces, modern compact controls, consistent spacing and responsive layouts.
-- Removed the persistent install banner from the dashboard and placed installation controls inside Profile.
-- Preserved existing question banks, test engine, history, mistake bank, leaderboard, account sync and offline/PWA behavior.
-- Service-worker cache bumped to `psc-quiz-arena-v10`.
-
-
-## v12 — Error Correction pack, Study Guide, dark mode and extras
-- **Dark mode**: Auto / Light / Dark (🌓 button in the navigation, and Profile → Appearance). Choice is remembered on the device. Question text size (Small / Normal / Large) is also in Profile.
-- **Error Correction** (new subject, 779 questions) generated from *Error_Correction_Guide.pdf*: chapter-wise "choose the correct sentence" and "spot the error" questions with the rule as the explanation, the 100 most common errors, irregular verbs (V2/V3) and tricky plurals. Stored in `error_correction_pack.json`; existing question IDs are unchanged.
-- **Study Guide tab**: all 20 chapters of rules with wrong/correct examples, irregular-verb and plural tables, instant search, and a "Practise this chapter" button.
-- **Daily Challenge**: 10 questions, the same set for every student each day, with a once-a-day bonus of coins.
-- **Rule of the day** and **Focus areas** (topics below 70% accuracy, one-tap practice) on Home.
-- **Keyboard shortcuts** in a test: A–D or 1–4 to answer, ← / → to move, M to mark for review.
-- Service-worker cache bumped to `psc-quiz-arena-v12`.
-
-
-## v13 — Prepositions MCQ pack and reference-style test screen
-- **Prepositions · Sets 1–10** (1,000 MCQs from *Appropriate_Prepositions_Notes_and_1000_Practice_Set.pdf*), stored in `prepositions_pack.json`. Correct answers follow the PDF answer key. Every option carries its own explanation after you tap.
-- Tapping an option locks it: the right answer turns **green (✓)**, a wrong tap turns **red (✕)**, and all four options explain themselves.
-- New test screen: back button, topic title with SET pill, session coins, correct count and accuracy, progress bar with "N left", Q-number badge, star to mark, and a **Prev / count / Next bar fixed over the app** at the bottom.
-- Dark theme is now the default (Light/Auto remain in Profile → Appearance). Cache bumped to `psc-quiz-arena-v13`.
-
-## v14 — Theme gallery
-- Seven themes in **Profile → Themes** (also the Theme button in the navigation and ⚙ on the test screen cycles them): Classic (Auto/Light/Dark), **Aurora** (glass + drifting gradient), **Sunset**, **Forest**, **Neon** (cyber grid + glow), **Ocean** (light), **Paper** (sepia, serif questions).
-- Green for right and red for wrong answers stays the same in every theme. Choice is remembered on the device. Cache bumped to `psc-quiz-arena-v14`.
+## v8 update
+- **Subject-Verb Agreement** (1,000) and **Tenses** (1,000) added under English, each with an explanation.
+- **History** (new subject, 452 questions so far, with explanations): Ancient India, Medieval India, Modern India, Bengal History. More history batches will be appended the same way.
+- Cache bumped to `psc-quiz-arena-v8`.
