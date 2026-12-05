@@ -112,3 +112,6 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 
 ## v18 — Theme migration fix
 - A theme name saved by an older version (e.g. aurora, neon) now falls back to Midnight instead of crashing the navigation.
+
+## v19 — More questions
+- Added 237 questions in `more_pack.json`: Subject-Verb Agreement Practice Sets 1–2, Tenses Practice Sets 1–2 (English), History · Art, Culture & Monuments, History · Freedom Movement II, General Science Sets 9–10. Each has an explanation.
