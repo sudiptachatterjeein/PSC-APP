@@ -106,3 +106,6 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 ## v16 — History and General Science additions
 - New **History** subject (5 topics): Ancient India, Medieval India, Modern India & Freedom Struggle, Bengal & West Bengal, World History.
 - **General Science · Set 7 and Set 8** added (physics, chemistry, biology, space). All with explanations. Stored in `history_science_pack.json`; load order keeps saved-mistake indexes valid.
+
+## v17 — Stability fix
+- Saved data from older versions (or incomplete cloud-sync data) is now cleaned on load, so it can no longer crash the Home screen with "Could not load questions". Real errors are now shown with their message and a Reload button.
