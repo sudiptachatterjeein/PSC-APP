@@ -130,3 +130,10 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 - **Quiz settings** (Profile): default mode, vibration, sound effects, auto-next.
 - Submit confirmation shows answered / unanswered / marked counts; timer turns red in the last minute.
 - Service-worker cache bumped to `psc-quiz-arena-v20`.
+
+
+## v21 — Special Section (subject-wise MCQ banks)
+- New `special_pack.json` (3,333 MCQs), shown under "⭐ Special Section" on the home screen.
+- One Word Substitution: 1,000 MCQs (4 parts), original options/answer keys with Bengali explanations.
+- General Science one-liners (7 PDFs) converted to 2,333 MCQs: Physics & Astronomy, Chemistry, Biology, Sci & Tech, Environment. Wrong options are auto-generated from same-subject answers, so spot-check them.
+- Service-worker cache bumped to `psc-quiz-arena-v21`.
