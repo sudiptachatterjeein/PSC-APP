@@ -1,4 +1,4 @@
-# PSC Quiz Arena — Android-installable PWA
+# Catalyst — Android-installable PWA
 
 Mobile-first quiz app with sign-in, instant answer solutions, coins, question navigation, offline caching and an active-student leaderboard. The question bank has 13,000 questions (7,500 original + 5,500 added in v5).
 
@@ -141,3 +141,8 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 
 ## v22 — Special Section expanded
 Added Idioms & Phrases (250), Phrasal Verbs (~491), Prepositions (memory-based, partial), Static GK · First in India (partial) and West Bengal Geography one-liners (~650, auto-generated options). Service-worker cache: psc-quiz-arena-v22.
+
+
+## v23
+- App renamed **Catalyst**; compact one-line home header.
+- New 'cool' correct-answer chime (rising arpeggio, pitch climbs with streak) and softer wrong tone; sound is on by default (toggle in Quiz settings).

@@ -4,7 +4,7 @@
 if(!SKINMODE[SKIN]&&SKIN!=='classic'){SKIN='midnight';try{localStorage.setItem('pscSkin',SKIN)}catch(e){}}
 function applyTheme(){var d=SKINMODE[SKIN]?SKINMODE[SKIN]==='dark':(PREF==='dark'||(PREF==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)),r=document.documentElement;r.dataset.theme=d?'dark':'light';r.dataset.skin=SKINMODE[SKIN]?SKIN:'classic';r.dataset.qs=QS;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=SKINBG[SKIN]||(d?'#0f1318':'#f6f7fb')}
 applyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}</script><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<title>Grammar Master · Mock Test Centre</title>
+<title>Catalyst</title>
 <style>
 :root{--bg:#f5f2ea;--card:#fffdf8;--tx:#15171c;--mu:#6f6c62;--pr:#15171c;--pr2:#c8f03c;--ok:#16a34a;--bad:#e5484d;--wn:#f59e0b;--bd:#e8e3d6;--sh:0 1px 2px rgba(30,25,10,.04),0 14px 34px -10px rgba(40,35,15,.16);--glass:rgba(255,253,248,.8);--oksoft:#ecf8ef;--okbd:#b5e3c3;--okt:#14532d;--coin:#fff3cf;--coint:#7a5200;--soft:#efeadb;--lime:#c8f03c;--on:#c8f03c;--grad:linear-gradient(135deg,#15171c,#2b2e38)}
 @media(prefers-color-scheme:dark){:root{--bg:#0c0d10;--card:#16181d;--tx:#f1f1ea;--mu:#9a9a90;--bd:#262830;--pr:#c8f03c;--sh:0 14px 34px -12px rgba(0,0,0,.7);--glass:rgba(22,24,29,.82);--oksoft:#0f2a1a;--okbd:#1d5a35;--okt:#b7f0c8;--coin:#2b2410;--coint:#fcd34d;--soft:#1f2128;--on:#15171c;--grad:linear-gradient(135deg,#c8f03c,#8fe05a)}}
@@ -289,6 +289,13 @@ html[data-skin] .qb{box-shadow:none}
 .bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px}
 .bdg{border:1px solid var(--bd);border-radius:16px;padding:12px 8px;text-align:center;opacity:.42;filter:grayscale(1)}
 .bdg.on{opacity:1;filter:none;background:var(--soft)}.bdg span{font-size:26px;display:block}.bdg b{display:block;font-size:13px}.bdg small{display:block;color:var(--mu);font-size:11px;line-height:1.3;margin-top:2px}
+.hero.compact{padding:12px 16px!important;border-radius:16px!important}
+.hero.compact .hrow{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.hero.compact h1{font-size:22px!important;margin:0;letter-spacing:-.3px}
+.hero.compact .hi{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:14px;opacity:.8}
+.hero.compact .coin{padding:5px 10px;font-size:13px;flex:none}
+.hero.compact .hsub{margin:6px 0 0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app:has(.hero.compact) .hero{margin-bottom:12px!important}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script>
@@ -382,10 +389,15 @@ function recordAnswer(id,correct,ts){const delta=correct?5:1;
  if(S.lastPractice!==today){S.streak=S.lastPractice===y?(S.streak||0)+1:1;S.lastPractice=today}
  S.best=Math.max(S.best||0,S.streak||0);markSeen(id);return delta}
 /* Feedback settings */
-let FX=Object.assign({vib:1,snd:0,auto:0},(()=>{try{return JSON.parse(localStorage.pscFx||'{}')}catch(e){return{}}})()),AC=null;
+if(!localStorage.pscSndV2){try{const o=JSON.parse(localStorage.pscFx||'{}');o.snd=1;localStorage.pscFx=JSON.stringify(o)}catch(e){}localStorage.pscSndV2=1}
+let FX=Object.assign({vib:1,snd:1,auto:0},(()=>{try{return JSON.parse(localStorage.pscFx||'{}')}catch(e){return{}}})()),AC=null;
 const setFx=(k,v)=>{FX[k]=+v;localStorage.pscFx=JSON.stringify(FX);render()},setVib=v=>setFx('vib',v),setSnd=v=>setFx('snd',v),setAuto=v=>setFx('auto',v);
 const setMode=m=>{cfg.mode=m==='exam'?'exam':'practice';localStorage.setItem('pscMode',cfg.mode);render()};
-function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=ok?880:220;g.gain.value=.06;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(ok?.12:.22))}catch(e){}}
+let SK=0;
+function tone(f,t0,dur,type,vol,dest){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(dest);o.start(t0);o.stop(t0+dur+.05)}
+function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+.01,m=AC.createGain();m.gain.value=.9;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;m.connect(lp);lp.connect(AC.destination);
+if(ok){SK=Math.min(SK+1,6);const r=Math.pow(2,SK/12),n=[659.25,830.61,987.77,1318.5];n.forEach((f,i)=>{tone(f*r,t+i*.07,.34,'triangle',.11,m);tone(f*r*2,t+i*.07,.2,'sine',.035,m)});tone(2637*r,t+.3,.45,'sine',.03,m)}
+else{SK=0;tone(233.1,t,.2,'sawtooth',.05,m);tone(174.6,t+.13,.34,'sawtooth',.05,m)}}catch(e){}}
 function fx(ok){try{if(FX.vib&&navigator.vibrate)navigator.vibrate(ok?18:[45,35,45])}catch(e){}if(FX.snd)beep(ok)}
 const autoNext=k=>setTimeout(()=>{if(T&&v==='test'&&T.i===k&&k<T.ids.length-1)go(k+1)},2200);
 /* Test timer, launch, pause & resume */
@@ -527,10 +539,8 @@ function vHome() {
   const maxWeek=Math.max(1,...ds.week.map(x=>x.n));
   const weekBars=ds.week.map(d=>`<div class="week-col"><span>${d.n}</span><div class="week-track"><div class="week-fill" style="height:${d.n?Math.max(8,d.n/maxWeek*100):3}%"></div></div><small>${d.label}</small></div>`).join("");
   return `
-    <div class="hero"><div class="row sp"><div><p class="mu">WELCOME BACK${S.name?", "+esc(S.name).toUpperCase():""} 👋</p>
-      <h1>Mock Test Centre</h1><p class="mu">Exam-focused practice for PSC, SSC and other competitive examinations.</p></div><span class="coin">🪙 ${S.coins||0} coins</span></div>
-      <p class="mu">${UNIQ.toLocaleString("en-IN")} unique questions · instant solutions · active student leaderboard</p>
-      ${last?`<p>Last test: <b>${calc(last).sc}/${last.ids.length}</b> · ${esc(cname(last.cat))}</p>`:""}
+    <div class="hero compact"><div class="hrow"><h1>Catalyst</h1><span class="hi">Hi, ${S.name?esc(S.name):"there"} 👋</span><span class="coin">🪙 ${S.coins||0}</span></div>
+      <p class="mu hsub">${UNIQ.toLocaleString("en-IN")} questions${last?` · Last ${calc(last).sc}/${last.ids.length} · ${esc(cname(last.cat))}`:""}</p>
     </div>
     ${extraCards()}<div class="card"><div class="row sp"><div><h2 style="margin:0">Choose your subject</h2><p class="mu">Full-width subject cards · topics open vertically</p></div><span class="tag">${cfg.g==="all"?"All subjects":esc(GR.find(g=>g.id===cfg.g)?.name||"Selected subject")}</span></div>
       <div class="topic-stack">${groupCards}</div>${topicCards}
@@ -595,7 +605,7 @@ async function shareMB(){const ids=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0
 function vMe(){const cl=!!window.FIREBASE_CONFIG;
  return`<h1>Profile & Backup</h1>${lvlCard()}${badgesCard()}${settingsCard()}${appearanceCard()}<div class="card"><b>Your name</b><input id="nm" value="${esc(S.name)}" placeholder="Name (shown on reports)" onchange="S.name=this.value;save();syncLeaderboard()"></div>
 <div class="card"><b>☁️ Account</b>${user?`<p>Signed in as <b>${esc(user.email||user.displayName||'Student')}</b></p><button class="btn s g" onclick="fb.auth.signOut()">Sign out</button>`:''}</div><div class="card"><b>☁️ Cloud sync</b>${!cl?'<p class="mu">Not configured yet. Add your free Firebase keys in <code>config.js</code> (see README) to sync progress across phone and laptop.</p>':user?`<p>Signed in as <b>${esc(user.email||user.displayName)}</b></p><p class="mu">Progress syncs automatically.</p><div class="row"><button class="btn s" onclick="push().then(()=>toast('Synced ✓'))">Sync now</button><button class="btn s g" onclick="fb.auth.signOut()">Sign out</button></div>`:`<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password (6+ chars)"><div class="row"><button class="btn s" onclick="login('in')">Sign in</button><button class="btn s g" onclick="login('new')">Create account</button><button class="btn s g" onclick="login('g')">Google</button></div>`}</div>
-<div class="card install-profile"><div class="row sp"><div><b>Install application</b><p class="mu">Add Grammar Master to your device for quick, app-like access.</p></div><span class="profile-icon">⇩</span></div><button class="btn s" onclick="installApp()">${isInstalled()?'Already installed':installAvailable?'Install app':'Installation instructions'}</button></div>
+<div class="card install-profile"><div class="row sp"><div><b>Install application</b><p class="mu">Add Catalyst to your device for quick, app-like access.</p></div><span class="profile-icon">⇩</span></div><button class="btn s" onclick="installApp()">${isInstalled()?'Already installed':installAvailable?'Install app':'Installation instructions'}</button></div>
 <div class="card"><b>💾 Backup</b><p class="mu">Download your data (history + mistakes) as a file, or restore it.</p><div class="row"><button class="btn s" onclick="dl('ssc-quiz-backup.json',JSON.stringify(S),'application/json')">Download backup</button><button class="btn s g" onclick="$('#fi').click()">Restore</button></div><input id="fi" type="file" accept=".json" hidden onchange="restore(this)"></div>
 <div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
 function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
