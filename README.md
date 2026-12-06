@@ -137,3 +137,7 @@ New questions are appended at the end of `questions.json`, so students' saved "M
 - One Word Substitution: 1,000 MCQs (4 parts), original options/answer keys with Bengali explanations.
 - General Science one-liners (7 PDFs) converted to 2,333 MCQs: Physics & Astronomy, Chemistry, Biology, Sci & Tech, Environment. Wrong options are auto-generated from same-subject answers, so spot-check them.
 - Service-worker cache bumped to `psc-quiz-arena-v21`.
+
+
+## v22 — Special Section expanded
+Added Idioms & Phrases (250), Phrasal Verbs (~491), Prepositions (memory-based, partial), Static GK · First in India (partial) and West Bengal Geography one-liners (~650, auto-generated options). Service-worker cache: psc-quiz-arena-v22.
