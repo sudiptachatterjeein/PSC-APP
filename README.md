@@ -146,3 +146,9 @@ Added Idioms & Phrases (250), Phrasal Verbs (~491), Prepositions (memory-based, 
 ## v23
 - App renamed **Catalyst**; compact one-line home header.
 - New 'cool' correct-answer chime (rising arpeggio, pitch climbs with streak) and softer wrong tone; sound is on by default (toggle in Quiz settings).
+
+## v24 — 🥇 Gold Set
+Added a new subject card **🥇 Gold Set · All English** at the top of the subject list. It combines every English-section question (English topics, Error Correction, One Word Substitution, Idioms, Phrasal Verbs and Prepositions special sets) in one pool, with duplicates excluded. Choose "All topics" for a full mixed set, or pick any individual English topic inside it. Service-worker cache bumped to `psc-quiz-arena-v24`.
+
+## v25 — WBPSC sets under English
+Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): WBPSC Clerkship English Mock 5 (100), WBPSC Clerkship GS Mock 5 (100, kept out of the 🥇 English Gold Set because it is General Studies) and WBPSC English MCQ Capsule Part 1 (250). Cache bumped to v25.
