@@ -300,12 +300,31 @@ html[data-skin] .qb{box-shadow:none}
 .fm-card ul{margin:6px 0 10px;padding-left:20px}.fm-card li{margin:5px 0;font-size:15px}.fm-en{color:var(--mu)}.fm-en li{font-size:13.5px}
 img.di{width:100%;height:auto;border-radius:10px;background:#fff;margin:6px 0 10px;border:1px solid var(--bd)}
 details.fmq{background:var(--soft);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:14px}details.fmq summary{cursor:pointer;font-weight:600}details.fmq li{margin:4px 0}
+
+/* v28 — thumb-friendly mobile quiz flow and scroll-safe MCQs */
+html{scroll-padding-top:96px;scroll-padding-bottom:132px}
+body{overscroll-behavior-y:contain}
+.opt{min-height:56px;align-items:flex-start;padding:14px 15px;line-height:1.45;scroll-margin-block:100px 130px}
+.opt b{flex:0 0 32px}
+.bbar{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.bbar .btn{min-height:50px}
+@media(max-width:899px){
+ #app:has(.bbar){padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+ #app:has(.bbar) .card{margin-bottom:16px}
+ nav{min-height:58px;align-items:center}
+ nav button{min-width:48px;min-height:46px;justify-content:center}
+ .thead{z-index:8}
+ .q{font-size:clamp(18px,4.8vw,21px);line-height:1.5}
+ .opt{border-radius:14px;margin:9px 0;gap:11px}
+ .opt:active:not(:disabled){transform:scale(.99)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='sscq_v2',L='ABCD';
-let TY={},FMS={},FMSEEN={},DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,authReady=true,guestMode=true,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',ty:'',mt:localStorage.getItem('pscMT')||'q',seq:+(localStorage.getItem('pscSeq')||0),n:50,neg:.25,mist:false,sav:false,mode:(localStorage.getItem('pscMode')==='exam'?'exam':'practice')};
+let TY={},FMS={},FMSEEN={},DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,authReady=false,guestMode=false,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',ty:'',mt:localStorage.getItem('pscMT')||'q',seq:+(localStorage.getItem('pscSeq')||0),n:50,neg:.25,mist:false,sav:false,mode:(localStorage.getItem('pscMode')==='exam'?'exam':'practice')};
 const blank=()=>({name:'',history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],upd:0,seen:[],seqpos:{},saved:{},badges:[],flags:{},best:0,cleared:0});
 try{S=JSON.parse(localStorage[KEY])}catch{S=null}
 function cleanState(s){s=Object.assign(blank(),s&&typeof s==='object'?s:{});s.history=(Array.isArray(s.history)?s.history:[]).filter(a=>a&&Array.isArray(a.ids)&&Array.isArray(a.ch));s.wrong=s.wrong&&typeof s.wrong==='object'?s.wrong:{};['coins','quizzes','correct','answered','streak'].forEach(k=>s[k]=+s[k]||0);s.coinLog=Array.isArray(s.coinLog)?s.coinLog:[];s.answerLog=Array.isArray(s.answerLog)?s.answerLog:[];s.seen=[...new Set((Array.isArray(s.seen)?s.seen:[]).map(Number).filter(x=>Number.isInteger(x)&&x>=0))];s.saved=s.saved&&typeof s.saved==='object'&&!Array.isArray(s.saved)?s.saved:{};s.badges=Array.isArray(s.badges)?s.badges:[];s.flags=s.flags&&typeof s.flags==='object'&&!Array.isArray(s.flags)?s.flags:{};['best','cleared'].forEach(k=>s[k]=+s[k]||0);return s}
