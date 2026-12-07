@@ -13,6 +13,10 @@ The next planned expansion—Smart Revision System, Advanced Test Engine, Perfor
 - **Bulk MCQ upload** accepts CSV/Excel with subject, topic, question, four options, answer and optional explanation. Imports remain personal to the account/device; this is not a central publishing console.
 - Correct answers earn **10 coins**. A fully correct quiz awards an additional matching bonus, doubling the quiz's earned answer coins.
 
+## Reading navigation and General Science
+- Reading Mode hides the bottom tab bar while reading, keeps the Previous/Next controls above it, and supports horizontal swipe navigation.
+- Added a **General Science · SSC MTS Level** question bank with 40 original four-option MCQs across Physics, Chemistry, Biology and Environment, each with an answer and explanation.
+
 ## Deploy and install on Android
 1. Deploy the complete `PSC-APP-main` folder to Netlify (or another HTTPS static host). Do not open `index.html` as a local file.
 2. Confirm the site loads over HTTPS and the manifest, service worker and PNG icons are reachable.
