@@ -344,7 +344,7 @@ nav button{flex:1;min-width:0;padding:7px 5px}
 /* Question bank search and spaced revision */
 #bankQuery{width:100%;margin-top:7px;padding:13px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;font-size:16px}
 #bankQuery:focus,.range-fields input:focus{outline:2px solid var(--pr);outline-offset:2px}
-</style></head><body><div id="app"></div><nav id="nav"></nav>
+\n.week-accuracy{font-size:10px;color:var(--ok);font-weight:700;min-height:12px}\n</style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -592,9 +592,9 @@ function vHome() {
       <span class="topic-icon">${c.id==="idioms-advanced"?"🧠":c.id==="subject-verb-agreement-advanced"?"✍️":"📘"}</span>
       <span class="topic-copy"><strong>${esc(c.name)}</strong><small>${c.id==="idioms-advanced"||c.id==="subject-verb-agreement-advanced"?"Source-based advanced practice set":"Focused practice topic"}</small></span>
       <span class="topic-count">${(countByCat[c.id]||0).toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`).join("")}</div>`;
-  const dailyGoal=Math.max(10,Math.min(200,Number(S.dailyGoal)||50)),goalPct=Math.min(100,Math.round(ds.attempted/dailyGoal*100));
-  const maxWeek=Math.max(1,...ds.week.map(x=>x.n));
-  const weekBars=ds.week.map(d=>`<div class="week-col"><span>${d.n}</span><div class="week-track"><div class="week-fill" style="height:${d.n?Math.max(8,d.n/maxWeek*100):3}%"></div></div><small>${d.label}</small></div>`).join("");
+  const dailyGoal=[50,100,200].includes(Number(S.dailyGoal))?Number(S.dailyGoal):50,goalPct=Math.min(100,Math.round(ds.attempted/dailyGoal*100));
+  const maxWeek=Math.max(1,...ds.week.map(x=>x.n)),weekAttempted=ds.week.reduce((n,x)=>n+x.n,0),weekCorrect=ds.week.reduce((n,x)=>n+x.correct,0),weekAccuracy=weekAttempted?Math.round(weekCorrect/weekAttempted*100):0;
+  const weekBars=ds.week.map(d=>{const acc=d.n?Math.round(d.correct/d.n*100):0;return `<div class="week-col"><span>${d.n}</span><div class="week-track"><div class="week-fill" style="height:${d.n?Math.max(8,d.n/maxWeek*100):3}%"></div></div><small>${d.label}</small><small class="week-accuracy">${d.n?acc+'%':'—'}</small></div>`}).join("");
   return `
     <div class="hero compact"><div class="hrow"><h1>Catalyst</h1><span class="hi">Hi, ${S.name?esc(S.name):"there"} 👋</span><span class="coin">🪙 ${S.coins||0}</span></div>
       <p class="mu hsub">${UNIQ.toLocaleString("en-IN")} questions${last?` · Last ${calc(last).sc}/${last.ids.length} · ${esc(cname(last.cat))}`:""}</p>
@@ -617,8 +617,8 @@ function vHome() {
         <div class="metric"><span>Accuracy today</span><strong>${ds.accuracy}%</strong><small>Correct ÷ attempted</small></div>
         <div class="metric"><span>🔥 Practice streak</span><strong>${S.streak||0}</strong><small>Consecutive practice days</small></div>
       </div>
-      <div class="mission"><div class="row sp"><b>🎯 Daily practice mission</b><span class="tag">${Math.min(ds.attempted,dailyGoal)} / ${dailyGoal}</span></div><div class="mission-track"><i style="width:${goalPct}%"></i></div><p class="mu">${ds.attempted>=dailyGoal?'Daily target completed — excellent work!':`${dailyGoal-ds.attempted} more questions to reach today’s goal.`}</p><div class="row noprint" style="margin-top:10px"><span class="mu">Daily target:</span>${chips([[25,'25'],[50,'50'],[75,'75'],[100,'100']],dailyGoal,'setDailyGoal')}</div></div>
-      <div class="week-head"><b>Last 7 days</b><span class="mu">Questions attempted</span></div><div class="week-bars">${weekBars}</div>
+      <div class="mission"><div class="row sp"><b>🎯 Daily practice mission</b><span class="tag">${Math.min(ds.attempted,dailyGoal)} / ${dailyGoal}</span></div><div class="mission-track"><i style="width:${goalPct}%"></i></div><p class="mu">${ds.attempted>=dailyGoal?'Daily target completed — excellent work!':`${dailyGoal-ds.attempted} more questions to reach today’s goal.`}</p><div class="row noprint" style="margin-top:10px"><span class="mu">Daily target:</span>${chips([[50,'50'],[100,'100'],[200,'200']],dailyGoal,'setDailyGoal')}</div></div>
+      <div class="week-head"><b>Weekly performance</b><span class="mu">Last 7 days</span></div><div class="dashboard-grid" style="margin:10px 0"><div class="metric"><span>Questions attempted</span><strong>${weekAttempted}</strong><small>Last 7 days</small></div><div class="metric"><span>Weekly accuracy</span><strong>${weekAccuracy}%</strong><small>${weekCorrect} correct answers</small></div></div><div class="week-bars">${weekBars}</div><p class="mu" style="margin-top:8px">Daily columns show attempts; percentages underneath show accuracy for each day.</p>
     </div>
     ${!user?'<div class="card guest-sync"><b>☁️ Save your progress across devices</b><p class="mu">You can practise now without signing in. Sign in from Profile whenever you want cloud backup and leaderboard participation.</p><button class="btn s" onclick="v=\'me\';render()">Sign in / Sync</button></div>':''}
     <div class="card"><div class="row sp"><div><b>🏆 Student leaderboard</b><p class="mu">Top coin earners · active in the last 7 days</p></div><button class="btn s g" onclick="loadLeaderboard()">Refresh</button></div><div id="leaderboard">${leaderHtml()}</div></div>
@@ -630,7 +630,7 @@ const setG=g=>{cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;resetRange();render(
 function applyRange(){const max=poolSize(),a=Math.floor(+(document.getElementById('rangeStart')||{}).value),b=Math.floor(+(document.getElementById('rangeEnd')||{}).value);if(!max)return toast('No questions in this selection');if(!Number.isFinite(a)||!Number.isFinite(b)||a<1||b<a||b>max)return toast('Enter a valid range between 1 and '+max);cfg.rangeStart=a;cfg.rangeEnd=b;cfg.rangeMode=true;cfg.mist=false;cfg.sav=false;render();toast((b-a+1).toLocaleString('en-IN')+' questions selected')}
 function allRange(){cfg.rangeStart=1;cfg.rangeEnd=poolSize();cfg.rangeMode=true;cfg.mist=false;cfg.sav=false;render();toast('All '+poolSize().toLocaleString('en-IN')+' questions selected')}
 function clearRange(){resetRange();render();toast('Quick test mode selected')}
-const setDailyGoal=n=>{S.dailyGoal=Math.max(10,Math.min(200,+n||50));save();render()};
+const setDailyGoal=n=>{n=+n;if(![50,100,200].includes(n))return;S.dailyGoal=n;save();render();toast('Daily target set to '+n+' questions')};
 function quickEnglish(){cfg.g='gold';cfg.t='all';cfg.ty='';cfg.n=25;cfg.mode='practice';cfg.mist=false;cfg.dueOnly=false;cfg.sav=false;start()}
 function quickMixed(){cfg.g='all';cfg.t='all';cfg.ty='';cfg.n=25;cfg.mode='practice';cfg.mist=false;cfg.dueOnly=false;cfg.sav=false;start()}
 function leaveTest(){if(confirm('Leave the test? Your progress is saved — you can resume it from Home.')){clearInterval(T.tid);persistTest();T=null;v='home';render();scrollTo(0,0)}}
