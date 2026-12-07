@@ -175,3 +175,13 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 - Study-plan data is stored with local progress and follows the existing backup and optional account-sync flow.
 - Service-worker cache bumped to `psc-quiz-arena-v32`.
 
+
+
+## v29 — Learning analytics, expanded achievements and bulk MCQ import
+- Extended **Progress & analytics** with a seven-day activity chart, current/best streak, XP total and weekly question activity/accuracy.
+- Expanded achievement badges for 500 answered questions, 50 tests, 25 cleared revision questions and a 14-day best streak.
+- Added **Bulk MCQ import** under Profile & Backup. Accepts CSV and Excel workbooks (.xlsx/.xls), validates required columns and answer keys, flags duplicate/invalid rows, previews valid questions and imports them into the current user's personal question bank.
+- Downloadable CSV template opens in Excel. CSV import works offline; Excel workbook parsing loads the SheetJS reader from a CDN and therefore needs an internet connection the first time.
+- Imported questions are included in local backup and the user's existing progress document sync. Large imports may exceed Firestore's 1 MiB document limit because the current app stores progress as one JSON document.
+- **Scope/security:** this importer is personal to the current user/device/account; it does not publish questions to all students. A shared admin publishing console requires server-side admin authorization and a separate Firestore question-bank publishing design.
+- Service-worker cache bumped to `psc-quiz-arena-v33`.
