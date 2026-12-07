@@ -350,13 +350,14 @@ nav button{flex:1;min-width:0;padding:7px 5px}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script src="study-planner.js"></script>
+<script src="bulk-tools.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='sscq_v2',L='ABCD';
 let TY={},FMS={},FMSEEN={},DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,authReady=false,guestMode=false,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',ty:'',mt:localStorage.getItem('pscMT')||'q',seq:+(localStorage.getItem('pscSeq')||0),n:50,neg:.25,mist:false,sav:false,rangeMode:false,rangeStart:1,rangeEnd:0,mode:(localStorage.getItem('pscMode')==='exam'?'exam':'practice')};
-const blank=()=>({name:'',dailyGoal:50,studyPlan:{dailyMinutes:120,tasks:[]},history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],upd:0,seen:[],seqpos:{},saved:{},badges:[],flags:{},best:0,cleared:0});
+const blank=()=>({name:'',dailyGoal:50,studyPlan:{dailyMinutes:120,tasks:[]},customQuestions:[],history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],upd:0,seen:[],seqpos:{},saved:{},badges:[],flags:{},best:0,cleared:0});
 try{S=JSON.parse(localStorage[KEY])}catch{S=null}
-function cleanState(s){s=Object.assign(blank(),s&&typeof s==='object'?s:{});s.history=(Array.isArray(s.history)?s.history:[]).filter(a=>a&&Array.isArray(a.ids)&&Array.isArray(a.ch));s.wrong=s.wrong&&typeof s.wrong==='object'?s.wrong:{};['coins','quizzes','correct','answered','streak'].forEach(k=>s[k]=+s[k]||0);s.coinLog=Array.isArray(s.coinLog)?s.coinLog:[];s.answerLog=Array.isArray(s.answerLog)?s.answerLog:[];s.seen=[...new Set((Array.isArray(s.seen)?s.seen:[]).map(Number).filter(x=>Number.isInteger(x)&&x>=0))];s.saved=s.saved&&typeof s.saved==='object'&&!Array.isArray(s.saved)?s.saved:{};s.studyPlan=s.studyPlan&&typeof s.studyPlan==='object'?s.studyPlan:{dailyMinutes:120,tasks:[]};s.studyPlan.dailyMinutes=Math.max(15,Math.min(600,+s.studyPlan.dailyMinutes||120));s.studyPlan.tasks=Array.isArray(s.studyPlan.tasks)?s.studyPlan.tasks.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string').slice(-200):[];s.badges=Array.isArray(s.badges)?s.badges:[];s.flags=s.flags&&typeof s.flags==='object'&&!Array.isArray(s.flags)?s.flags:{};['best','cleared'].forEach(k=>s[k]=+s[k]||0);return s}
+function cleanState(s){s=Object.assign(blank(),s&&typeof s==='object'?s:{});s.history=(Array.isArray(s.history)?s.history:[]).filter(a=>a&&Array.isArray(a.ids)&&Array.isArray(a.ch));s.wrong=s.wrong&&typeof s.wrong==='object'?s.wrong:{};['coins','quizzes','correct','answered','streak'].forEach(k=>s[k]=+s[k]||0);s.coinLog=Array.isArray(s.coinLog)?s.coinLog:[];s.answerLog=Array.isArray(s.answerLog)?s.answerLog:[];s.customQuestions=Array.isArray(s.customQuestions)?s.customQuestions.filter(q=>q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length===4&&Number.isInteger(+q.a)&&+q.a>=0&&+q.a<4).slice(-5000):[];s.seen=[...new Set((Array.isArray(s.seen)?s.seen:[]).map(Number).filter(x=>Number.isInteger(x)&&x>=0))];s.saved=s.saved&&typeof s.saved==='object'&&!Array.isArray(s.saved)?s.saved:{};s.studyPlan=s.studyPlan&&typeof s.studyPlan==='object'?s.studyPlan:{dailyMinutes:120,tasks:[]};s.studyPlan.dailyMinutes=Math.max(15,Math.min(600,+s.studyPlan.dailyMinutes||120));s.studyPlan.tasks=Array.isArray(s.studyPlan.tasks)?s.studyPlan.tasks.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string').slice(-200):[];s.badges=Array.isArray(s.badges)?s.badges:[];s.flags=s.flags&&typeof s.flags==='object'&&!Array.isArray(s.flags)?s.flags:{};['best','cleared'].forEach(k=>s[k]=+s[k]||0);return s}
 S=cleanState(S);
 const toast=(m,ms)=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),ms||2200)};
 const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -375,7 +376,7 @@ function merge(o) {
     S[k]=[...map.values()].sort((a,b)=>a.t-b.t).slice(-2000);
   }
   {const sn=new Set(S.seen||[]);S.seen=S.seen||[];(o.seen||[]).forEach(x=>{x=+x;if(Number.isInteger(x)&&x>=0&&!sn.has(x)){sn.add(x);S.seen.push(x)}})}
-  S.saved=Object.assign({},o.saved||{},S.saved||{});if(!S.studyPlan||!Array.isArray(S.studyPlan.tasks)||!S.studyPlan.tasks.length)S.studyPlan=o.studyPlan||{dailyMinutes:120,tasks:[]};S.badges=[...new Set([...(S.badges||[]),...(o.badges||[])])];S.flags=Object.assign({},o.flags||{},S.flags||{});
+  S.saved=Object.assign({},o.saved||{},S.saved||{});{const cm=new Map();[...(S.customQuestions||[]),...(o.customQuestions||[])].forEach(q=>{if(q&&q.id)cm.set(q.id,q)});S.customQuestions=[...cm.values()].slice(-5000)}if(!S.studyPlan||!Array.isArray(S.studyPlan.tasks)||!S.studyPlan.tasks.length)S.studyPlan=o.studyPlan||{dailyMinutes:120,tasks:[]};S.badges=[...new Set([...(S.badges||[]),...(o.badges||[])])];S.flags=Object.assign({},o.flags||{},S.flags||{});
   if(!S.name) S.name=o.name||"";
   for(const k of ["coins","quizzes","correct","answered","streak","best","cleared"]) S[k]=Math.max(S[k]||0,o[k]||0);
   if(!S.lastPractice||((o.lastPractice||"")>S.lastPractice)) S.lastPractice=o.lastPractice;
@@ -683,7 +684,7 @@ function vMe(){const cl=!!window.FIREBASE_CONFIG;
 <div class="card"><b>💾 Backup</b><p class="mu">Download your data (history + mistakes) as a file, or restore it.</p><div class="row"><button class="btn s" onclick="dl('ssc-quiz-backup.json',JSON.stringify(S),'application/json')">Download backup</button><button class="btn s g" onclick="$('#fi').click()">Restore</button></div><input id="fi" type="file" accept=".json" hidden onchange="restore(this)"></div>
 <div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
 function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
-function render(){if(!authReady||(!user&&!guestMode)){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['plan','🗓','Plan'],['bank','🔎','Bank'],['mist','🔁','Review'],['hist','📊','Progress'],['me','👤','Profile']];
+function render(){bulkEnhanceViews();if(!authReady||(!user&&!guestMode)){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['plan','🗓','Plan'],['bank','🔎','Bank'],['mist','🔁','Review'],['hist','📊','Progress'],['me','👤','Profile']];
  $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')||(v==='fm'&&k==='home')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('');
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
  $('#app').innerHTML={home:vHome,plan:vPlan,bank:vBank,guide:vGuide,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe,fm:vFm}[v]();if(v==='test')persistTest()}
@@ -775,6 +776,7 @@ fetch('questions.json').then(async d=>{
    const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,mg);
   }
  });
+ loadCustomQuestions();
  CATS.forEach(c=>(c.types||[]).forEach(t=>{TY[t.id]=t}));
  GR=[{id:'gold',name:'🥇 Gold Set · All English',icon:'🥇'}].concat(GR.filter(g=>g.id!=='gold'));
  buildDup();S.seen=(S.seen||[]).filter(i=>DB[i]);Object.keys(S.saved||{}).forEach(k=>{if(!DB[k])delete S.saved[k]});S.history=S.history.filter(x=>x.ids.every(i=>DB[i]));Object.keys(S.wrong).forEach(k=>{if(!DB[k])delete S.wrong[k]});render();
