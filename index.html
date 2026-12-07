@@ -332,12 +332,20 @@ body{overscroll-behavior-y:contain}
 nav{max-width:440px}
 nav button{flex:1;min-width:0;padding:7px 5px}
 @media(max-width:380px){.quick-grid{gap:7px}.quick-tile{padding:11px;min-height:100px}nav button{font-size:10px}}
+
+/* Custom unlimited question range */
+.range-panel{margin-top:16px;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--panel,rgba(128,145,180,.07))}
+.range-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.range-fields label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
+.range-fields input{width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);font:inherit;font-size:16px}
+.range-panel .btn{min-height:40px}
+@media(max-width:420px){.range-panel{padding:12px}.range-panel .row{flex-wrap:wrap}.range-fields{gap:8px}}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='sscq_v2',L='ABCD';
-let TY={},FMS={},FMSEEN={},DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,authReady=false,guestMode=false,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',ty:'',mt:localStorage.getItem('pscMT')||'q',seq:+(localStorage.getItem('pscSeq')||0),n:50,neg:.25,mist:false,sav:false,mode:(localStorage.getItem('pscMode')==='exam'?'exam':'practice')};
+let TY={},FMS={},FMSEEN={},DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,authReady=false,guestMode=false,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',ty:'',mt:localStorage.getItem('pscMT')||'q',seq:+(localStorage.getItem('pscSeq')||0),n:50,neg:.25,mist:false,sav:false,rangeMode:false,rangeStart:1,rangeEnd:0,mode:(localStorage.getItem('pscMode')==='exam'?'exam':'practice')};
 const blank=()=>({name:'',dailyGoal:50,history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],upd:0,seen:[],seqpos:{},saved:{},badges:[],flags:{},best:0,cleared:0});
 try{S=JSON.parse(localStorage[KEY])}catch{S=null}
 function cleanState(s){s=Object.assign(blank(),s&&typeof s==='object'?s:{});s.history=(Array.isArray(s.history)?s.history:[]).filter(a=>a&&Array.isArray(a.ids)&&Array.isArray(a.ch));s.wrong=s.wrong&&typeof s.wrong==='object'?s.wrong:{};['coins','quizzes','correct','answered','streak'].forEach(k=>s[k]=+s[k]||0);s.coinLog=Array.isArray(s.coinLog)?s.coinLog:[];s.answerLog=Array.isArray(s.answerLog)?s.answerLog:[];s.seen=[...new Set((Array.isArray(s.seen)?s.seen:[]).map(Number).filter(x=>Number.isInteger(x)&&x>=0))];s.saved=s.saved&&typeof s.saved==='object'&&!Array.isArray(s.saved)?s.saved:{};s.badges=Array.isArray(s.badges)?s.badges:[];s.flags=s.flags&&typeof s.flags==='object'&&!Array.isArray(s.flags)?s.flags:{};['best','cleared'].forEach(k=>s[k]=+s[k]||0);return s}
@@ -378,7 +386,8 @@ function start(){const sav=cfg.sav;cfg.sav=false;let ids,cat,note='',seq=null;
  if(cfg.mist){ids=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0&&DB[k]).map(Number).sort((a,b)=>((S.wrong[a].ts||0)-(S.wrong[b].ts||0))||((S.wrong[b].n||0)-(S.wrong[a].n||0))).slice(0,cfg.n);cat='mist'}
  else if(sav){ids=shuffle(savedIds()).slice(0,cfg.n);cat='saved'}
  else{cat=catKey();const pool0=DB.map((_,i)=>i).filter(poolOk);
-  if(cfg.seq){const key=seqKey();let pos=(S.seqpos||{})[key]||0;if(pos>=pool0.length){pos=0;note='You finished all '+pool0.length+' — restarting from Q1. '}ids=pool0.slice(pos,pos+cfg.n);seq={key,next:pos+ids.length,from:pos+1,total:pool0.length};note+='Sequential · Q'+(pos+1)+'–'+(pos+ids.length)+' of '+pool0.length}
+  if(cfg.rangeMode){const from=Math.max(1,Math.floor(+cfg.rangeStart||1)),to=Math.min(pool0.length,Math.floor(+cfg.rangeEnd||pool0.length));if(from>to)return toast('Start question must be less than or equal to end question');ids=pool0.slice(from-1,to);note='Custom range · Q'+from+'–'+to+' of '+pool0.length}
+  else if(cfg.seq){const key=seqKey();let pos=(S.seqpos||{})[key]||0;if(pos>=pool0.length){pos=0;note='You finished all '+pool0.length+' — restarting from Q1. '}ids=pool0.slice(pos,pos+cfg.n);seq={key,next:pos+ids.length,from:pos+1,total:pool0.length};note+='Sequential · Q'+(pos+1)+'–'+(pos+ids.length)+' of '+pool0.length}
   else{const r=pickFresh(pool0,cfg.n);ids=r.ids;
   if(r.recycled)note=r.fresh?'Only '+r.fresh+' new question'+(r.fresh>1?'s':'')+' left here — filled the rest with the ones you saw longest ago':'You have seen every question here — repeating the ones you saw longest ago'}}
  if(!ids.length)return toast(cfg.mist?'No mistakes saved yet':sav?'No saved questions yet':'No questions yet');
@@ -588,7 +597,8 @@ function vHome() {
     ${extraCards()}<div class="card quick-start"><div class="row sp"><div><h2 style="margin:0">Quick start</h2><p class="mu">Start a focused session in one tap</p></div><span class="tag">25 questions</span></div><div class="quick-grid"><button class="quick-tile" onclick="quickEnglish()"><span>📘</span><b>English practice</b><small>Grammar · Vocabulary</small></button><button class="quick-tile" onclick="quickMixed()"><span>🎯</span><b>Mixed practice</b><small>All subjects</small></button><button class="quick-tile" onclick="cfg.mist=true;cfg.sav=false;cfg.n=25;start()"><span>🔁</span><b>Weak questions</b><small>${nWrong()} to revise</small></button><button class="quick-tile" onclick="startDaily()"><span>⚡</span><b>Daily challenge</b><small>10 questions</small></button></div></div><div class="card"><div class="row sp"><div><h2 style="margin:0">Choose your subject</h2><p class="mu">Full-width subject cards · topics open vertically</p></div><span class="tag">${cfg.g==="all"?"All subjects":esc(GR.find(g=>g.id===cfg.g)?.name||"Selected subject")}</span></div>
       <div class="topic-stack">${groupCards}</div>${topicCards}
       <p class="mu" style="margin-top:16px">${poolSize().toLocaleString("en-IN")} questions in this selection · <b>${unseenSize().toLocaleString("en-IN")} new</b> (not seen yet)</p>
-      ${mathPanel()}<p class="mu">Order</p><div class="row">${chips([[0,'🔀 Smart random'],[1,'🔢 Sequential 1→end']],cfg.seq?1:0,'setSeq')}</div>${seqInfo()}<p class="mu">Questions per test · time = 20 min per 50</p><div class="row">${chips([[10,"10"],[25,"25"],[50,"50"],[100,"100"],[200,"200"]],cfg.n,"setN")}</div>
+      ${mathPanel()}<p class="mu">Order</p><div class="row">${chips([[0,'🔀 Smart random'],[1,'🔢 Sequential 1→end']],cfg.seq?1:0,'setSeq')}</div>${seqInfo()}<p class="mu">Quick test size · time = 20 min per 50</p><div class="row">${chips([[10,"10"],[25,"25"],[50,"50"],[100,"100"],[200,"200"]],cfg.n,"setN")}</div>
+      <div class="range-panel"><div class="row sp"><div><b>♾️ Custom question range</b><p class="mu">Start and end anywhere in this selected question bank</p></div><span class="tag">${poolSize().toLocaleString("en-IN")} available</span></div><div class="range-fields"><label>Start question<input id="rangeStart" type="number" inputmode="numeric" min="1" max="${Math.max(1,poolSize())}" value="${cfg.rangeStart||1}"></label><label>End question<input id="rangeEnd" type="number" inputmode="numeric" min="1" max="${Math.max(1,poolSize())}" value="${cfg.rangeMode?(cfg.rangeEnd||poolSize()):poolSize()}"></label></div><div class="row" style="margin-top:10px"><button class="btn s" onclick="applyRange()">Use this range</button><button class="btn s g" onclick="allRange()">All questions</button><button class="btn s g" onclick="clearRange()">Quick test</button></div><p class="mu" style="margin:8px 0 0">${cfg.rangeMode?'Active range: Q'+cfg.rangeStart+'–'+cfg.rangeEnd+' ('+(cfg.rangeEnd-cfg.rangeStart+1)+' questions)':'Choose a range for a long practice session. Quick test size remains available above.'}</p></div>
       <p class="mu">Negative marking</p><div class="row">${chips([[0,"None"],[.25,"−0.25"],[.5,"−0.50"]],cfg.neg,"setNeg")}</div>
       <p class="mu">Mode</p><div class="row">${chips([['practice','📘 Practice'],['exam','📝 Exam']],cfg.mode,'setMode')}</div><p class="mu" style="margin-top:6px">${cfg.mode==='exam'?'Exam mode: no answers until you submit — change answers freely, like a real mock test.':'Practice mode: instant answer and explanation after each question, plus 3 × 50:50 lifelines.'}</p>
       <br><button class="btn" onclick="cfg.mist=false;start()">Start Test →</button>
@@ -610,7 +620,11 @@ function vHome() {
     <div class="row"><div class="streak"><b>🔥 ${S.streak||0}</b>Day streak</div><div class="streak"><b>${S.quizzes||S.history.length}</b>Quizzes</div><div class="streak"><b>${S.correct||0}</b>Correct answers</div></div>
     <div class="card row sp"><div><b>🛠 Mistake Practice</b><p class="mu">${m} wrong questions saved</p></div><button class="btn s" ${m?"":"disabled"} onclick="cfg.mist=true;start()">Practice</button></div>`;
 }
-const setG=g=>{cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;render()},setT=t=>{cfg.t=t;cfg.ty='';render()},setTy=t=>{cfg.ty=cfg.ty===t?'':t;render()},setSeq=x=>{cfg.seq=+x;localStorage.setItem('pscSeq',cfg.seq);render()},setMT=x=>{cfg.mt=x;localStorage.setItem('pscMT',x);render()},setN=n=>{cfg.n=+n;render()},setNeg=n=>{cfg.neg=+n;render()};
+const resetRange=()=>{cfg.rangeMode=false;cfg.rangeStart=1;cfg.rangeEnd=0};
+const setG=g=>{cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;resetRange();render()},setT=t=>{cfg.t=t;cfg.ty='';resetRange();render()},setTy=t=>{cfg.ty=cfg.ty===t?'':t;resetRange();render()},setSeq=x=>{cfg.seq=+x;localStorage.setItem('pscSeq',cfg.seq);render()},setMT=x=>{cfg.mt=x;localStorage.setItem('pscMT',x);render()},setN=n=>{cfg.n=+n;cfg.rangeMode=false;render()},setNeg=n=>{cfg.neg=+n;render()};
+function applyRange(){const max=poolSize(),a=Math.floor(+(document.getElementById('rangeStart')||{}).value),b=Math.floor(+(document.getElementById('rangeEnd')||{}).value);if(!max)return toast('No questions in this selection');if(!Number.isFinite(a)||!Number.isFinite(b)||a<1||b<a||b>max)return toast('Enter a valid range between 1 and '+max);cfg.rangeStart=a;cfg.rangeEnd=b;cfg.rangeMode=true;cfg.mist=false;cfg.sav=false;render();toast((b-a+1).toLocaleString('en-IN')+' questions selected')}
+function allRange(){cfg.rangeStart=1;cfg.rangeEnd=poolSize();cfg.rangeMode=true;cfg.mist=false;cfg.sav=false;render();toast('All '+poolSize().toLocaleString('en-IN')+' questions selected')}
+function clearRange(){resetRange();render();toast('Quick test mode selected')}
 const setDailyGoal=n=>{S.dailyGoal=Math.max(10,Math.min(200,+n||50));save();render()};
 function quickEnglish(){cfg.g='gold';cfg.t='all';cfg.ty='';cfg.n=25;cfg.mode='practice';cfg.mist=false;cfg.sav=false;start()}
 function quickMixed(){cfg.g='all';cfg.t='all';cfg.ty='';cfg.n=25;cfg.mode='practice';cfg.mist=false;cfg.sav=false;start()}
