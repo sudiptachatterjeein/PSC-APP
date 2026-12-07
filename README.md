@@ -2,6 +2,10 @@
 
 Mobile-first quiz app with sign-in, instant answer solutions, coins, question navigation, offline caching and an active-student leaderboard. The question bank has 13,000 questions (7,500 original + 5,500 added in v5).
 
+## Product roadmap
+
+The next planned expansion—Smart Revision System, Advanced Test Engine, Performance Analytics, Learning Experience and Administration—is documented in [`docs/SMART_REVISION_TESTING_ANALYTICS_ROADMAP.md`](docs/SMART_REVISION_TESTING_ANALYTICS_ROADMAP.md). This is a development specification; features are not considered implemented until their code, security rules and tests are delivered.
+
 ## Deploy and install on Android
 1. Deploy the complete `PSC-APP-main` folder to Netlify (or another HTTPS static host). Do not open `index.html` as a local file.
 2. Confirm the site loads over HTTPS and the manifest, service worker and PNG icons are reachable.
