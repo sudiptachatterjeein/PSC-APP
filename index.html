@@ -319,13 +319,26 @@ body{overscroll-behavior-y:contain}
  .opt:active:not(:disabled){transform:scale(.99)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* v29 — quick-start dashboard and compact thumb navigation */
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.quick-tile{min-width:0;min-height:108px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:14px;border:1px solid #354166;border-radius:17px;background:linear-gradient(145deg,#202b4d,#151e38);color:var(--tx);font:inherit;cursor:pointer}
+.quick-tile:active{transform:scale(.98)}
+.quick-tile>span{font-size:23px;line-height:1.2}
+.quick-tile b{font-size:14px}
+.quick-tile small{font-size:11px;color:#aab5d6}
+.mission .sc{gap:6px}
+.mission .chip{padding:7px 12px}
+nav{max-width:440px}
+nav button{flex:1;min-width:0;padding:7px 5px}
+@media(max-width:380px){.quick-grid{gap:7px}.quick-tile{padding:11px;min-height:100px}nav button{font-size:10px}}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='sscq_v2',L='ABCD';
 let TY={},FMS={},FMSEEN={},DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,authReady=false,guestMode=false,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',ty:'',mt:localStorage.getItem('pscMT')||'q',seq:+(localStorage.getItem('pscSeq')||0),n:50,neg:.25,mist:false,sav:false,mode:(localStorage.getItem('pscMode')==='exam'?'exam':'practice')};
-const blank=()=>({name:'',history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],upd:0,seen:[],seqpos:{},saved:{},badges:[],flags:{},best:0,cleared:0});
+const blank=()=>({name:'',dailyGoal:50,history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],upd:0,seen:[],seqpos:{},saved:{},badges:[],flags:{},best:0,cleared:0});
 try{S=JSON.parse(localStorage[KEY])}catch{S=null}
 function cleanState(s){s=Object.assign(blank(),s&&typeof s==='object'?s:{});s.history=(Array.isArray(s.history)?s.history:[]).filter(a=>a&&Array.isArray(a.ids)&&Array.isArray(a.ch));s.wrong=s.wrong&&typeof s.wrong==='object'?s.wrong:{};['coins','quizzes','correct','answered','streak'].forEach(k=>s[k]=+s[k]||0);s.coinLog=Array.isArray(s.coinLog)?s.coinLog:[];s.answerLog=Array.isArray(s.answerLog)?s.answerLog:[];s.seen=[...new Set((Array.isArray(s.seen)?s.seen:[]).map(Number).filter(x=>Number.isInteger(x)&&x>=0))];s.saved=s.saved&&typeof s.saved==='object'&&!Array.isArray(s.saved)?s.saved:{};s.badges=Array.isArray(s.badges)?s.badges:[];s.flags=s.flags&&typeof s.flags==='object'&&!Array.isArray(s.flags)?s.flags:{};['best','cleared'].forEach(k=>s[k]=+s[k]||0);return s}
 S=cleanState(S);
@@ -565,14 +578,14 @@ function vHome() {
       <span class="topic-icon">${c.id==="idioms-advanced"?"🧠":c.id==="subject-verb-agreement-advanced"?"✍️":"📘"}</span>
       <span class="topic-copy"><strong>${esc(c.name)}</strong><small>${c.id==="idioms-advanced"||c.id==="subject-verb-agreement-advanced"?"Source-based advanced practice set":"Focused practice topic"}</small></span>
       <span class="topic-count">${(countByCat[c.id]||0).toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`).join("")}</div>`;
-  const dailyGoal=30,goalPct=Math.min(100,Math.round(ds.attempted/dailyGoal*100));
+  const dailyGoal=Math.max(10,Math.min(200,Number(S.dailyGoal)||50)),goalPct=Math.min(100,Math.round(ds.attempted/dailyGoal*100));
   const maxWeek=Math.max(1,...ds.week.map(x=>x.n));
   const weekBars=ds.week.map(d=>`<div class="week-col"><span>${d.n}</span><div class="week-track"><div class="week-fill" style="height:${d.n?Math.max(8,d.n/maxWeek*100):3}%"></div></div><small>${d.label}</small></div>`).join("");
   return `
     <div class="hero compact"><div class="hrow"><h1>Catalyst</h1><span class="hi">Hi, ${S.name?esc(S.name):"there"} 👋</span><span class="coin">🪙 ${S.coins||0}</span></div>
       <p class="mu hsub">${UNIQ.toLocaleString("en-IN")} questions${last?` · Last ${calc(last).sc}/${last.ids.length} · ${esc(cname(last.cat))}`:""}</p>
     </div>
-    ${extraCards()}<div class="card"><div class="row sp"><div><h2 style="margin:0">Choose your subject</h2><p class="mu">Full-width subject cards · topics open vertically</p></div><span class="tag">${cfg.g==="all"?"All subjects":esc(GR.find(g=>g.id===cfg.g)?.name||"Selected subject")}</span></div>
+    ${extraCards()}<div class="card quick-start"><div class="row sp"><div><h2 style="margin:0">Quick start</h2><p class="mu">Start a focused session in one tap</p></div><span class="tag">25 questions</span></div><div class="quick-grid"><button class="quick-tile" onclick="quickEnglish()"><span>📘</span><b>English practice</b><small>Grammar · Vocabulary</small></button><button class="quick-tile" onclick="quickMixed()"><span>🎯</span><b>Mixed practice</b><small>All subjects</small></button><button class="quick-tile" onclick="cfg.mist=true;cfg.sav=false;cfg.n=25;start()"><span>🔁</span><b>Weak questions</b><small>${nWrong()} to revise</small></button><button class="quick-tile" onclick="startDaily()"><span>⚡</span><b>Daily challenge</b><small>10 questions</small></button></div></div><div class="card"><div class="row sp"><div><h2 style="margin:0">Choose your subject</h2><p class="mu">Full-width subject cards · topics open vertically</p></div><span class="tag">${cfg.g==="all"?"All subjects":esc(GR.find(g=>g.id===cfg.g)?.name||"Selected subject")}</span></div>
       <div class="topic-stack">${groupCards}</div>${topicCards}
       <p class="mu" style="margin-top:16px">${poolSize().toLocaleString("en-IN")} questions in this selection · <b>${unseenSize().toLocaleString("en-IN")} new</b> (not seen yet)</p>
       ${mathPanel()}<p class="mu">Order</p><div class="row">${chips([[0,'🔀 Smart random'],[1,'🔢 Sequential 1→end']],cfg.seq?1:0,'setSeq')}</div>${seqInfo()}<p class="mu">Questions per test · time = 20 min per 50</p><div class="row">${chips([[10,"10"],[25,"25"],[50,"50"],[100,"100"],[200,"200"]],cfg.n,"setN")}</div>
@@ -589,7 +602,7 @@ function vHome() {
         <div class="metric"><span>Accuracy today</span><strong>${ds.accuracy}%</strong><small>Correct ÷ attempted</small></div>
         <div class="metric"><span>🔥 Practice streak</span><strong>${S.streak||0}</strong><small>Consecutive practice days</small></div>
       </div>
-      <div class="mission"><div class="row sp"><b>🎯 Daily practice mission</b><span class="tag">${Math.min(ds.attempted,dailyGoal)} / ${dailyGoal}</span></div><div class="mission-track"><i style="width:${goalPct}%"></i></div><p class="mu">${ds.attempted>=dailyGoal?'Daily target completed — excellent work!':`${dailyGoal-ds.attempted} more questions to reach today’s goal.`}</p></div>
+      <div class="mission"><div class="row sp"><b>🎯 Daily practice mission</b><span class="tag">${Math.min(ds.attempted,dailyGoal)} / ${dailyGoal}</span></div><div class="mission-track"><i style="width:${goalPct}%"></i></div><p class="mu">${ds.attempted>=dailyGoal?'Daily target completed — excellent work!':`${dailyGoal-ds.attempted} more questions to reach today’s goal.`}</p><div class="row noprint" style="margin-top:10px"><span class="mu">Daily target:</span>${chips([[25,'25'],[50,'50'],[75,'75'],[100,'100']],dailyGoal,'setDailyGoal')}</div></div>
       <div class="week-head"><b>Last 7 days</b><span class="mu">Questions attempted</span></div><div class="week-bars">${weekBars}</div>
     </div>
     ${!user?'<div class="card guest-sync"><b>☁️ Save your progress across devices</b><p class="mu">You can practise now without signing in. Sign in from Profile whenever you want cloud backup and leaderboard participation.</p><button class="btn s" onclick="v=\'me\';render()">Sign in / Sync</button></div>':''}
@@ -598,6 +611,9 @@ function vHome() {
     <div class="card row sp"><div><b>🛠 Mistake Practice</b><p class="mu">${m} wrong questions saved</p></div><button class="btn s" ${m?"":"disabled"} onclick="cfg.mist=true;start()">Practice</button></div>`;
 }
 const setG=g=>{cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;render()},setT=t=>{cfg.t=t;cfg.ty='';render()},setTy=t=>{cfg.ty=cfg.ty===t?'':t;render()},setSeq=x=>{cfg.seq=+x;localStorage.setItem('pscSeq',cfg.seq);render()},setMT=x=>{cfg.mt=x;localStorage.setItem('pscMT',x);render()},setN=n=>{cfg.n=+n;render()},setNeg=n=>{cfg.neg=+n;render()};
+const setDailyGoal=n=>{S.dailyGoal=Math.max(10,Math.min(200,+n||50));save();render()};
+function quickEnglish(){cfg.g='gold';cfg.t='all';cfg.ty='';cfg.n=25;cfg.mode='practice';cfg.mist=false;cfg.sav=false;start()}
+function quickMixed(){cfg.g='all';cfg.t='all';cfg.ty='';cfg.n=25;cfg.mode='practice';cfg.mist=false;cfg.sav=false;start()}
 function leaveTest(){if(confirm('Leave the test? Your progress is saved — you can resume it from Home.')){clearInterval(T.tid);persistTest();T=null;v='home';render();scrollTo(0,0)}}
 function finish(){const n=T.ids.length,done=T.ch.filter(x=>x>=0).length,mk=Object.values(T.mk).filter(Boolean).length;if(confirm('Submit test?\n\nAnswered '+done+' of '+n+(n-done?'\nUnanswered: '+(n-done):'')+(mk?'\nMarked for review: '+mk:'')))submit()}
 function useFifty(){if(!T||T.mode==='exam')return;const k=T.i,q=DB[T.ids[k]],lf=T.lf==null?3:T.lf;if(T.revealed[k]||(T.fifty[k]||[]).length||q.o.length<4||lf<1)return;
@@ -640,7 +656,7 @@ function vMe(){const cl=!!window.FIREBASE_CONFIG;
 <div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
 function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
 function render(){if(!authReady||(!user&&!guestMode)){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['guide','📖','Guide'],['mist','🔁','Review'],['hist','📊','History'],['me','👤','Profile']];
- $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')||(v==='fm'&&k==='home')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('')+`<button class="tb" onclick="cycleTheme()" title="Change theme"><span>${(SKINS.find(s=>s[0]===SKIN)||SKINS[0])[2]}</span>Theme</button>`;
+ $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')||(v==='fm'&&k==='home')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('');
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
  $('#app').innerHTML={home:vHome,guide:vGuide,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe,fm:vFm}[v]();if(v==='test')persistTest()}
 /* ---- v24: math formulas, sequential practice ---- */
