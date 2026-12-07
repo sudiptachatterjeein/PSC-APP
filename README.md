@@ -152,3 +152,10 @@ Added a new subject card **🥇 Gold Set · All English** at the top of the subj
 
 ## v25 — WBPSC sets under English
 Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): WBPSC Clerkship English Mock 5 (100), WBPSC Clerkship GS Mock 5 (100, kept out of the 🥇 English Gold Set because it is General Studies) and WBPSC English MCQ Capsule Part 1 (250). Cache bumped to v25.
+
+
+## v26
+- **Mathematics · Arithmetic**: 22 chapters, 2,295 MCQs (Focus WBCS Arithmetic). Each chapter opens its formula sheet first (type-wise, Bengali + English), then MCQs; practise one type or the whole chapter. Data Interpretation sets show their chart/table above the question.
+- **Sequential mode** ("🔢 Sequential 1→end" on Home): go through any subject/topic in order, Q1–50 then 51–100…; progress saved per selection, restart from Q1 or jump to any Q#.
+- **English Grammar · Ultra Level** (ultra_pack.json): 129 hard grammar MCQs with explanations; included in the 🥇 Gold Set.
+- Cache: psc-quiz-arena-v26.
