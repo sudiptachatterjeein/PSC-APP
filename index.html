@@ -442,7 +442,8 @@ function recordAnswer(id,correct,ts){const delta=correct?5:1;
  S.best=Math.max(S.best||0,S.streak||0);markSeen(id);return delta}
 /* Feedback settings */
 if(!localStorage.pscSndV2){try{const o=JSON.parse(localStorage.pscFx||'{}');o.snd=1;localStorage.pscFx=JSON.stringify(o)}catch(e){}localStorage.pscSndV2=1}
-let FX=Object.assign({vib:1,snd:1,auto:0},(()=>{try{return JSON.parse(localStorage.pscFx||'{}')}catch(e){return{}}})()),AC=null;
+if(!localStorage.pscAutoNextV1){try{const o=JSON.parse(localStorage.pscFx||'{}');o.auto=1;localStorage.pscFx=JSON.stringify(o)}catch(e){}localStorage.pscAutoNextV1='1'}
+let FX=Object.assign({vib:1,snd:1,auto:1},(()=>{try{return JSON.parse(localStorage.pscFx||'{}')}catch(e){return{}}})()),AC=null;
 const setFx=(k,v)=>{FX[k]=+v;localStorage.pscFx=JSON.stringify(FX);render()},setVib=v=>setFx('vib',v),setSnd=v=>setFx('snd',v),setAuto=v=>setFx('auto',v);
 const setMode=m=>{cfg.mode=m==='exam'?'exam':'practice';localStorage.setItem('pscMode',cfg.mode);render()};
 let SK=0;
@@ -451,7 +452,7 @@ function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)
 if(ok){SK=Math.min(SK+1,6);const r=Math.pow(2,SK/12),n=[659.25,830.61,987.77,1318.5];n.forEach((f,i)=>{tone(f*r,t+i*.07,.34,'triangle',.11,m);tone(f*r*2,t+i*.07,.2,'sine',.035,m)});tone(2637*r,t+.3,.45,'sine',.03,m)}
 else{SK=0;tone(233.1,t,.2,'sawtooth',.05,m);tone(174.6,t+.13,.34,'sawtooth',.05,m)}}catch(e){}}
 function fx(ok){try{if(FX.vib&&navigator.vibrate)navigator.vibrate(ok?18:[45,35,45])}catch(e){}if(FX.snd)beep(ok)}
-const autoNext=k=>setTimeout(()=>{if(T&&v==='test'&&T.i===k&&k<T.ids.length-1)go(k+1)},2200);
+const autoNext=k=>setTimeout(()=>{if(T&&v==='test'&&T.i===k&&k<T.ids.length-1)go(k+1)},1600);
 /* Test timer, launch, pause & resume */
 const TKEY='pscTest_v1';
 function runTimer(){clearInterval(T.tid);T.tid=setInterval(()=>{if(!T)return;const e=$('#tm');
@@ -483,7 +484,7 @@ const BADGES=[['first','🎯','First Steps','Finish your first test',s=>s.quizze
 function checkBadges(){const got=new Set(S.badges||[]),fresh=BADGES.filter(b=>!got.has(b[0])&&b[4](S));if(!fresh.length)return 0;S.badges=[...got,...fresh.map(b=>b[0])];
  if(fresh.length>2)setTimeout(()=>toast('🏅 '+fresh.length+' badges unlocked — see Profile',3200),900);else fresh.forEach((b,i)=>setTimeout(()=>toast(b[1]+' Badge unlocked: '+b[2],2600),900+i*2700));return fresh.length}
 function badgesCard(){const got=new Set(S.badges||[]);BADGES.forEach(b=>{if(b[4](S))got.add(b[0])});return `<div class="card"><div class="row sp"><b>🏅 Badges</b><span class="tag">${got.size} / ${BADGES.length}</span></div><div class="bgs">${BADGES.map(b=>`<div class="bdg ${got.has(b[0])?'on':''}"><span>${b[1]}</span><b>${esc(b[2])}</b><small>${esc(b[3])}</small></div>`).join('')}</div></div>`}
-function settingsCard(){const ss=seenSet().size;return `<div class="card"><b>⚙️ Quiz settings</b><p class="mu" style="margin-top:12px">Default test mode</p><div class="row">${chips([['practice','📘 Practice'],['exam','📝 Exam']],cfg.mode,'setMode')}</div><p class="mu" style="margin-top:14px">Vibration on answers</p><div class="row">${chips([[1,'On'],[0,'Off']],FX.vib,'setVib')}</div><p class="mu" style="margin-top:14px">Sound effects</p><div class="row">${chips([[1,'On'],[0,'Off']],FX.snd,'setSnd')}</div><p class="mu" style="margin-top:14px">Auto-next after answering (practice)</p><div class="row">${chips([[1,'On'],[0,'Off']],FX.auto,'setAuto')}</div></div><div class="card"><b>📚 Question history</b><p class="mu">You have seen <b>${ss.toLocaleString('en-IN')}</b> of ${UNIQ.toLocaleString('en-IN')} unique questions. New tests pick questions you have not seen yet, and only repeat the oldest ones when a topic runs out.</p><button class="btn s g" onclick="if(confirm('Mark every question as unseen again?')){S.seen=[];save();render()}">Reset seen questions</button></div>`}
+function settingsCard(){const ss=seenSet().size;return `<div class="card"><b>⚙️ Quiz settings</b><p class="mu" style="margin-top:12px">Default test mode</p><div class="row">${chips([['practice','📘 Practice'],['exam','📝 Exam']],cfg.mode,'setMode')}</div><p class="mu" style="margin-top:14px">Vibration on answers</p><div class="row">${chips([[1,'On'],[0,'Off']],FX.vib,'setVib')}</div><p class="mu" style="margin-top:14px">Sound effects</p><div class="row">${chips([[1,'On'],[0,'Off']],FX.snd,'setSnd')}</div><p class="mu" style="margin-top:14px">Auto-next after answering (practice · 1.6 sec)</p><div class="row">${chips([[1,'On'],[0,'Off']],FX.auto,'setAuto')}</div></div><div class="card"><b>📚 Question history</b><p class="mu">You have seen <b>${ss.toLocaleString('en-IN')}</b> of ${UNIQ.toLocaleString('en-IN')} unique questions. New tests pick questions you have not seen yet, and only repeat the oldest ones when a topic runs out.</p><button class="btn s g" onclick="if(confirm('Mark every question as unseen again?')){S.seen=[];save();render()}">Reset seen questions</button></div>`}
 function retryWrong(){const a=R;if(!a)return;const ids=a.ids.filter((id,k)=>a.ch[k]!==DB[id].a);if(!ids.length)return toast('Nothing to retry');launch(shuffle(ids.slice()),'retry',{neg:a.neg})}
 function startDaily(){const r=seeded(+todayKey().replace(/-/g,'')),p=DB.map((_,i)=>i).filter(i=>!DUP.has(i));for(let i=p.length-1;i>0;i--){const j=r()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}
  const ids=p.slice(0,10);launch(ids,'daily',{dur:ids.length*30,neg:0,mode:'practice'})}
