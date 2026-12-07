@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "ssc-gs",
+      "name": "General Science · SSC MTS Level",
+      "icon": "🔬"
+    }
+  ],
+  "cats": [
+    {
+      "id": "sscgs-physics",
+      "name": "General Science · Physics (SSC MTS)",
+      "g": "ssc-gs"
+    },
+    {
+      "id": "sscgs-chemistry",
+      "name": "General Science · Chemistry (SSC MTS)",
+      "g": "ssc-gs"
+    },
+    {
+      "id": "sscgs-biology",
+      "name": "General Science · Biology & Environment (SSC MTS)",
+      "g": "ssc-gs"
+    }
+  ],
+  "qs": [
+    {
+      "id": "sscgs-1",
+      "c": "sscgs-physics",
+      "q": "Which SI unit is used to measure force?",
+      "o": [
+        "Joule",
+        "Newton",
+        "Watt",
+        "Pascal"
+      ],
+      "a": 1,
+      "explanation": "Force is measured in newtons (N), named after Isaac Newton."
+    },
+    {
+      "id": "sscgs-2",
+      "c": "sscgs-physics",
+      "q": "Which instrument measures electric current?",
+      "o": [
+        "Voltmeter",
+        "Barometer",
+        "Ammeter",
+        "Thermometer"
+      ],
+      "a": 2,
+      "explanation": "An ammeter is connected in series to measure electric current."
+    },
+    {
+      "id": "sscgs-3",
+      "c": "sscgs-physics",
+      "q": "The SI unit of power is:",
+      "o": [
+        "Watt",
+        "Joule",
+        "Newton",
+        "Ohm"
+      ],
+      "a": 0,
+      "explanation": "Power is the rate of doing work; its SI unit is watt."
+    },
+    {
+      "id": "sscgs-4",
+      "c": "sscgs-physics",
+      "q": "Which mirror is commonly used as a rear-view mirror in vehicles?",
+      "o": [
+        "Plane",
+        "Concave",
+        "Convex",
+        "Parabolic"
+      ],
+      "a": 2,
+      "explanation": "A convex mirror gives an erect, diminished image and a wider field of view."
+    },
+    {
+      "id": "sscgs-5",
+      "c": "sscgs-physics",
+      "q": "Which lens is used to correct myopia (short-sightedness)?",
+      "o": [
+        "Convex",
+        "Concave",
+        "Cylindrical only",
+        "Bifocal only"
+      ],
+      "a": 1,
+      "explanation": "A concave lens diverges incoming light to correct myopia."
+    },
+    {
+      "id": "sscgs-6",
+      "c": "sscgs-physics",
+      "q": "Sound cannot travel through:",
+      "o": [
+        "Water",
+        "Steel",
+        "Air",
+        "Vacuum"
+      ],
+      "a": 3,
+      "explanation": "Sound needs a material medium; it cannot travel through vacuum."
+    },
+    {
+      "id": "sscgs-7",
+      "c": "sscgs-physics",
+      "q": "Which colour of visible light has the longest wavelength?",
+      "o": [
+        "Violet",
+        "Blue",
+        "Green",
+        "Red"
+      ],
+      "a": 3,
+      "explanation": "Red light has the longest wavelength in the visible spectrum."
+    },
+    {
+      "id": "sscgs-8",
+      "c": "sscgs-physics",
+      "q": "The image formed on the retina of the human eye is:",
+      "o": [
+        "Virtual and erect",
+        "Real and inverted",
+        "Virtual and inverted",
+        "Real and erect"
+      ],
+      "a": 1,
+      "explanation": "The eye lens forms a real, inverted image on the retina; the brain interprets it."
+    },
+    {
+      "id": "sscgs-9",
+      "c": "sscgs-physics",
+      "q": "Which device converts electrical energy into mechanical energy?",
+      "o": [
+        "Electric motor",
+        "Generator",
+        "Solar cell",
+        "Transformer"
+      ],
+      "a": 0,
+      "explanation": "An electric motor converts electrical energy into mechanical energy."
+    },
+    {
+      "id": "sscgs-10",
+      "c": "sscgs-physics",
+      "q": "The approximate speed of light in vacuum is:",
+      "o": [
+        "3 × 10⁶ m/s",
+        "3 × 10⁸ m/s",
+        "3 × 10⁵ m/s",
+        "3 × 10¹⁰ m/s"
+      ],
+      "a": 1,
+      "explanation": "The speed of light in vacuum is approximately 3 × 10⁸ metres per second."
+    },
+    {
+      "id": "sscgs-11",
+      "c": "sscgs-chemistry",
+      "q": "The chemical symbol of potassium is:",
+      "o": [
+        "P",
+        "Pt",
+        "K",
+        "Po"
+      ],
+      "a": 2,
+      "explanation": "Potassium has the symbol K, from its Latin name kalium."
+    },
+    {
+      "id": "sscgs-12",
+      "c": "sscgs-chemistry",
+      "q": "A solution with pH 3 is:",
+      "o": [
+        "Acidic",
+        "Neutral",
+        "Basic",
+        "Always salty"
+      ],
+      "a": 0,
+      "explanation": "A pH below 7 indicates an acidic solution."
+    },
+    {
+      "id": "sscgs-13",
+      "c": "sscgs-chemistry",
+      "q": "Which gas is released when an acid reacts with a metal such as zinc?",
+      "o": [
+        "Oxygen",
+        "Hydrogen",
+        "Nitrogen",
+        "Carbon dioxide"
+      ],
+      "a": 1,
+      "explanation": "Acid + reactive metal generally produces a salt and hydrogen gas."
+    },
+    {
+      "id": "sscgs-14",
+      "c": "sscgs-chemistry",
+      "q": "The main constituent of natural gas is:",
+      "o": [
+        "Methane",
+        "Ethane",
+        "Butane",
+        "Propane"
+      ],
+      "a": 0,
+      "explanation": "Methane (CH₄) is the major component of natural gas."
+    },
+    {
+      "id": "sscgs-15",
+      "c": "sscgs-chemistry",
+      "q": "Which of the following is a noble gas?",
+      "o": [
+        "Chlorine",
+        "Nitrogen",
+        "Argon",
+        "Hydrogen"
+      ],
+      "a": 2,
+      "explanation": "Argon is a chemically inert noble gas in Group 18."
+    },
+    {
+      "id": "sscgs-16",
+      "c": "sscgs-chemistry",
+      "q": "Rusting of iron requires:",
+      "o": [
+        "Only nitrogen",
+        "Oxygen and moisture",
+        "Only carbon dioxide",
+        "Sunlight only"
+      ],
+      "a": 1,
+      "explanation": "Iron rusts in the presence of both oxygen and water/moisture."
+    },
+    {
+      "id": "sscgs-17",
+      "c": "sscgs-chemistry",
+      "q": "Baking soda is chemically known as:",
+      "o": [
+        "Sodium carbonate",
+        "Sodium bicarbonate",
+        "Calcium carbonate",
+        "Sodium chloride"
+      ],
+      "a": 1,
+      "explanation": "Baking soda is sodium hydrogen carbonate, NaHCO₃."
+    },
+    {
+      "id": "sscgs-18",
+      "c": "sscgs-chemistry",
+      "q": "Which metal is liquid at ordinary room temperature?",
+      "o": [
+        "Iron",
+        "Mercury",
+        "Aluminium",
+        "Copper"
+      ],
+      "a": 1,
+      "explanation": "Mercury is a metal that is liquid at ordinary room temperature."
+    },
+    {
+      "id": "sscgs-19",
+      "c": "sscgs-chemistry",
+      "q": "The process of conversion of a solid directly into gas is called:",
+      "o": [
+        "Condensation",
+        "Sublimation",
+        "Evaporation",
+        "Freezing"
+      ],
+      "a": 1,
+      "explanation": "Sublimation is the direct change from solid to vapour without becoming liquid."
+    },
+    {
+      "id": "sscgs-20",
+      "c": "sscgs-chemistry",
+      "q": "Which gas turns lime water milky?",
+      "o": [
+        "Oxygen",
+        "Hydrogen",
+        "Carbon dioxide",
+        "Nitrogen"
+      ],
+      "a": 2,
+      "explanation": "Carbon dioxide forms insoluble calcium carbonate in lime water, making it milky."
+    },
+    {
+      "id": "sscgs-21",
+      "c": "sscgs-biology",
+      "q": "Which part of the cell is called the powerhouse of the cell?",
+      "o": [
+        "Nucleus",
+        "Ribosome",
+        "Mitochondrion",
+        "Golgi body"
+      ],
+      "a": 2,
+      "explanation": "Mitochondria produce most of the usable ATP during aerobic respiration."
+    },
+    {
+      "id": "sscgs-22",
+      "c": "sscgs-biology",
+      "q": "Which blood cells help in clotting?",
+      "o": [
+        "Red blood cells",
+        "White blood cells",
+        "Platelets",
+        "Plasma cells"
+      ],
+      "a": 2,
+      "explanation": "Platelets help form a clot and stop bleeding."
+    },
+    {
+      "id": "sscgs-23",
+      "c": "sscgs-biology",
+      "q": "Deficiency of vitamin C causes:",
+      "o": [
+        "Rickets",
+        "Scurvy",
+        "Night blindness",
+        "Beriberi"
+      ],
+      "a": 1,
+      "explanation": "Vitamin C deficiency causes scurvy, with bleeding gums and poor wound healing."
+    },
+    {
+      "id": "sscgs-24",
+      "c": "sscgs-biology",
+      "q": "Which organ produces insulin in the human body?",
+      "o": [
+        "Liver",
+        "Pancreas",
+        "Kidney",
+        "Spleen"
+      ],
+      "a": 1,
+      "explanation": "The beta cells of the pancreas produce insulin."
+    },
+    {
+      "id": "sscgs-25",
+      "c": "sscgs-biology",
+      "q": "The largest gland in the human body is:",
+      "o": [
+        "Thyroid",
+        "Pancreas",
+        "Liver",
+        "Pituitary"
+      ],
+      "a": 2,
+      "explanation": "The liver is the largest gland in the human body."
+    },
+    {
+      "id": "sscgs-26",
+      "c": "sscgs-biology",
+      "q": "Which part of the plant absorbs water and minerals from the soil?",
+      "o": [
+        "Leaf",
+        "Flower",
+        "Root hairs",
+        "Stem tip"
+      ],
+      "a": 2,
+      "explanation": "Root hairs increase surface area for absorption of water and mineral ions."
+    },
+    {
+      "id": "sscgs-27",
+      "c": "sscgs-biology",
+      "q": "Photosynthesis mainly takes place in which cell organelle?",
+      "o": [
+        "Mitochondrion",
+        "Chloroplast",
+        "Nucleus",
+        "Vacuole"
+      ],
+      "a": 1,
+      "explanation": "Chloroplasts contain chlorophyll and are the main site of photosynthesis."
+    },
+    {
+      "id": "sscgs-28",
+      "c": "sscgs-biology",
+      "q": "Which blood group is commonly called the universal red-cell donor?",
+      "o": [
+        "AB positive",
+        "O negative",
+        "A positive",
+        "B negative"
+      ],
+      "a": 1,
+      "explanation": "O negative red cells lack A, B and Rh(D) antigens; compatibility checks are still essential."
+    },
+    {
+      "id": "sscgs-29",
+      "c": "sscgs-biology",
+      "q": "The functional unit of the kidney is:",
+      "o": [
+        "Neuron",
+        "Alveolus",
+        "Nephron",
+        "Villus"
+      ],
+      "a": 2,
+      "explanation": "The nephron filters blood and helps form urine."
+    },
+    {
+      "id": "sscgs-30",
+      "c": "sscgs-biology",
+      "q": "Which disease is caused by a protozoan parasite transmitted by female Anopheles mosquitoes?",
+      "o": [
+        "Dengue",
+        "Malaria",
+        "Chikungunya",
+        "Filariasis"
+      ],
+      "a": 1,
+      "explanation": "Malaria is caused by Plasmodium parasites transmitted by infected female Anopheles mosquitoes."
+    },
+    {
+      "id": "sscgs-31",
+      "c": "sscgs-biology",
+      "q": "Which layer of the atmosphere contains most weather phenomena?",
+      "o": [
+        "Stratosphere",
+        "Mesosphere",
+        "Troposphere",
+        "Thermosphere"
+      ],
+      "a": 2,
+      "explanation": "Most clouds and weather occur in the troposphere, the lowest atmospheric layer."
+    },
+    {
+      "id": "sscgs-32",
+      "c": "sscgs-biology",
+      "q": "The ozone layer mainly protects Earth from:",
+      "o": [
+        "Infrared rays",
+        "Ultraviolet radiation",
+        "Radio waves",
+        "Sound waves"
+      ],
+      "a": 1,
+      "explanation": "Stratospheric ozone absorbs much of the Sun's harmful ultraviolet radiation."
+    },
+    {
+      "id": "sscgs-33",
+      "c": "sscgs-biology",
+      "q": "Which of these is a greenhouse gas?",
+      "o": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide",
+        "Argon"
+      ],
+      "a": 2,
+      "explanation": "Carbon dioxide absorbs outgoing infrared radiation and contributes to the greenhouse effect."
+    },
+    {
+      "id": "sscgs-34",
+      "c": "sscgs-biology",
+      "q": "The SI unit of frequency is:",
+      "o": [
+        "Decibel",
+        "Hertz",
+        "Watt",
+        "Tesla"
+      ],
+      "a": 1,
+      "explanation": "Frequency is measured in hertz (Hz), or cycles per second."
+    },
+    {
+      "id": "sscgs-35",
+      "c": "sscgs-biology",
+      "q": "Which vitamin is produced in human skin on exposure to sunlight?",
+      "o": [
+        "Vitamin A",
+        "Vitamin B12",
+        "Vitamin C",
+        "Vitamin D"
+      ],
+      "a": 3,
+      "explanation": "UVB radiation helps the skin synthesise vitamin D₃."
+    },
+    {
+      "id": "sscgs-36",
+      "c": "sscgs-biology",
+      "q": "Which nutrient is the body's main immediate source of energy?",
+      "o": [
+        "Carbohydrates",
+        "Vitamins",
+        "Minerals",
+        "Water"
+      ],
+      "a": 0,
+      "explanation": "Carbohydrates are broken down to glucose, a major readily available energy source."
+    },
+    {
+      "id": "sscgs-37",
+      "c": "sscgs-biology",
+      "q": "Which of the following is a communicable disease?",
+      "o": [
+        "Diabetes",
+        "Hypertension",
+        "Tuberculosis",
+        "Scurvy"
+      ],
+      "a": 2,
+      "explanation": "Tuberculosis is an infectious disease caused by Mycobacterium tuberculosis."
+    },
+    {
+      "id": "sscgs-38",
+      "c": "sscgs-biology",
+      "q": "Which instrument is used to measure atmospheric pressure?",
+      "o": [
+        "Hygrometer",
+        "Barometer",
+        "Anemometer",
+        "Seismograph"
+      ],
+      "a": 1,
+      "explanation": "A barometer measures atmospheric pressure."
+    },
+    {
+      "id": "sscgs-39",
+      "c": "sscgs-biology",
+      "q": "Which metal is the best conductor of electricity among these?",
+      "o": [
+        "Iron",
+        "Copper",
+        "Silver",
+        "Lead"
+      ],
+      "a": 2,
+      "explanation": "Silver has the highest electrical conductivity among metals, though copper is more commonly used."
+    },
+    {
+      "id": "sscgs-40",
+      "c": "sscgs-biology",
+      "q": "The green pigment essential for photosynthesis is:",
+      "o": [
+        "Haemoglobin",
+        "Melanin",
+        "Chlorophyll",
+        "Keratin"
+      ],
+      "a": 2,
+      "explanation": "Chlorophyll absorbs light energy used in photosynthesis."
+    }
+  ]
+}
