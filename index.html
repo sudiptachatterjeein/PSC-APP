@@ -376,7 +376,7 @@ function merge(o) {
     S[k]=[...map.values()].sort((a,b)=>a.t-b.t).slice(-2000);
   }
   {const sn=new Set(S.seen||[]);S.seen=S.seen||[];(o.seen||[]).forEach(x=>{x=+x;if(Number.isInteger(x)&&x>=0&&!sn.has(x)){sn.add(x);S.seen.push(x)}})}
-  S.saved=Object.assign({},o.saved||{},S.saved||{});{const cm=new Map();[...(S.customQuestions||[]),...(o.customQuestions||[])].forEach(q=>{if(q&&q.id)cm.set(q.id,q)});S.customQuestions=[...cm.values()].slice(-5000)}if(!S.studyPlan||!Array.isArray(S.studyPlan.tasks)||!S.studyPlan.tasks.length)S.studyPlan=o.studyPlan||{dailyMinutes:120,tasks:[]};S.badges=[...new Set([...(S.badges||[]),...(o.badges||[])])];S.flags=Object.assign({},o.flags||{},S.flags||{});
+  S.saved=Object.assign({},o.saved||{},S.saved||{});{const cm=new Map();[...(S.customQuestions||[]),...(o.customQuestions||[])].forEach(q=>{if(q&&q.id)cm.set(q.id,q)});S.customQuestions=[...cm.values()].slice(-5000)}syncCustomQuestionsToDb();if(!S.studyPlan||!Array.isArray(S.studyPlan.tasks)||!S.studyPlan.tasks.length)S.studyPlan=o.studyPlan||{dailyMinutes:120,tasks:[]};S.badges=[...new Set([...(S.badges||[]),...(o.badges||[])])];S.flags=Object.assign({},o.flags||{},S.flags||{});
   if(!S.name) S.name=o.name||"";
   for(const k of ["coins","quizzes","correct","answered","streak","best","cleared"]) S[k]=Math.max(S[k]||0,o[k]||0);
   if(!S.lastPractice||((o.lastPractice||"")>S.lastPractice)) S.lastPractice=o.lastPractice;
