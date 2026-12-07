@@ -1,0 +1,40 @@
+name: Validate app
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+jobs:
+  syntax-and-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          node --check bulk-tools.js
+          node --check study-planner.js
+          python - <<'PY'
+          import re, pathlib, subprocess, tempfile
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?![^>]*\\bsrc=)[^>]*>(.*?)</script>", html, re.I | re.S)
+          if not scripts:
+              raise SystemExit("No inline scripts found in index.html")
+          for i, source in enumerate(scripts):
+              path = pathlib.Path(tempfile.gettempdir()) / f"psc-inline-{i}.js"
+              path.write_text(source, encoding="utf-8")
+              subprocess.run(["node", "--check", str(path)], check=True)
+          print(f"Validated {len(scripts)} inline script(s).")
+          PY
+      - name: Validate JSON data files
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          files = list(pathlib.Path(".").glob("*.json"))
+          for path in files:
+              json.loads(path.read_text(encoding="utf-8"))
+          print(f"Validated {len(files)} JSON file(s).")
+          PY
