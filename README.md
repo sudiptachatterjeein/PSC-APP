@@ -164,6 +164,9 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 - **English Grammar · Ultra Level** (ultra_pack.json): 129 hard grammar MCQs with explanations; included in the 🥇 Gold Set.
 - Cache: psc-quiz-arena-v26.
 
+## v27
+- Math timer choice: **⏱ 1.5 min per question** (auto-moves to the next question when time is up; timer pauses once you answer) or **♾ No timer**. Shown on the Math panel and the formula sheet; remembered between visits.
+
 ## v28 — Daily Study Planner and pauseable tests
 - Added a dedicated **Plan** tab with a daily timetable: add a task, subject/topic, start time and duration; mark sessions complete or remove them.
 - Added a configurable daily study-time target and completion progress.
@@ -172,5 +175,3 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 - Study-plan data is stored with local progress and follows the existing backup and optional account-sync flow.
 - Service-worker cache bumped to `psc-quiz-arena-v32`.
 
-## v27
-- Math timer choice: **⏱ 1.5 min per question** (auto-moves to the next question when time is up; timer pauses once you answer) or **♾ No timer**. Shown on the Math panel and the formula sheet; remembered between visits.
