@@ -232,7 +232,7 @@ nav button.on{background:var(--btn)!important;color:var(--onbtn)!important}.pal 
 .pill{font-size:12px;font-weight:700;padding:3px 12px;border-radius:8px;background:var(--selbg);color:var(--pr);letter-spacing:.04em}
 .ibtn{width:44px;height:44px;flex:none;border-radius:14px;border:0;background:var(--soft);color:var(--tx);font-size:20px;cursor:pointer;display:grid;place-items:center}.ibtn.s{width:40px;height:40px}
 .qb{background:var(--pr);color:var(--onpr);font-weight:800;border-radius:12px;padding:8px 16px}
-.bbar{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .bbar .bin{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px}.bbar .btn{flex:1;padding:14px}.bbar .cnt{font-weight:800;color:var(--mu);min-width:64px;text-align:center}
 #app:has(.bbar){padding-bottom:120px;padding-top:0}#app:has(.bbar) .thead{margin:0 -12px;max-width:none}
 @media(min-width:900px){#app:has(.bbar) .thead{max-width:900px;margin:0 auto;border-radius:0 0 20px 20px}}
@@ -687,7 +687,7 @@ function vMe(){const cl=!!window.FIREBASE_CONFIG;
 <div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
 function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
 function render(){bulkEnhanceViews();if(!authReady||(!user&&!guestMode)){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['plan','🗓','Plan'],['bank','🔎','Bank'],['mist','🔁','Review'],['hist','📊','Progress'],['me','👤','Profile']];
- $('#nav').style.display=v==='test'?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')||(v==='fm'&&k==='home')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('');
+ $('#nav').style.display=['test','reading'].includes(v)?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')||(v==='fm'&&k==='home')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('');
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
  $('#app').innerHTML={home:vHome,readsetup:vReadSetup,reading:vReading,flashcards:vFlashcards,currentaffairs:vCurrentAffairs,bulk:vBulk,plan:vPlan,bank:vBank,guide:vGuide,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe,fm:vFm}[v]();if(v==='test')persistTest()}
 /* ---- v24: math formulas, sequential practice ---- */
@@ -755,7 +755,7 @@ function readChooseGroup(g){cfg.g=g;cfg.t='all';cfg.ty='';render()}
 function readChooseTopic(t){cfg.t=t;cfg.ty='';render()}
 function readBegin(){readingIndex=0;v='reading';render();scrollTo(0,0)}
 function vReadSetup(){const gs=[{id:'all',name:'All subjects',icon:'🎯'},...GR.filter(g=>!g.special)],cats=cfg.g==='all'?CATS:catsOf(cfg.g),count=readPool().length;return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">📖 READING MODE</span></div><h1>Choose what to read</h1><p class="mu">Select a subject and topic. Reading will show only questions from your selection.</p><div class="card"><b>Subject</b><div class="topic-stack">${gs.map(g=>`<button class="topic-card ${cfg.g===g.id?'selected':''}" onclick="readChooseGroup('${g.id}')"><span class="topic-icon">${g.icon||'📚'}</span><span class="topic-copy"><strong>${esc(g.name)}</strong></span><span class="topic-arrow">›</span></button>`).join('')}</div></div><div class="card"><div class="row sp"><b>Topic</b><button class="chip ${cfg.t==='all'?'on':''}" onclick="readChooseTopic('all')">All topics</button></div><div class="topic-stack">${cats.map(c=>`<button class="topic-card ${cfg.t===c.id?'selected':''}" onclick="readChooseTopic('${c.id}')"><span class="topic-icon">📘</span><span class="topic-copy"><strong>${esc(c.name)}</strong></span><span class="topic-count">${DB.reduce((n,q,i)=>n+(!DUP.has(i)&&q.c===c.id?1:0),0).toLocaleString('en-IN')}</span></button>`).join('')}</div><p class="mu">${count.toLocaleString('en-IN')} questions selected</p><button class="btn" ${count?'':'disabled'} onclick="readBegin()">Start reading →</button></div>`}
-function readMove(step){const ids=readPool();readingIndex=Math.max(0,Math.min(ids.length-1,readingIndex+step));render();scrollTo(0,0)}
+function readMove(step){const ids=readPool();if(!ids.length)return;const next=readingIndex+Number(step||0);if(next<0||next>=ids.length)return;readingIndex=next;v='reading';render();window.scrollTo({top:0,behavior:'smooth'})}
 let flashIndex=0,flashFlipped=false;
 function flashPool(){const ids=readPool();return cfg.t!=='all'?ids:ids.filter(i=>/synonym|antonym|idiom/i.test(cname(DB[i].c)))}
 function flashStart(){flashIndex=0;flashFlipped=false;v='flashcards';render();scrollTo(0,0)}
@@ -782,7 +782,8 @@ fetch('questions.json').then(async d=>{
   ['special_pack.json','groups'],
   ['wbpsc_sets_pack.json','plain'],
   ['ultra_pack.json','groups'],
-  ['math_pack.json','math']
+  ['math_pack.json','math'],
+  ['general_science_ssc_mts.json','groups']
  ];
  const loaded=await Promise.allSettled(packs.map(([url])=>fetch(url).then(r=>{if(!r.ok)throw Error(url+' unavailable');return r.json()})));
  loaded.forEach((res,i)=>{
@@ -802,5 +803,5 @@ fetch('questions.json').then(async d=>{
  fetch('guide.json').then(r=>r.json()).then(g=>{GUIDE=g;if(v==='home'||v==='guide')render()}).catch(()=>{});
 }).catch(e=>{console.error(e);$('#app').innerHTML='<div class="card" style="margin:20px"><b>Something went wrong</b><p class="mu">'+String(e&&e.message||e).replace(/</g,'&lt;')+'</p><button class="btn" onclick="location.reload()">Reload</button></div>'});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&T&&v==='test')persistTest()});addEventListener('pagehide',()=>{if(T&&v==='test')persistTest()});
-render();initFb();let touchX=0,touchY=0;document.addEventListener('touchstart',e=>{if(v==='test'&&e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}},{passive:true});document.addEventListener('touchend',e=>{if(v!=='test'||!T||!touchX)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=0;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.3){if(dx<0&&T.i<T.ids.length-1)go(T.i+1);else if(dx>0&&T.i>0)go(T.i-1)}},{passive:true});if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('App update ready — reopen for the latest version')})})}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__appReloaded){window.__appReloaded=true;location.reload()}})}
+render();initFb();let touchX=0,touchY=0;document.addEventListener('touchstart',e=>{if((v==='test'||v==='reading')&&e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}},{passive:true});document.addEventListener('touchend',e=>{if(!touchX)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=0;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.3){if(v==='test'&&T){if(dx<0&&T.i<T.ids.length-1)go(T.i+1);else if(dx>0&&T.i>0)go(T.i-1)}else if(v==='reading'){if(dx<0)readMove(1);else readMove(-1)}}},{passive:true});if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('App update ready — reopen for the latest version')})})}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__appReloaded){window.__appReloaded=true;location.reload()}})}
 </script></body></html>
