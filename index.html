@@ -334,10 +334,10 @@ nav button{flex:1;min-width:0;padding:7px 5px}
 @media(max-width:380px){.quick-grid{gap:7px}.quick-tile{padding:11px;min-height:100px}nav button{font-size:10px}}
 
 /* Custom unlimited question range */
-.range-panel{margin-top:16px;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--panel,rgba(128,145,180,.07))}
+.range-panel{margin-top:16px;padding:15px;border:1px solid var(--bd);border-radius:16px;background:var(--card)}
 .range-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .range-fields label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
-.range-fields input{width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);font:inherit;font-size:16px}
+.range-fields input{width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid var(--bd);border-radius:11px;background:var(--bg);color:var(--tx);font:inherit;font-size:16px}
 .range-panel .btn{min-height:40px}
 @media(max-width:420px){.range-panel{padding:12px}.range-panel .row{flex-wrap:wrap}.range-fields{gap:8px}}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
@@ -680,7 +680,7 @@ const seqPool=()=>DB.map((_,i)=>i).filter(poolOk);
 const isMathCat=c=>/^ar\d\d$/.test(c)||c==='g:sp-math';
 function mathTimer(cat){if(!isMathCat(cat))return{};return cfg.mt==='off'?{nt:1}:{pq:90}}
 function mtChips(){return`<p class="mu" style="margin:10px 0 6px">⏱ Timer for math questions</p><div class="row">${chips([['q','⏱ 1.5 min / question'],['off','♾ No timer']],cfg.mt,'setMT')}</div>`}
-function seqInfo(){if(!cfg.seq||cfg.mist)return'';const n=seqPool().length;if(!n)return'';S.seqpos=S.seqpos||{};let p=S.seqpos[seqKey()]||0;const done=p>=n;if(done)p=0;
+function seqInfo(){if(!cfg.seq||cfg.mist||cfg.rangeMode)return'';const n=seqPool().length;if(!n)return'';S.seqpos=S.seqpos||{};let p=S.seqpos[seqKey()]||0;const done=p>=n;if(done)p=0;
  return`<div class="seqbox"><p class="mu" style="margin:0 0 6px">${done?'✅ You finished all '+n+'. The next test restarts from Q1.':'Next up: <b>Q'+(p+1)+'–'+Math.min(n,p+cfg.n)+'</b> of '+n+' in this selection'}</p><div class="row"><input id="seqj" type="number" min="1" max="${n}" placeholder="Go to Q#" style="max-width:130px"><button class="btn s g" onclick="seqJump()">Go</button><button class="btn s g" onclick="seqReset()">↺ From Q1</button></div></div>`}
 function seqReset(){S.seqpos=S.seqpos||{};S.seqpos[seqKey()]=0;save();render();toast('Restarted from Q1')}
 function seqJump(){const el=document.getElementById('seqj'),n=seqPool().length,x=Math.max(1,Math.min(n,parseInt(el&&el.value)||1));S.seqpos=S.seqpos||{};S.seqpos[seqKey()]=x-1;save();render();toast('Next test starts at Q'+x)}
