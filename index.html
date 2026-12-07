@@ -375,7 +375,7 @@ async function login(kind){try{if(!fb){toast('Sign-in service is unavailable');r
 /* ---- test engine ---- */
 function start(){const sav=cfg.sav;cfg.sav=false;let ids,cat,note='',seq=null;
  if(!cfg.mist&&!sav&&cfg.g==='sp-math'&&/^ar\d\d$/.test(cfg.t)){const fk=cfg.t+'|'+(cfg.ty||'');if(!FMSEEN[fk]&&((CATS.find(c=>c.id===cfg.t)||{}).types||[]).length){FMSEEN[fk]=1;return openFm(cfg.t,true)}}
- if(cfg.mist){ids=shuffle(Object.keys(S.wrong).filter(k=>S.wrong[k].n>0&&DB[k]).map(Number)).slice(0,cfg.n);cat='mist'}
+ if(cfg.mist){ids=Object.keys(S.wrong).filter(k=>S.wrong[k].n>0&&DB[k]).map(Number).sort((a,b)=>((S.wrong[a].ts||0)-(S.wrong[b].ts||0))||((S.wrong[b].n||0)-(S.wrong[a].n||0))).slice(0,cfg.n);cat='mist'}
  else if(sav){ids=shuffle(savedIds()).slice(0,cfg.n);cat='saved'}
  else{cat=catKey();const pool0=DB.map((_,i)=>i).filter(poolOk);
   if(cfg.seq){const key=seqKey();let pos=(S.seqpos||{})[key]||0;if(pos>=pool0.length){pos=0;note='You finished all '+pool0.length+' — restarting from Q1. '}ids=pool0.slice(pos,pos+cfg.n);seq={key,next:pos+ids.length,from:pos+1,total:pool0.length};note+='Sequential · Q'+(pos+1)+'–'+(pos+ids.length)+' of '+pool0.length}
@@ -705,8 +705,8 @@ function weakAreas(){const m={};S.history.forEach(a=>(a.ids||[]).forEach((id,k)=
 function ruleOfDay(){if(!GUIDE)return'';const all=[];GUIDE.chapters.forEach(c=>c.rules.forEach(r=>{if(r.ex.some(e=>e.k==='X')&&r.ex.some(e=>e.k==='OK'))all.push([c,r])}));
  const [c,r]=all[Math.floor(Date.now()/864e5)%all.length],x=r.ex.find(e=>e.k==='X'),o=r.ex.find(e=>e.k==='OK');
  return `<div class="card"><div class="row sp"><b>💡 Rule of the day</b><span class="tag">${esc(c.title)}</span></div><p style="margin:10px 0">${esc(r.text)}</p><p class="ex x">✗ ${esc(x.t)}</p><p class="ex o">✓ ${esc(o.t)}</p><button class="btn s g" onclick="v='guide';render();scrollTo(0,0)">Open Study Guide →</button></div>`}
-function extraCards(){const done=S.dailyDone===todayKey(),w=weakAreas(),ds=todayStats(),gp=Math.min(100,Math.round(ds.attempted/30*100));
- return resumeCard()+lvlCard()+`<div class="hrow"><div class="card streakc"><span class="flame">🔥</span><div style="flex:1;min-width:0"><b>${S.streak||0}-day streak</b><div class="bar" style="margin:8px 0"><i style="width:${gp}%"></i></div><p class="mu" style="margin:0">${Math.min(ds.attempted,30)} of 30 questions today</p></div></div><div class="card coinc"><b class="gold">${(S.coins||0).toLocaleString('en-IN')}</b><span class="mu">coins</span></div></div>
+function extraCards(){const done=S.dailyDone===todayKey(),w=weakAreas(),ds=todayStats(),goal=Math.max(10,Math.min(200,Number(S.dailyGoal)||50)),gp=Math.min(100,Math.round(ds.attempted/goal*100));
+ return resumeCard()+lvlCard()+`<div class="hrow"><div class="card streakc"><span class="flame">🔥</span><div style="flex:1;min-width:0"><b>${S.streak||0}-day streak</b><div class="bar" style="margin:8px 0"><i style="width:${gp}%"></i></div><p class="mu" style="margin:0">${Math.min(ds.attempted,goal)} of ${goal} questions today</p></div></div><div class="card coinc"><b class="gold">${(S.coins||0).toLocaleString('en-IN')}</b><span class="mu">coins</span></div></div>
  <div class="card dc"><div class="row sp" style="flex-wrap:nowrap"><div><span class="eyebrow">TODAY<span class="pillo">+${done?0:25} COINS</span></span><h2>Daily Challenge</h2><p class="mu">10 questions · same set for every student${done?' · ✓ bonus collected':''}</p></div><button class="btn s play" onclick="startDaily()">${done?'Again':'Play'}</button></div></div>`
  +ruleOfDay()
  +(w.length?`<div class="card"><b>🎯 Focus areas</b><p class="mu">Topics where your accuracy is below 70%</p>${w.map(([c,b])=>`<div class="row sp" style="margin:8px 0"><span>${esc(cname(c))} <span class="tag">${Math.round(b.r/b.t*100)}%</span></span><button class="btn s g" onclick="cfg.g='${gOf(c)}';cfg.t='${c}';cfg.mist=false;start()">Practise</button></div>`).join('')}</div>`:'')}
