@@ -25,7 +25,7 @@ function bulkRowsFromMatrix(matrix){
  return matrix.slice(1).map((r,i)=>({line:i+2,subject:get(r,'subject'),topic:get(r,'topic'),question:get(r,'question'),options:['optiona','optionb','optionc','optiond'].map(k=>get(r,k)),answer:get(r,'answer'),explanation:get(r,'explanation')}));
 }
 function bulkValidate(rows,defaultSubject,defaultTopic){
- const valid=[],errors=[],seen=new Set((S.customQuestions||[]).map(q=>bulkNorm(q.c+'|'+q.q)));
+ const valid=[],errors=[],seen=new Set((DB||[]).map(q=>bulkNorm(q.c+'|'+q.q)));
  rows.forEach((r,i)=>{
   const subject=(r.subject||defaultSubject||'').trim(),topic=(r.topic||defaultTopic||'').trim(),q=(r.question||'').trim(),opts=(r.options||[]).map(x=>String(x||'').trim()),raw=String(r.answer||'').trim();
   const line=r.line||i+2;
@@ -85,7 +85,7 @@ function bulkCommitImport(){
   const gid='custom-'+bulkSlug(r.subject),cid=gid+'-'+bulkSlug(r.topic);
   if(!GR.some(g=>g.id===gid))GR.push({id:gid,name:r.subject,icon:'📚'});
   if(!CATS.some(c=>c.id===cid))CATS.push({id:cid,name:r.topic,g:gid});
-  added.push({id:'user-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2,6),c:cid,q:r.q,o:r.o,a:r.a,explanation:r.explanation,custom:true});
+  added.push({id:'user-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2,6),c:cid,q:r.q,o:r.o,a:r.a,explanation:r.explanation,custom:true,customSubject:r.subject,customTopic:r.topic,customGroup:gid});
  });
  S.customQuestions=(S.customQuestions||[]).concat(added);
  DB.push(...added);buildDup();save();BULK_ROWS=[];BULK_ERRORS=[];render();toast(added.length+' questions imported ✓');
@@ -93,8 +93,9 @@ function bulkCommitImport(){
 function loadCustomQuestions(){
  S.customQuestions=Array.isArray(S.customQuestions)?S.customQuestions.filter(q=>q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length===4&&Number.isInteger(+q.a)&&+q.a>=0&&+q.a<4):[];
  S.customQuestions.forEach(q=>{
-  if(!GR.some(g=>g.id===q.c.split('-').slice(0,2).join('-'))&&q.customSubject)GR.push({id:q.c.split('-').slice(0,2).join('-'),name:q.customSubject,icon:'📚'});
-  if(!CATS.some(c=>c.id===q.c))CATS.push({id:q.c,name:q.customTopic||q.c,g:q.customGroup||q.c.split('-').slice(0,2).join('-')});
+  const gid=q.customGroup||q.c.split('-').slice(0,2).join('-');
+  if(!GR.some(g=>g.id===gid))GR.push({id:gid,name:q.customSubject||'My imported questions',icon:'📚'});
+  if(!CATS.some(c=>c.id===q.c))CATS.push({id:q.c,name:q.customTopic||'Imported topic',g:gid});
   DB.push(q);
  });
 }
@@ -114,4 +115,5 @@ function bulkAnalyticsCard(){
 function bulkEnhanceViews(){
  if(typeof vHist==='function'&&!vHist._bulkEnhanced){const old=vHist;const enhanced=function(){return old().replace('<h2>Test history</h2>',bulkAnalyticsCard()+'<h2>Test history</h2>')};enhanced._bulkEnhanced=true;vHist=enhanced}
  if(typeof vMe==='function'&&!vMe._bulkEnhanced){const old=vMe;const enhanced=function(){return old().replace('<div class="card"><b>☁️ Account</b>',bulkImportCard()+'<div class="card"><b>☁️ Account</b>')};enhanced._bulkEnhanced=true;vMe=enhanced}
+ bulkEnhanceBadges();
 }
