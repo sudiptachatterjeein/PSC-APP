@@ -159,3 +159,6 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 - **Sequential mode** ("🔢 Sequential 1→end" on Home): go through any subject/topic in order, Q1–50 then 51–100…; progress saved per selection, restart from Q1 or jump to any Q#.
 - **English Grammar · Ultra Level** (ultra_pack.json): 129 hard grammar MCQs with explanations; included in the 🥇 Gold Set.
 - Cache: psc-quiz-arena-v26.
+
+## v27
+- Math timer choice: **⏱ 1.5 min per question** (auto-moves to the next question when time is up; timer pauses once you answer) or **♾ No timer**. Shown on the Math panel and the formula sheet; remembered between visits.
