@@ -437,6 +437,35 @@ nav button{flex:1;min-width:0;padding:7px 5px}
  .topic-card>.topic-icon{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;min-height:42px!important;max-height:42px!important}
  .topic-card>.topic-count{font-size:10px!important;max-width:64px}
 }
+
+/* v17 — streamlined home, single Current Affairs entry, polished touch UI */
+.ca-home-banner{display:flex;align-items:center;gap:14px;padding:17px!important;margin:14px 0!important;cursor:pointer;background:linear-gradient(120deg,#211b4b,#172a4d)!important;border:1px solid #51458a!important;color:#fff;min-height:94px;box-shadow:0 12px 30px -20px rgba(79,70,229,.75)!important}
+.ca-home-banner:active{transform:scale(.99)}
+.ca-banner-icon{width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;background:rgba(167,139,250,.18);font-size:26px}
+.ca-banner-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.ca-banner-copy .eyebrow{font-size:10px;letter-spacing:.09em;font-weight:800;color:#c4b5fd}
+.ca-banner-copy b{font-size:17px;line-height:1.2;color:#fff}
+.ca-banner-copy small{font-size:12px;line-height:1.35;color:#c8c9e8}
+.ca-banner-arrow{font-size:30px;color:#c4b5fd;line-height:1}
+@media(max-width:899px){
+ .ca-home-banner{min-height:88px;padding:14px!important;border-radius:17px!important}
+ .ca-banner-icon{width:46px;height:46px;flex-basis:46px}
+ .ca-banner-copy b{font-size:16px}
+ nav{height:68px;align-items:stretch}
+ nav button{flex:1 1 0;min-width:0;justify-content:center;padding:5px 2px!important;font-size:10px;white-space:nowrap}
+ nav button span{font-size:19px}
+ #app{padding-bottom:22px}
+ .hero.compact{margin-bottom:12px}
+ .quick-grid{gap:9px}
+ .quick-tile{min-width:0;min-height:92px;padding:12px;border-radius:15px}
+ .card{margin:12px 0}
+}
+@media(max-width:360px){
+ .ca-banner-copy small{font-size:11px}
+ .ca-banner-icon{width:42px;height:42px;flex-basis:42px}
+ nav button{font-size:9px}
+ nav button span{font-size:18px}
+}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script src="study-planner.js"></script>
@@ -708,7 +737,7 @@ function vHome() {
     <span class="topic-count">${UNIQ.toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`;
   const mkG=g=>`<button class="topic-card ${cfg.g===g.id?"selected":""}" onclick="setG('${g.id}')">
     <span class="topic-icon">${g.icon||"📚"}</span><span class="topic-copy"><strong>${esc(g.name)}</strong><small>${catsOf(g.id).length} topics available</small></span>
-    <span class="topic-count">${groupCount(g.id).toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`;const spG=GR.filter(g=>g.special);const groupCards=allCard+GR.filter(g=>!g.special).map(mkG).join("")+(spG.length?`<div class="topic-heading" style="margin-top:16px"><div><h3>⭐ Special Section</h3><p class="mu">Subject-wise MCQ banks with Bengali explanations</p></div></div>`+spG.map(mkG).join(""):"");
+    <span class="topic-count">${groupCount(g.id).toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`;const spG=GR.filter(g=>g.special);const groupCards=allCard+GR.filter(g=>!g.special&&g.id!=='ca-2026').map(mkG).join("")+(spG.length?`<div class="topic-heading" style="margin-top:16px"><div><h3>⭐ Special Section</h3><p class="mu">Subject-wise MCQ banks with Bengali explanations</p></div></div>`+spG.map(mkG).join(""):"");
   const topicCards=cfg.g==="all"?"":`<div class="topic-heading"><div><h3>Choose a topic</h3><p class="mu">Select one topic or keep All topics.</p></div>
     <button class="chip ${cfg.t==="all"?"on":""}" onclick="setT('all')">All topics</button></div>
     <div class="topic-stack">${catsOf(cfg.g).map(c=>`<button class="topic-card ${cfg.t===c.id?"selected":""}" onclick="setT('${c.id}')">
@@ -722,7 +751,7 @@ function vHome() {
     <div class="hero compact"><div class="hrow"><h1>Catalyst</h1><span class="hi">Hi, ${S.name?esc(S.name):"there"} 👋</span><span class="coin">🪙 ${S.coins||0}</span></div>
       <p class="mu hsub">${UNIQ.toLocaleString("en-IN")} questions${last?` · Last ${calc(last).sc}/${last.ids.length} · ${esc(cname(last.cat))}`:""}</p>
     </div>
-    <div class="card compact-home-tools"><div class="row sp"><b>Study tools</b><button class="chip" onclick="v='me';render()">⚙ Settings</button></div><div class="quick-grid"><button class="quick-tile" onclick="flashStart()"><span>🧠</span><b>Flashcards</b><small>Quick revision</small></button><button class="quick-tile" onclick="v='currentaffairs';render()"><span>📰</span><b>Current Affairs</b><small>Monthly MCQs</small></button></div></div><div class="card" style="margin-top:14px"><div class="row sp"><div><h2 style="margin:0">Choose learning mode</h2><p class="mu">Learn at your own pace or test yourself</p></div><span class="tag">2 modes</span></div><div class="quick-grid"><button class="quick-tile" onclick="readStart()"><span>📖</span><b>Reading Mode</b><small>Read questions, correct answers and explanations without a timer</small></button><button class="quick-tile" onclick="openTopicSelection()"><span>✍️</span><b>MCQ Practice</b><small>Choose a subject and topic</small></button></div></div>
+    <div class="card ca-home-banner" role="button" tabindex="0" onclick="v='currentaffairs';render();scrollTo(0,0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();v='currentaffairs';render();scrollTo(0,0)}"><div class="ca-banner-icon">📰</div><div class="ca-banner-copy"><span class="eyebrow">LATEST UPDATES · MONTH-WISE</span><b>Current Affairs MCQ</b><small>Practice monthly current-affairs questions</small></div><span class="ca-banner-arrow">›</span></div><div class="card" style="margin-top:14px"><div class="row sp"><div><h2 style="margin:0">Choose learning mode</h2><p class="mu">Learn at your own pace or test yourself</p></div><span class="tag">2 modes</span></div><div class="quick-grid"><button class="quick-tile" onclick="readStart()"><span>📖</span><b>Reading Mode</b><small>Read questions, correct answers and explanations without a timer</small></button><button class="quick-tile" onclick="openTopicSelection()"><span>✍️</span><b>MCQ Practice</b><small>Choose a subject and topic</small></button></div></div>
     ${extraCards()}${!isInstalled()?`<div class="card install-home"><div class="row sp"><div><b>📲 Install Catalyst on your Android</b><p class="mu">Add the full-screen app to your phone. Practice offline after the first load.</p></div><span class="profile-icon">⇩</span></div><button class="btn s" style="margin-top:12px" onclick="installApp()">${installAvailable?"Install app":"Install / Add to Home Screen"}</button></div>`:""}<div class="card quick-start"><div class="row sp"><div><h2 style="margin:0">Quick start</h2><p class="mu">Start a focused session in one tap</p></div><span class="tag">25 questions</span></div><div class="quick-grid"><button class="quick-tile" onclick="quickEnglish()"><span>📘</span><b>English practice</b><small>Grammar · Vocabulary</small></button><button class="quick-tile" onclick="quickMixed()"><span>🎯</span><b>Mixed practice</b><small>All subjects</small></button><button class="quick-tile" onclick="cfg.mist=true;cfg.dueOnly=false;cfg.sav=false;cfg.n=25;start()"><span>🔁</span><b>Weak questions</b><small>${nWrong()} to revise</small></button><button class="quick-tile" onclick="startDaily()"><span>⚡</span><b>Daily challenge</b><small>10 questions</small></button></div></div><div class="card"><div class="row sp"><div><h2 style="margin:0">Your progress</h2><p class="mu">Today at a glance</p></div><button class="chip" onclick="v='hist';render()">Details →</button></div><div class="dashboard-grid"><div class="metric"><span>Questions today</span><strong>${ds.attempted}</strong><small>Daily target ${dailyGoal}</small></div><div class="metric"><span>Accuracy</span><strong>${ds.accuracy}%</strong><small>Today</small></div><div class="metric"><span>Coins</span><strong>${S.coins||0}</strong><small>Available balance</small></div></div><div class="mission-track"><i style="width:${goalPct}%"></i></div><p class="mu">${Math.min(ds.attempted,dailyGoal)} / ${dailyGoal} questions completed</p></div>
 <div class="card"><button class="btn g" onclick="v='me';render()">Profile & Settings</button></div>
 
@@ -788,7 +817,7 @@ function render(){bulkEnhanceViews();if(!authReady||(!user&&!guestMode)){$('#nav
  const admin=isAdmin();
  $('#nav').style.display=['test','reading'].includes(v)?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')||(v==='fm'&&k==='home')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('')+(admin?`<button class="${v==='admin'?'on':''}" onclick="v='admin';render();scrollTo(0,0)"><span>🛡</span>Admin</button>`:'');
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
- const view=({home:vHome,topics:vTopics,readsetup:vReadSetup,reading:vReading,flashcards:vFlashcards,currentaffairs:vCurrentAffairs,bulk:vBulk,plan:vPlan,bank:vBank,guide:vGuide,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe,fm:vFm,admin:vAdmin}[v]||vHome);$('#app').innerHTML=view();if(v==='test')persistTest()}
+ const view=({home:vHome,topics:vTopics,readsetup:vReadSetup,reading:vReading,currentaffairs:vCurrentAffairs,bulk:vBulk,plan:vPlan,bank:vBank,guide:vGuide,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe,fm:vFm,admin:vAdmin}[v]||vHome);$('#app').innerHTML=view();if(v==='test')persistTest()}
 /* ---- v24: math formulas, sequential practice ---- */
 const seqKey=()=>catKey()+(cfg.ty?'|'+cfg.ty:'');
 const seqPool=()=>DB.map((_,i)=>i).filter(poolOk);
@@ -855,25 +884,6 @@ function readChooseTopic(t){cfg.t=t;cfg.ty='';render()}
 function readBegin(){readingIndex=0;v='reading';render();scrollTo(0,0)}
 function vReadSetup(){const gs=[{id:'all',name:'All subjects',icon:'🎯'},...GR.filter(g=>!g.special)],cats=cfg.g==='all'?CATS:catsOf(cfg.g),count=readPool().length;return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">📖 READING MODE</span></div><h1>Choose what to read</h1><p class="mu">Select a subject and topic. Reading will show only questions from your selection.</p><div class="card"><b>Subject</b><div class="topic-stack">${gs.map(g=>`<button class="topic-card ${cfg.g===g.id?'selected':''}" onclick="readChooseGroup('${g.id}')"><span class="topic-icon">${g.icon||'📚'}</span><span class="topic-copy"><strong>${esc(g.name)}</strong></span><span class="topic-arrow">›</span></button>`).join('')}</div></div><div class="card"><div class="row sp"><b>Topic</b><button class="chip ${cfg.t==='all'?'on':''}" onclick="readChooseTopic('all')">All topics</button></div><div class="topic-stack">${cats.map(c=>`<button class="topic-card ${cfg.t===c.id?'selected':''}" onclick="readChooseTopic('${c.id}')"><span class="topic-icon">📘</span><span class="topic-copy"><strong>${esc(c.name)}</strong></span><span class="topic-count">${DB.reduce((n,q,i)=>n+(!DUP.has(i)&&q.c===c.id?1:0),0).toLocaleString('en-IN')}</span></button>`).join('')}</div><p class="mu">${count.toLocaleString('en-IN')} questions selected</p><button class="btn" ${count?'':'disabled'} onclick="readBegin()">Start reading →</button></div>`}
 function readMove(step){if(v!=='reading')return;const ids=readPool();if(!ids.length)return;const next=readingIndex+(step<0?-1:1);if(next<0||next>=ids.length)return;readingIndex=next;render();window.scrollTo(0,0)}
-let flashIndex=0,flashFlipped=false,flashGroup='all',flashTopic='all';
-function flashPool(){return DB.map((q,i)=>i).filter(i=>{const q=DB[i],g=gOf(q.c);return !DUP.has(i)&&(flashGroup==='all'||(flashGroup==='gold'?(ENG.has(g)&&!CATS.find(x=>x.id===q.c)?.ng):g===flashGroup))&&(flashTopic==='all'||q.c===flashTopic)})}
-function flashStart(){flashIndex=0;flashFlipped=false;flashGroup='all';flashTopic='all';v='flashcards';render();scrollTo(0,0)}
-function flashChooseGroup(g){flashGroup=g;flashTopic='all';flashIndex=0;flashFlipped=false;render()}
-function flashChooseTopic(t){flashTopic=t;flashIndex=0;flashFlipped=false;render()}
-function flashMove(n){flashIndex=Math.max(0,Math.min(flashPool().length-1,flashIndex+n));flashFlipped=false;render()}
-function flashFlip(){flashFlipped=!flashFlipped;render()}
-function vFlashcards(){
- const groups=[{id:'all',name:'All subjects',icon:'🎯'},...GR.filter(g=>!g.special)];
- const cats=flashGroup==='all'?CATS:catsOf(flashGroup);
- const ids=flashPool(),selectedGroup=groups.find(g=>g.id===flashGroup);
- const groupCount=g=>DB.reduce((n,q,i)=>{const cg=gOf(q.c),ok=g.id==='all'||(g.id==='gold'?(ENG.has(cg)&&!CATS.find(x=>x.id===q.c)?.ng):cg===g.id);return n+(!DUP.has(i)&&ok?1:0)},0);
- const topicCount=t=>DB.reduce((n,q,i)=>n+(!DUP.has(i)&&(t.id==='all'||q.c===t.id)?1:0),0);
- const picker=`<div class="card flash-picker"><div class="row sp"><div><b>1. Choose subject</b><p class="mu">Pick the subject you want to revise.</p></div><span class="tag">SUBJECT</span></div><div class="topic-stack">${groups.map(g=>`<button class="topic-card ${flashGroup===g.id?'selected':''}" onclick="flashChooseGroup('${g.id}')"><span class="topic-icon">${g.icon||'📚'}</span><span class="topic-copy"><strong>${esc(g.name)}</strong><small>${g.id==='all'?'Every subject':catsOf(g.id).length+' topics'}</small></span><span class="topic-count">${groupCount(g).toLocaleString('en-IN')} Qs</span><span class="topic-arrow">›</span></button>`).join('')}</div></div>
- <div class="card flash-picker"><div class="row sp"><div><b>2. Choose topic</b><p class="mu">${selectedGroup?esc(selectedGroup.name):'All subjects'} · Select a topic or revise everything.</p></div><span class="tag">TOPIC</span></div><div class="topic-stack"><button class="topic-card ${flashTopic==='all'?'selected':''}" onclick="flashChooseTopic('all')"><span class="topic-icon">📚</span><span class="topic-copy"><strong>All topics</strong><small>Revise the full selected subject</small></span><span class="topic-count">${groupCount(selectedGroup||{id:'all'}).toLocaleString('en-IN')} Qs</span><span class="topic-arrow">›</span></button>${cats.map(c=>`<button class="topic-card ${flashTopic===c.id?'selected':''}" onclick="flashChooseTopic('${c.id}')"><span class="topic-icon">📘</span><span class="topic-copy"><strong>${esc(c.name)}</strong><small>Focused flashcard revision</small></span><span class="topic-count">${topicCount(c).toLocaleString('en-IN')} Qs</span><span class="topic-arrow">›</span></button>`).join('')}</div><p class="mu flash-total">${ids.length.toLocaleString('en-IN')} questions in this selection</p></div>`;
- if(!ids.length)return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">🧠 FLASHCARDS</span></div><h1>Flashcard revision</h1>${picker}<div class="card"><b>No questions found for this selection.</b><p class="mu">Choose another subject or topic.</p></div>`;
- flashIndex=Math.max(0,Math.min(ids.length-1,flashIndex));const q=DB[ids[flashIndex]],ex=q.explanation||q.exp||'';
- return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">🧠 REVISION FLASHCARDS</span></div><h1>Flashcard revision</h1><p class="mu">Choose a subject and topic, then reveal each answer.</p>${picker}<div class="card flash-study" style="min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center"><span class="tag">${esc(cname(q.c))} · ${flashIndex+1}/${ids.length}</span><h2 style="font-size:22px;margin:20px 0">${flashFlipped?'Answer':'Question'}</h2><div class="q">${esc(flashFlipped?q.o[q.a]:q.q)}</div>${flashFlipped?`<div class="solution"><b>Correct answer: ${L[q.a]}. ${esc(q.o[q.a])}</b><p class="mu">${ex?esc(ex):'No written explanation supplied.'}</p></div>`:''}<button class="btn" onclick="flashFlip()">${flashFlipped?'Show question':'Reveal answer'}</button></div><div class="row sp flash-controls"><button class="btn g" ${flashIndex===0?'disabled':''} onclick="flashMove(-1)">‹ Previous</button><span class="mu">${flashIndex+1} / ${ids.length}</span><button class="btn" ${flashIndex===ids.length-1?'disabled':''} onclick="flashMove(1)">Next ›</button></div>`;
-}
 function currentAffairsCats(){return CATS.filter(c=>{const g=GR.find(x=>x.id===c.g);return /current affairs/i.test((c.name||'')+' '+(g?.name||''))})}
 function vCurrentAffairs(){const cats=currentAffairsCats();return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">📰 CURRENT AFFAIRS</span></div><h1>Current Affairs</h1><p class="mu">Dedicated current-affairs MCQ practice, separated from static subjects.</p>${cats.length?cats.map(c=>`<div class="card"><div class="row sp"><b>${esc(c.name)}</b><span class="tag">${DB.filter(q=>q.c===c.id).length} MCQs</span></div><button class="btn s" onclick="cfg.g='${c.g}';cfg.t='${c.id}';cfg.ty='';cfg.mist=false;cfg.sav=false;start()">Practise this topic →</button></div>`).join(''):`<div class="card"><b>No Current Affairs questions uploaded yet</b><p class="mu">In Bulk Upload, set Subject to “Current Affairs” and tag each topic by month or subject.</p><button class="btn" onclick="v='bulk';render()">Open Bulk Upload →</button></div>`}`}
 function vBulk(){return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">📥 BULK UPLOAD</span></div><h1>Bulk MCQ upload</h1><p class="mu">Upload CSV or Excel with subject, topic, four options, correct answer and solution. Imported questions are tagged by topic.</p>${bulkImportCard()}`}
