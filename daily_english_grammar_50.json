@@ -1,0 +1,816 @@
+{
+  "version": 1,
+  "description": "Daily English Grammar Test · 50 moderate-level MCQs · 60-minute test",
+  "groups": [
+    {
+      "id": "daily-english-grammar",
+      "name": "Daily English Grammar Test · 50 Questions",
+      "icon": "📝",
+      "special": true
+    }
+  ],
+  "cats": [
+    {
+      "id": "deng-sva",
+      "name": "Subject–Verb Agreement",
+      "g": "daily-english-grammar"
+    },
+    {
+      "id": "deng-tense",
+      "name": "Tenses & Conditionals",
+      "g": "daily-english-grammar"
+    },
+    {
+      "id": "deng-articles",
+      "name": "Articles & Determiners",
+      "g": "daily-english-grammar"
+    },
+    {
+      "id": "deng-pronouns",
+      "name": "Pronouns",
+      "g": "daily-english-grammar"
+    },
+    {
+      "id": "deng-prepositions",
+      "name": "Prepositions",
+      "g": "daily-english-grammar"
+    },
+    {
+      "id": "deng-conjunctions",
+      "name": "Conjunctions",
+      "g": "daily-english-grammar"
+    },
+    {
+      "id": "deng-verbs",
+      "name": "Verb Forms & Non-finites",
+      "g": "daily-english-grammar"
+    },
+    {
+      "id": "deng-voice",
+      "name": "Active & Passive Voice",
+      "g": "daily-english-grammar"
+    },
+    {
+      "id": "deng-narration",
+      "name": "Direct & Indirect Speech",
+      "g": "daily-english-grammar"
+    },
+    {
+      "id": "deng-adjectives",
+      "name": "Adjectives & Adverbs",
+      "g": "daily-english-grammar"
+    }
+  ],
+  "qs": [
+    {
+      "id": "deg-1",
+      "c": "deng-sva",
+      "q": "sva",
+      "o": "Neither the manager nor the employees _____ willing to work on Sunday.",
+      "a": [
+        "is",
+        "are",
+        "was",
+        "has"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Subject–Verb Agreement"
+    },
+    {
+      "id": "deg-2",
+      "c": "deng-sva",
+      "q": "sva",
+      "o": "Each of the candidates _____ given a separate identity number.",
+      "a": [
+        "have been",
+        "are",
+        "has been",
+        "were"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Subject–Verb Agreement"
+    },
+    {
+      "id": "deg-3",
+      "c": "deng-sva",
+      "q": "sva",
+      "o": "The quality of these products _____ improved considerably.",
+      "a": [
+        "have",
+        "has",
+        "are",
+        "were"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Subject–Verb Agreement"
+    },
+    {
+      "id": "deg-4",
+      "c": "deng-sva",
+      "q": "sva",
+      "o": "A number of students _____ absent today.",
+      "a": [
+        "is",
+        "was",
+        "has",
+        "are"
+      ],
+      "explanation": 3,
+      "difficulty": "moderate",
+      "sourceTopic": "Subject–Verb Agreement"
+    },
+    {
+      "id": "deg-5",
+      "c": "deng-sva",
+      "q": "sva",
+      "o": "The number of applicants _____ increased this year.",
+      "a": [
+        "have",
+        "has",
+        "are",
+        "were"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Subject–Verb Agreement"
+    },
+    {
+      "id": "deg-6",
+      "c": "deng-tense",
+      "q": "tense",
+      "o": "By the time we reached the station, the train _____.",
+      "a": [
+        "left",
+        "has left",
+        "had left",
+        "was leaving"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Tenses & Conditionals"
+    },
+    {
+      "id": "deg-7",
+      "c": "deng-tense",
+      "q": "tense",
+      "o": "She _____ in this office since 2021.",
+      "a": [
+        "works",
+        "worked",
+        "has been working",
+        "is working"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Tenses & Conditionals"
+    },
+    {
+      "id": "deg-8",
+      "c": "deng-tense",
+      "q": "tense",
+      "o": "If I _____ about the meeting, I would have attended it.",
+      "a": [
+        "knew",
+        "had known",
+        "have known",
+        "would know"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Tenses & Conditionals"
+    },
+    {
+      "id": "deg-9",
+      "c": "deng-tense",
+      "q": "tense",
+      "o": "He usually _____ to work, but today he is taking the bus.",
+      "a": [
+        "walk",
+        "walks",
+        "walking",
+        "has walked"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Tenses & Conditionals"
+    },
+    {
+      "id": "deg-10",
+      "c": "deng-tense",
+      "q": "tense",
+      "o": "When I entered the room, they _____ a serious discussion.",
+      "a": [
+        "had",
+        "have",
+        "were having",
+        "are having"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Tenses & Conditionals"
+    },
+    {
+      "id": "deg-11",
+      "c": "deng-articles",
+      "q": "articles",
+      "o": "He is _____ honest officer and _____ useful member of the team.",
+      "a": [
+        "a; an",
+        "an; a",
+        "an; an",
+        "a; a"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Articles & Determiners"
+    },
+    {
+      "id": "deg-12",
+      "c": "deng-articles",
+      "q": "articles",
+      "o": "She was appointed _____ principal of the college last year.",
+      "a": [
+        "a",
+        "an",
+        "the",
+        "no article"
+      ],
+      "explanation": 3,
+      "difficulty": "moderate",
+      "sourceTopic": "Articles & Determiners"
+    },
+    {
+      "id": "deg-13",
+      "c": "deng-articles",
+      "q": "articles",
+      "o": "_____ Ganga is considered sacred by many people.",
+      "a": [
+        "A",
+        "An",
+        "The",
+        "No article"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Articles & Determiners"
+    },
+    {
+      "id": "deg-14",
+      "c": "deng-articles",
+      "q": "articles",
+      "o": "He has _____ little knowledge of French, so he can manage basic conversation.",
+      "a": [
+        "a",
+        "the",
+        "an",
+        "no article"
+      ],
+      "explanation": 0,
+      "difficulty": "moderate",
+      "sourceTopic": "Articles & Determiners"
+    },
+    {
+      "id": "deg-15",
+      "c": "deng-articles",
+      "q": "articles",
+      "o": "This is _____ most useful reference book in the library.",
+      "a": [
+        "a",
+        "an",
+        "the",
+        "no article"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Articles & Determiners"
+    },
+    {
+      "id": "deg-16",
+      "c": "deng-pronouns",
+      "q": "pronouns",
+      "o": "The teacher asked Rina and _____ to submit the forms.",
+      "a": [
+        "I",
+        "me",
+        "myself",
+        "mine"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Pronouns"
+    },
+    {
+      "id": "deg-17",
+      "c": "deng-pronouns",
+      "q": "pronouns",
+      "o": "Everyone must bring _____ own identity card.",
+      "a": [
+        "their",
+        "his or her",
+        "them",
+        "our"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Pronouns"
+    },
+    {
+      "id": "deg-18",
+      "c": "deng-pronouns",
+      "q": "pronouns",
+      "o": "This is the student _____ project won the first prize.",
+      "a": [
+        "who",
+        "whom",
+        "whose",
+        "which"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Pronouns"
+    },
+    {
+      "id": "deg-19",
+      "c": "deng-pronouns",
+      "q": "pronouns",
+      "o": "Between you and _____, the proposal needs revision.",
+      "a": [
+        "I",
+        "myself",
+        "me",
+        "mine"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Pronouns"
+    },
+    {
+      "id": "deg-20",
+      "c": "deng-pronouns",
+      "q": "pronouns",
+      "o": "The two sisters help _____ with their studies.",
+      "a": [
+        "one another",
+        "each other",
+        "themselves",
+        "herself"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Pronouns"
+    },
+    {
+      "id": "deg-21",
+      "c": "deng-prepositions",
+      "q": "prepositions",
+      "o": "The committee will meet _____ Monday morning.",
+      "a": [
+        "at",
+        "in",
+        "on",
+        "by"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Prepositions"
+    },
+    {
+      "id": "deg-22",
+      "c": "deng-prepositions",
+      "q": "prepositions",
+      "o": "The officer is responsible _____ maintaining the records.",
+      "a": [
+        "to",
+        "for",
+        "with",
+        "at"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Prepositions"
+    },
+    {
+      "id": "deg-23",
+      "c": "deng-prepositions",
+      "q": "prepositions",
+      "o": "The child has been suffering _____ fever for two days.",
+      "a": [
+        "by",
+        "from",
+        "with",
+        "of"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Prepositions"
+    },
+    {
+      "id": "deg-24",
+      "c": "deng-prepositions",
+      "q": "prepositions",
+      "o": "He is senior _____ me by three years.",
+      "a": [
+        "than",
+        "from",
+        "to",
+        "over"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Prepositions"
+    },
+    {
+      "id": "deg-25",
+      "c": "deng-prepositions",
+      "q": "prepositions",
+      "o": "The train arrived _____ the platform a few minutes late.",
+      "a": [
+        "in",
+        "at",
+        "on",
+        "into"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Prepositions"
+    },
+    {
+      "id": "deg-26",
+      "c": "deng-conjunctions",
+      "q": "conj",
+      "o": "Hardly had the match started _____ it began to rain.",
+      "a": [
+        "than",
+        "when",
+        "then",
+        "while"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Conjunctions"
+    },
+    {
+      "id": "deg-27",
+      "c": "deng-conjunctions",
+      "q": "conj",
+      "o": "You will not succeed _____ you work consistently.",
+      "a": [
+        "if",
+        "unless",
+        "although",
+        "because"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Conjunctions"
+    },
+    {
+      "id": "deg-28",
+      "c": "deng-conjunctions",
+      "q": "conj",
+      "o": "He is intelligent _____ he is not careful.",
+      "a": [
+        "and",
+        "but",
+        "so",
+        "because"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Conjunctions"
+    },
+    {
+      "id": "deg-29",
+      "c": "deng-conjunctions",
+      "q": "conj",
+      "o": "No sooner had the bell rung _____ the students rushed out.",
+      "a": [
+        "when",
+        "then",
+        "than",
+        "while"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Conjunctions"
+    },
+    {
+      "id": "deg-30",
+      "c": "deng-conjunctions",
+      "q": "conj",
+      "o": "Take an umbrella _____ it rains.",
+      "a": [
+        "because",
+        "in case",
+        "so that",
+        "as if"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Conjunctions"
+    },
+    {
+      "id": "deg-31",
+      "c": "deng-verbs",
+      "q": "verbs",
+      "o": "She made me _____ the entire report again.",
+      "a": [
+        "to read",
+        "read",
+        "reading",
+        "have read"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Verb Forms & Non-finites"
+    },
+    {
+      "id": "deg-32",
+      "c": "deng-verbs",
+      "q": "verbs",
+      "o": "I look forward to _____ from you soon.",
+      "a": [
+        "hear",
+        "heard",
+        "hearing",
+        "have heard"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Verb Forms & Non-finites"
+    },
+    {
+      "id": "deg-33",
+      "c": "deng-verbs",
+      "q": "verbs",
+      "o": "The patient was advised _____ plenty of water.",
+      "a": [
+        "drink",
+        "drinking",
+        "to drink",
+        "drank"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Verb Forms & Non-finites"
+    },
+    {
+      "id": "deg-34",
+      "c": "deng-verbs",
+      "q": "verbs",
+      "o": "You had better _____ a doctor immediately.",
+      "a": [
+        "consult",
+        "to consult",
+        "consulting",
+        "consulted"
+      ],
+      "explanation": 0,
+      "difficulty": "moderate",
+      "sourceTopic": "Verb Forms & Non-finites"
+    },
+    {
+      "id": "deg-35",
+      "c": "deng-verbs",
+      "q": "verbs",
+      "o": "Having _____ the instructions, the candidates began the test.",
+      "a": [
+        "read",
+        "reading",
+        "reads",
+        "to read"
+      ],
+      "explanation": 0,
+      "difficulty": "moderate",
+      "sourceTopic": "Verb Forms & Non-finites"
+    },
+    {
+      "id": "deg-36",
+      "c": "deng-voice",
+      "q": "voice",
+      "o": "The police arrested the suspect yesterday. Choose the correct passive form.",
+      "a": [
+        "The suspect is arrested yesterday.",
+        "The suspect was arrested by the police yesterday.",
+        "The suspect had arrested yesterday.",
+        "The suspect was being arrest yesterday."
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Active & Passive Voice"
+    },
+    {
+      "id": "deg-37",
+      "c": "deng-voice",
+      "q": "voice",
+      "o": "Who wrote this report? Choose the correct passive form.",
+      "a": [
+        "By whom was this report written?",
+        "By whom this report was written?",
+        "Who was this report wrote by?",
+        "By whom is this report written?"
+      ],
+      "explanation": 0,
+      "difficulty": "moderate",
+      "sourceTopic": "Active & Passive Voice"
+    },
+    {
+      "id": "deg-38",
+      "c": "deng-voice",
+      "q": "voice",
+      "o": "They are repairing the main road.",
+      "a": [
+        "The main road repaired by them.",
+        "The main road is being repaired by them.",
+        "The main road has been repaired by them.",
+        "The main road was being repair by them."
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Active & Passive Voice"
+    },
+    {
+      "id": "deg-39",
+      "c": "deng-voice",
+      "q": "voice",
+      "o": "People speak English in many countries.",
+      "a": [
+        "English was spoken in many countries.",
+        "English is spoken in many countries.",
+        "English has spoken in many countries.",
+        "English speaks in many countries."
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Active & Passive Voice"
+    },
+    {
+      "id": "deg-40",
+      "c": "deng-voice",
+      "q": "voice",
+      "o": "The work must be completed by Friday.",
+      "a": [
+        "They must complete the work by Friday.",
+        "They must be completing the work by Friday.",
+        "They completed the work by Friday.",
+        "They should have completed the work by Friday."
+      ],
+      "explanation": 0,
+      "difficulty": "moderate",
+      "sourceTopic": "Active & Passive Voice"
+    },
+    {
+      "id": "deg-41",
+      "c": "deng-narration",
+      "q": "narr",
+      "o": "He said, “I am busy now.” Choose the correct indirect speech.",
+      "a": [
+        "He said that I am busy now.",
+        "He said that he was busy then.",
+        "He said that he is busy now.",
+        "He told that he had been busy then."
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Direct & Indirect Speech"
+    },
+    {
+      "id": "deg-42",
+      "c": "deng-narration",
+      "q": "narr",
+      "o": "The teacher said to the boys, “Do not make noise.”",
+      "a": [
+        "The teacher told the boys do not make noise.",
+        "The teacher advised the boys not to make noise.",
+        "The teacher said the boys not make noise.",
+        "The teacher asked that the boys did not make noise."
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Direct & Indirect Speech"
+    },
+    {
+      "id": "deg-43",
+      "c": "deng-narration",
+      "q": "narr",
+      "o": "She asked me, “Have you completed the assignment?”",
+      "a": [
+        "She asked me have I completed the assignment.",
+        "She asked me whether I had completed the assignment.",
+        "She asked me that I completed the assignment.",
+        "She asked whether had I completed the assignment."
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Direct & Indirect Speech"
+    },
+    {
+      "id": "deg-44",
+      "c": "deng-narration",
+      "q": "narr",
+      "o": "The guide said, “The earth revolves around the sun.”",
+      "a": [
+        "The guide said that the earth revolved around the sun.",
+        "The guide said that the earth revolves around the sun.",
+        "The guide told that the earth had revolved around the sun.",
+        "The guide says the earth revolved around the sun."
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Direct & Indirect Speech"
+    },
+    {
+      "id": "deg-45",
+      "c": "deng-narration",
+      "q": "narr",
+      "o": "He said to me, “Where do you live?”",
+      "a": [
+        "He asked me where did I live.",
+        "He asked me where I lived.",
+        "He asked me where do I live.",
+        "He told me where I lived."
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Direct & Indirect Speech"
+    },
+    {
+      "id": "deg-46",
+      "c": "deng-adjectives",
+      "q": "adverb",
+      "o": "Choose the correct sentence.",
+      "a": [
+        "She speaks English fluent.",
+        "She speaks English fluently.",
+        "She speaks fluent Englishly.",
+        "She speak English fluently."
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Adjectives & Adverbs"
+    },
+    {
+      "id": "deg-47",
+      "c": "deng-adjectives",
+      "q": "adverb",
+      "o": "The box is _____ heavy for the child to lift.",
+      "a": [
+        "too",
+        "so much",
+        "very much",
+        "enough"
+      ],
+      "explanation": 0,
+      "difficulty": "moderate",
+      "sourceTopic": "Adjectives & Adverbs"
+    },
+    {
+      "id": "deg-48",
+      "c": "deng-adjectives",
+      "q": "adjective",
+      "o": "Of the two proposals, this one is _____.",
+      "a": [
+        "best",
+        "better",
+        "the better",
+        "more better"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Adjectives & Adverbs"
+    },
+    {
+      "id": "deg-49",
+      "c": "deng-adjectives",
+      "q": "adjective",
+      "o": "She is one of the _____ players in the team.",
+      "a": [
+        "good",
+        "better",
+        "best",
+        "most better"
+      ],
+      "explanation": 2,
+      "difficulty": "moderate",
+      "sourceTopic": "Adjectives & Adverbs"
+    },
+    {
+      "id": "deg-50",
+      "c": "deng-adjectives",
+      "q": "adjective",
+      "o": "The furniture in this room _____ expensive.",
+      "a": [
+        "are",
+        "is",
+        "have",
+        "were"
+      ],
+      "explanation": 1,
+      "difficulty": "moderate",
+      "sourceTopic": "Adjectives & Adverbs"
+    }
+  ]
+}
