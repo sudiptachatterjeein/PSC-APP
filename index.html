@@ -739,7 +739,7 @@ function vTopics(){
 }
 let ADMIN_ALLOWED=false,ADMIN_READY=false;
 function isAdmin(){return !!(ADMIN_ALLOWED&&user&&fb)}
-async function verifyAdminAccess(){ADMIN_ALLOWED=false;ADMIN_READY=true;if(!user||!fb)return false;try{const token=await user.getIdTokenResult(true);ADMIN_ALLOWED=token.claims.admin===true}catch(e){ADMIN_ALLOWED=false}if(v==='admin'&&!ADMIN_ALLOWED)v='home';return ADMIN_ALLOWED}
+async function verifyAdminAccess(){ADMIN_ALLOWED=false;ADMIN_READY=true;if(!user||!fb)return false;try{const token=await user.getIdTokenResult();ADMIN_ALLOWED=token.claims.admin===true}catch(e){ADMIN_ALLOWED=false}if(v==='admin'&&!ADMIN_ALLOWED)v='home';return ADMIN_ALLOWED}
 function vAdmin(){
  if(!isAdmin())return `<div class="card"><h2>Admin access required</h2><p class="mu">This account has not been verified as an administrator. Firebase must issue the server-side custom claim <code>admin: true</code>.</p><button class="btn g" onclick="v='home';render()">Back to Home</button></div>`;
  return `<div class="row sp"><div><span class="tag">SECURE ADMIN AREA</span><h1>Admin Dashboard</h1><p class="mu">Question-bank administration and app operations</p></div><button class="btn s g" onclick="v='me';render()">Settings</button></div>
