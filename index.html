@@ -832,7 +832,7 @@ function clearTest(){try{localStorage.removeItem(TKEY)}catch(e){}}
 function pausedTest(){try{const p=JSON.parse(localStorage[TKEY]||'null');if(!p||!Array.isArray(p.ids)||!Array.isArray(p.ch)||!p.ids.length||p.ids.length!==p.ch.length||!DB.length||!p.ids.every(i=>DB[i])||Date.now()-(p.saved||0)>7*864e5)return null;return p}catch(e){return null}}
 function guardPaused(){if(!pausedTest())return true;if(confirm('You have an unfinished test. Starting a new one will discard it. Continue?')){clearTest();return true}return false}
 function launch(ids,cat,o){o=o||{};if(!guardPaused())return false;if(T)clearInterval(T.tid);
- T={seq:o.seq||null,ids,ch:ids.map(()=>-1),mk:{},revealed:{},rewarded:{},fifty:{},lf:3,i:0,t0:Date.now(),pq:o.pq||0,nt:o.nt?1:0,ql:{},dur:o.dur||(cat==='g:daily-super'?2700:(o.pq?ids.length*o.pq*20:o.nt?864000:ids.length*24)),neg:o.neg!=null?o.neg:cfg.neg,cat,pal:0,mode:o.mode||cfg.mode,cf:{g:cfg.g,t:cfg.t,ty:cfg.ty,n:cfg.n}};
+ T={seq:o.seq||null,ids,ch:ids.map(()=>-1),mk:{},revealed:{},rewarded:{},fifty:{},lf:3,i:0,t0:Date.now(),pq:o.pq||0,nt:o.nt?1:0,ql:{},dur:o.dur||(cat==='g:daily-super'?2700:cat==='g:daily-english-grammar'?3600:(o.pq?ids.length*o.pq*20:o.nt?864000:ids.length*24)),neg:o.neg!=null?o.neg:cfg.neg,cat,pal:0,mode:o.mode||cfg.mode,cf:{g:cfg.g,t:cfg.t,ty:cfg.ty,n:cfg.n}};
  runTimer();v='test';render();scrollTo(0,0);if(o.note)setTimeout(()=>toast(o.note,4200),350);return true}
 function resumeTest(){const p=pausedTest();if(!p)return;if(T)clearInterval(T.tid);T=p;T.t0=Date.now()-(p.el||0)*1000;T.paused=false;delete T.el;delete T.saved;T.fifty=T.fifty||{};T.mk=T.mk||{};T.revealed=T.revealed||{};if(T.lf==null)T.lf=3;T.mode=T.mode||'practice';runTimer();v='test';render();scrollTo(0,0)}
 function discardPaused(){clearTest();render()}
@@ -1032,7 +1032,7 @@ function vHome() {
     <div class="card row sp"><div><b>🛠 Mistake Practice</b><p class="mu">${m} wrong questions saved</p></div><button class="btn s" ${m?"":"disabled"} onclick="cfg.mist=true;start()">Practice</button></div>`;
 }
 const resetRange=()=>{cfg.rangeMode=false;cfg.rangeStart=1;cfg.rangeEnd=0};
-const setG=g=>{cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;resetRange();if(g==='daily-super'){cfg.rangeMode=true;cfg.rangeStart=1;cfg.rangeEnd=500;cfg.mode='practice'}render()},setT=t=>{cfg.t=t;cfg.ty='';resetRange();render()},setTy=t=>{cfg.ty=cfg.ty===t?'':t;resetRange();render()},setSeq=x=>{cfg.seq=+x;localStorage.setItem('pscSeq',cfg.seq);render()},setMT=x=>{cfg.mt=x;localStorage.setItem('pscMT',x);render()},setN=n=>{cfg.n=+n;localStorage.setItem('pscN',cfg.n);cfg.rangeMode=false;render()},setNeg=n=>{cfg.neg=+n;render()};
+const setG=g=>{cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;resetRange();if(g==='daily-super'){cfg.rangeMode=true;cfg.rangeStart=1;cfg.rangeEnd=500;cfg.mode='practice'}if(g==='daily-english-grammar'){cfg.rangeMode=true;cfg.rangeStart=1;cfg.rangeEnd=50;cfg.mode='exam'}render()},setT=t=>{cfg.t=t;cfg.ty='';resetRange();render()},setTy=t=>{cfg.ty=cfg.ty===t?'':t;resetRange();render()},setSeq=x=>{cfg.seq=+x;localStorage.setItem('pscSeq',cfg.seq);render()},setMT=x=>{cfg.mt=x;localStorage.setItem('pscMT',x);render()},setN=n=>{cfg.n=+n;localStorage.setItem('pscN',cfg.n);cfg.rangeMode=false;render()},setNeg=n=>{cfg.neg=+n;render()};
 function applyRange(){const max=poolSize(),a=Math.floor(+(document.getElementById('rangeStart')||{}).value),b=Math.floor(+(document.getElementById('rangeEnd')||{}).value);if(!max)return toast('No questions in this selection');if(!Number.isFinite(a)||!Number.isFinite(b)||a<1||b<a||b>max)return toast('Enter a valid range between 1 and '+max);cfg.rangeStart=a;cfg.rangeEnd=b;cfg.rangeMode=true;cfg.mist=false;cfg.sav=false;render();toast((b-a+1).toLocaleString('en-IN')+' questions selected')}
 function allRange(){cfg.rangeStart=1;cfg.rangeEnd=poolSize();cfg.rangeMode=true;cfg.mist=false;cfg.sav=false;render();toast('All '+poolSize().toLocaleString('en-IN')+' questions selected')}
 function clearRange(){resetRange();render();toast('Quick test mode selected')}
@@ -1265,7 +1265,8 @@ fetch('questions.json').then(async d=>{
   ['general_science_ssc_mts.json','groups'],
   ['ca_pack.json','groups'],
   ['ca_nov25_pack.json','groups'],
-  ['daily_super_set_500.json','groups']
+  ['daily_super_set_500.json','groups'],
+  ['daily_english_grammar_50.json','groups']
  ];
  const loaded=await Promise.allSettled(packs.map(([url])=>fetch(url).then(r=>{if(!r.ok)throw Error(url+' unavailable');return r.json()})));
  loaded.forEach((res,i)=>{
