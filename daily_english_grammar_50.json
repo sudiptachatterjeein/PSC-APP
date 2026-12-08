@@ -65,750 +65,750 @@
     {
       "id": "deg-1",
       "c": "deng-sva",
-      "q": "sva",
-      "o": "Neither the manager nor the employees _____ willing to work on Sunday.",
-      "a": [
+      "q": "Neither the manager nor the employees _____ willing to work on Sunday.",
+      "o": [
         "is",
         "are",
         "was",
         "has"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Subject–verb agreement: identify the true subject, then match the verb to its number. Ignore intervening phrases and apply the special rules for each, a number of, and the number of. The correct option is: are.",
       "difficulty": "moderate",
       "sourceTopic": "Subject–Verb Agreement"
     },
     {
       "id": "deg-2",
       "c": "deng-sva",
-      "q": "sva",
-      "o": "Each of the candidates _____ given a separate identity number.",
-      "a": [
+      "q": "Each of the candidates _____ given a separate identity number.",
+      "o": [
         "have been",
         "are",
         "has been",
         "were"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Subject–verb agreement: identify the true subject, then match the verb to its number. Ignore intervening phrases and apply the special rules for each, a number of, and the number of. The correct option is: has been.",
       "difficulty": "moderate",
       "sourceTopic": "Subject–Verb Agreement"
     },
     {
       "id": "deg-3",
       "c": "deng-sva",
-      "q": "sva",
-      "o": "The quality of these products _____ improved considerably.",
-      "a": [
+      "q": "The quality of these products _____ improved considerably.",
+      "o": [
         "have",
         "has",
         "are",
         "were"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Subject–verb agreement: identify the true subject, then match the verb to its number. Ignore intervening phrases and apply the special rules for each, a number of, and the number of. The correct option is: has.",
       "difficulty": "moderate",
       "sourceTopic": "Subject–Verb Agreement"
     },
     {
       "id": "deg-4",
       "c": "deng-sva",
-      "q": "sva",
-      "o": "A number of students _____ absent today.",
-      "a": [
+      "q": "A number of students _____ absent today.",
+      "o": [
         "is",
         "was",
         "has",
         "are"
       ],
-      "explanation": 3,
+      "a": 3,
+      "explanation": "Subject–verb agreement: identify the true subject, then match the verb to its number. Ignore intervening phrases and apply the special rules for each, a number of, and the number of. The correct option is: are.",
       "difficulty": "moderate",
       "sourceTopic": "Subject–Verb Agreement"
     },
     {
       "id": "deg-5",
       "c": "deng-sva",
-      "q": "sva",
-      "o": "The number of applicants _____ increased this year.",
-      "a": [
+      "q": "The number of applicants _____ increased this year.",
+      "o": [
         "have",
         "has",
         "are",
         "were"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Subject–verb agreement: identify the true subject, then match the verb to its number. Ignore intervening phrases and apply the special rules for each, a number of, and the number of. The correct option is: has.",
       "difficulty": "moderate",
       "sourceTopic": "Subject–Verb Agreement"
     },
     {
       "id": "deg-6",
       "c": "deng-tense",
-      "q": "tense",
-      "o": "By the time we reached the station, the train _____.",
-      "a": [
+      "q": "By the time we reached the station, the train _____.",
+      "o": [
         "left",
         "has left",
         "had left",
         "was leaving"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Tense rule: use the time expression and sequence of actions to select the correct tense. In conditional sentences, keep the if-clause and result clause in the correct conditional pattern. The correct option is: had left.",
       "difficulty": "moderate",
       "sourceTopic": "Tenses & Conditionals"
     },
     {
       "id": "deg-7",
       "c": "deng-tense",
-      "q": "tense",
-      "o": "She _____ in this office since 2021.",
-      "a": [
+      "q": "She _____ in this office since 2021.",
+      "o": [
         "works",
         "worked",
         "has been working",
         "is working"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Tense rule: use the time expression and sequence of actions to select the correct tense. In conditional sentences, keep the if-clause and result clause in the correct conditional pattern. The correct option is: has been working.",
       "difficulty": "moderate",
       "sourceTopic": "Tenses & Conditionals"
     },
     {
       "id": "deg-8",
       "c": "deng-tense",
-      "q": "tense",
-      "o": "If I _____ about the meeting, I would have attended it.",
-      "a": [
+      "q": "If I _____ about the meeting, I would have attended it.",
+      "o": [
         "knew",
         "had known",
         "have known",
         "would know"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Tense rule: use the time expression and sequence of actions to select the correct tense. In conditional sentences, keep the if-clause and result clause in the correct conditional pattern. The correct option is: had known.",
       "difficulty": "moderate",
       "sourceTopic": "Tenses & Conditionals"
     },
     {
       "id": "deg-9",
       "c": "deng-tense",
-      "q": "tense",
-      "o": "He usually _____ to work, but today he is taking the bus.",
-      "a": [
+      "q": "He usually _____ to work, but today he is taking the bus.",
+      "o": [
         "walk",
         "walks",
         "walking",
         "has walked"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Tense rule: use the time expression and sequence of actions to select the correct tense. In conditional sentences, keep the if-clause and result clause in the correct conditional pattern. The correct option is: walks.",
       "difficulty": "moderate",
       "sourceTopic": "Tenses & Conditionals"
     },
     {
       "id": "deg-10",
       "c": "deng-tense",
-      "q": "tense",
-      "o": "When I entered the room, they _____ a serious discussion.",
-      "a": [
+      "q": "When I entered the room, they _____ a serious discussion.",
+      "o": [
         "had",
         "have",
         "were having",
         "are having"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Tense rule: use the time expression and sequence of actions to select the correct tense. In conditional sentences, keep the if-clause and result clause in the correct conditional pattern. The correct option is: were having.",
       "difficulty": "moderate",
       "sourceTopic": "Tenses & Conditionals"
     },
     {
       "id": "deg-11",
       "c": "deng-articles",
-      "q": "articles",
-      "o": "He is _____ honest officer and _____ useful member of the team.",
-      "a": [
+      "q": "He is _____ honest officer and _____ useful member of the team.",
+      "o": [
         "a; an",
         "an; a",
         "an; an",
         "a; a"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Article rule: choose a/an by sound, not spelling; use the for specific or superlative references, and omit an article where a role or general expression requires it. The correct option is: an; a.",
       "difficulty": "moderate",
       "sourceTopic": "Articles & Determiners"
     },
     {
       "id": "deg-12",
       "c": "deng-articles",
-      "q": "articles",
-      "o": "She was appointed _____ principal of the college last year.",
-      "a": [
+      "q": "She was appointed _____ principal of the college last year.",
+      "o": [
         "a",
         "an",
         "the",
         "no article"
       ],
-      "explanation": 3,
+      "a": 3,
+      "explanation": "Article rule: choose a/an by sound, not spelling; use the for specific or superlative references, and omit an article where a role or general expression requires it. The correct option is: no article.",
       "difficulty": "moderate",
       "sourceTopic": "Articles & Determiners"
     },
     {
       "id": "deg-13",
       "c": "deng-articles",
-      "q": "articles",
-      "o": "_____ Ganga is considered sacred by many people.",
-      "a": [
+      "q": "_____ Ganga is considered sacred by many people.",
+      "o": [
         "A",
         "An",
         "The",
         "No article"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Article rule: choose a/an by sound, not spelling; use the for specific or superlative references, and omit an article where a role or general expression requires it. The correct option is: The.",
       "difficulty": "moderate",
       "sourceTopic": "Articles & Determiners"
     },
     {
       "id": "deg-14",
       "c": "deng-articles",
-      "q": "articles",
-      "o": "He has _____ little knowledge of French, so he can manage basic conversation.",
-      "a": [
+      "q": "He has _____ little knowledge of French, so he can manage basic conversation.",
+      "o": [
         "a",
         "the",
         "an",
         "no article"
       ],
-      "explanation": 0,
+      "a": 0,
+      "explanation": "Article rule: choose a/an by sound, not spelling; use the for specific or superlative references, and omit an article where a role or general expression requires it. The correct option is: a.",
       "difficulty": "moderate",
       "sourceTopic": "Articles & Determiners"
     },
     {
       "id": "deg-15",
       "c": "deng-articles",
-      "q": "articles",
-      "o": "This is _____ most useful reference book in the library.",
-      "a": [
+      "q": "This is _____ most useful reference book in the library.",
+      "o": [
         "a",
         "an",
         "the",
         "no article"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Article rule: choose a/an by sound, not spelling; use the for specific or superlative references, and omit an article where a role or general expression requires it. The correct option is: the.",
       "difficulty": "moderate",
       "sourceTopic": "Articles & Determiners"
     },
     {
       "id": "deg-16",
       "c": "deng-pronouns",
-      "q": "pronouns",
-      "o": "The teacher asked Rina and _____ to submit the forms.",
-      "a": [
+      "q": "The teacher asked Rina and _____ to submit the forms.",
+      "o": [
         "I",
         "me",
         "myself",
         "mine"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Pronoun rule: use the objective case after verbs and prepositions, possessive forms to show ownership, and the correct reciprocal or relative pronoun for the relationship. The correct option is: me.",
       "difficulty": "moderate",
       "sourceTopic": "Pronouns"
     },
     {
       "id": "deg-17",
       "c": "deng-pronouns",
-      "q": "pronouns",
-      "o": "Everyone must bring _____ own identity card.",
-      "a": [
+      "q": "Everyone must bring _____ own identity card.",
+      "o": [
         "their",
         "his or her",
         "them",
         "our"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Pronoun rule: use the objective case after verbs and prepositions, possessive forms to show ownership, and the correct reciprocal or relative pronoun for the relationship. The correct option is: his or her.",
       "difficulty": "moderate",
       "sourceTopic": "Pronouns"
     },
     {
       "id": "deg-18",
       "c": "deng-pronouns",
-      "q": "pronouns",
-      "o": "This is the student _____ project won the first prize.",
-      "a": [
+      "q": "This is the student _____ project won the first prize.",
+      "o": [
         "who",
         "whom",
         "whose",
         "which"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Pronoun rule: use the objective case after verbs and prepositions, possessive forms to show ownership, and the correct reciprocal or relative pronoun for the relationship. The correct option is: whose.",
       "difficulty": "moderate",
       "sourceTopic": "Pronouns"
     },
     {
       "id": "deg-19",
       "c": "deng-pronouns",
-      "q": "pronouns",
-      "o": "Between you and _____, the proposal needs revision.",
-      "a": [
+      "q": "Between you and _____, the proposal needs revision.",
+      "o": [
         "I",
         "myself",
         "me",
         "mine"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Pronoun rule: use the objective case after verbs and prepositions, possessive forms to show ownership, and the correct reciprocal or relative pronoun for the relationship. The correct option is: me.",
       "difficulty": "moderate",
       "sourceTopic": "Pronouns"
     },
     {
       "id": "deg-20",
       "c": "deng-pronouns",
-      "q": "pronouns",
-      "o": "The two sisters help _____ with their studies.",
-      "a": [
+      "q": "The two sisters help _____ with their studies.",
+      "o": [
         "one another",
         "each other",
         "themselves",
         "herself"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Pronoun rule: use the objective case after verbs and prepositions, possessive forms to show ownership, and the correct reciprocal or relative pronoun for the relationship. The correct option is: each other.",
       "difficulty": "moderate",
       "sourceTopic": "Pronouns"
     },
     {
       "id": "deg-21",
       "c": "deng-prepositions",
-      "q": "prepositions",
-      "o": "The committee will meet _____ Monday morning.",
-      "a": [
+      "q": "The committee will meet _____ Monday morning.",
+      "o": [
         "at",
         "in",
         "on",
         "by"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Preposition rule: learn fixed collocations and standard usage for time, place, illness, and adjective comparisons; some adjectives such as senior take to. The correct option is: on.",
       "difficulty": "moderate",
       "sourceTopic": "Prepositions"
     },
     {
       "id": "deg-22",
       "c": "deng-prepositions",
-      "q": "prepositions",
-      "o": "The officer is responsible _____ maintaining the records.",
-      "a": [
+      "q": "The officer is responsible _____ maintaining the records.",
+      "o": [
         "to",
         "for",
         "with",
         "at"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Preposition rule: learn fixed collocations and standard usage for time, place, illness, and adjective comparisons; some adjectives such as senior take to. The correct option is: for.",
       "difficulty": "moderate",
       "sourceTopic": "Prepositions"
     },
     {
       "id": "deg-23",
       "c": "deng-prepositions",
-      "q": "prepositions",
-      "o": "The child has been suffering _____ fever for two days.",
-      "a": [
+      "q": "The child has been suffering _____ fever for two days.",
+      "o": [
         "by",
         "from",
         "with",
         "of"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Preposition rule: learn fixed collocations and standard usage for time, place, illness, and adjective comparisons; some adjectives such as senior take to. The correct option is: from.",
       "difficulty": "moderate",
       "sourceTopic": "Prepositions"
     },
     {
       "id": "deg-24",
       "c": "deng-prepositions",
-      "q": "prepositions",
-      "o": "He is senior _____ me by three years.",
-      "a": [
+      "q": "He is senior _____ me by three years.",
+      "o": [
         "than",
         "from",
         "to",
         "over"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Preposition rule: learn fixed collocations and standard usage for time, place, illness, and adjective comparisons; some adjectives such as senior take to. The correct option is: to.",
       "difficulty": "moderate",
       "sourceTopic": "Prepositions"
     },
     {
       "id": "deg-25",
       "c": "deng-prepositions",
-      "q": "prepositions",
-      "o": "The train arrived _____ the platform a few minutes late.",
-      "a": [
+      "q": "The train arrived _____ the platform a few minutes late.",
+      "o": [
         "in",
         "at",
         "on",
         "into"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Preposition rule: learn fixed collocations and standard usage for time, place, illness, and adjective comparisons; some adjectives such as senior take to. The correct option is: at.",
       "difficulty": "moderate",
       "sourceTopic": "Prepositions"
     },
     {
       "id": "deg-26",
       "c": "deng-conjunctions",
-      "q": "conj",
-      "o": "Hardly had the match started _____ it began to rain.",
-      "a": [
+      "q": "Hardly had the match started _____ it began to rain.",
+      "o": [
         "than",
         "when",
         "then",
         "while"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Conjunction rule: use the correct paired construction and logical relationship, such as hardly…when, no sooner…than, and unless (= if not). The correct option is: when.",
       "difficulty": "moderate",
       "sourceTopic": "Conjunctions"
     },
     {
       "id": "deg-27",
       "c": "deng-conjunctions",
-      "q": "conj",
-      "o": "You will not succeed _____ you work consistently.",
-      "a": [
+      "q": "You will not succeed _____ you work consistently.",
+      "o": [
         "if",
         "unless",
         "although",
         "because"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Conjunction rule: use the correct paired construction and logical relationship, such as hardly…when, no sooner…than, and unless (= if not). The correct option is: unless.",
       "difficulty": "moderate",
       "sourceTopic": "Conjunctions"
     },
     {
       "id": "deg-28",
       "c": "deng-conjunctions",
-      "q": "conj",
-      "o": "He is intelligent _____ he is not careful.",
-      "a": [
+      "q": "He is intelligent _____ he is not careful.",
+      "o": [
         "and",
         "but",
         "so",
         "because"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Conjunction rule: use the correct paired construction and logical relationship, such as hardly…when, no sooner…than, and unless (= if not). The correct option is: but.",
       "difficulty": "moderate",
       "sourceTopic": "Conjunctions"
     },
     {
       "id": "deg-29",
       "c": "deng-conjunctions",
-      "q": "conj",
-      "o": "No sooner had the bell rung _____ the students rushed out.",
-      "a": [
+      "q": "No sooner had the bell rung _____ the students rushed out.",
+      "o": [
         "when",
         "then",
         "than",
         "while"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Conjunction rule: use the correct paired construction and logical relationship, such as hardly…when, no sooner…than, and unless (= if not). The correct option is: than.",
       "difficulty": "moderate",
       "sourceTopic": "Conjunctions"
     },
     {
       "id": "deg-30",
       "c": "deng-conjunctions",
-      "q": "conj",
-      "o": "Take an umbrella _____ it rains.",
-      "a": [
+      "q": "Take an umbrella _____ it rains.",
+      "o": [
         "because",
         "in case",
         "so that",
         "as if"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Conjunction rule: use the correct paired construction and logical relationship, such as hardly…when, no sooner…than, and unless (= if not). The correct option is: in case.",
       "difficulty": "moderate",
       "sourceTopic": "Conjunctions"
     },
     {
       "id": "deg-31",
       "c": "deng-verbs",
-      "q": "verbs",
-      "o": "She made me _____ the entire report again.",
-      "a": [
+      "q": "She made me _____ the entire report again.",
+      "o": [
         "to read",
         "read",
         "reading",
         "have read"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Verb-form rule: check whether the preceding verb or expression requires a bare infinitive, to-infinitive, or gerund. The correct option is: read.",
       "difficulty": "moderate",
       "sourceTopic": "Verb Forms & Non-finites"
     },
     {
       "id": "deg-32",
       "c": "deng-verbs",
-      "q": "verbs",
-      "o": "I look forward to _____ from you soon.",
-      "a": [
+      "q": "I look forward to _____ from you soon.",
+      "o": [
         "hear",
         "heard",
         "hearing",
         "have heard"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Verb-form rule: check whether the preceding verb or expression requires a bare infinitive, to-infinitive, or gerund. The correct option is: hearing.",
       "difficulty": "moderate",
       "sourceTopic": "Verb Forms & Non-finites"
     },
     {
       "id": "deg-33",
       "c": "deng-verbs",
-      "q": "verbs",
-      "o": "The patient was advised _____ plenty of water.",
-      "a": [
+      "q": "The patient was advised _____ plenty of water.",
+      "o": [
         "drink",
         "drinking",
         "to drink",
         "drank"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Verb-form rule: check whether the preceding verb or expression requires a bare infinitive, to-infinitive, or gerund. The correct option is: to drink.",
       "difficulty": "moderate",
       "sourceTopic": "Verb Forms & Non-finites"
     },
     {
       "id": "deg-34",
       "c": "deng-verbs",
-      "q": "verbs",
-      "o": "You had better _____ a doctor immediately.",
-      "a": [
+      "q": "You had better _____ a doctor immediately.",
+      "o": [
         "consult",
         "to consult",
         "consulting",
         "consulted"
       ],
-      "explanation": 0,
+      "a": 0,
+      "explanation": "Verb-form rule: check whether the preceding verb or expression requires a bare infinitive, to-infinitive, or gerund. The correct option is: consult.",
       "difficulty": "moderate",
       "sourceTopic": "Verb Forms & Non-finites"
     },
     {
       "id": "deg-35",
       "c": "deng-verbs",
-      "q": "verbs",
-      "o": "Having _____ the instructions, the candidates began the test.",
-      "a": [
+      "q": "Having _____ the instructions, the candidates began the test.",
+      "o": [
         "read",
         "reading",
         "reads",
         "to read"
       ],
-      "explanation": 0,
+      "a": 0,
+      "explanation": "Verb-form rule: check whether the preceding verb or expression requires a bare infinitive, to-infinitive, or gerund. The correct option is: read.",
       "difficulty": "moderate",
       "sourceTopic": "Verb Forms & Non-finites"
     },
     {
       "id": "deg-36",
       "c": "deng-voice",
-      "q": "voice",
-      "o": "The police arrested the suspect yesterday. Choose the correct passive form.",
-      "a": [
+      "q": "The police arrested the suspect yesterday. Choose the correct passive form.",
+      "o": [
         "The suspect is arrested yesterday.",
         "The suspect was arrested by the police yesterday.",
         "The suspect had arrested yesterday.",
         "The suspect was being arrest yesterday."
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Voice rule: preserve the tense and meaning. Passive structures use the appropriate form of be + past participle; modal passives use modal + be + past participle. The correct option is: The suspect was arrested by the police yesterday..",
       "difficulty": "moderate",
       "sourceTopic": "Active & Passive Voice"
     },
     {
       "id": "deg-37",
       "c": "deng-voice",
-      "q": "voice",
-      "o": "Who wrote this report? Choose the correct passive form.",
-      "a": [
+      "q": "Who wrote this report? Choose the correct passive form.",
+      "o": [
         "By whom was this report written?",
         "By whom this report was written?",
         "Who was this report wrote by?",
         "By whom is this report written?"
       ],
-      "explanation": 0,
+      "a": 0,
+      "explanation": "Voice rule: preserve the tense and meaning. Passive structures use the appropriate form of be + past participle; modal passives use modal + be + past participle. The correct option is: By whom was this report written?.",
       "difficulty": "moderate",
       "sourceTopic": "Active & Passive Voice"
     },
     {
       "id": "deg-38",
       "c": "deng-voice",
-      "q": "voice",
-      "o": "They are repairing the main road.",
-      "a": [
+      "q": "They are repairing the main road.",
+      "o": [
         "The main road repaired by them.",
         "The main road is being repaired by them.",
         "The main road has been repaired by them.",
         "The main road was being repair by them."
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Voice rule: preserve the tense and meaning. Passive structures use the appropriate form of be + past participle; modal passives use modal + be + past participle. The correct option is: The main road is being repaired by them..",
       "difficulty": "moderate",
       "sourceTopic": "Active & Passive Voice"
     },
     {
       "id": "deg-39",
       "c": "deng-voice",
-      "q": "voice",
-      "o": "People speak English in many countries.",
-      "a": [
+      "q": "People speak English in many countries.",
+      "o": [
         "English was spoken in many countries.",
         "English is spoken in many countries.",
         "English has spoken in many countries.",
         "English speaks in many countries."
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Voice rule: preserve the tense and meaning. Passive structures use the appropriate form of be + past participle; modal passives use modal + be + past participle. The correct option is: English is spoken in many countries..",
       "difficulty": "moderate",
       "sourceTopic": "Active & Passive Voice"
     },
     {
       "id": "deg-40",
       "c": "deng-voice",
-      "q": "voice",
-      "o": "The work must be completed by Friday.",
-      "a": [
+      "q": "The work must be completed by Friday.",
+      "o": [
         "They must complete the work by Friday.",
         "They must be completing the work by Friday.",
         "They completed the work by Friday.",
         "They should have completed the work by Friday."
       ],
-      "explanation": 0,
+      "a": 0,
+      "explanation": "Voice rule: preserve the tense and meaning. Passive structures use the appropriate form of be + past participle; modal passives use modal + be + past participle. The correct option is: They must complete the work by Friday..",
       "difficulty": "moderate",
       "sourceTopic": "Active & Passive Voice"
     },
     {
       "id": "deg-41",
       "c": "deng-narration",
-      "q": "narr",
-      "o": "He said, “I am busy now.” Choose the correct indirect speech.",
-      "a": [
+      "q": "He said, “I am busy now.” Choose the correct indirect speech.",
+      "o": [
         "He said that I am busy now.",
         "He said that he was busy then.",
         "He said that he is busy now.",
         "He told that he had been busy then."
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Narration rule: reported questions use statement word order; yes/no questions take if/whether, commands take object + (not) to-infinitive, and universal truths generally retain the present tense. The correct option is: He said that he was busy then..",
       "difficulty": "moderate",
       "sourceTopic": "Direct & Indirect Speech"
     },
     {
       "id": "deg-42",
       "c": "deng-narration",
-      "q": "narr",
-      "o": "The teacher said to the boys, “Do not make noise.”",
-      "a": [
+      "q": "The teacher said to the boys, “Do not make noise.”",
+      "o": [
         "The teacher told the boys do not make noise.",
         "The teacher advised the boys not to make noise.",
         "The teacher said the boys not make noise.",
         "The teacher asked that the boys did not make noise."
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Narration rule: reported questions use statement word order; yes/no questions take if/whether, commands take object + (not) to-infinitive, and universal truths generally retain the present tense. The correct option is: The teacher advised the boys not to make noise..",
       "difficulty": "moderate",
       "sourceTopic": "Direct & Indirect Speech"
     },
     {
       "id": "deg-43",
       "c": "deng-narration",
-      "q": "narr",
-      "o": "She asked me, “Have you completed the assignment?”",
-      "a": [
+      "q": "She asked me, “Have you completed the assignment?”",
+      "o": [
         "She asked me have I completed the assignment.",
         "She asked me whether I had completed the assignment.",
         "She asked me that I completed the assignment.",
         "She asked whether had I completed the assignment."
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Narration rule: reported questions use statement word order; yes/no questions take if/whether, commands take object + (not) to-infinitive, and universal truths generally retain the present tense. The correct option is: She asked me whether I had completed the assignment..",
       "difficulty": "moderate",
       "sourceTopic": "Direct & Indirect Speech"
     },
     {
       "id": "deg-44",
       "c": "deng-narration",
-      "q": "narr",
-      "o": "The guide said, “The earth revolves around the sun.”",
-      "a": [
+      "q": "The guide said, “The earth revolves around the sun.”",
+      "o": [
         "The guide said that the earth revolved around the sun.",
         "The guide said that the earth revolves around the sun.",
         "The guide told that the earth had revolved around the sun.",
         "The guide says the earth revolved around the sun."
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Narration rule: reported questions use statement word order; yes/no questions take if/whether, commands take object + (not) to-infinitive, and universal truths generally retain the present tense. The correct option is: The guide said that the earth revolves around the sun..",
       "difficulty": "moderate",
       "sourceTopic": "Direct & Indirect Speech"
     },
     {
       "id": "deg-45",
       "c": "deng-narration",
-      "q": "narr",
-      "o": "He said to me, “Where do you live?”",
-      "a": [
+      "q": "He said to me, “Where do you live?”",
+      "o": [
         "He asked me where did I live.",
         "He asked me where I lived.",
         "He asked me where do I live.",
         "He told me where I lived."
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Narration rule: reported questions use statement word order; yes/no questions take if/whether, commands take object + (not) to-infinitive, and universal truths generally retain the present tense. The correct option is: He asked me where I lived..",
       "difficulty": "moderate",
       "sourceTopic": "Direct & Indirect Speech"
     },
     {
       "id": "deg-46",
       "c": "deng-adjectives",
-      "q": "adverb",
-      "o": "Choose the correct sentence.",
-      "a": [
+      "q": "Choose the correct sentence.",
+      "o": [
         "She speaks English fluent.",
         "She speaks English fluently.",
         "She speaks fluent Englishly.",
         "She speak English fluently."
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Adjective/adverb rule: adjectives describe nouns or follow linking verbs; adverbs modify actions. Use the comparative for two and the superlative in one-of-the group constructions. The correct option is: She speaks English fluently..",
       "difficulty": "moderate",
       "sourceTopic": "Adjectives & Adverbs"
     },
     {
       "id": "deg-47",
       "c": "deng-adjectives",
-      "q": "adverb",
-      "o": "The box is _____ heavy for the child to lift.",
-      "a": [
+      "q": "The box is _____ heavy for the child to lift.",
+      "o": [
         "too",
         "so much",
         "very much",
         "enough"
       ],
-      "explanation": 0,
+      "a": 0,
+      "explanation": "Adjective/adverb rule: adjectives describe nouns or follow linking verbs; adverbs modify actions. Use the comparative for two and the superlative in one-of-the group constructions. The correct option is: too.",
       "difficulty": "moderate",
       "sourceTopic": "Adjectives & Adverbs"
     },
     {
       "id": "deg-48",
       "c": "deng-adjectives",
-      "q": "adjective",
-      "o": "Of the two proposals, this one is _____.",
-      "a": [
+      "q": "Of the two proposals, this one is _____.",
+      "o": [
         "best",
         "better",
         "the better",
         "more better"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Adjective/adverb rule: adjectives describe nouns or follow linking verbs; adverbs modify actions. Use the comparative for two and the superlative in one-of-the group constructions. The correct option is: the better.",
       "difficulty": "moderate",
       "sourceTopic": "Adjectives & Adverbs"
     },
     {
       "id": "deg-49",
       "c": "deng-adjectives",
-      "q": "adjective",
-      "o": "She is one of the _____ players in the team.",
-      "a": [
+      "q": "She is one of the _____ players in the team.",
+      "o": [
         "good",
         "better",
         "best",
         "most better"
       ],
-      "explanation": 2,
+      "a": 2,
+      "explanation": "Adjective/adverb rule: adjectives describe nouns or follow linking verbs; adverbs modify actions. Use the comparative for two and the superlative in one-of-the group constructions. The correct option is: best.",
       "difficulty": "moderate",
       "sourceTopic": "Adjectives & Adverbs"
     },
     {
       "id": "deg-50",
       "c": "deng-adjectives",
-      "q": "adjective",
-      "o": "The furniture in this room _____ expensive.",
-      "a": [
+      "q": "The furniture in this room _____ expensive.",
+      "o": [
         "are",
         "is",
         "have",
         "were"
       ],
-      "explanation": 1,
+      "a": 1,
+      "explanation": "Adjective/adverb rule: adjectives describe nouns or follow linking verbs; adverbs modify actions. Use the comparative for two and the superlative in one-of-the group constructions. The correct option is: is.",
       "difficulty": "moderate",
       "sourceTopic": "Adjectives & Adverbs"
     }
