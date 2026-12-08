@@ -33,7 +33,7 @@ function vPlan(){
   html+='<div class="card"><div class="row sp"><b>Today\'s timetable</b><span class="tag">'+tasks.length+' sessions</span></div>';
   if(tasks.length){
     html+=tasks.map(function(t){
-      return '<div class="row sp" style="padding:12px 0;border-bottom:1px solid var(--bd);gap:10px"><div style="min-width:0;flex:1"><div class="row" style="justify-content:flex-start"><b>'+esc(t.time||'')+'</b><span class="tag">'+(+t.minutes||0)+' min</span></div><b style="'+(t.done?'text-decoration:line-through;opacity:.65':'')+'">'+esc(t.title)+'</b><p class="mu">'+esc(t.subject||'General')+'</p></div><button class="btn s '+(t.done?'g':'')+'" onclick="togglePlanTask(\''+t.id+'\')">'+(t.done?'✓ Done':'Complete')+'</button><button class="ibtn s" onclick="deletePlanTask(\''+t.id+'\')">×</button></div>';
+      return '<div class="row sp" style="padding:12px 0;border-bottom:1px solid var(--bd);gap:10px"><div style="min-width:0;flex:1"><div class="row" style="justify-content:flex-start"><b>'+esc(t.time||'')+'</b><span class="tag">'+(+t.minutes||0)+' min</span></div><b style="'+(t.done?'text-decoration:line-through;opacity:.65':'')+'">'+esc(t.title)+'</b><p class="mu">'+esc(t.subject||'General')+'</p></div><button class="btn s '+(t.done?'k':'')+'" onclick="togglePlanTask(\''+t.id+'\')">'+(t.done?'✓ Done':'Complete')+'</button><button class="ibtn s" onclick="deletePlanTask(\''+t.id+'\')">×</button></div>';
     }).join('');
   } else html+='<p class="mu">No sessions planned yet. Add your first study block above.</p>';
   html+='</div>';
