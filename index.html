@@ -559,9 +559,23 @@ function merge(o) {
 }
 /* ---- cloud sync (Firebase, optional) ---- */
 async function initFb(){if(!window.FIREBASE_CONFIG){authError='Authentication is not configured. Add Firebase settings to config.js.';authReady=true;render();return;}const b='https://www.gstatic.com/firebasejs/10.12.2/';
- try{for(const f of['app','auth','firestore'])await new Promise((r,j)=>{const s=document.createElement('script');s.src=b+'firebase-'+f+'-compat.js';s.onload=r;s.onerror=j;document.head.append(s)});
- firebase.initializeApp(FIREBASE_CONFIG);fb={auth:firebase.auth(),db:firebase.firestore()};
- fb.auth.onAuthStateChanged(async u=>{user=u;authReady=true;ADMIN_ALLOWED=false;if(u)await verifyAdminAccess();if(u){try{if(S.ownerUid&&S.ownerUid!==u.uid)S=blank();S.ownerUid=u.uid;const d=await fb.db.doc('users/'+u.uid).get();if(d.exists)merge(JSON.parse(d.data().json));await push();await syncLeaderboard()}catch(e){toast('Sync error')}}render();if(u)loadLeaderboard()})}catch(e){fb=null;authError='Could not connect to the sign-in service.';authReady=true;render()}}
+ try{
+  const loadScript=f=>new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=b+'firebase-'+f+'-compat.js';el.onload=resolve;el.onerror=()=>reject(new Error('Firebase '+f+' SDK failed to load'));document.head.append(el)});
+  await loadScript('app');await Promise.all([loadScript('auth'),loadScript('firestore')]);
+  firebase.initializeApp(FIREBASE_CONFIG);fb={auth:firebase.auth(),db:firebase.firestore()};
+  fb.auth.onAuthStateChanged(u=>{
+   user=u;authReady=true;ADMIN_ALLOWED=false;render();
+   if(!u)return;
+   const uid=u.uid;
+   verifyAdminAccess().then(()=>{if(user&&user.uid===uid)render()}).catch(()=>{});
+   (async()=>{try{
+    if(S.ownerUid&&S.ownerUid!==uid)S=blank();S.ownerUid=uid;
+    const d=await fb.db.doc('users/'+uid).get();
+    if(user&&user.uid===uid&&d.exists){merge(JSON.parse(d.data().json));render()}
+    if(user&&user.uid===uid){await push();await syncLeaderboard();loadLeaderboard()}
+   }catch(e){console.warn('Background account sync failed',e);toast('Cloud sync delayed; your local progress is available')}})();
+  });
+ }catch(e){console.error(e);fb=null;authError='Could not connect to the sign-in service. Check your internet connection and retry.';authReady=true;render()}}
 async function push(){if(!user||!fb)return;try{await fb.db.doc('users/'+user.uid).set({json:JSON.stringify(S),upd:S.upd})}catch(e){}}
 async function login(kind){try{if(!fb){toast('Sign-in service is unavailable');return}if(kind==='g')await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());else{const e=$('#em').value,p=$('#pw').value;if(kind==='new')await fb.auth.createUserWithEmailAndPassword(e,p);else await fb.auth.signInWithEmailAndPassword(e,p)}}catch(e){toast(e.message.replace('Firebase: ',''))}}
 /* ---- test engine ---- */
@@ -889,7 +903,7 @@ function vMe(){const cl=!!window.FIREBASE_CONFIG;
 <div class="card"><b>💾 Backup</b><p class="mu">Download your data (history + mistakes) as a file, or restore it.</p><div class="row"><button class="btn s" onclick="dl('ssc-quiz-backup.json',JSON.stringify(S),'application/json')">Download backup</button><button class="btn s g" onclick="$('#fi').click()">Restore</button></div><input id="fi" type="file" accept=".json" hidden onchange="restore(this)"></div>
 <div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
 function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
-function render(){bulkEnhanceViews();if(!authReady||(!user&&!guestMode)){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['plan','🗓','Plan'],['bank','🔎','Bank'],['mist','🔁','Review'],['hist','📊','Progress'],['me','👤','Profile']];
+function render(){bulkEnhanceViews();if(!authReady){$('#nav').style.display='none';$('#app').innerHTML='<div class="login-wrap"><div class="login-logo">✦</div><h1>Restoring your session…</h1><p class="mu">Checking your saved sign-in. You will only need to log in if your session has expired.</p><div class="bar"><i style="width:45%"></i></div></div>';return}if(!user&&!guestMode){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['plan','🗓','Plan'],['bank','🔎','Bank'],['mist','🔁','Review'],['hist','📊','Progress'],['me','👤','Profile']];
  const admin=isAdmin();
  $('#nav').style.display=['test','reading'].includes(v)?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')||(v==='fm'&&k==='home')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('')+(admin?`<button class="${v==='admin'?'on':''}" onclick="v='admin';render();scrollTo(0,0)"><span>🛡</span>Admin</button>`:'');
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
