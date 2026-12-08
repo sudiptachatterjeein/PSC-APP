@@ -408,7 +408,7 @@ nav button{flex:1;min-width:0;padding:7px 5px}
  .topic-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* v16 — repair subject-card grid and flashcard topic picker */
+/* v16 — repair subject-card grid */
 .topic-card{display:grid!important;grid-template-columns:48px minmax(0,1fr) max-content 12px!important;align-items:center!important;column-gap:12px!important;min-width:0!important}
 .topic-card>.topic-icon{grid-column:1!important;grid-row:1!important;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;min-height:48px!important;max-height:48px!important;flex:none!important;box-sizing:border-box!important;justify-self:start!important}
 .topic-card>.topic-copy{grid-column:2!important;grid-row:1!important;display:block!important;min-width:0!important;width:100%!important;flex:none!important;overflow-wrap:anywhere}
@@ -638,7 +638,7 @@ function chooseTopicGroup(g){cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;resetR
 function chooseTopic(t){cfg.t=t;cfg.ty='';resetRange();v='topics';render();window.scrollTo(0,0)}
 function vTopics(){
  const countByCat={};DB.forEach((q,i)=>{if(!DUP.has(i))countByCat[q.c]=(countByCat[q.c]||0)+1});
- const groups=[{id:'all',name:'All subjects',icon:'🎯'},...GR.filter(g=>!g.special)];
+ const groups=[{id:'all',name:'All subjects',icon:'🎯'},...GR.filter(g=>!g.special&&g.id!=='ca-2026')];
  const cats=cfg.g==='all'?CATS.filter(x=>!x.ng):catsOf(cfg.g);
  const activeCount=poolSize(),chosen=cfg.t==='all'?null:CATS.find(x=>x.id===cfg.t),label=chosen?chosen.name:'All topics';
  return `<div class="row sp"><button class="btn s g" onclick="v='home';render();scrollTo(0,0)">← Home</button><span class="tag">PRACTICE SETUP</span></div>
