@@ -102,5 +102,5 @@ window.addEventListener('online',function(){if(typeof toast==='function')toast('
 window.addEventListener('offline',function(){if(typeof toast==='function')toast('Offline mode — your local practice remains available')});
 /* Load the independent speed-practice module after the core app is ready. */
 const speedScript=document.createElement('script');speedScript.src='/speed-practice.js?v=1';speedScript.defer=true;document.body.appendChild(speedScript);
-const staticGkScript=document.createElement('script');staticGkScript.src='/india-static-gk.js?v=2';staticGkScript.defer=true;document.body.appendChild(staticGkScript);
+const staticGkScript=document.createElement('script');staticGkScript.src='/india-static-gk.js?v=3';staticGkScript.defer=true;document.body.appendChild(staticGkScript);
 })();
