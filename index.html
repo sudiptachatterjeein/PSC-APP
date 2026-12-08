@@ -534,6 +534,35 @@ input,select,textarea{font-size:16px!important;touch-action:pan-y}
 .sm-timer{font-size:25px;font-weight:850;font-variant-numeric:tabular-nums}
 @media(min-width:700px){.super-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* v60 — restore smooth native document scrolling on mobile/PWA */
+html{
+  scroll-behavior:auto!important;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:auto;
+  touch-action:auto!important;
+}
+body{
+  overflow-y:visible;
+  overscroll-behavior-y:auto;
+  touch-action:auto!important;
+}
+#app{
+  overflow-x:clip;
+  overflow-y:visible;
+  -webkit-overflow-scrolling:touch;
+  overflow-anchor:auto;
+}
+.sc{
+  touch-action:pan-x pan-y;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+}
+@media(max-width:899px){
+  #app{scroll-margin-top:0}
+  nav{touch-action:manipulation}
+}
+
 /* v59 — prevent fixed countdown and bottom navigation from covering mobile content */
 @media(max-width:899px){
   body{padding-bottom:0!important}
