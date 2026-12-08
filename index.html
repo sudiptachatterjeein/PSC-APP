@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Catalyst"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="theme-color" content="#f6f7fb"><script>var PREF=localStorage.getItem('pscTheme')||'dark',QS=localStorage.getItem('pscQS')||'m',SKIN=localStorage.getItem('pscSkin')||'indigo',SKINMODE={midnight:'dark',graphite:'dark',indigo:'dark',amoled:'dark',daylight:'light',cream:'light'},SKINBG={midnight:'#0e1318',graphite:'#121212',indigo:'#0b1020',amoled:'#000000',daylight:'#f3f5f9',cream:'#f7f2e9'};
 if(!SKINMODE[SKIN]&&SKIN!=='classic'){SKIN='midnight';try{localStorage.setItem('pscSkin',SKIN)}catch(e){}}
@@ -510,6 +510,14 @@ nav button{flex:1;min-width:0;padding:7px 5px}
 #dl.warn{--g1:#fbbf24;--g2:#fb923c}#dl.crit{--g1:#f87171;--g2:#ec4899;animation-duration:1.1s}#dl.done{--g1:#ef4444;--g2:#ef4444}
 @keyframes dlglow{0%,100%{box-shadow:-12px 0 20px -6px var(--g1),12px 0 20px -6px var(--g2),0 0 0 1px rgba(255,255,255,.16),0 8px 20px -8px #000}50%{box-shadow:-20px 0 30px -4px var(--g2),20px 0 30px -4px var(--g1),0 0 0 1px rgba(255,255,255,.3),0 8px 20px -8px #000}}
 @media(prefers-reduced-motion:reduce){#dl{animation:none;box-shadow:-12px 0 20px -6px var(--g1),12px 0 20px -6px var(--g2),0 0 0 1px rgba(255,255,255,.2)}}
+
+/* Native-app touch behaviour: prevent browser zoom while preserving scrolling */
+html,body{width:100%;max-width:100%;overscroll-behavior-x:none;touch-action:pan-y}
+body{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#app{min-width:0;overflow-x:clip}
+button,a,.chip,.opt,.topic-card,nav{touch-action:manipulation}
+input,select,textarea{font-size:16px!important;touch-action:pan-y}
+.sc{touch-action:pan-x}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script src="study-planner.js"></script>
@@ -1059,4 +1067,16 @@ el.addEventListener('click',e=>{
 document.addEventListener('click',e=>{if((open||edit)&&!e.composedPath().includes(el)){open=false;edit=false;draw()}});
 setInterval(()=>{if(!edit)draw()},1000);draw();
 })();
-</script></body></html>
+</script>
+<script>
+/* iOS Safari may ignore viewport zoom limits; block gesture/pinch zoom too. */
+(function(){
+  const stop=e=>{if(e.cancelable)e.preventDefault()};
+  document.addEventListener('gesturestart',stop,{passive:false});
+  document.addEventListener('gesturechange',stop,{passive:false});
+  document.addEventListener('gestureend',stop,{passive:false});
+  document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)stop(e)},{passive:false});
+  document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea,select'))stop(e)},{passive:false});
+})();
+</script>
+</body></html>
