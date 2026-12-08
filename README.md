@@ -204,3 +204,11 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 - **Step 2 · Mock** — exam-mode mocks (answers hidden until submit, negative marking): per topic, per chapter, **Full Mock 50 / 100** across all topics (unseen questions first) and a **⭐ Important-only** mock.
 - Current Affairs groups (`ca-*`) are kept out of the subject lists; they appear only in the Current Affairs section (and in Reading Mode).
 - Service worker cache: `psc-quiz-arena-v46`.
+
+## v47 — Step-by-step practice flow, one-tap next batch, compact test screen
+
+- Practice setup is now three short screens: **Subject → Topic (only that subject's topics, plus "All <subject> in order") → Start**. Picking English shows English only.
+- Choose **10 / 20 / 50** questions per batch and **In order (Q1 → end)** or **Random new**; "In order" is the default and progress is shown on each topic card.
+- After a batch, the result screen has **Continue → next N (Qx–y)**, which carries on in order until the topic is finished.
+- Compact test screen: shorter header, tighter options, shorter bottom bar.
+- Service-worker cache bumped to `psc-quiz-arena-v47`.

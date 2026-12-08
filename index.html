@@ -474,6 +474,16 @@ nav button{flex:1;min-width:0;padding:7px 5px}
 @media(max-width:899px){.topic-card{grid-template-columns:48px minmax(0,1fr) max-content 25px 10px!important}.topic-card>.topic-done{width:24px;height:24px}}
 @media(max-width:360px){.topic-card{grid-template-columns:42px minmax(0,1fr) max-content 23px 9px!important}.topic-card>.topic-done{width:22px;height:22px}}
 .qa-item{border-top:1px solid var(--bd);padding:10px 0}.qa-item:first-child{border-top:0}.qa-ans{color:#34d399;font-weight:700;margin:6px 0 2px}.qa-exp{white-space:pre-line;margin:2px 0 0;font-size:13.5px}
+
+/* v47 compact quiz + stepwise topic selection */
+.thead{padding:7px 12px!important}.thead .tt b{font-size:15px}.thead .tt{gap:2px}.thead .ibtn{width:36px;height:36px;border-radius:11px}
+.thead .row.sp{margin-top:6px!important}.thead .row:last-child{margin-top:6px!important}
+#app:has(.bbar) .card{padding:11px 12px}.q{font-size:16px;line-height:1.35;margin:6px 0 4px}
+.opt{padding:9px 12px;margin:6px 0;border-radius:14px;gap:10px}.opt b{min-width:28px;height:28px;border-radius:9px}
+.solution{padding:9px 11px;margin-top:8px;font-size:14px}.solution p{margin:4px 0}
+.bbar{padding:7px 12px calc(7px + env(safe-area-inset-bottom))}.bbar .btn{padding:11px}#app:has(.bbar){padding-bottom:84px}
+.topic-card{padding:10px 12px;gap:10px;grid-template-columns:38px minmax(0,1fr) auto 12px;border-radius:15px}.topic-icon{width:38px;height:38px;border-radius:12px}
+.topic-stack{gap:8px;margin-top:10px}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script src="study-planner.js"></script>
@@ -481,7 +491,7 @@ nav button{flex:1;min-width:0;padding:7px 5px}
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='sscq_v2',L='ABCD';
-let TY={},FMS={},FMSEEN={},DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,readingIndex=0,authReady=false,guestMode=false,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',ty:'',mt:localStorage.getItem('pscMT')||'q',seq:+(localStorage.getItem('pscSeq')||0),n:50,neg:.25,mist:false,sav:false,rangeMode:false,rangeStart:1,rangeEnd:0,mode:(localStorage.getItem('pscMode')==='exam'?'exam':'practice')};
+let TY={},FMS={},FMSEEN={},DB=[],CATS=[],GR=[],S,user=null,fb=null,v='home',T=null,R=null,H=null,readingIndex=0,authReady=false,guestMode=false,authError='',leaderRows=[],leaderLoading=false,cfg={g:'all',t:'all',ty:'',mt:localStorage.getItem('pscMT')||'q',seq:(localStorage.getItem('pscSeq')===null?1:+localStorage.getItem('pscSeq')),n:[10,20,50].includes(+localStorage.getItem('pscN'))?+localStorage.getItem('pscN'):20,neg:.25,mist:false,sav:false,rangeMode:false,rangeStart:1,rangeEnd:0,mode:(localStorage.getItem('pscMode')==='exam'?'exam':'practice')};
 const blank=()=>({name:'',dailyGoal:50,studyPlan:{dailyMinutes:120,tasks:[]},customQuestions:[],history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],upd:0,seen:[],seqpos:{},saved:{},completedTopics:[],badges:[],flags:{},best:0,cleared:0});
 try{S=JSON.parse(localStorage[KEY])}catch{S=null}
 function cleanState(s){s=Object.assign(blank(),s&&typeof s==='object'?s:{});s.history=(Array.isArray(s.history)?s.history:[]).filter(a=>a&&Array.isArray(a.ids)&&Array.isArray(a.ch));s.wrong=s.wrong&&typeof s.wrong==='object'?s.wrong:{};['coins','quizzes','correct','answered','streak'].forEach(k=>s[k]=+s[k]||0);s.coinLog=Array.isArray(s.coinLog)?s.coinLog:[];s.answerLog=Array.isArray(s.answerLog)?s.answerLog:[];s.customQuestions=Array.isArray(s.customQuestions)?s.customQuestions.filter(q=>q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length===4&&Number.isInteger(+q.a)&&+q.a>=0&&+q.a<4).slice(-5000):[];s.seen=[...new Set((Array.isArray(s.seen)?s.seen:[]).map(Number).filter(x=>Number.isInteger(x)&&x>=0))];s.saved=s.saved&&typeof s.saved==='object'&&!Array.isArray(s.saved)?s.saved:{};s.completedTopics=[...new Set((Array.isArray(s.completedTopics)?s.completedTopics:[]).filter(x=>typeof x==='string'&&x.length<180))];s.studyPlan=s.studyPlan&&typeof s.studyPlan==='object'?s.studyPlan:{dailyMinutes:120,tasks:[]};s.studyPlan.dailyMinutes=Math.max(15,Math.min(600,+s.studyPlan.dailyMinutes||120));s.studyPlan.tasks=Array.isArray(s.studyPlan.tasks)?s.studyPlan.tasks.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string').slice(-200):[];s.badges=Array.isArray(s.badges)?s.badges:[];s.flags=s.flags&&typeof s.flags==='object'&&!Array.isArray(s.flags)?s.flags:{};['best','cleared'].forEach(k=>s[k]=+s[k]||0);return s}
@@ -532,7 +542,7 @@ function start(){const sav=cfg.sav;cfg.sav=false;let ids,cat,note='',seq=null;
   if(r.recycled)note=r.fresh?'Only '+r.fresh+' new question'+(r.fresh>1?'s':'')+' left here — filled the rest with the ones you saw longest ago':'You have seen every question here — repeating the ones you saw longest ago'}}
  if(!ids.length)return toast(cfg.mist?'No mistakes saved yet':sav?'No saved questions yet':'No questions yet');
  launch(ids,cat,Object.assign({note,seq},mathTimer(cat)))}
-function submit(){if(!T)return;clearInterval(T.tid);if(T.seq){S.seqpos=S.seqpos||{};S.seqpos[T.seq.key]=T.seq.next}const ex=T.mode==='exam',a={t:Date.now(),cat:T.cat,ids:T.ids,ch:T.ch,neg:T.neg,mode:T.mode||'practice',sec:Math.min(T.dur,Math.floor((Date.now()-T.t0)/1000))};
+function submit(){if(!T)return;clearInterval(T.tid);if(T.seq){S.seqpos=S.seqpos||{};S.seqpos[T.seq.key]=T.seq.next}const ex=T.mode==='exam',a={t:Date.now(),seq:T.seq||null,cf:T.cf||null,cat:T.cat,ids:T.ids,ch:T.ch,neg:T.neg,mode:T.mode||'practice',sec:Math.min(T.dur,Math.floor((Date.now()-T.t0)/1000))};
  if(ex){const ts=Date.now();a.ids.forEach((id,k)=>{if(a.ch[k]>=0)recordAnswer(id,a.ch[k]===DB[id].a,ts)})}
  a.ids.forEach((id,k)=>{const c=a.ch[k];if(c<0)return;const w=S.wrong[id]||{n:0};if(c!==DB[id].a){const now=Date.now();S.wrong[id]={n:(w.n||0)+1,ts:now,stage:0,dueAt:now+86400000}}else if((a.cat==='mist'||a.cat==='retry')&&w.n){const stage=Math.min(3,(w.stage||0)+1),now=Date.now();if(stage>=3){S.wrong[id]={n:0,ts:now,stage:3,dueAt:0};S.cleared=(S.cleared||0)+1}else S.wrong[id]={...w,n:w.n,ts:now,stage,dueAt:now+(stage===1?3:7)*86400000}}});
  S.flags=S.flags||{};const c1=calc(a);if(c1.n>=10&&c1.w===0&&c1.s===0)S.flags.perfect=1;if(ex)S.flags.exam=1;
@@ -602,7 +612,7 @@ function clearTest(){try{localStorage.removeItem(TKEY)}catch(e){}}
 function pausedTest(){try{const p=JSON.parse(localStorage[TKEY]||'null');if(!p||!Array.isArray(p.ids)||!Array.isArray(p.ch)||!p.ids.length||p.ids.length!==p.ch.length||!DB.length||!p.ids.every(i=>DB[i])||Date.now()-(p.saved||0)>7*864e5)return null;return p}catch(e){return null}}
 function guardPaused(){if(!pausedTest())return true;if(confirm('You have an unfinished test. Starting a new one will discard it. Continue?')){clearTest();return true}return false}
 function launch(ids,cat,o){o=o||{};if(!guardPaused())return false;if(T)clearInterval(T.tid);
- T={seq:o.seq||null,ids,ch:ids.map(()=>-1),mk:{},revealed:{},rewarded:{},fifty:{},lf:3,i:0,t0:Date.now(),pq:o.pq||0,nt:o.nt?1:0,ql:{},dur:o.dur||(o.pq?ids.length*o.pq*20:o.nt?864000:ids.length*24),neg:o.neg!=null?o.neg:cfg.neg,cat,pal:0,mode:o.mode||cfg.mode};
+ T={seq:o.seq||null,ids,ch:ids.map(()=>-1),mk:{},revealed:{},rewarded:{},fifty:{},lf:3,i:0,t0:Date.now(),pq:o.pq||0,nt:o.nt?1:0,ql:{},dur:o.dur||(o.pq?ids.length*o.pq*20:o.nt?864000:ids.length*24),neg:o.neg!=null?o.neg:cfg.neg,cat,pal:0,mode:o.mode||cfg.mode,cf:{g:cfg.g,t:cfg.t,ty:cfg.ty,n:cfg.n}};
  runTimer();v='test';render();scrollTo(0,0);if(o.note)setTimeout(()=>toast(o.note,4200),350);return true}
 function resumeTest(){const p=pausedTest();if(!p)return;if(T)clearInterval(T.tid);T=p;T.t0=Date.now()-(p.el||0)*1000;T.paused=false;delete T.el;delete T.saved;T.fifty=T.fifty||{};T.mk=T.mk||{};T.revealed=T.revealed||{};if(T.lf==null)T.lf=3;T.mode=T.mode||'practice';runTimer();v='test';render();scrollTo(0,0)}
 function discardPaused(){clearTest();render()}
@@ -645,20 +655,39 @@ function pick(i){
 }
 const go=i=>{T.i=i;T.pal=0;render();scrollTo(0,0)};
 /* ===== v13 — topic-first navigation and protected admin shell ===== */
-function openTopicSelection(){cfg.mist=false;cfg.sav=false;v='topics';render();window.scrollTo(0,0)}
-function chooseTopicGroup(g){cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;resetRange();v='topics';render();window.scrollTo(0,0)}
-function chooseTopic(t){cfg.t=t;cfg.ty='';resetRange();v='topics';render();window.scrollTo(0,0)}
+var TS='subj';
+function openTopicSelection(){cfg.mist=false;cfg.sav=false;TS='subj';v='topics';render();window.scrollTo(0,0)}
+function tBack(){if(TS==='setup')TS=cfg.g==='all'?'subj':'topic';else if(TS==='topic')TS='subj';else v='home';render();scrollTo(0,0)}
+function nextBatch(){if(!R||!R.cf)return;Object.assign(cfg,R.cf);cfg.seq=1;cfg.mist=false;cfg.sav=false;cfg.rangeMode=false;start();scrollTo(0,0)}
+function toTopics(){if(R&&R.cf)Object.assign(cfg,R.cf);cfg.t='all';TS=cfg.g==='all'?'subj':'topic';v='topics';render();scrollTo(0,0)}
+function chooseTopicGroup(g){cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;resetRange();TS=g==='all'?'setup':'topic';v='topics';render();window.scrollTo(0,0)}
+function chooseTopic(t){cfg.t=t;cfg.ty='';resetRange();TS='setup';v='topics';render();window.scrollTo(0,0)}
 function vTopics(){
  const countByCat={};DB.forEach((q,i)=>{if(!DUP.has(i))countByCat[q.c]=(countByCat[q.c]||0)+1});
- const groups=[{id:'all',name:'All subjects',icon:'🎯'},...GR.filter(g=>!g.special&&!/^ca-/.test(g.id))];
- const cats=cfg.g==='all'?CATS.filter(x=>!x.ng):catsOf(cfg.g);
- const activeCount=poolSize(),chosen=cfg.t==='all'?null:CATS.find(x=>x.id===cfg.t),label=chosen?chosen.name:'All topics';
- return `<div class="row sp"><button class="btn s g" onclick="v='home';render();scrollTo(0,0)">← Home</button><span class="tag">PRACTICE SETUP</span></div>
- <h1>Choose a subject</h1><p class="mu">Select a subject, then choose a topic. Start Practice stays near the top.</p>
- <div class="topic-stack">${groups.map(g=>`<button class="topic-card ${cfg.g===g.id?'selected':''}" onclick="chooseTopicGroup('${g.id}')"><span class="topic-icon">${g.icon||'📚'}</span><span class="topic-copy"><strong>${esc(g.name)}</strong><small>${g.id==='all'?'Mixed practice from every subject':catsOf(g.id).length+' topics'}</small></span><span class="topic-count">${(g.id==='all'?UNIQ:catsOf(g.id).reduce((n,x)=>n+(countByCat[x.id]||0),0)).toLocaleString('en-IN')} Qs</span>${g.id==="all"?"":topicDoneBadge("g:"+g.id)}<span class="topic-arrow">›</span></button>`).join('')}</div>
- <div class="card topic-start-panel"><div class="row sp"><div><span class="eyebrow">READY TO PRACTISE</span><h2 style="margin:4px 0">${esc(label)}</h2><p class="mu">${activeCount.toLocaleString('en-IN')} questions · ${cfg.n} per session</p></div><span class="tag">${cfg.mode==='exam'?'EXAM':'PRACTICE'}</span></div><button class="btn" onclick="cfg.mist=false;cfg.sav=false;start();scrollTo(0,0)">Start Practice →</button></div>
- <div class="card"><div class="row sp"><div><h2 style="margin:0">Choose a topic</h2><p class="mu">${esc(GR.find(g=>g.id===cfg.g)?.name||'All subjects')}</p></div><button class="chip ${cfg.t==='all'?'on':''}" onclick="chooseTopic('all')">All topics</button></div>
- <div class="topic-stack">${cats.map(x=>`<button class="topic-card ${cfg.t===x.id?'selected':''}" onclick="chooseTopic('${x.id}')"><span class="topic-icon">📘</span><span class="topic-copy"><strong>${esc(x.name)}</strong><small>Focused chapter-wise practice</small></span><span class="topic-count">${(countByCat[x.id]||0).toLocaleString('en-IN')} Qs</span>${topicDoneBadge("c:"+x.id)}<span class="topic-arrow">›</span></button>`).join('')}</div></div>`
+ const gname=g=>g==='all'?'All subjects':(GR.find(x=>x.id===g)?.name||'Subject');
+ const gcount=g=>g==='all'?UNIQ:catsOf(g).reduce((n,x)=>n+(countByCat[x.id]||0),0);
+ const done=k=>Math.min((S.seqpos||{})[k]||0,1e9);
+ const bar=(k,tot)=>{const d=Math.min(done(k),tot);return d?`<div class="bar" style="margin-top:6px"><i style="width:${Math.round(d/tot*100)}%"></i></div><small>Done ${d} / ${tot}</small>`:''};
+ const top=(tag)=>`<div class="row sp"><button class="btn s g" onclick="tBack()">← ${TS==='subj'?'Home':'Back'}</button><span class="tag">${tag}</span></div>`;
+ if(TS==='subj'){
+  const card=g=>`<button class="topic-card" onclick="chooseTopicGroup('${g.id}')"><span class="topic-icon">${g.icon||'📚'}</span><span class="topic-copy"><strong>${esc(g.name)}</strong><small>${g.id==='all'?'Mixed practice from every subject':catsOf(g.id).length+' topics'}</small></span><span class="topic-count">${gcount(g.id).toLocaleString('en-IN')} Qs</span><span class="topic-arrow">›</span></button>`;
+  const reg=GR.filter(g=>!g.special&&!/^ca-/.test(g.id)),sp=GR.filter(g=>g.special);
+  return top('STEP 1 · SUBJECT')+`<h1>Choose a subject</h1><div class="topic-stack">${card({id:'all',name:'All subjects',icon:'🎯'})}${reg.map(card).join('')}</div>${sp.length?`<h3 style="margin:16px 0 0">⭐ Special Section</h3><div class="topic-stack">${sp.map(card).join('')}</div>`:''}`;
+ }
+ if(TS==='topic'){
+  const cats=cfg.g==='all'?[]:catsOf(cfg.g),nm=gname(cfg.g),gk='g:'+cfg.g;
+  return top('STEP 2 · TOPIC')+`<h1>${esc(nm)}</h1><p class="mu">Only ${esc(nm)} topics are shown.</p>
+  <div class="topic-stack"><button class="topic-card selected" onclick="chooseTopic('all')"><span class="topic-icon">▶</span><span class="topic-copy"><strong>All ${esc(nm)} · in order</strong><small>Go through every question from Q1 to the end</small>${bar(gk,gcount(cfg.g))}</span><span class="topic-count">${gcount(cfg.g).toLocaleString('en-IN')} Qs</span><span class="topic-arrow">›</span></button>
+  ${cats.map(x=>`<button class="topic-card" onclick="chooseTopic('${x.id}')"><span class="topic-icon">📘</span><span class="topic-copy"><strong>${esc(x.name)}</strong>${bar(x.id,countByCat[x.id]||0)||'<small>Tap to practise</small>'}</span><span class="topic-count">${(countByCat[x.id]||0).toLocaleString('en-IN')} Qs</span>${topicDoneBadge('c:'+x.id)}<span class="topic-arrow">›</span></button>`).join('')}</div>`;
+ }
+ const chosen=cfg.t==='all'?null:CATS.find(x=>x.id===cfg.t),label=chosen?chosen.name:'All '+gname(cfg.g)+(cfg.g==='all'?'':' topics'),tot=poolSize();
+ const sel=(on,fn,txt)=>`<button class="chip ${on?'on':''}" onclick="${fn}">${txt}</button>`;
+ return top('STEP 3 · START')+`<h1>${esc(label)}</h1><p class="mu">${esc(gname(cfg.g))} · ${tot.toLocaleString('en-IN')} questions</p>
+ <div class="card"><h3 style="margin:0 0 8px">Questions per batch</h3><div class="row">${[10,20,50].map(n=>sel(cfg.n===n,'setN('+n+')',n)).join('')}</div>
+ <h3 style="margin:16px 0 8px">Order</h3><div class="row">${sel(cfg.seq,'setSeq(1)','🔢 In order (Q1 → end)')}${sel(!cfg.seq,'setSeq(0)','🔀 Random new')}</div>
+ ${cfg.seq?seqInfo():'<p class="mu" style="margin-top:10px">Random picks unseen questions first.</p>'}
+ <button class="btn" style="margin-top:16px" onclick="cfg.mist=false;cfg.sav=false;start();scrollTo(0,0)">Start ${cfg.n} questions →</button>
+ <p class="mu" style="margin-top:8px">${cfg.mode==='exam'?'Exam mode':'Practice mode'} · after each batch, one tap continues with the next ${cfg.n}.</p></div>`;
 }
 let ADMIN_ALLOWED=false,ADMIN_READY=false;
 function isAdmin(){return !!(ADMIN_ALLOWED&&user&&fb)}
@@ -773,7 +802,7 @@ function vHome() {
     <div class="card row sp"><div><b>🛠 Mistake Practice</b><p class="mu">${m} wrong questions saved</p></div><button class="btn s" ${m?"":"disabled"} onclick="cfg.mist=true;start()">Practice</button></div>`;
 }
 const resetRange=()=>{cfg.rangeMode=false;cfg.rangeStart=1;cfg.rangeEnd=0};
-const setG=g=>{cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;resetRange();render()},setT=t=>{cfg.t=t;cfg.ty='';resetRange();render()},setTy=t=>{cfg.ty=cfg.ty===t?'':t;resetRange();render()},setSeq=x=>{cfg.seq=+x;localStorage.setItem('pscSeq',cfg.seq);render()},setMT=x=>{cfg.mt=x;localStorage.setItem('pscMT',x);render()},setN=n=>{cfg.n=+n;cfg.rangeMode=false;render()},setNeg=n=>{cfg.neg=+n;render()};
+const setG=g=>{cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;resetRange();render()},setT=t=>{cfg.t=t;cfg.ty='';resetRange();render()},setTy=t=>{cfg.ty=cfg.ty===t?'':t;resetRange();render()},setSeq=x=>{cfg.seq=+x;localStorage.setItem('pscSeq',cfg.seq);render()},setMT=x=>{cfg.mt=x;localStorage.setItem('pscMT',x);render()},setN=n=>{cfg.n=+n;localStorage.setItem('pscN',cfg.n);cfg.rangeMode=false;render()},setNeg=n=>{cfg.neg=+n;render()};
 function applyRange(){const max=poolSize(),a=Math.floor(+(document.getElementById('rangeStart')||{}).value),b=Math.floor(+(document.getElementById('rangeEnd')||{}).value);if(!max)return toast('No questions in this selection');if(!Number.isFinite(a)||!Number.isFinite(b)||a<1||b<a||b>max)return toast('Enter a valid range between 1 and '+max);cfg.rangeStart=a;cfg.rangeEnd=b;cfg.rangeMode=true;cfg.mist=false;cfg.sav=false;render();toast((b-a+1).toLocaleString('en-IN')+' questions selected')}
 function allRange(){cfg.rangeStart=1;cfg.rangeEnd=poolSize();cfg.rangeMode=true;cfg.mist=false;cfg.sav=false;render();toast('All '+poolSize().toLocaleString('en-IN')+' questions selected')}
 function clearRange(){resetRange();render();toast('Quick test mode selected')}
@@ -789,7 +818,7 @@ function vTest(){const n=T.ids.length,k=T.i,id=T.ids[k],q=DB[id],l=T.dur-Math.fl
  return`<div class="top thead"><div class="row" style="flex-wrap:nowrap;gap:10px"><button class="ibtn" onclick="leaveTest()" aria-label="Back">‹</button><div class="tt"><b>${esc(title)}</b><span class="row" style="justify-content:center;gap:6px;flex-wrap:nowrap">${pill?`<span class="pill">${esc(pill)}</span>`:''}${ex?'<span class="pill pe">EXAM</span>':''}</span></div><button class="ibtn" onclick="T.pal=!T.pal;render()" aria-label="Palette">▦</button><button class="ibtn" onclick="pauseTest()" aria-label="Pause test" title="Pause test">Ⅱ</button><button class="ibtn" onclick="cycleTheme()" aria-label="Theme">⚙</button></div>
 <div class="row sp" style="margin-top:10px">${ex?`<span class="coin">📝 ${done} / ${n}</span>`:`<span class="coin">🪙 +${T.sc||0}</span>`}<span class="mu">${ex?'':`<b>✅ ${T.cor||0}</b> &nbsp; 🎯 ${acc}% &nbsp; `}⏱ <span class="tm ${(ql!=null?ql<=15:(!T.nt&&l<=60))?'low':''}" id="tm">${T.nt?'No timer':fmt(ql!=null?ql:l)}</span>${T.pq?' <small>/ question</small>':''}</span></div>
 <div class="row" style="flex-wrap:nowrap;margin-top:8px"><div class="bar" style="flex:1"><i style="width:${done/n*100}%"></i></div><span class="mu">${n-done} left</span></div></div>
-<div class="card"><div class="row sp" style="flex-wrap:nowrap"><span class="qb">Q${k+1}</span><span class="mu" style="flex:1;margin-left:8px">of ${n}</span>${!ex&&!rev&&q.o.length>=4&&lf>0&&!hid.length?`<button class="chip s5" onclick="useFifty()">✂ 50:50 · ${lf}</button>`:''}${ex&&T.ch[k]>=0?`<button class="chip s5" onclick="T.ch[${k}]=-1;render()">Clear</button>`:''}<button class="ibtn s ${S.saved&&S.saved[id]?'':'dim'}" onclick="toggleSave(${id})" aria-label="Save question">🔖</button><button class="ibtn s" onclick="T.mk[${k}]=!T.mk[${k}];render()" aria-label="Mark for review">${T.mk[k]?'★':'☆'}</button></div>${qCard(id,T.ch[k],rev,hid)}${rev?solutionBox(id,T.ch[k]):`<p class="mu">${ex?'Exam mode: pick an answer (tap again to unselect). Solutions appear after you submit.':'Tap an option — the right answer turns green, a wrong one turns red. Keyboard: 1–4 to answer · ←/→ to navigate · M to mark for review.'}</p>`}</div>
+<div class="card"><div class="row sp" style="flex-wrap:nowrap"><span class="qb">Q${k+1}</span><span class="mu" style="flex:1;margin-left:8px">of ${n}</span>${!ex&&!rev&&q.o.length>=4&&lf>0&&!hid.length?`<button class="chip s5" onclick="useFifty()">✂ 50:50 · ${lf}</button>`:''}${ex&&T.ch[k]>=0?`<button class="chip s5" onclick="T.ch[${k}]=-1;render()">Clear</button>`:''}<button class="ibtn s ${S.saved&&S.saved[id]?'':'dim'}" onclick="toggleSave(${id})" aria-label="Save question">🔖</button><button class="ibtn s" onclick="T.mk[${k}]=!T.mk[${k}];render()" aria-label="Mark for review">${T.mk[k]?'★':'☆'}</button></div>${qCard(id,T.ch[k],rev,hid)}${rev?solutionBox(id,T.ch[k]):(ex?'<p class="mu hint">Exam mode · tap again to unselect</p>':'')}</div>
 ${T.pal?`<div class="card"><div class="row sp"><b>Question palette</b><button class="btn s r" onclick="finish()">Submit</button></div><br><div class="pal">${T.ids.map((_,i)=>`<button class="${T.ch[i]>=0?'a':''} ${T.mk[i]?'m':''} ${i===k?'c':''}" onclick="go(${i})">${i+1}</button>`).join('')}</div></div>`:''}
 <div class="bbar"><div class="bin"><button class="btn g" ${k?'':'disabled'} onclick="go(${k-1})">‹ Prev</button><span class="cnt">${k+1} / ${n}</span><button class="btn" onclick="${k<n-1?`go(${k+1})`:`finish()`}">${k<n-1?'Next ›':'Finish ✓'}</button></div></div>`}
 function vResult(){const a=R,c=calc(a),pct=Math.max(0,c.sc/c.n*100),acc=c.r+c.w?Math.round(c.r/(c.r+c.w)*100):0,by={};
@@ -797,7 +826,8 @@ function vResult(){const a=R,c=calc(a),pct=Math.max(0,c.sc/c.n*100),acc=c.r+c.w?
  const list=a.ids.map((id,k)=>({id,k,ch:a.ch[k]})).filter(x=>H==='all'||(H==='wrong'&&x.ch>=0&&x.ch!==DB[x.id].a)||(H==='skip'&&x.ch<0));
  return`<div class="hero row" style="gap:18px"><div class="ring" style="--p:${pct}%"><div>${c.sc}<br><small>/ ${c.n}</small></div></div><div><h1>${pct>=70?'Great work! 🎉':pct>=40?'Good effort 💪':'Keep practising 📚'}</h1><p class="mu">${esc(cname(a.cat))} · ${fmt(a.sec)}${a.mode==='exam'?' · Exam mode':''} · ${Math.round(a.sec/c.n)}s per question</p></div></div>
 <div class="row" style="margin:12px 0"><div class="st"><b style="color:var(--ok)">${c.r}</b>Correct</div><div class="st"><b style="color:var(--bad)">${c.w}</b>Wrong</div><div class="st"><b style="color:var(--wn)">${c.s}</b>Skipped</div><div class="st"><b>${acc}%</b>Accuracy</div></div>
-<div class="row noprint" style="margin:12px 0"><button class="btn s" ${c.w+c.s?'':'disabled'} onclick="retryWrong()">↻ Retry ${c.w+c.s} missed</button>${a.cat!=='daily'&&a.cat!=='retry'?'<button class="btn s g" onclick="cfg.mist=false;start()">Next set →</button>':''}</div>
+${a.seq&&a.cf?(a.seq.next>=a.seq.total?`<div class="card noprint" style="text-align:center"><b>🎉 Topic complete — all ${a.seq.total} questions done!</b><button class="btn" style="margin-top:10px" onclick="nextBatch()">↺ Restart from Q1</button></div>`:`<button class="btn noprint" style="margin-top:12px" onclick="nextBatch()">Continue → next ${Math.min(a.cf.n,a.seq.total-a.seq.next)} (Q${a.seq.next+1}–${Math.min(a.seq.total,a.seq.next+a.cf.n)} of ${a.seq.total}) ›</button>`):''}
+<div class="row noprint" style="margin:12px 0"><button class="btn s" ${c.w+c.s?'':'disabled'} onclick="retryWrong()">↻ Retry ${c.w+c.s} missed</button>${a.cat!=='daily'&&a.cat!=='retry'?(a.seq&&a.cf?'<button class="btn s g" onclick="toTopics()">Change topic</button>':'<button class="btn s g" onclick="cfg.mist=false;start()">Next set →</button>'):''}</div>
 <div class="card noprint"><b>📤 Wrong-question report</b><p class="mu">Share with your teacher or friends, or keep a copy.</p><div class="row"><button class="btn s k" onclick="share(R)">Share</button><button class="btn s g" onclick="dl('ssc-mock-report.txt',report(R))">Download</button><button class="btn s g" onclick="print()">Print / PDF</button></div></div>
 ${Object.keys(by).length>1?`<div class="card"><b>By topic</b>${Object.entries(by).map(([k,b])=>`<p class="mu" style="margin-bottom:2px">${esc(cname(k))} — ${b.r}/${b.t}</p><div class="bar"><i style="width:${b.r/b.t*100}%"></i></div>`).join('')}</div>`:''}
 <div class="row noprint" style="margin:14px 0">${chips([['all','All'],['wrong','Wrong ('+c.w+')'],['skip','Skipped ('+c.s+')']],H,'setH')}</div>
