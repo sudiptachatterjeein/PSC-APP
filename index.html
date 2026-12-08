@@ -407,6 +407,36 @@ nav button{flex:1;min-width:0;padding:7px 5px}
  #app{padding-left:20px;padding-right:20px}
  .topic-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* v16 — repair subject-card grid and flashcard topic picker */
+.topic-card{display:grid!important;grid-template-columns:48px minmax(0,1fr) max-content 12px!important;align-items:center!important;column-gap:12px!important;min-width:0!important}
+.topic-card>.topic-icon{grid-column:1!important;grid-row:1!important;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;min-height:48px!important;max-height:48px!important;flex:none!important;box-sizing:border-box!important;justify-self:start!important}
+.topic-card>.topic-copy{grid-column:2!important;grid-row:1!important;display:block!important;min-width:0!important;width:100%!important;flex:none!important;overflow-wrap:anywhere}
+.topic-card>.topic-count{grid-column:3!important;grid-row:1!important;justify-self:end!important;white-space:nowrap!important}
+.topic-card>.topic-arrow{grid-column:4!important;grid-row:1!important;justify-self:end!important}
+.topic-copy strong,.topic-copy small{overflow-wrap:anywhere;word-break:normal}
+.flash-picker{margin-top:14px}
+.flash-picker .topic-stack{gap:8px}
+.flash-picker .topic-card{padding:12px!important}
+.flash-picker .topic-copy strong{font-size:14px}
+.flash-total{margin:12px 0 0;font-weight:700}
+.flash-study{margin-top:14px}
+.flash-study .q{overflow-wrap:anywhere;line-height:1.55}
+.flash-controls{margin:12px 0 22px}
+@media(max-width:899px){
+ .topic-card{grid-template-columns:48px minmax(0,1fr) max-content 12px!important;gap:9px!important;padding:12px!important;min-height:72px}
+ .topic-card>.topic-icon{width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;min-height:48px!important;max-height:48px!important}
+ .topic-card>.topic-copy{grid-column:2!important}
+ .topic-card>.topic-count{font-size:11px!important;max-width:76px;overflow:hidden;text-overflow:ellipsis}
+ .flash-picker .topic-card{min-height:66px}
+ .flash-study{min-height:240px!important;padding:17px!important}
+ .flash-controls{position:sticky;bottom:82px;z-index:5;padding:8px;border:1px solid var(--bd);border-radius:15px;background:var(--card)}
+}
+@media(max-width:360px){
+ .topic-card{grid-template-columns:42px minmax(0,1fr) max-content 10px!important;gap:7px!important;padding:10px!important}
+ .topic-card>.topic-icon{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;min-height:42px!important;max-height:42px!important}
+ .topic-card>.topic-count{font-size:10px!important;max-width:64px}
+}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script src="study-planner.js"></script>
@@ -825,12 +855,25 @@ function readChooseTopic(t){cfg.t=t;cfg.ty='';render()}
 function readBegin(){readingIndex=0;v='reading';render();scrollTo(0,0)}
 function vReadSetup(){const gs=[{id:'all',name:'All subjects',icon:'🎯'},...GR.filter(g=>!g.special)],cats=cfg.g==='all'?CATS:catsOf(cfg.g),count=readPool().length;return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">📖 READING MODE</span></div><h1>Choose what to read</h1><p class="mu">Select a subject and topic. Reading will show only questions from your selection.</p><div class="card"><b>Subject</b><div class="topic-stack">${gs.map(g=>`<button class="topic-card ${cfg.g===g.id?'selected':''}" onclick="readChooseGroup('${g.id}')"><span class="topic-icon">${g.icon||'📚'}</span><span class="topic-copy"><strong>${esc(g.name)}</strong></span><span class="topic-arrow">›</span></button>`).join('')}</div></div><div class="card"><div class="row sp"><b>Topic</b><button class="chip ${cfg.t==='all'?'on':''}" onclick="readChooseTopic('all')">All topics</button></div><div class="topic-stack">${cats.map(c=>`<button class="topic-card ${cfg.t===c.id?'selected':''}" onclick="readChooseTopic('${c.id}')"><span class="topic-icon">📘</span><span class="topic-copy"><strong>${esc(c.name)}</strong></span><span class="topic-count">${DB.reduce((n,q,i)=>n+(!DUP.has(i)&&q.c===c.id?1:0),0).toLocaleString('en-IN')}</span></button>`).join('')}</div><p class="mu">${count.toLocaleString('en-IN')} questions selected</p><button class="btn" ${count?'':'disabled'} onclick="readBegin()">Start reading →</button></div>`}
 function readMove(step){if(v!=='reading')return;const ids=readPool();if(!ids.length)return;const next=readingIndex+(step<0?-1:1);if(next<0||next>=ids.length)return;readingIndex=next;render();window.scrollTo(0,0)}
-let flashIndex=0,flashFlipped=false;
-function flashPool(){const ids=readPool();return cfg.t!=='all'?ids:ids.filter(i=>/synonym|antonym|idiom/i.test(cname(DB[i].c)))}
-function flashStart(){flashIndex=0;flashFlipped=false;v='flashcards';render();scrollTo(0,0)}
+let flashIndex=0,flashFlipped=false,flashGroup='all',flashTopic='all';
+function flashPool(){return DB.map((q,i)=>i).filter(i=>{const q=DB[i],g=gOf(q.c);return !DUP.has(i)&&(flashGroup==='all'||(flashGroup==='gold'?(ENG.has(g)&&!CATS.find(x=>x.id===q.c)?.ng):g===flashGroup))&&(flashTopic==='all'||q.c===flashTopic)})}
+function flashStart(){flashIndex=0;flashFlipped=false;flashGroup='all';flashTopic='all';v='flashcards';render();scrollTo(0,0)}
+function flashChooseGroup(g){flashGroup=g;flashTopic='all';flashIndex=0;flashFlipped=false;render()}
+function flashChooseTopic(t){flashTopic=t;flashIndex=0;flashFlipped=false;render()}
 function flashMove(n){flashIndex=Math.max(0,Math.min(flashPool().length-1,flashIndex+n));flashFlipped=false;render()}
 function flashFlip(){flashFlipped=!flashFlipped;render()}
-function vFlashcards(){const ids=flashPool();if(!ids.length)return '<div class="card"><b>No cards in this selection</b><p class="mu">Choose a subject and topic from Home first.</p><button class="btn" onclick="v=\'home\';render()">Home</button></div>';flashIndex=Math.max(0,Math.min(ids.length-1,flashIndex));const q=DB[ids[flashIndex]],ex=q.explanation||q.exp||'';return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">🧠 REVISION FLASHCARDS</span></div><h1>Flashcard revision</h1><p class="mu">Reveal the answer, review the explanation, then move to the next card.</p><div class="card" style="min-height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center"><span class="tag">${esc(cname(q.c))} · ${flashIndex+1}/${ids.length}</span><h2 style="font-size:22px;margin:24px 0">${flashFlipped?'Answer':'Question'}</h2><div class="q">${esc(flashFlipped?q.o[q.a]:q.q)}</div>${flashFlipped?`<div class="solution"><b>Correct answer: ${L[q.a]}. ${esc(q.o[q.a])}</b><p class="mu">${ex?esc(ex):'No written explanation supplied.'}</p></div>`:''}<button class="btn" onclick="flashFlip()">${flashFlipped?'Show question':'Reveal answer'}</button></div><div class="row sp"><button class="btn g" ${flashIndex===0?'disabled':''} onclick="flashMove(-1)">‹ Previous</button><span class="mu">${flashIndex+1} / ${ids.length}</span><button class="btn" ${flashIndex===ids.length-1?'disabled':''} onclick="flashMove(1)">Next ›</button></div>`}
+function vFlashcards(){
+ const groups=[{id:'all',name:'All subjects',icon:'🎯'},...GR.filter(g=>!g.special)];
+ const cats=flashGroup==='all'?CATS:catsOf(flashGroup);
+ const ids=flashPool(),selectedGroup=groups.find(g=>g.id===flashGroup);
+ const groupCount=g=>DB.reduce((n,q,i)=>n+(!DUP.has(i)&&(g.id==='all'||(g.id==='gold'?(ENG.has(gOf(q.c))&&!CATS.find(x=>x.id===q.c)?.ng):gOf(q.c)===g.id)?1:0),0);
+ const topicCount=t=>DB.reduce((n,q,i)=>n+(!DUP.has(i)&&(t.id==='all'||q.c===t.id)?1:0),0);
+ const picker=`<div class="card flash-picker"><div class="row sp"><div><b>1. Choose subject</b><p class="mu">Pick the subject you want to revise.</p></div><span class="tag">SUBJECT</span></div><div class="topic-stack">${groups.map(g=>`<button class="topic-card ${flashGroup===g.id?'selected':''}" onclick="flashChooseGroup('${g.id}')"><span class="topic-icon">${g.icon||'📚'}</span><span class="topic-copy"><strong>${esc(g.name)}</strong><small>${g.id==='all'?'Every subject':catsOf(g.id).length+' topics'}</small></span><span class="topic-count">${groupCount(g).toLocaleString('en-IN')} Qs</span><span class="topic-arrow">›</span></button>`).join('')}</div></div>
+ <div class="card flash-picker"><div class="row sp"><div><b>2. Choose topic</b><p class="mu">${selectedGroup?esc(selectedGroup.name):'All subjects'} · Select a topic or revise everything.</p></div><span class="tag">TOPIC</span></div><div class="topic-stack"><button class="topic-card ${flashTopic==='all'?'selected':''}" onclick="flashChooseTopic('all')"><span class="topic-icon">📚</span><span class="topic-copy"><strong>All topics</strong><small>Revise the full selected subject</small></span><span class="topic-count">${groupCount(selectedGroup||{id:'all'}).toLocaleString('en-IN')} Qs</span><span class="topic-arrow">›</span></button>${cats.map(c=>`<button class="topic-card ${flashTopic===c.id?'selected':''}" onclick="flashChooseTopic('${c.id}')"><span class="topic-icon">📘</span><span class="topic-copy"><strong>${esc(c.name)}</strong><small>Focused flashcard revision</small></span><span class="topic-count">${topicCount(c).toLocaleString('en-IN')} Qs</span><span class="topic-arrow">›</span></button>`).join('')}</div><p class="mu flash-total">${ids.length.toLocaleString('en-IN')} questions in this selection</p></div>`;
+ if(!ids.length)return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">🧠 FLASHCARDS</span></div><h1>Flashcard revision</h1>${picker}<div class="card"><b>No questions found for this selection.</b><p class="mu">Choose another subject or topic.</p></div>`;
+ flashIndex=Math.max(0,Math.min(ids.length-1,flashIndex));const q=DB[ids[flashIndex]],ex=q.explanation||q.exp||'';
+ return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">🧠 REVISION FLASHCARDS</span></div><h1>Flashcard revision</h1><p class="mu">Choose a subject and topic, then reveal each answer.</p>${picker}<div class="card flash-study" style="min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center"><span class="tag">${esc(cname(q.c))} · ${flashIndex+1}/${ids.length}</span><h2 style="font-size:22px;margin:20px 0">${flashFlipped?'Answer':'Question'}</h2><div class="q">${esc(flashFlipped?q.o[q.a]:q.q)}</div>${flashFlipped?`<div class="solution"><b>Correct answer: ${L[q.a]}. ${esc(q.o[q.a])}</b><p class="mu">${ex?esc(ex):'No written explanation supplied.'}</p></div>`:''}<button class="btn" onclick="flashFlip()">${flashFlipped?'Show question':'Reveal answer'}</button></div><div class="row sp flash-controls"><button class="btn g" ${flashIndex===0?'disabled':''} onclick="flashMove(-1)">‹ Previous</button><span class="mu">${flashIndex+1} / ${ids.length}</span><button class="btn" ${flashIndex===ids.length-1?'disabled':''} onclick="flashMove(1)">Next ›</button></div>`;
+}
 function currentAffairsCats(){return CATS.filter(c=>{const g=GR.find(x=>x.id===c.g);return /current affairs/i.test((c.name||'')+' '+(g?.name||''))})}
 function vCurrentAffairs(){const cats=currentAffairsCats();return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">📰 CURRENT AFFAIRS</span></div><h1>Current Affairs</h1><p class="mu">Dedicated current-affairs MCQ practice, separated from static subjects.</p>${cats.length?cats.map(c=>`<div class="card"><div class="row sp"><b>${esc(c.name)}</b><span class="tag">${DB.filter(q=>q.c===c.id).length} MCQs</span></div><button class="btn s" onclick="cfg.g='${c.g}';cfg.t='${c.id}';cfg.ty='';cfg.mist=false;cfg.sav=false;start()">Practise this topic →</button></div>`).join(''):`<div class="card"><b>No Current Affairs questions uploaded yet</b><p class="mu">In Bulk Upload, set Subject to “Current Affairs” and tag each topic by month or subject.</p><button class="btn" onclick="v='bulk';render()">Open Bulk Upload →</button></div>`}`}
 function vBulk(){return `<div class="row sp"><button class="btn s g" onclick="v='home';render()">← Home</button><span class="tag">📥 BULK UPLOAD</span></div><h1>Bulk MCQ upload</h1><p class="mu">Upload CSV or Excel with subject, topic, four options, correct answer and solution. Imported questions are tagged by topic.</p>${bulkImportCard()}`}
