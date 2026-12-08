@@ -4,6 +4,11 @@ Mobile-first quiz app with sign-in, instant answer solutions, coins, question na
 
 ## Product roadmap
 
+## Latest platform improvements
+
+Cloud progress sync, live analytics, user-confirmed PWA updates and deployment instructions are documented in [`docs/CATALYST_SYNC_ANALYTICS_UPDATES.md`](docs/CATALYST_SYNC_ANALYTICS_UPDATES.md).
+
+
 The next planned expansion—Smart Revision System, Advanced Test Engine, Performance Analytics, Learning Experience and Administration—is documented in [`docs/SMART_REVISION_TESTING_ANALYTICS_ROADMAP.md`](docs/SMART_REVISION_TESTING_ANALYTICS_ROADMAP.md). This is a development specification; features are not considered implemented until their code, security rules and tests are delivered.
 
 ## Learning and revision modes
