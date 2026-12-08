@@ -51,6 +51,13 @@ nav button span{font-size:20px}nav button.on{color:var(--on);background:var(--gr
 input,select{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin:5px 0;transition:.15s}input:focus,select:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 4px color-mix(in srgb,var(--pr) 18%,transparent)}
 .sc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}.sc .chip{white-space:nowrap;flex:none}
 .tag{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mu);font-weight:600}
+.sync-indicator{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:750;letter-spacing:.02em;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.18);color:#e8edf2;white-space:nowrap}
+.sync-indicator:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:#ef4444;box-shadow:0 0 7px 2px rgba(239,68,68,.65)}
+.sync-indicator.is-synced:before{background:#22e66b;box-shadow:0 0 7px 3px rgba(34,230,107,.75)}
+.sync-indicator.is-syncing:before{background:#fbbf24;box-shadow:0 0 7px 2px rgba(251,191,36,.65)}
+.brand-mark.is-synced{text-shadow:0 0 8px rgba(34,230,107,.9),0 0 20px rgba(34,230,107,.65);color:#baffce}
+.brand-mark.is-unsynced{text-shadow:0 0 8px rgba(239,68,68,.75),0 0 18px rgba(239,68,68,.45)}
+
 .installbar{display:none;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:12px;margin:12px 0;box-shadow:var(--sh)}.installbar.show{display:flex}.installbar .btn{width:auto;white-space:nowrap}
 .qnav{position:sticky;bottom:92px;z-index:4;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:10px;border-radius:20px;display:flex;gap:8px;border:1px solid var(--bd)}.qnav .btn{flex:1}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#12142b;color:#fff;padding:11px 18px;border-radius:14px;z-index:20;font-size:14px;box-shadow:0 12px 28px rgba(0,0,0,.3);animation:up .25s both}
@@ -735,21 +742,29 @@ async function initFb(){if(!window.FIREBASE_CONFIG){authError='Authentication is
    }catch(e){console.warn('Background account sync failed',e);cloudSyncState='pending';toast('Cloud sync delayed; your local progress is available')}})();
   });
  }catch(e){console.error(e);fb=null;authError='Could not connect to the sign-in service. Check your internet connection and retry.';authReady=true;render()}}
+function paintSyncStatus(){
+ const state=cloudSyncState,ok=!!user&&state==='synced',busy=!!user&&['connecting','merging'].includes(state);
+ const badge=document.querySelector('.sync-indicator'),logo=document.querySelector('.brand-mark');
+ if(badge){badge.classList.toggle('is-synced',ok);badge.classList.toggle('is-syncing',busy);badge.classList.toggle('is-unsynced',!ok&&!busy);badge.textContent=!user?'Local only':ok?'Synced':busy?'Syncing':state==='pending'?'Waiting to sync':'Not synced'}
+ if(logo){logo.classList.toggle('is-synced',ok);logo.classList.toggle('is-unsynced',!ok)}
+}
 async function push(){
- if(!user||!fb)return;
+ if(!user||!fb){cloudSyncState='offline';paintSyncStatus();return}
  const uid=user.uid,payload={json:JSON.stringify(S),upd:S.upd||Date.now()};
+ cloudSyncState='pending';paintSyncStatus();
  cloudWrite=cloudWrite.then(async()=>{
   if(!user||user.uid!==uid)return;
   await fb.db.doc('users/'+uid).set(payload);
-  if(user&&user.uid===uid)cloudSyncState='synced';
- }).catch(e=>{cloudSyncState='pending';console.warn('Cloud progress upload failed; it will retry on the next save or reconnect',e)});
+  if(user&&user.uid===uid){cloudSyncState='synced';paintSyncStatus()}
+ }).catch(e=>{cloudSyncState='pending';paintSyncStatus();console.warn('Cloud progress upload failed; it will retry on the next save or reconnect',e)});
  return cloudWrite;
 }
 window.addEventListener('online',()=>{
  if(!user||!fb)return;
- cloudSyncState='connecting';
- push().then(()=>{if(user&&fb)render()});
+ cloudSyncState='connecting';paintSyncStatus();
+ push().then(()=>{if(user&&fb)paintSyncStatus()});
 });
+window.addEventListener('offline',()=>{cloudSyncState='offline';paintSyncStatus()});
 /* ---- test engine ---- */
 function start(){const sav=cfg.sav;cfg.sav=false;let ids,cat,note='',seq=null;
  if(!cfg.mist&&!sav&&cfg.g==='sp-math'&&/^ar\d\d$/.test(cfg.t)){const fk=cfg.t+'|'+(cfg.ty||'');if(!FMSEEN[fk]&&((CATS.find(c=>c.id===cfg.t)||{}).types||[]).length){FMSEEN[fk]=1;return openFm(cfg.t,true)}}
@@ -1019,7 +1034,7 @@ function vHome() {
   const maxWeek=Math.max(1,...ds.week.map(x=>x.n)),weekAttempted=ds.week.reduce((n,x)=>n+x.n,0),weekCorrect=ds.week.reduce((n,x)=>n+x.correct,0),weekAccuracy=weekAttempted?Math.round(weekCorrect/weekAttempted*100):0;
   const weekBars=ds.week.map(d=>{const acc=d.n?Math.round(d.correct/d.n*100):0;return `<div class="week-col"><span>${d.n}</span><div class="week-track"><div class="week-fill" style="height:${d.n?Math.max(8,d.n/maxWeek*100):3}%"></div></div><small>${d.label}</small><small class="week-accuracy">${d.n?acc+'%':'—'}</small></div>`}).join("");
   return `
-    <div class="hero compact"><div class="hrow"><h1>Catalyst</h1><span class="hi">Hi, ${S.name?esc(S.name):"there"} 👋</span><span class="coin">🪙 ${S.coins||0}</span><span class="tag" title="Account sync status">${user?(cloudSyncState==="synced"?"☁ Synced":cloudSyncState==="pending"?"☁ Waiting":cloudSyncState==="offline"?"☁ Offline":"☁ Syncing"):"Guest · local"}</span></div>
+    <div class="hero compact"><div class="hrow"><h1 class="brand-mark ${user?(cloudSyncState==="synced"?"is-synced":"is-unsynced"):"is-unsynced"}">Catalyst</h1><span class="hi">Hi, ${S.name?esc(S.name):"there"} 👋</span><span class="coin">🪙 ${S.coins||0}</span><span class="sync-indicator ${user&&cloudSyncState==="synced"?"is-synced":user&&["connecting","merging"].includes(cloudSyncState)?"is-syncing":"is-unsynced"}" title="Cloud sync status">${user?(cloudSyncState==="synced"?"Synced":["connecting","merging"].includes(cloudSyncState)?"Syncing":cloudSyncState==="pending"?"Waiting to sync":"Not synced"):"Local only"}</span></div>
       <p class="mu hsub">${UNIQ.toLocaleString("en-IN")} questions${last?` · Last ${calc(last).sc}/${last.ids.length} · ${esc(cname(last.cat))}`:""}</p>
     </div>
     <div class="card ca-home-banner" role="button" tabindex="0" onclick="v='currentaffairs';render();scrollTo(0,0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();v='currentaffairs';render();scrollTo(0,0)}"><div class="ca-banner-icon">📰</div><div class="ca-banner-copy"><span class="eyebrow">LATEST UPDATES · TOPIC-WISE</span><b>Current Affairs MCQ</b><small>Practice topic-wise current-affairs questions</small></div><span class="ca-banner-arrow">›</span></div><div class="card" style="margin-top:14px"><div class="row sp"><div><h2 style="margin:0">Choose learning mode</h2><p class="mu">Learn at your own pace or test yourself</p></div><span class="tag">2 modes</span></div><div class="quick-grid"><button class="quick-tile" onclick="readStart()"><span>📖</span><b>Reading Mode</b><small>Read questions, correct answers and explanations without a timer</small></button><button class="quick-tile" onclick="openTopicSelection()"><span>✍️</span><b>MCQ Practice</b><small>Choose a subject and topic</small></button></div></div>
