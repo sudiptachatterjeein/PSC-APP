@@ -1,0 +1,103 @@
+/* Catalyst app-experience and smart-coach layer.
+   Preserves question IDs, local progress, existing practice engine and admin permissions. */
+(function(){
+'use strict';
+const style=document.createElement('style');
+style.textContent=`
+html,body{min-height:100%;overscroll-behavior-y:contain;overscroll-behavior-x:none}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#app{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+button,.btn,.chip,.topic-card,.opt{touch-action:manipulation}
+@media(display-mode:standalone){html,body{height:100%;min-height:100dvh}body{overscroll-behavior:contain}#app{min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
+#app .coach-card{border:1px solid #3a4670;background:linear-gradient(145deg,#182445,#111a32);border-radius:22px;padding:17px;margin:14px 0;color:var(--tx);box-shadow:0 14px 32px -22px rgba(0,0,0,.8)}
+.coach-kicker{font-size:11px;letter-spacing:.12em;font-weight:800;color:#b9a5ff}
+.coach-card h2{margin:5px 0 4px;font-size:18px}
+.coach-card p{color:#aeb9dc;font-size:13px;margin:4px 0 12px}
+.coach-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.coach-actions .btn{flex:1;min-width:125px}
+.coach-goals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.coach-goals button{border:1px solid #354166;background:#141e39;color:#e7eaff;border-radius:13px;padding:9px 5px;font:inherit;font-size:13px;font-weight:750}
+.coach-goals button.active{background:#8b5cf6;border-color:#a78bfa;color:white}
+.coach-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.coach-stat{background:#202b4b;border-radius:12px;padding:8px 10px;font-size:12px;color:#dbe2ff}
+.coach-stat b{color:#fff}
+@media(prefers-reduced-motion:no-preference){#app .coach-card{animation:coachIn .28s ease-out both}@keyframes coachIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}}
+`;
+document.head.appendChild(style);
+let lastView=v;
+try{history.replaceState({catalyst:true,view:v},'',location.pathname+location.search+location.hash)}catch(e){}
+const originalRender=render;
+render=function(){
+ const before=lastView;
+ originalRender.apply(this,arguments);
+ if(!window.__catalystPop&&v!==before){
+  try{history.pushState({catalyst:true,view:v},'',location.pathname+location.search+location.hash)}catch(e){}
+ }
+ lastView=v;
+ if(v==='home')requestAnimationFrame(drawCoach);
+};
+function drawCoach(){
+ if(v!=='home'||!S||!DB.length)return;
+ const root=document.getElementById('app');if(!root||root.querySelector('.coach-card'))return;
+ const due=typeof dueMistIds==='function'?dueMistIds().length:0;
+ const weak=typeof weakAreas==='function'?weakAreas():[];
+ const ds=typeof todayStats==='function'?todayStats():{week:[],attempted:0,accuracy:0};
+ const total=(ds.week||[]).reduce((n,x)=>n+x.n,0);
+ const right=(ds.week||[]).reduce((n,x)=>n+x.correct,0);
+ const weekAcc=total?Math.round(right/total*100):0;
+ const goal=[50,100,200].includes(+S.dailyGoal)?+S.dailyGoal:50;
+ const first=weak[0];
+ let heading='Build your consistency',detail='No urgent revision detected. Continue with a fresh mixed practice set to strengthen recall.',action='catalystStartFresh()',label='Start smart practice';
+ if(due){heading='Revision is due';detail=due+' previously missed question'+(due===1?' is':'s are')+' ready for spaced revision. Review these before starting new material.';action='startDueReview()';label='Review due questions'}
+ else if(first){heading='Focus on a weaker topic';detail=cname(first[0])+' is currently at '+Math.round(first[1].r/first[1].t*100)+'% accuracy across '+first[1].t+' attempts. A short focused set can help.';action='catalystStartWeak(\''+String(first[0]).replace(/[^a-zA-Z0-9_-]/g,'')+'\')';label='Practise weak topic'}
+ const card=document.createElement('section');card.className='coach-card';
+ card.innerHTML='<div class="coach-kicker">CATALYST SMART COACH</div><h2>'+esc(heading)+'</h2><p>'+esc(detail)+'</p>'+
+ '<div class="coach-stats"><span class="coach-stat">🔥 <b>'+(S.streak||0)+'</b> day streak</span><span class="coach-stat">📅 <b>'+weekAcc+'%</b> weekly accuracy</span><span class="coach-stat">🔁 <b>'+due+'</b> reviews due</span></div>'+
+ '<div class="coach-actions"><button class="btn" onclick="'+action+'">'+label+'</button><button class="btn g" onclick="catalystStartMock()">Start 100-question mock</button></div>'+
+ '<div style="margin-top:13px;font-size:12px;color:#aeb9dc;font-weight:700">DAILY QUESTION TARGET</div>'+
+ '<div class="coach-goals">'+[50,100,200].map(n=>'<button class="'+(goal===n?'active':'')+'" onclick="setDailyGoal('+n+')">'+n+' questions</button>').join('')+'</div>';
+ const hero=root.querySelector('.hero');if(hero)hero.insertAdjacentElement('afterend',card);else root.prepend(card);
+}
+window.catalystStartWeak=function(category){
+ if(!category)return;
+ cfg.g=gOf(category)||'all';cfg.t=category;cfg.ty='';cfg.mist=false;cfg.sav=false;cfg.dueOnly=false;cfg.rangeMode=false;cfg.n=25;cfg.mode='practice';start();
+};
+window.catalystStartFresh=function(){
+ cfg.g='all';cfg.t='all';cfg.ty='';cfg.mist=false;cfg.sav=false;cfg.dueOnly=false;cfg.rangeMode=false;cfg.n=25;cfg.mode='practice';start();
+};
+const originalLaunch=launch;
+launch=function(ids,cat,opts){
+ opts=opts||{};
+ if(opts.mode==='exam'||cfg.mode==='exam')opts=Object.assign({},opts,{dur:opts.dur||3600});
+ return originalLaunch.call(this,ids,cat,opts);
+};
+window.catalystStartMock=function(){
+ if(!DB.length)return toast('Question bank is still loading');
+ const previous=cfg.seq;
+ cfg.seq=0;cfg.g='all';cfg.t='all';cfg.ty='';cfg.mist=false;cfg.sav=false;cfg.dueOnly=false;cfg.rangeMode=false;cfg.n=Math.min(100,Math.max(1,DB.length));cfg.mode='exam';cfg.neg=.25;
+ start();
+ cfg.seq=previous;
+};
+window.addEventListener('popstate',function(event){
+ let target=event.state&&event.state.catalyst?event.state.view:'home';
+ if(target==='test'&&!T){if(pausedTest())resumeTest();else target='home';}
+ if(v==='test'&&T&&target!=='test'){
+  if(!confirm('Leave this test? Your answers will be saved so you can resume later.')){
+   try{history.pushState({catalyst:true,view:'test'},'',location.pathname+location.search+location.hash)}catch(e){}
+   return;
+  }
+  try{persistTest();clearInterval(T.tid)}catch(e){}
+  T=null;
+ }
+ window.__catalystPop=true;
+ v=target||'home';
+ render();
+ window.__catalystPop=false;
+ lastView=v;
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&v!=='home'&&v!=='test'&&v!=='reading'){e.preventDefault();history.back()}
+});
+window.addEventListener('online',function(){if(typeof toast==='function')toast('Back online — cloud sync can resume')});
+window.addEventListener('offline',function(){if(typeof toast==='function')toast('Offline mode — your local practice remains available')});
+})();
