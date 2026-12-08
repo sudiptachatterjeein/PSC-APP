@@ -789,7 +789,7 @@ function buildDup(){DUP=new Set();const g=new Map();
  g.forEach(ix=>{if(ix.length<2)return;let parts=[ix];
   if(ix.length>=8){const m=new Map();ix.forEach(i=>{const a=ansKey(i);if(!m.has(a))m.set(a,[]);m.get(a).push(i)});parts=[...m.values()]}
   parts.forEach(gx=>{if(gx.length<2)return;const cnt={};gx.forEach(i=>{const a=ansKey(i);cnt[a]=(cnt[a]||0)+1});
-   let keep=gx[0],best=0;gx.forEach(i=>{const c=cnt[ansKey(i)];if(c>best){best=c;keep=i}});
+   let keep=gx[0],best=-1;gx.forEach(i=>{const c=cnt[ansKey(i)],priority=String(DB[i].c||'').startsWith('dss-')?100000:0,score=priority+c;if(score>best){best=score;keep=i}});
    gx.forEach(i=>{if(i!==keep)DUP.add(i)})})});
  UNIQ=DB.length-DUP.size}
 /* Seen tracking: oldest first, newest last. New tests take unseen questions first. */
