@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "description": "Daily English Grammar Test · 50 moderate-level MCQs · 60-minute test",
+  "description": "Daily English Grammar Test · 100 moderate-level MCQs · 60-minute test",
   "groups": [
     {
       "id": "daily-english-grammar",
-      "name": "Daily English Grammar Test · 50 Questions",
+      "name": "Daily English Grammar Test · 100 Questions",
       "icon": "📝",
       "special": true
     }
@@ -809,6 +809,756 @@
       ],
       "a": 1,
       "explanation": "Adjective/adverb rule: adjectives describe nouns or follow linking verbs; adverbs modify actions. Use the comparative for two and the superlative in one-of-the group constructions. The correct option is: is.",
+      "difficulty": "moderate",
+      "sourceTopic": "Adjectives & Adverbs"
+    },
+    {
+      "id": "deg-51",
+      "c": "deng-sva",
+      "q": "Neither the players nor the coach _____ satisfied with the decision.",
+      "o": [
+        "were",
+        "are",
+        "was",
+        "have"
+      ],
+      "a": 2,
+      "explanation": "With neither…nor, the verb agrees with the nearer subject: coach is singular.",
+      "difficulty": "moderate",
+      "sourceTopic": "Subject–Verb Agreement"
+    },
+    {
+      "id": "deg-52",
+      "c": "deng-sva",
+      "q": "One of my friends _____ in the same organisation.",
+      "o": [
+        "work",
+        "works",
+        "are working",
+        "have worked"
+      ],
+      "a": 1,
+      "explanation": "The subject is one, not friends; use the singular verb works.",
+      "difficulty": "moderate",
+      "sourceTopic": "Subject–Verb Agreement"
+    },
+    {
+      "id": "deg-53",
+      "c": "deng-sva",
+      "q": "The captain, along with his teammates, _____ arriving shortly.",
+      "o": [
+        "are",
+        "were",
+        "is",
+        "have"
+      ],
+      "a": 2,
+      "explanation": "Along with does not change the number of the main subject; captain is singular.",
+      "difficulty": "moderate",
+      "sourceTopic": "Subject–Verb Agreement"
+    },
+    {
+      "id": "deg-54",
+      "c": "deng-sva",
+      "q": "More than one candidate _____ applied for the post.",
+      "o": [
+        "have",
+        "has",
+        "are",
+        "were"
+      ],
+      "a": 1,
+      "explanation": "More than one is normally followed by a singular noun and singular verb.",
+      "difficulty": "moderate",
+      "sourceTopic": "Subject–Verb Agreement"
+    },
+    {
+      "id": "deg-55",
+      "c": "deng-sva",
+      "q": "Bread and butter _____ my usual breakfast.",
+      "o": [
+        "are",
+        "were",
+        "is",
+        "have been"
+      ],
+      "a": 2,
+      "explanation": "When two nouns express one combined idea or dish, use a singular verb.",
+      "difficulty": "moderate",
+      "sourceTopic": "Subject–Verb Agreement"
+    },
+    {
+      "id": "deg-56",
+      "c": "deng-tense",
+      "q": "I wish I _____ the answer to that question.",
+      "o": [
+        "know",
+        "knew",
+        "have known",
+        "will know"
+      ],
+      "a": 1,
+      "explanation": "For an unreal present situation after wish, use the simple past.",
+      "difficulty": "moderate",
+      "sourceTopic": "Tenses & Conditionals"
+    },
+    {
+      "id": "deg-57",
+      "c": "deng-tense",
+      "q": "By next March, she _____ here for ten years.",
+      "o": [
+        "works",
+        "will work",
+        "will have worked",
+        "has worked"
+      ],
+      "a": 2,
+      "explanation": "Use the future perfect for an action continuing up to a specified future point.",
+      "difficulty": "moderate",
+      "sourceTopic": "Tenses & Conditionals"
+    },
+    {
+      "id": "deg-58",
+      "c": "deng-tense",
+      "q": "If he had taken the medicine, he _____ better now.",
+      "o": [
+        "would feel",
+        "will feel",
+        "would have felt",
+        "felt"
+      ],
+      "a": 0,
+      "explanation": "Mixed conditional: a past condition has a present result, expressed by would feel.",
+      "difficulty": "moderate",
+      "sourceTopic": "Tenses & Conditionals"
+    },
+    {
+      "id": "deg-59",
+      "c": "deng-tense",
+      "q": "The train _____ before we reached the station.",
+      "o": [
+        "has departed",
+        "had departed",
+        "would depart",
+        "is departing"
+      ],
+      "a": 1,
+      "explanation": "The earlier of two completed past actions takes the past perfect.",
+      "difficulty": "moderate",
+      "sourceTopic": "Tenses & Conditionals"
+    },
+    {
+      "id": "deg-60",
+      "c": "deng-tense",
+      "q": "It is high time you _____ your habits.",
+      "o": [
+        "change",
+        "changed",
+        "will change",
+        "have changed"
+      ],
+      "a": 1,
+      "explanation": "High time is followed by the simple past to express that something should happen now.",
+      "difficulty": "moderate",
+      "sourceTopic": "Tenses & Conditionals"
+    },
+    {
+      "id": "deg-61",
+      "c": "deng-articles",
+      "q": "He is _____ European citizen working for _____ university.",
+      "o": [
+        "an; an",
+        "a; a",
+        "an; a",
+        "a; an"
+      ],
+      "a": 1,
+      "explanation": "European and university begin with the consonant /juː/ sound, so use a.",
+      "difficulty": "moderate",
+      "sourceTopic": "Articles & Determiners"
+    },
+    {
+      "id": "deg-62",
+      "c": "deng-articles",
+      "q": "_____ rich should help the poor.",
+      "o": [
+        "A",
+        "An",
+        "The",
+        "No article"
+      ],
+      "a": 2,
+      "explanation": "The + adjective can refer to a whole class of people: the rich, the poor.",
+      "difficulty": "moderate",
+      "sourceTopic": "Articles & Determiners"
+    },
+    {
+      "id": "deg-63",
+      "c": "deng-articles",
+      "q": "She can play _____ violin but cannot play _____ cricket.",
+      "o": [
+        "the; the",
+        "a; the",
+        "the; no article",
+        "a; no article"
+      ],
+      "a": 2,
+      "explanation": "Musical instruments commonly take the; sports are generally used without an article.",
+      "difficulty": "moderate",
+      "sourceTopic": "Articles & Determiners"
+    },
+    {
+      "id": "deg-64",
+      "c": "deng-articles",
+      "q": "There is _____ university near my house.",
+      "o": [
+        "an",
+        "a",
+        "the",
+        "no article"
+      ],
+      "a": 1,
+      "explanation": "University begins with the consonant sound /juː/, so a is correct.",
+      "difficulty": "moderate",
+      "sourceTopic": "Articles & Determiners"
+    },
+    {
+      "id": "deg-65",
+      "c": "deng-articles",
+      "q": "He returned after _____ hour and _____ half.",
+      "o": [
+        "a; an",
+        "an; a",
+        "the; a",
+        "an; the"
+      ],
+      "a": 1,
+      "explanation": "Hour begins with a vowel sound; half begins with /h/.",
+      "difficulty": "moderate",
+      "sourceTopic": "Articles & Determiners"
+    },
+    {
+      "id": "deg-66",
+      "c": "deng-pronouns",
+      "q": "This matter is between you and _____.",
+      "o": [
+        "I",
+        "myself",
+        "me",
+        "mine"
+      ],
+      "a": 2,
+      "explanation": "A pronoun after the preposition between must be in the objective case.",
+      "difficulty": "moderate",
+      "sourceTopic": "Pronouns"
+    },
+    {
+      "id": "deg-67",
+      "c": "deng-pronouns",
+      "q": "The woman _____ I met yesterday is a doctor.",
+      "o": [
+        "which",
+        "whom",
+        "whose",
+        "what"
+      ],
+      "a": 1,
+      "explanation": "Whom is the object of met and refers to a person.",
+      "difficulty": "moderate",
+      "sourceTopic": "Pronouns"
+    },
+    {
+      "id": "deg-68",
+      "c": "deng-pronouns",
+      "q": "Each boy and each girl must bring _____ own notebook.",
+      "o": [
+        "their",
+        "his or her",
+        "them",
+        "our"
+      ],
+      "a": 1,
+      "explanation": "In traditional exam grammar, each…each takes a singular pronoun.",
+      "difficulty": "moderate",
+      "sourceTopic": "Pronouns"
+    },
+    {
+      "id": "deg-69",
+      "c": "deng-pronouns",
+      "q": "The two brothers blamed _____ for the mistake.",
+      "o": [
+        "one",
+        "each other",
+        "themselves",
+        "him"
+      ],
+      "a": 2,
+      "explanation": "The reflexive pronoun themselves refers back to the subject brothers.",
+      "difficulty": "moderate",
+      "sourceTopic": "Pronouns"
+    },
+    {
+      "id": "deg-70",
+      "c": "deng-pronouns",
+      "q": "This is the house _____ roof was damaged in the storm.",
+      "o": [
+        "who",
+        "whom",
+        "whose",
+        "which"
+      ],
+      "a": 2,
+      "explanation": "Whose expresses possession and can refer to things as well as people.",
+      "difficulty": "moderate",
+      "sourceTopic": "Pronouns"
+    },
+    {
+      "id": "deg-71",
+      "c": "deng-prepositions",
+      "q": "She has great affection _____ her grandparents.",
+      "o": [
+        "to",
+        "for",
+        "with",
+        "at"
+      ],
+      "a": 1,
+      "explanation": "The standard collocation is affection for someone.",
+      "difficulty": "moderate",
+      "sourceTopic": "Prepositions"
+    },
+    {
+      "id": "deg-72",
+      "c": "deng-prepositions",
+      "q": "The new policy is not consistent _____ the earlier decision.",
+      "o": [
+        "to",
+        "with",
+        "for",
+        "by"
+      ],
+      "a": 1,
+      "explanation": "The adjective consistent is followed by with.",
+      "difficulty": "moderate",
+      "sourceTopic": "Prepositions"
+    },
+    {
+      "id": "deg-73",
+      "c": "deng-prepositions",
+      "q": "He has been absent _____ work since Monday.",
+      "o": [
+        "from",
+        "at",
+        "in",
+        "off"
+      ],
+      "a": 0,
+      "explanation": "The correct expression is absent from work or school.",
+      "difficulty": "moderate",
+      "sourceTopic": "Prepositions"
+    },
+    {
+      "id": "deg-74",
+      "c": "deng-prepositions",
+      "q": "The principal congratulated her _____ winning the competition.",
+      "o": [
+        "for",
+        "on",
+        "at",
+        "with"
+      ],
+      "a": 1,
+      "explanation": "Congratulate someone on an achievement or success.",
+      "difficulty": "moderate",
+      "sourceTopic": "Prepositions"
+    },
+    {
+      "id": "deg-75",
+      "c": "deng-prepositions",
+      "q": "We must comply _____ the safety regulations.",
+      "o": [
+        "to",
+        "by",
+        "with",
+        "for"
+      ],
+      "a": 2,
+      "explanation": "The verb comply is followed by with.",
+      "difficulty": "moderate",
+      "sourceTopic": "Prepositions"
+    },
+    {
+      "id": "deg-76",
+      "c": "deng-conjunctions",
+      "q": "No sooner had she arrived _____ the meeting began.",
+      "o": [
+        "when",
+        "than",
+        "then",
+        "while"
+      ],
+      "a": 1,
+      "explanation": "The paired construction is no sooner…than.",
+      "difficulty": "moderate",
+      "sourceTopic": "Conjunctions"
+    },
+    {
+      "id": "deg-77",
+      "c": "deng-conjunctions",
+      "q": "He speaks _____ he knew everything.",
+      "o": [
+        "as if",
+        "even though",
+        "unless",
+        "so that"
+      ],
+      "a": 0,
+      "explanation": "As if introduces a comparison or manner that may be unreal.",
+      "difficulty": "moderate",
+      "sourceTopic": "Conjunctions"
+    },
+    {
+      "id": "deg-78",
+      "c": "deng-conjunctions",
+      "q": "You may take _____ book you prefer.",
+      "o": [
+        "whoever",
+        "whichever",
+        "whomever",
+        "whatever"
+      ],
+      "a": 1,
+      "explanation": "Whichever is used when choosing one from a known or limited set.",
+      "difficulty": "moderate",
+      "sourceTopic": "Conjunctions"
+    },
+    {
+      "id": "deg-79",
+      "c": "deng-conjunctions",
+      "q": "_____ he was tired, he continued working.",
+      "o": [
+        "Because",
+        "Although",
+        "Unless",
+        "So"
+      ],
+      "a": 1,
+      "explanation": "Although introduces a contrast.",
+      "difficulty": "moderate",
+      "sourceTopic": "Conjunctions"
+    },
+    {
+      "id": "deg-80",
+      "c": "deng-conjunctions",
+      "q": "Work hard _____ you should fail.",
+      "o": [
+        "lest",
+        "unless",
+        "because",
+        "whereas"
+      ],
+      "a": 0,
+      "explanation": "Lest means for fear that and expresses prevention of an undesirable result.",
+      "difficulty": "moderate",
+      "sourceTopic": "Conjunctions"
+    },
+    {
+      "id": "deg-81",
+      "c": "deng-verbs",
+      "q": "I would rather _____ at home tonight.",
+      "o": [
+        "staying",
+        "to stay",
+        "stay",
+        "stayed"
+      ],
+      "a": 2,
+      "explanation": "Would rather is followed by the bare infinitive when the subject is the same.",
+      "difficulty": "moderate",
+      "sourceTopic": "Verb Forms & Non-finites"
+    },
+    {
+      "id": "deg-82",
+      "c": "deng-verbs",
+      "q": "The report needs _____ before submission.",
+      "o": [
+        "revise",
+        "to revise",
+        "revising",
+        "revised"
+      ],
+      "a": 2,
+      "explanation": "Need + gerund can have a passive meaning: needs revising = needs to be revised.",
+      "difficulty": "moderate",
+      "sourceTopic": "Verb Forms & Non-finites"
+    },
+    {
+      "id": "deg-83",
+      "c": "deng-verbs",
+      "q": "He denied _____ the confidential document.",
+      "o": [
+        "to copy",
+        "copy",
+        "having copied",
+        "to have copy"
+      ],
+      "a": 2,
+      "explanation": "Deny is followed by a gerund; having copied emphasises the completed action.",
+      "difficulty": "moderate",
+      "sourceTopic": "Verb Forms & Non-finites"
+    },
+    {
+      "id": "deg-84",
+      "c": "deng-verbs",
+      "q": "Let the matter _____ by the committee.",
+      "o": [
+        "discuss",
+        "be discussed",
+        "discussed",
+        "to discuss"
+      ],
+      "a": 1,
+      "explanation": "The passive form after let + object uses be + past participle.",
+      "difficulty": "moderate",
+      "sourceTopic": "Verb Forms & Non-finites"
+    },
+    {
+      "id": "deg-85",
+      "c": "deng-verbs",
+      "q": "She is used to _____ early every morning.",
+      "o": [
+        "get up",
+        "getting up",
+        "got up",
+        "have got up"
+      ],
+      "a": 1,
+      "explanation": "Be used to means be accustomed to and is followed by a noun or gerund.",
+      "difficulty": "moderate",
+      "sourceTopic": "Verb Forms & Non-finites"
+    },
+    {
+      "id": "deg-86",
+      "c": "deng-voice",
+      "q": "People believe that the minister is honest. Choose the correct passive form.",
+      "o": [
+        "The minister is believed to be honest.",
+        "The minister was believed honest.",
+        "The minister has believed to be honest.",
+        "The minister believes to be honest."
+      ],
+      "a": 0,
+      "explanation": "With reporting verbs, use subject + is believed + to-infinitive.",
+      "difficulty": "moderate",
+      "sourceTopic": "Active & Passive Voice"
+    },
+    {
+      "id": "deg-87",
+      "c": "deng-voice",
+      "q": "Who wrote this letter? Choose the passive form.",
+      "o": [
+        "By whom this letter was written?",
+        "By whom was this letter written?",
+        "Who was this letter wrote by?",
+        "By who this letter is written?"
+      ],
+      "a": 1,
+      "explanation": "In a passive question, use by whom + auxiliary + subject + past participle.",
+      "difficulty": "moderate",
+      "sourceTopic": "Active & Passive Voice"
+    },
+    {
+      "id": "deg-88",
+      "c": "deng-voice",
+      "q": "They are repairing the bridge.",
+      "o": [
+        "The bridge repaired by them.",
+        "The bridge is repaired by them.",
+        "The bridge is being repaired by them.",
+        "The bridge has been repaired by them."
+      ],
+      "a": 2,
+      "explanation": "Present continuous active changes to is/am/are being + past participle.",
+      "difficulty": "moderate",
+      "sourceTopic": "Active & Passive Voice"
+    },
+    {
+      "id": "deg-89",
+      "c": "deng-voice",
+      "q": "Someone has stolen my bicycle.",
+      "o": [
+        "My bicycle had stolen.",
+        "My bicycle has been stolen.",
+        "My bicycle is stolen.",
+        "My bicycle was being stolen."
+      ],
+      "a": 1,
+      "explanation": "Present perfect passive is has/have been + past participle.",
+      "difficulty": "moderate",
+      "sourceTopic": "Active & Passive Voice"
+    },
+    {
+      "id": "deg-90",
+      "c": "deng-voice",
+      "q": "Do not touch the wires.",
+      "o": [
+        "The wires are not touched.",
+        "Let the wires not be touched.",
+        "The wires were not touched.",
+        "The wires have not touched."
+      ],
+      "a": 1,
+      "explanation": "Negative imperative passive: let + object + not be + past participle.",
+      "difficulty": "moderate",
+      "sourceTopic": "Active & Passive Voice"
+    },
+    {
+      "id": "deg-91",
+      "c": "deng-narration",
+      "q": "He said, “I have finished my work.”",
+      "o": [
+        "He said that he has finished his work.",
+        "He said that he had finished his work.",
+        "He said that I had finished my work.",
+        "He told that he finished his work."
+      ],
+      "a": 1,
+      "explanation": "After a past reporting verb, present perfect usually shifts to past perfect.",
+      "difficulty": "moderate",
+      "sourceTopic": "Direct & Indirect Speech"
+    },
+    {
+      "id": "deg-92",
+      "c": "deng-narration",
+      "q": "She said to me, “Where do you live?”",
+      "o": [
+        "She asked me where did I live.",
+        "She asked me where I lived.",
+        "She told me where I live.",
+        "She asked where do I live."
+      ],
+      "a": 1,
+      "explanation": "Indirect wh-questions use statement word order and usually backshift the tense.",
+      "difficulty": "moderate",
+      "sourceTopic": "Direct & Indirect Speech"
+    },
+    {
+      "id": "deg-93",
+      "c": "deng-narration",
+      "q": "The teacher said, “Do not waste time.”",
+      "o": [
+        "The teacher said not waste time.",
+        "The teacher advised us do not waste time.",
+        "The teacher advised us not to waste time.",
+        "The teacher told that we did not waste time."
+      ],
+      "a": 2,
+      "explanation": "Negative commands use advised/told + object + not to-infinitive.",
+      "difficulty": "moderate",
+      "sourceTopic": "Direct & Indirect Speech"
+    },
+    {
+      "id": "deg-94",
+      "c": "deng-narration",
+      "q": "He said, “May you succeed!”",
+      "o": [
+        "He said that you may succeed.",
+        "He wished that I might succeed.",
+        "He prayed that I might succeed.",
+        "He told me to succeed."
+      ],
+      "a": 2,
+      "explanation": "A blessing with may is commonly reported with prayed/wished that + might.",
+      "difficulty": "moderate",
+      "sourceTopic": "Direct & Indirect Speech"
+    },
+    {
+      "id": "deg-95",
+      "c": "deng-narration",
+      "q": "Rita said, “I will call you tomorrow.”",
+      "o": [
+        "Rita said that she will call me tomorrow.",
+        "Rita said that she would call me the next day.",
+        "Rita told that she would call you tomorrow.",
+        "Rita says she would call me the next day."
+      ],
+      "a": 1,
+      "explanation": "Will changes to would and tomorrow to the next day in past reported speech.",
+      "difficulty": "moderate",
+      "sourceTopic": "Direct & Indirect Speech"
+    },
+    {
+      "id": "deg-96",
+      "c": "deng-adjectives",
+      "q": "Of these two proposals, this one is _____.",
+      "o": [
+        "best",
+        "better",
+        "more better",
+        "good"
+      ],
+      "a": 1,
+      "explanation": "For a comparison between two, use the comparative form better.",
+      "difficulty": "moderate",
+      "sourceTopic": "Adjectives & Adverbs"
+    },
+    {
+      "id": "deg-97",
+      "c": "deng-adjectives",
+      "q": "She completed the task _____ than her colleagues.",
+      "o": [
+        "more efficiently",
+        "most efficiently",
+        "efficient",
+        "efficiently"
+      ],
+      "a": 0,
+      "explanation": "Than signals a comparison; use the comparative adverb more efficiently.",
+      "difficulty": "moderate",
+      "sourceTopic": "Adjectives & Adverbs"
+    },
+    {
+      "id": "deg-98",
+      "c": "deng-adjectives",
+      "q": "This is the _____ explanation I have heard.",
+      "o": [
+        "clearer",
+        "clearest",
+        "most clear than",
+        "more clearer"
+      ],
+      "a": 1,
+      "explanation": "Use the superlative clearest when comparing one item with the whole group.",
+      "difficulty": "moderate",
+      "sourceTopic": "Adjectives & Adverbs"
+    },
+    {
+      "id": "deg-99",
+      "c": "deng-adjectives",
+      "q": "He is _____ honest than his brother.",
+      "o": [
+        "much",
+        "more",
+        "most",
+        "very"
+      ],
+      "a": 0,
+      "explanation": "Much can intensify a comparative adjective: much more honest.",
+      "difficulty": "moderate",
+      "sourceTopic": "Adjectives & Adverbs"
+    },
+    {
+      "id": "deg-100",
+      "c": "deng-adjectives",
+      "q": "The patient feels _____ today than yesterday.",
+      "o": [
+        "well",
+        "best",
+        "better",
+        "good"
+      ],
+      "a": 2,
+      "explanation": "Better is the comparative form of well when describing health or condition.",
       "difficulty": "moderate",
       "sourceTopic": "Adjectives & Adverbs"
     }
