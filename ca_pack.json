@@ -1,0 +1,542 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "ca-2026",
+      "name": "Current Affairs 2026 · Month-wise",
+      "icon": "📰"
+    }
+  ],
+  "cats": [
+    {
+      "id": "ca-2026-01",
+      "name": "January 2026 · Current Affairs",
+      "g": "ca-2026"
+    },
+    {
+      "id": "ca-2026-02",
+      "name": "February 2026 · Current Affairs",
+      "g": "ca-2026"
+    },
+    {
+      "id": "ca-2026-03",
+      "name": "March 2026 · Current Affairs",
+      "g": "ca-2026"
+    },
+    {
+      "id": "ca-2026-04",
+      "name": "April 2026 · Current Affairs",
+      "g": "ca-2026"
+    },
+    {
+      "id": "ca-2026-05",
+      "name": "May 2026 · Current Affairs",
+      "g": "ca-2026"
+    },
+    {
+      "id": "ca-2026-06",
+      "name": "June 2026 · Current Affairs",
+      "g": "ca-2026"
+    },
+    {
+      "id": "ca-2026-07",
+      "name": "July 2026 · Current Affairs",
+      "g": "ca-2026"
+    },
+    {
+      "id": "ca-2026-08",
+      "name": "August 2026 · Current Affairs",
+      "g": "ca-2026"
+    },
+    {
+      "id": "ca-2026-09",
+      "name": "September 2026 · Current Affairs",
+      "g": "ca-2026"
+    },
+    {
+      "id": "ca-2026-10",
+      "name": "October 2026 · Current Affairs",
+      "g": "ca-2026"
+    },
+    {
+      "id": "ca-2026-11",
+      "name": "November 2026 · Current Affairs",
+      "g": "ca-2026"
+    },
+    {
+      "id": "ca-2026-12",
+      "name": "December 2026 · Current Affairs",
+      "g": "ca-2026"
+    }
+  ],
+  "qs": [
+    {
+      "id": "ca26-1",
+      "c": "ca-2026-01",
+      "q": "Which team won the 2025–26 Vijay Hazare Trophy, according to the 2026 current-affairs roundup?",
+      "o": [
+        "Karnataka",
+        "Vidarbha",
+        "Mumbai",
+        "Saurashtra"
+      ],
+      "a": 1,
+      "explanation": "Vidarbha won its maiden Vijay Hazare Trophy title in the 2025–26 season."
+    },
+    {
+      "id": "ca26-2",
+      "c": "ca-2026-01",
+      "q": "Which country became the 21st member of the Eurozone on 1 January 2026?",
+      "o": [
+        "Romania",
+        "Bulgaria",
+        "Croatia",
+        "Serbia"
+      ],
+      "a": 1,
+      "explanation": "Bulgaria adopted the euro on 1 January 2026 and became the Eurozone's 21st member."
+    },
+    {
+      "id": "ca26-3",
+      "c": "ca-2026-01",
+      "q": "How many Padma Awards were announced on the eve of Republic Day 2026?",
+      "o": [
+        "101",
+        "113",
+        "131",
+        "141"
+      ],
+      "a": 2,
+      "explanation": "The 2026 list comprised 131 awards: 5 Padma Vibhushan, 13 Padma Bhushan and 113 Padma Shri."
+    },
+    {
+      "id": "ca26-4",
+      "c": "ca-2026-02",
+      "q": "Who presented India's Union Budget 2026–27?",
+      "o": [
+        "Piyush Goyal",
+        "Nirmala Sitharaman",
+        "Amit Shah",
+        "Rajnath Singh"
+      ],
+      "a": 1,
+      "explanation": "Union Finance Minister Nirmala Sitharaman presented the Union Budget 2026–27 on 1 February 2026."
+    },
+    {
+      "id": "ca26-5",
+      "c": "ca-2026-02",
+      "q": "Where was the AI Impact Summit 2026 held?",
+      "o": [
+        "Mumbai",
+        "Bengaluru",
+        "New Delhi",
+        "Hyderabad"
+      ],
+      "a": 2,
+      "explanation": "The AI Impact Summit 2026 was held at Bharat Mandapam, New Delhi."
+    },
+    {
+      "id": "ca26-6",
+      "c": "ca-2026-02",
+      "q": "Which day is observed as International Mother Language Day?",
+      "o": [
+        "21 February",
+        "8 March",
+        "5 June",
+        "10 December"
+      ],
+      "a": 0,
+      "explanation": "International Mother Language Day is observed annually on 21 February."
+    },
+    {
+      "id": "ca26-7",
+      "c": "ca-2026-03",
+      "q": "Which team won the ICC Men's T20 World Cup 2026, according to the 2026 current-affairs timeline?",
+      "o": [
+        "Australia",
+        "India",
+        "England",
+        "New Zealand"
+      ],
+      "a": 1,
+      "explanation": "The cited timeline reports India defeated New Zealand in the final on 8 March 2026."
+    },
+    {
+      "id": "ca26-8",
+      "c": "ca-2026-03",
+      "q": "The 11th Raisina Dialogue was held in which city?",
+      "o": [
+        "Mumbai",
+        "New Delhi",
+        "Chennai",
+        "Kolkata"
+      ],
+      "a": 1,
+      "explanation": "The Raisina Dialogue is India's flagship conference on geopolitics and geo-economics; the 11th edition was held in New Delhi."
+    },
+    {
+      "id": "ca26-9",
+      "c": "ca-2026-03",
+      "q": "For which financial year was EPF interest retained at 8.25% in the March 2026 roundup?",
+      "o": [
+        "FY 2024–25",
+        "FY 2025–26",
+        "FY 2026–27",
+        "FY 2023–24"
+      ],
+      "a": 1,
+      "explanation": "The March 2026 roundup reports the EPF interest rate at 8.25% for FY 2025–26."
+    },
+    {
+      "id": "ca26-10",
+      "c": "ca-2026-04",
+      "q": "In which city was the WTO's 14th Ministerial Conference held in 2026?",
+      "o": [
+        "Geneva",
+        "Yaounde",
+        "Nairobi",
+        "New Delhi"
+      ],
+      "a": 1,
+      "explanation": "The WTO's 14th Ministerial Conference took place in Yaounde, Cameroon."
+    },
+    {
+      "id": "ca26-11",
+      "c": "ca-2026-04",
+      "q": "Which airport was named the world's best for the 14th time in April 2026?",
+      "o": [
+        "Dubai International",
+        "Singapore Changi",
+        "Doha Hamad",
+        "Tokyo Haneda"
+      ],
+      "a": 1,
+      "explanation": "Singapore Changi Airport was reported as the world's best airport for the 14th time."
+    },
+    {
+      "id": "ca26-12",
+      "c": "ca-2026-04",
+      "q": "Which organisation's 14th Ministerial Conference took place in April 2026?",
+      "o": [
+        "WHO",
+        "WTO",
+        "UNESCO",
+        "ILO"
+      ],
+      "a": 1,
+      "explanation": "WTO stands for World Trade Organization."
+    },
+    {
+      "id": "ca26-13",
+      "c": "ca-2026-05",
+      "q": "Which railway zone became India's 18th railway zone in May 2026?",
+      "o": [
+        "South Coast Railway",
+        "Western Railway",
+        "North Central Railway",
+        "East Coast Railway"
+      ],
+      "a": 0,
+      "explanation": "South Coast Railway was reported as India's 18th railway zone."
+    },
+    {
+      "id": "ca26-14",
+      "c": "ca-2026-05",
+      "q": "Who was appointed Chairman of Prasar Bharati in May 2026?",
+      "o": [
+        "Prasoon Joshi",
+        "Javed Akhtar",
+        "Sanjay Jaju",
+        "Amit Khare"
+      ],
+      "a": 0,
+      "explanation": "The May 2026 roundup reports Prasoon Joshi's appointment as Chairman of Prasar Bharati."
+    },
+    {
+      "id": "ca26-15",
+      "c": "ca-2026-05",
+      "q": "Which prize did Indian journalists win for Illustrated Reporting in May 2026?",
+      "o": [
+        "Booker Prize",
+        "Pulitzer Prize",
+        "Ramon Magsaysay Award",
+        "Nobel Prize"
+      ],
+      "a": 1,
+      "explanation": "Indian journalists were reported among the Pulitzer Prize winners for Illustrated Reporting."
+    },
+    {
+      "id": "ca26-16",
+      "c": "ca-2026-06",
+      "q": "Which mission was launched with an allocation of Rs 200 crore in June 2026?",
+      "o": [
+        "MAHA Water Mission",
+        "Jal Jeevan Mission",
+        "National River Mission",
+        "AMRUT 2.0"
+      ],
+      "a": 0,
+      "explanation": "The June 2026 roundup reports the launch of the MAHA Water Mission with Rs 200 crore."
+    },
+    {
+      "id": "ca26-17",
+      "c": "ca-2026-06",
+      "q": "Which organisation's annual report stated its balance sheet grew 20.6% to Rs 91.97 lakh crore?",
+      "o": [
+        "SEBI",
+        "RBI",
+        "NABARD",
+        "SBI"
+      ],
+      "a": 1,
+      "explanation": "The figure was reported in the Reserve Bank of India's Annual Report."
+    },
+    {
+      "id": "ca26-18",
+      "c": "ca-2026-06",
+      "q": "A new lizard species named Mesalina bishnoi was reported from which Indian state?",
+      "o": [
+        "Gujarat",
+        "Rajasthan",
+        "Madhya Pradesh",
+        "Haryana"
+      ],
+      "a": 1,
+      "explanation": "Mesalina bishnoi was reported from Bikaner in Rajasthan."
+    },
+    {
+      "id": "ca26-19",
+      "c": "ca-2026-07",
+      "q": "Which initiative was reported to have reached 90 crore accounts by July 2026?",
+      "o": [
+        "ABHA",
+        "Jan Dhan",
+        "Aadhaar",
+        "PM-KISAN"
+      ],
+      "a": 0,
+      "explanation": "The July 2026 roundup reported 90 crore ABHA health accounts."
+    },
+    {
+      "id": "ca26-20",
+      "c": "ca-2026-07",
+      "q": "Which country's agreement with India, the CETA, entered into force in July 2026?",
+      "o": [
+        "Australia",
+        "United Kingdom",
+        "Canada",
+        "Japan"
+      ],
+      "a": 1,
+      "explanation": "The India–UK Comprehensive Economic and Trade Agreement was reported to enter into force on 15 July 2026."
+    },
+    {
+      "id": "ca26-21",
+      "c": "ca-2026-07",
+      "q": "Which private Indian launch vehicle reportedly reached orbit on its first flight in July 2026?",
+      "o": [
+        "Agnibaan",
+        "Vikram-1",
+        "Prarambh",
+        "SSLV-D4"
+      ],
+      "a": 1,
+      "explanation": "The July 2026 timeline reports Skyroot's Vikram-1 reaching orbit on its first flight."
+    },
+    {
+      "id": "ca26-22",
+      "c": "ca-2026-08",
+      "q": "Which state's name was changed to Keralam in the 2026 current-affairs timeline?",
+      "o": [
+        "Karnataka",
+        "Kerala",
+        "Tamil Nadu",
+        "Goa"
+      ],
+      "a": 1,
+      "explanation": "The Kerala (Alteration of Name) Bill was reported passed in August 2026; the proposed name is Keralam."
+    },
+    {
+      "id": "ca26-23",
+      "c": "ca-2026-08",
+      "q": "Which traditional art form of Gujarat received a GI tag in August 2026?",
+      "o": [
+        "Pithora painting",
+        "Warli painting",
+        "Madhubani painting",
+        "Kalamkari"
+      ],
+      "a": 0,
+      "explanation": "Pithora painting of Gujarat was reported to have received a Geographical Indication tag."
+    },
+    {
+      "id": "ca26-24",
+      "c": "ca-2026-08",
+      "q": "Where was the 26th SCO Summit held in the 2026 timeline?",
+      "o": [
+        "Bishkek",
+        "Astana",
+        "Tashkent",
+        "Dushanbe"
+      ],
+      "a": 0,
+      "explanation": "The 26th Shanghai Cooperation Organisation Summit was reported in Bishkek, Kyrgyzstan."
+    },
+    {
+      "id": "ca26-25",
+      "c": "ca-2026-09",
+      "q": "Where was the 18th BRICS Summit held in September 2026?",
+      "o": [
+        "Rio de Janeiro",
+        "New Delhi",
+        "Beijing",
+        "Johannesburg"
+      ],
+      "a": 1,
+      "explanation": "The 18th BRICS Summit was reported at Bharat Mandapam, New Delhi."
+    },
+    {
+      "id": "ca26-26",
+      "c": "ca-2026-09",
+      "q": "Which satellite was launched by GSLV-F17 in September 2026, according to the current-affairs timeline?",
+      "o": [
+        "EOS-05",
+        "GSAT-7A",
+        "NISAR",
+        "Cartosat-3"
+      ],
+      "a": 0,
+      "explanation": "The timeline reports GSLV-F17 launched EOS-05 on 4 September 2026."
+    },
+    {
+      "id": "ca26-27",
+      "c": "ca-2026-09",
+      "q": "The 2026 Asian Games mentioned in the timeline were hosted by which country?",
+      "o": [
+        "China",
+        "Japan",
+        "South Korea",
+        "Thailand"
+      ],
+      "a": 1,
+      "explanation": "The 20th Asian Games were held in Aichi-Nagoya, Japan."
+    },
+    {
+      "id": "ca26-28",
+      "c": "ca-2026-10",
+      "q": "Who was named the 2026 Nobel Peace Prize laureate in the October roundup?",
+      "o": [
+        "Navi Pillay",
+        "Maria Ressa",
+        "Narges Mohammadi",
+        "Malala Yousafzai"
+      ],
+      "a": 0,
+      "explanation": "The October 2026 roundup reports Navi Pillay as the Nobel Peace Prize laureate."
+    },
+    {
+      "id": "ca26-29",
+      "c": "ca-2026-10",
+      "q": "Which Indian naval exercise with the United Kingdom was held at Plymouth in October 2026?",
+      "o": [
+        "VARUNA",
+        "KONKAN-26",
+        "INDRA",
+        "SIMBEX"
+      ],
+      "a": 1,
+      "explanation": "KONKAN is the India–UK naval exercise; the 2026 edition was reported at Plymouth."
+    },
+    {
+      "id": "ca26-30",
+      "c": "ca-2026-10",
+      "q": "What was the RBI repo rate after the reported October 2026 hike?",
+      "o": [
+        "5.00%",
+        "5.25%",
+        "5.50%",
+        "5.75%"
+      ],
+      "a": 2,
+      "explanation": "The cited 2026 timeline reports a 25-basis-point hike from 5.25% to 5.50% on 7 October."
+    },
+    {
+      "id": "ca26-31",
+      "c": "ca-2026-11",
+      "q": "Which Indian state marked its 60th formation year in November 2026?",
+      "o": [
+        "Punjab",
+        "Haryana",
+        "Himachal Pradesh",
+        "Gujarat"
+      ],
+      "a": 1,
+      "explanation": "The November 2026 roundup reports Haryana marking its 60th formation year."
+    },
+    {
+      "id": "ca26-32",
+      "c": "ca-2026-11",
+      "q": "Which organisation's Chief was reported to assume office as the 29th Chief of the Air Staff in November 2026?",
+      "o": [
+        "Indian Navy",
+        "Indian Army",
+        "Indian Air Force",
+        "Coast Guard"
+      ],
+      "a": 2,
+      "explanation": "The November 2026 roundup reports Ashutosh Dixit assuming charge as the 29th Chief of the Air Staff."
+    },
+    {
+      "id": "ca26-33",
+      "c": "ca-2026-11",
+      "q": "In which city was the National Organ Transplant Games inaugurated in November 2026?",
+      "o": [
+        "Mumbai",
+        "New Delhi",
+        "Chandigarh",
+        "Pune"
+      ],
+      "a": 1,
+      "explanation": "The November 2026 roundup reports the inauguration in New Delhi."
+    },
+    {
+      "id": "ca26-34",
+      "c": "ca-2026-12",
+      "q": "Where does the Hornbill Festival take place?",
+      "o": [
+        "Kisama, Nagaland",
+        "Shillong, Meghalaya",
+        "Imphal, Manipur",
+        "Aizawl, Mizoram"
+      ],
+      "a": 0,
+      "explanation": "The 27th Hornbill Festival was reported to open at Kisama in Nagaland in December 2026."
+    },
+    {
+      "id": "ca26-35",
+      "c": "ca-2026-12",
+      "q": "World AIDS Day is observed on which date?",
+      "o": [
+        "1 December",
+        "5 December",
+        "10 December",
+        "14 December"
+      ],
+      "a": 0,
+      "explanation": "World AIDS Day is observed every year on 1 December."
+    },
+    {
+      "id": "ca26-36",
+      "c": "ca-2026-12",
+      "q": "National Pollution Control Day in India is observed on which date?",
+      "o": [
+        "1 December",
+        "2 December",
+        "5 December",
+        "14 December"
+      ],
+      "a": 1,
+      "explanation": "National Pollution Control Day is observed on 2 December, commemorating the Bhopal gas disaster."
+    }
+  ]
+}
