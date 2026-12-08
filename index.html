@@ -348,6 +348,65 @@ nav button{flex:1;min-width:0;padding:7px 5px}
 #bankQuery:focus,.range-fields input:focus{outline:2px solid var(--pr);outline-offset:2px}
 
 .week-accuracy{font-size:10px;color:var(--ok);font-weight:700;min-height:12px}
+
+/* v15 — one-hand mobile ergonomics */
+@media(max-width:899px){
+ html{scroll-padding-top:14px;scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ body{padding:0 0 calc(94px + env(safe-area-inset-bottom))!important;overflow-x:hidden}
+ #app{width:100%;max-width:760px;margin:0 auto;padding:12px 13px calc(26px + env(safe-area-inset-bottom))!important;box-sizing:border-box}
+ #app>*{min-width:0}
+ .hero{padding:18px 17px!important;border-radius:20px;margin-bottom:12px}
+ .hero h1{font-size:25px;line-height:1.15}
+ .card{padding:15px!important;border-radius:17px;margin-top:12px}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .quick-tile{min-width:0;min-height:104px;padding:12px;border-radius:15px}
+ .quick-tile b{font-size:13px;line-height:1.25}
+ .quick-tile small{font-size:11px;line-height:1.35}
+ .topic-stack{grid-template-columns:minmax(0,1fr);gap:9px}
+ .topic-card{grid-template-columns:40px minmax(0,1fr) auto 10px;gap:9px;min-height:72px;padding:11px;border-radius:15px}
+ .topic-icon{width:40px;height:40px;border-radius:13px}
+ .topic-copy{min-width:0}
+ .topic-copy strong{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+ .topic-copy small{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+ .topic-count{font-size:10px;white-space:nowrap}
+ .topic-arrow{font-size:21px}
+ .topic-start-panel{position:relative}
+ .topic-start-panel>.btn{width:100%;min-height:52px;margin-top:8px;border-radius:14px;font-size:16px}
+ .btn,.chip,nav button,.ibtn{min-height:44px}
+ input,select,textarea{font-size:16px!important;max-width:100%;box-sizing:border-box}
+ .row{min-width:0;flex-wrap:wrap}
+ .row.sp{gap:9px}
+ .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .metric{min-width:0;padding:12px!important;border-radius:14px}
+ .metric strong{font-size:22px;overflow-wrap:anywhere}
+ nav#nav{position:fixed!important;top:auto!important;left:8px!important;right:8px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;transform:none!important;width:auto!important;max-width:560px;margin:0 auto;z-index:1000;display:flex;align-items:stretch;justify-content:space-around;gap:2px;padding:6px 5px!important;height:68px;box-sizing:border-box;border:1px solid var(--bd);border-radius:21px;background:var(--glass)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+ nav#nav button{flex:1 1 0;min-width:0;min-height:0;height:100%;padding:5px 1px!important;border:0;border-radius:14px;background:transparent;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;line-height:1.1;font-weight:650;white-space:nowrap}
+ nav#nav button span{font-size:19px;line-height:1}
+ nav#nav button.on{background:var(--selbg)!important;color:var(--pr)!important}
+ nav#nav button:active{transform:scale(.96)}
+ .bbar{padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important}
+ .bbar .bin{gap:8px}
+ .bbar .btn{min-height:50px;padding:12px}
+ .bbar .cnt{min-width:48px}
+ #app:has(.bbar){padding-bottom:112px!important}
+ .thead{padding:9px 11px!important}
+ .opt{min-height:58px;padding:13px!important}
+ .range-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){
+ #app{padding-left:10px;padding-right:10px}
+ nav#nav{left:5px!important;right:5px!important;padding:5px 3px!important}
+ nav#nav button{font-size:9px}
+ nav#nav button span{font-size:18px}
+ .topic-card{grid-template-columns:36px minmax(0,1fr) auto 8px;gap:7px;padding:9px}
+ .topic-icon{width:36px;height:36px}
+ .topic-count{font-size:9px}
+ .dashboard-grid{gap:7px}
+}
+@media(min-width:600px) and (max-width:899px){
+ #app{padding-left:20px;padding-right:20px}
+ .topic-stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script src="study-planner.js"></script>
