@@ -51,7 +51,7 @@ function drawCoach(){
  if(due){heading='Revision is due';detail=due+' previously missed question'+(due===1?' is':'s are')+' ready for spaced revision. Review these before starting new material.';action='startDueReview()';label='Review due questions'}
  else if(first){heading='Focus on a weaker topic';detail=cname(first[0])+' is currently at '+Math.round(first[1].r/first[1].t*100)+'% accuracy across '+first[1].t+' attempts. A short focused set can help.';action='catalystStartWeak(\''+String(first[0]).replace(/[^a-zA-Z0-9_-]/g,'')+'\')';label='Practise weak topic'}
  const card=document.createElement('section');card.className='coach-card';
- card.innerHTML='<div class="coach-kicker">CATALYST SMART COACH</div><h2>'+heading+'</h2><p>'+detail+'</p>'+
+ card.innerHTML='<div class="coach-kicker">CATALYST SMART COACH</div><h2>'+esc(heading)+'</h2><p>'+esc(detail)+'</p>'+
  '<div class="coach-stats"><span class="coach-stat">🔥 <b>'+(S.streak||0)+'</b> day streak</span><span class="coach-stat">📅 <b>'+weekAcc+'%</b> weekly accuracy</span><span class="coach-stat">🔁 <b>'+due+'</b> reviews due</span></div>'+
  '<div class="coach-actions"><button class="btn" onclick="'+action+'">'+label+'</button><button class="btn g" onclick="catalystStartMock()">Start 100-question mock</button></div>'+
  '<div style="margin-top:13px;font-size:12px;color:#aeb9dc;font-weight:700">DAILY QUESTION TARGET</div>'+
@@ -79,7 +79,8 @@ window.catalystStartMock=function(){
  cfg.seq=previous;
 };
 window.addEventListener('popstate',function(event){
- const target=event.state&&event.state.catalyst?event.state.view:'home';
+ let target=event.state&&event.state.catalyst?event.state.view:'home';
+ if(target==='test'&&!T){if(pausedTest())resumeTest();else target='home';}
  if(v==='test'&&T&&target!=='test'){
   if(!confirm('Leave this test? Your answers will be saved so you can resume later.')){
    try{history.pushState({catalyst:true,view:'test'},'',location.pathname+location.search+location.hash)}catch(e){}
