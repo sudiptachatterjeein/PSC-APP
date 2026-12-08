@@ -196,3 +196,11 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 - Imported questions are included in local backup and the user's existing progress document sync. Large imports may exceed Firestore's 1 MiB document limit because the current app stores progress as one JSON document.
 - **Scope/security:** this importer is personal to the current user/device/account; it does not publish questions to all students. A shared admin publishing console requires server-side admin authorization and a separate Firestore question-bank publishing design.
 - Service-worker cache bumped to `psc-quiz-arena-v33`.
+
+
+## v46 — Current Affairs: read first, then mock
+- New **Current Affairs · Nov 2025 – Nov 2026** bank (`ca_nov25_pack.json`): 520 MCQs in 19 topics / 85 chapters from the WBPSC Clerkship Prelims current-affairs PDF, each with an explanation; 271 are marked ★ Most Important.
+- **Step 1 · Read** — every topic has a read sheet with the chapter key points ("সংক্ষেপে এক নজরে") and an expandable list of every Q&A with the correct answer and explanation.
+- **Step 2 · Mock** — exam-mode mocks (answers hidden until submit, negative marking): per topic, per chapter, **Full Mock 50 / 100** across all topics (unseen questions first) and a **⭐ Important-only** mock.
+- Current Affairs groups (`ca-*`) are kept out of the subject lists; they appear only in the Current Affairs section (and in Reading Mode).
+- Service worker cache: `psc-quiz-arena-v46`.
