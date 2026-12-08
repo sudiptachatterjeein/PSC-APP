@@ -229,3 +229,9 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 - The deadline island now glows on both sides (cyan/violet; amber under 24 h; red and faster under 1 h).
 - Current Affairs shows only the topic-wise section (Nov 2025 – Nov 2026 topics and mocks). The month-wise list is removed from the screen; no questions were deleted.
 - Service-worker cache bumped to `psc-quiz-arena-v49`.
+
+## v65
+
+- Test header no longer covers the question on phones.
+- Removed the doubled blank space above other mobile screens.
+- Service-worker cache: `psc-quiz-arena-v65`.
