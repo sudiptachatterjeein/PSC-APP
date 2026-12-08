@@ -218,3 +218,9 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 - A Dynamic-Island-style pill sits at the top centre of every screen (top-right on desktop). Tap it to set an exam date and label, or to see days / hours / minutes / seconds and a progress bar. It turns amber under 24 hours and red under 1 hour.
 - The deadline is stored with your progress, so it follows the existing backup and optional account sync.
 - Service-worker cache bumped to `psc-quiz-arena-v48`.
+
+## v49 — Island glow, Current Affairs topic-wise only
+
+- The deadline island now glows on both sides (cyan/violet; amber under 24 h; red and faster under 1 h).
+- Current Affairs shows only the topic-wise section (Nov 2025 – Nov 2026 topics and mocks). The month-wise list is removed from the screen; no questions were deleted.
+- Service-worker cache bumped to `psc-quiz-arena-v49`.
