@@ -100,4 +100,6 @@ document.addEventListener('keydown',function(e){
 });
 window.addEventListener('online',function(){if(typeof toast==='function')toast('Back online — cloud sync can resume')});
 window.addEventListener('offline',function(){if(typeof toast==='function')toast('Offline mode — your local practice remains available')});
+/* Load the independent speed-practice module after the core app is ready. */
+const speedScript=document.createElement('script');speedScript.src='/speed-practice.js?v=1';speedScript.defer=true;document.body.appendChild(speedScript);
 })();
