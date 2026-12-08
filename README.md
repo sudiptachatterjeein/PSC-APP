@@ -212,3 +212,9 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 - After a batch, the result screen has **Continue → next N (Qx–y)**, which carries on in order until the topic is finished.
 - Compact test screen: shorter header, tighter options, shorter bottom bar.
 - Service-worker cache bumped to `psc-quiz-arena-v47`.
+
+## v48 — Deadline countdown island
+
+- A Dynamic-Island-style pill sits at the top centre of every screen (top-right on desktop). Tap it to set an exam date and label, or to see days / hours / minutes / seconds and a progress bar. It turns amber under 24 hours and red under 1 hour.
+- The deadline is stored with your progress, so it follows the existing backup and optional account sync.
+- Service-worker cache bumped to `psc-quiz-arena-v48`.
