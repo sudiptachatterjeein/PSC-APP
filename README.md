@@ -235,3 +235,8 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 - Test header no longer covers the question on phones.
 - Removed the doubled blank space above other mobile screens.
 - Service-worker cache: `psc-quiz-arena-v65`.
+
+## v66
+
+- Progress tab: sortable analytics table by subject, topic or day (7 days, 30 days, all saved).
+- Service-worker cache: `psc-quiz-arena-v66`.
