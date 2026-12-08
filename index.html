@@ -533,6 +533,24 @@ input,select,textarea{font-size:16px!important;touch-action:pan-y}
 .sm-answer{font-size:20px;text-align:center;font-weight:700}
 .sm-timer{font-size:25px;font-weight:850;font-variant-numeric:tabular-nums}
 @media(min-width:700px){.super-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* v59 — prevent fixed countdown and bottom navigation from covering mobile content */
+@media(max-width:899px){
+  body{padding-bottom:0!important}
+  body:before{
+    content:"";position:fixed;z-index:119;top:0;left:0;right:0;
+    height:calc(54px + env(safe-area-inset-top,0px));
+    background:var(--bg);pointer-events:none;
+  }
+  #dl{top:calc(env(safe-area-inset-top,0px) + 10px);z-index:120}
+  #app{
+    padding-top:calc(64px + env(safe-area-inset-top,0px))!important;
+    padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important;
+  }
+  nav{z-index:121;bottom:calc(8px + env(safe-area-inset-bottom,0px));}
+  .toast{bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+}
+
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script src="study-planner.js"></script>
