@@ -608,6 +608,11 @@ async function push(){
  }).catch(e=>{cloudSyncState='pending';console.warn('Cloud progress upload failed; it will retry on the next save or reconnect',e)});
  return cloudWrite;
 }
+window.addEventListener('online',()=>{
+ if(!user||!fb)return;
+ cloudSyncState='connecting';
+ push().then(()=>{if(user&&fb)render()});
+});
 /* ---- test engine ---- */
 function start(){const sav=cfg.sav;cfg.sav=false;let ids,cat,note='',seq=null;
  if(!cfg.mist&&!sav&&cfg.g==='sp-math'&&/^ar\d\d$/.test(cfg.t)){const fk=cfg.t+'|'+(cfg.ty||'');if(!FMSEEN[fk]&&((CATS.find(c=>c.id===cfg.t)||{}).types||[]).length){FMSEEN[fk]=1;return openFm(cfg.t,true)}}
