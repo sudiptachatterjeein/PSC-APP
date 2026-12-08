@@ -466,6 +466,13 @@ nav button{flex:1;min-width:0;padding:7px 5px}
  nav button{font-size:9px}
  nav button span{font-size:18px}
 }
+
+/* v18 — persistent completion ticks */
+.topic-card{grid-template-columns:48px minmax(0,1fr) max-content 25px 12px!important}
+.topic-card>.topic-icon{grid-column:1!important}.topic-card>.topic-copy{grid-column:2!important}.topic-card>.topic-count{grid-column:3!important}.topic-card>.topic-done{grid-column:4!important;grid-row:1!important;justify-self:center}.topic-card>.topic-arrow{grid-column:5!important;grid-row:1!important}
+.topic-done{width:23px;height:23px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--bd);color:var(--mu);font-size:13px;font-weight:900;background:var(--bg);cursor:pointer;user-select:none}.topic-done.is-done{background:#16a34a;border-color:#16a34a;color:#fff;box-shadow:0 2px 8px rgba(22,163,74,.28)}.topic-done:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+@media(max-width:899px){.topic-card{grid-template-columns:48px minmax(0,1fr) max-content 25px 10px!important}.topic-card>.topic-done{width:24px;height:24px}}
+@media(max-width:360px){.topic-card{grid-template-columns:42px minmax(0,1fr) max-content 23px 9px!important}.topic-card>.topic-done{width:22px;height:22px}}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="config.js"></script>
 <script src="study-planner.js"></script>
@@ -647,10 +654,10 @@ function vTopics(){
  const activeCount=poolSize(),chosen=cfg.t==='all'?null:CATS.find(x=>x.id===cfg.t),label=chosen?chosen.name:'All topics';
  return `<div class="row sp"><button class="btn s g" onclick="v='home';render();scrollTo(0,0)">← Home</button><span class="tag">PRACTICE SETUP</span></div>
  <h1>Choose a subject</h1><p class="mu">Select a subject, then choose a topic. Start Practice stays near the top.</p>
- <div class="topic-stack">${groups.map(g=>`<button class="topic-card ${cfg.g===g.id?'selected':''}" onclick="chooseTopicGroup('${g.id}')"><span class="topic-icon">${g.icon||'📚'}</span><span class="topic-copy"><strong>${esc(g.name)}</strong><small>${g.id==='all'?'Mixed practice from every subject':catsOf(g.id).length+' topics'}</small></span><span class="topic-count">${(g.id==='all'?UNIQ:catsOf(g.id).reduce((n,x)=>n+(countByCat[x.id]||0),0)).toLocaleString('en-IN')} Qs</span><span class="topic-arrow">›</span></button>`).join('')}</div>
+ <div class="topic-stack">${groups.map(g=>`<button class="topic-card ${cfg.g===g.id?'selected':''}" onclick="chooseTopicGroup('${g.id}')"><span class="topic-icon">${g.icon||'📚'}</span><span class="topic-copy"><strong>${esc(g.name)}</strong><small>${g.id==='all'?'Mixed practice from every subject':catsOf(g.id).length+' topics'}</small></span><span class="topic-count">${(g.id==='all'?UNIQ:catsOf(g.id).reduce((n,x)=>n+(countByCat[x.id]||0),0)).toLocaleString('en-IN')} Qs</span>${g.id==="all"?"":topicDoneBadge("g:"+g.id)}<span class="topic-arrow">›</span></button>`).join('')}</div>
  <div class="card topic-start-panel"><div class="row sp"><div><span class="eyebrow">READY TO PRACTISE</span><h2 style="margin:4px 0">${esc(label)}</h2><p class="mu">${activeCount.toLocaleString('en-IN')} questions · ${cfg.n} per session</p></div><span class="tag">${cfg.mode==='exam'?'EXAM':'PRACTICE'}</span></div><button class="btn" onclick="cfg.mist=false;cfg.sav=false;start();scrollTo(0,0)">Start Practice →</button></div>
  <div class="card"><div class="row sp"><div><h2 style="margin:0">Choose a topic</h2><p class="mu">${esc(GR.find(g=>g.id===cfg.g)?.name||'All subjects')}</p></div><button class="chip ${cfg.t==='all'?'on':''}" onclick="chooseTopic('all')">All topics</button></div>
- <div class="topic-stack">${cats.map(x=>`<button class="topic-card ${cfg.t===x.id?'selected':''}" onclick="chooseTopic('${x.id}')"><span class="topic-icon">📘</span><span class="topic-copy"><strong>${esc(x.name)}</strong><small>Focused chapter-wise practice</small></span><span class="topic-count">${(countByCat[x.id]||0).toLocaleString('en-IN')} Qs</span></button>`).join('')}</div></div>`
+ <div class="topic-stack">${cats.map(x=>`<button class="topic-card ${cfg.t===x.id?'selected':''}" onclick="chooseTopic('${x.id}')"><span class="topic-icon">📘</span><span class="topic-copy"><strong>${esc(x.name)}</strong><small>Focused chapter-wise practice</small></span><span class="topic-count">${(countByCat[x.id]||0).toLocaleString('en-IN')} Qs</span>${topicDoneBadge("c:"+x.id)}<span class="topic-arrow">›</span></button>`).join('')}</div></div>`
 }
 let ADMIN_ALLOWED=false,ADMIN_READY=false;
 function isAdmin(){return !!(ADMIN_ALLOWED&&user&&fb)}
@@ -741,13 +748,13 @@ function vHome() {
     <span class="topic-count">${UNIQ.toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`;
   const mkG=g=>`<button class="topic-card ${cfg.g===g.id?"selected":""}" onclick="setG('${g.id}')">
     <span class="topic-icon">${g.icon||"📚"}</span><span class="topic-copy"><strong>${esc(g.name)}</strong><small>${catsOf(g.id).length} topics available</small></span>
-    <span class="topic-count">${groupCount(g.id).toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`;const spG=GR.filter(g=>g.special);const groupCards=allCard+GR.filter(g=>!g.special&&g.id!=='ca-2026').map(mkG).join("")+(spG.length?`<div class="topic-heading" style="margin-top:16px"><div><h3>⭐ Special Section</h3><p class="mu">Subject-wise MCQ banks with Bengali explanations</p></div></div>`+spG.map(mkG).join(""):"");
+    <span class="topic-count">${groupCount(g.id).toLocaleString("en-IN")} Qs</span>${topicDoneBadge("g:"+g.id)}<span class="topic-arrow">›</span></button>`;const spG=GR.filter(g=>g.special);const groupCards=allCard+GR.filter(g=>!g.special&&g.id!=='ca-2026').map(mkG).join("")+(spG.length?`<div class="topic-heading" style="margin-top:16px"><div><h3>⭐ Special Section</h3><p class="mu">Subject-wise MCQ banks with Bengali explanations</p></div></div>`+spG.map(mkG).join(""):"");
   const topicCards=cfg.g==="all"?"":`<div class="topic-heading"><div><h3>Choose a topic</h3><p class="mu">Select one topic or keep All topics.</p></div>
     <button class="chip ${cfg.t==="all"?"on":""}" onclick="setT('all')">All topics</button></div>
     <div class="topic-stack">${catsOf(cfg.g).map(c=>`<button class="topic-card ${cfg.t===c.id?"selected":""}" onclick="setT('${c.id}')">
       <span class="topic-icon">${c.id==="idioms-advanced"?"🧠":c.id==="subject-verb-agreement-advanced"?"✍️":"📘"}</span>
       <span class="topic-copy"><strong>${esc(c.name)}</strong><small>${c.id==="idioms-advanced"||c.id==="subject-verb-agreement-advanced"?"Source-based advanced practice set":"Focused practice topic"}</small></span>
-      <span class="topic-count">${(countByCat[c.id]||0).toLocaleString("en-IN")} Qs</span><span class="topic-arrow">›</span></button>`).join("")}</div>`;
+      <span class="topic-count">${(countByCat[c.id]||0).toLocaleString("en-IN")} Qs</span>${topicDoneBadge("c:"+c.id)}<span class="topic-arrow">›</span></button>`).join("")}</div>`;
   const dailyGoal=[50,100,200].includes(Number(S.dailyGoal))?Number(S.dailyGoal):50,goalPct=Math.min(100,Math.round(ds.attempted/dailyGoal*100));
   const maxWeek=Math.max(1,...ds.week.map(x=>x.n)),weekAttempted=ds.week.reduce((n,x)=>n+x.n,0),weekCorrect=ds.week.reduce((n,x)=>n+x.correct,0),weekAccuracy=weekAttempted?Math.round(weekCorrect/weekAttempted*100):0;
   const weekBars=ds.week.map(d=>{const acc=d.n?Math.round(d.correct/d.n*100):0;return `<div class="week-col"><span>${d.n}</span><div class="week-track"><div class="week-fill" style="height:${d.n?Math.max(8,d.n/maxWeek*100):3}%"></div></div><small>${d.label}</small><small class="week-accuracy">${d.n?acc+'%':'—'}</small></div>`}).join("");
