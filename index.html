@@ -699,7 +699,7 @@ function render(){bulkEnhanceViews();if(!authReady||(!user&&!guestMode)){$('#nav
  const admin=isAdmin();
  $('#nav').style.display=['test','reading'].includes(v)?'none':'flex';$('#nav').innerHTML=tabs.map(([k,i,l])=>`<button class="${v===k||(v==='result'&&k==='hist')||(v==='fm'&&k==='home')?'on':''}" onclick="if(!T||confirm('Leave the test?')){v='${k}';render();scrollTo(0,0)}"><span>${i}</span>${l}</button>`).join('')+(admin?`<button class="${v==='admin'?'on':''}" onclick="v='admin';render();scrollTo(0,0)"><span>🛡</span>Admin</button>`:'');
  if(!DB.length){$('#app').innerHTML='<p class="mu">Loading questions…</p>';return}
- $('#app').innerHTML={home:vHome,topics:vTopics,readsetup:vReadSetup,reading:vReading,flashcards:vFlashcards,currentaffairs:vCurrentAffairs,bulk:vBulk,plan:vPlan,bank:vBank,guide:vGuide,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe,fm:vFm,admin:vAdmin}[v]||vHome();if(v==='test')persistTest()}
+ const view=({home:vHome,topics:vTopics,readsetup:vReadSetup,reading:vReading,flashcards:vFlashcards,currentaffairs:vCurrentAffairs,bulk:vBulk,plan:vPlan,bank:vBank,guide:vGuide,test:vTest,result:vResult,hist:vHist,mist:vMist,me:vMe,fm:vFm,admin:vAdmin}[v]||vHome);$('#app').innerHTML=view();if(v==='test')persistTest()}
 /* ---- v24: math formulas, sequential practice ---- */
 const seqKey=()=>catKey()+(cfg.ty?'|'+cfg.ty:'');
 const seqPool=()=>DB.map((_,i)=>i).filter(poolOk);
