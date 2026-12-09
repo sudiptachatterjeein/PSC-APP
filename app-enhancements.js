@@ -106,7 +106,7 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
 })();
 
 /* Compact touch-first controls across the app. */
-#app .btn,#app button.btn{min-height:36px;padding:8px 11px;font-size:13px;line-height:1.2;border-radius:11px}
+(function(){const compactStyle=document.createElement('style');compactStyle.textContent=`#app .btn,#app button.btn{min-height:36px;padding:8px 11px;font-size:13px;line-height:1.2;border-radius:11px}
 #app .quick-grid{gap:8px}
 #app .quick-grid .btn{min-height:38px;padding:9px 12px;font-size:13px;line-height:1.2}
 #app .coach-actions{gap:7px}
@@ -120,8 +120,7 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
  #app .quick-grid .btn{min-height:36px;padding:8px 9px;font-size:12px}
  #app .card{padding:14px}
  #app .coach-card{padding:14px}
-}
-
+}`;document.head.appendChild(compactStyle);})();
 
 /* Catalyst Smart Live Updates ticker */
 (function(){
@@ -194,4 +193,64 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
  refresh();
  setInterval(refresh,30*60*1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastRefresh>30*60*1000)refresh()});
+})();
+
+/* English grammar topic progression: record completed topics and offer the next one. */
+(function(){
+ 'use strict';
+ const topicBase=c=>String(c&&c.name||'').replace(/\\s*[·•—-]\\s*Set\\s*\\d+.*$/i,'').replace(/\\s*\\(\\s*Set\\s*\\d+\\s*\\).*$/i,'').replace(/\\s*\\(\\d+\\)\\s*$/,'').trim().toLowerCase();
+ function englishTopics(){
+  if(!Array.isArray(CATS))return [];
+  return CATS.filter(c=>c&&!c.ng&&ENG.has(c.g));
+ }
+ function nextTopic(current){
+  const list=englishTopics(),idx=list.findIndex(c=>c.id===current.id);
+  if(idx<0||list.length<2)return null;
+  const currentBase=topicBase(current),seen=new Set();
+  for(let step=1;step<=list.length;step++){
+   const c=list[(idx+step)%list.length],base=topicBase(c);
+   if(!base||base===currentBase||seen.has(base))continue;
+   seen.add(base);
+   if(!(S.topicProgress||{})[base])return c;
+  }
+  for(let step=1;step<=list.length;step++){
+   const c=list[(idx+step)%list.length];
+   if(topicBase(c)!==currentBase)return c;
+  }
+  return null;
+ }
+ window.catalystNextEnglishTopic=function(){
+  if(!R||!S)return;
+  const current=CATS.find(c=>c.id===R.cat),next=current&&nextTopic(current);
+  if(!next){toast('You have completed all English topics. Start revision or a fresh round!');return;}
+  cfg.g=next.g;cfg.t=next.id;cfg.ty='';cfg.mist=false;cfg.sav=false;
+  cfg.dueOnly=false;cfg.rangeMode=false;cfg.seq=0;cfg.n=25;cfg.mode='practice';
+  start();scrollTo(0,0);
+ };
+ const previousRender=render;
+ render=function(){
+  previousRender.apply(this,arguments);
+  if(v!=='result'||!R||R.mode==='exam')return;
+  const current=CATS.find(c=>c.id===R.cat);
+  if(!current||!ENG.has(current.g))return;
+  const base=topicBase(current);
+  if(!base)return;
+  if(!S.topicProgress)S.topicProgress={};
+  if(!S.topicProgress[base]){
+   const score=calc(R);
+   S.topicProgress[base]={name:current.name,completedAt:Date.now(),accuracy:score.r+score.w?Math.round(score.r/(score.r+score.w)*100):0};
+   save();
+  }
+  const next=nextTopic(current),root=document.getElementById('app');
+  if(!root||root.querySelector('#catalyst-next-topic'))return;
+  const hero=root.querySelector('.hero');
+  if(!hero)return;
+  const card=document.createElement('section');
+  card.id='catalyst-next-topic';card.className='card';
+  card.style.cssText='border:1px solid #6652c7;background:linear-gradient(145deg,#20264a,#151d39);color:#f4f5ff;padding:15px';
+  card.innerHTML='<div style="font-size:10px;letter-spacing:.12em;font-weight:800;color:#b9a5ff">TOPIC PROGRESSION</div>'+
+   '<div style="font-size:15px;font-weight:800;margin:5px 0">✓ '+esc(current.name)+' challenge completed</div>'+
+   (next?'<p style="font-size:12px;color:#c5ccef;margin:4px 0 12px">Next topic unlocked: <b>'+esc(next.name.replace(/\\s*[·•—-]\\s*Set\\s*\\d+.*$/i,''))+'</b></p><button class="btn" style="min-height:38px;padding:9px 12px;font-size:13px" onclick="catalystNextEnglishTopic()">Continue to next topic →</button>':'<p style="font-size:12px;color:#c5ccef">All English topics completed. You can start another revision round.</p>');
+  hero.insertAdjacentElement('afterend',card);
+ };
 })();
