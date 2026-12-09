@@ -18,6 +18,7 @@ jobs:
           node --check bulk-tools.js
           node --check study-planner.js
           node --check catalyst-backend.js
+          node --check catalyst-suite.js
           node --check netlify/functions/catalyst-api.js
           python - <<'PY'
           import re, pathlib, subprocess, tempfile
