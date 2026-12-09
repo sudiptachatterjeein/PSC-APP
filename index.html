@@ -816,6 +816,24 @@ input,select,textarea,button{max-width:100%;font-size:16px}
 .home-more .week-bars{display:flex;justify-content:space-around;gap:8px;min-height:90px}
 @media(min-width:620px){.home-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.home-action{min-height:82px}.home-top h1{font-size:29px}}
 @media(max-width:360px){.home-action{padding:9px;column-gap:6px;grid-template-columns:25px minmax(0,1fr)}.home-action b{font-size:12px}.home-stats{font-size:10px}}
+
+/* v120 simple home layout */
+.home-simple{max-width:920px;margin:0 auto;padding:8px 0 22px}
+.home-simple .home-top{padding:8px 2px 15px}
+.home-simple .home-top h1{font-size:22px}
+.home-simple .home-subject-actions{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+.home-simple .home-action{min-height:72px}
+.home-simple .home-current-affairs{width:100%;grid-template-columns:34px minmax(0,1fr);margin:0 0 13px;border-color:var(--bd)}
+.home-analysis-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:3px 0 8px}
+.home-analysis-head .home-section-title{margin:0}
+.home-analysis-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.home-analysis-stats .metric{min-width:0;padding:11px 9px}
+.home-analysis-stats .metric strong{font-size:20px}
+.home-topic-chart{margin:10px 0;padding:14px;overflow:hidden}
+.home-topic-chart svg{margin-top:8px}
+.home-topic-chart .row{gap:8px}
+@media(max-width:420px){.home-analysis-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-simple .home-top h1{font-size:19px}.home-simple .home-top-right{gap:6px}.home-topic-chart{padding:11px}}
+
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="app-version.js"></script>
 <script src="config.js"></script>
@@ -1292,37 +1310,48 @@ function startCoachPractice(){
 }
 
 function vHome() {
- const m=nWrong(),ds=todayStats(),goal=[50,100,200].includes(Number(S.dailyGoal))?Number(S.dailyGoal):50;
+ const ds=todayStats(), goal=[50,100,200].includes(Number(S.dailyGoal))?Number(S.dailyGoal):50;
  const pct=Math.min(100,Math.round(ds.attempted/goal*100));
- const recommendation=aiPracticeRecommendation();
- const coach=recommendation?'<div class="card"><div class="row sp"><div><span class="eyebrow">✦ AI PRACTICE COACH</span><h3 style="margin:5px 0">'+esc(recommendation.topic.name)+'</h3><p class="mu" style="margin:0">'+esc(recommendation.reason)+'</p></div><span>🎯</span></div><div class="home-actions"><button class="home-action" onclick="startCoachPractice()">Practise topic</button><button class="home-action" onclick="startCoachChallenge()">30-min challenge</button></div></div>':'';
+ const logs=(S.answerLog||[]).slice(-1000);
+ const total=logs.length, correct=logs.filter(x=>x.correct).length, wrong=total-correct;
+ const topicMap=new Map();
+ logs.forEach(a=>{
+  const q=DB.find((item,i)=>String(item.id??i)===String(a.questionId));
+  if(!q)return;
+  const key=String(q.c),name=cname(q.c);
+  const z=topicMap.get(key)||{name,n:0,correct:0};
+  z.n++;if(a.correct)z.correct++;
+  topicMap.set(key,z);
+ });
+ const topicRows=[...topicMap.values()].sort((a,b)=>b.n-a.n).slice(0,8);
+ const chartValues=topicRows.map(x=>Math.round(x.correct/x.n*100));
+ const chartPoints=chartValues.map((v,i)=>{
+  const x=28+(chartValues.length<=1?0:i*464/(chartValues.length-1));
+  const y=112-v*.88;
+  return x.toFixed(1)+','+y.toFixed(1);
+ }).join(' ');
+ const chart=topicRows.length?'<svg viewBox="0 0 500 150" role="img" aria-label="Topic-wise quiz accuracy line chart" style="display:block;width:100%;height:auto;overflow:visible"><line x1="28" y1="24" x2="492" y2="24" stroke="var(--bd)" stroke-dasharray="4 5"/><line x1="28" y1="68" x2="492" y2="68" stroke="var(--bd)" stroke-dasharray="4 5"/><line x1="28" y1="112" x2="492" y2="112" stroke="var(--bd)" stroke-dasharray="4 5"/><text x="23" y="27" text-anchor="end" font-size="9" fill="var(--mu)">100%</text><text x="23" y="71" text-anchor="end" font-size="9" fill="var(--mu)">50%</text><text x="23" y="115" text-anchor="end" font-size="9" fill="var(--mu)">0%</text><polyline points="'+chartPoints+'" fill="none" stroke="var(--pr)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+chartValues.map((v,i)=>{const x=28+(chartValues.length<=1?0:i*464/(chartValues.length-1)),y=112-v*.88;return'<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--pr)"><title>'+esc(topicRows[i].name)+': '+v+'% ('+topicRows[i].n+' questions)</title></circle>'}).join('')+'</svg><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px">'+topicRows.map(x=>'<div class="row sp" style="font-size:10px;gap:6px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.name)+'</span><b>'+Math.round(x.correct/x.n*100)+'%</b></div>').join('')+'</div>':'<p class="mu">Your topic-wise line chart will appear after you answer quiz questions.</p>';
  return `
- <section class="home-compact">
-  <header class="home-top"><div><span class="eyebrow">YOUR STUDY SPACE</span><h1 class="brand-mark">Catalyst</h1><p class="mu">Hi, ${S.name?esc(S.name):'there'} 👋</p></div><div class="home-top-right"><span class="coin">🪙 ${S.coins||0}</span><button type="button" class="sync-indicator sync-action ${user&&cloudSyncState==="synced"?"is-synced":"is-unsynced"}" onclick="manualSync()" aria-label="Sync progress">${user?(cloudSyncState==="synced"?"Synced":"Sync"):"Local"}</button></div></header>
-  <div class="home-progress"><div class="row sp"><b>Today's target</b><strong>${ds.attempted}/${goal}</strong></div><div class="mission-track"><i style="width:${pct}%"></i></div><div class="home-stats"><span>🎯 ${pct}% complete</span><span>✓ ${ds.accuracy}% accuracy</span><span>🔥 ${S.streak||0} day streak</span></div></div>
-  <h3 class="home-section-title">Start learning</h3>
-  <div class="home-actions">
-   <button class="home-action primary" onclick="openTopicSelection()"><span>✍️</span><b>MCQ Practice</b><small>Choose subject & topic</small></button>
-   <button class="home-action" onclick="readStart()"><span>📖</span><b>Reading Mode</b><small>Learn with explanations</small></button>
-   <button class="home-action" onclick="startDaily()"><span>⚡</span><b>Daily Challenge</b><small>10 mixed questions</small></button>
-   <button class="home-action" onclick="v='currentaffairs';render();scrollTo(0,0)"><span>📰</span><b>Current Affairs</b><small>Topic-wise MCQs</small></button>
-   <button class="home-action" onclick="quickEnglish()"><span>📘</span><b>English Practice</b><small>Grammar & vocabulary</small></button>
-   <button class="home-action" onclick="quickMixed()"><span>🎯</span><b>Mixed Practice</b><small>All subjects · 25 Qs</small></button>
-   <button class="home-action" onclick="cfg.mist=true;cfg.dueOnly=false;cfg.sav=false;cfg.n=25;start()" ${m?"":"disabled"}><span>🔁</span><b>Weak Questions</b><small>${m} to revise</small></button>
-   <button class="home-action" onclick="v='hist';render();scrollTo(0,0)"><span>📊</span><b>Performance</b><small>Accuracy & progress</small></button>
+ <section class="home-compact home-simple">
+  <header class="home-top"><div><span class="eyebrow">PSC QUIZ ARENA</span><h1 class="brand-mark">${S.name?esc(S.name):'Welcome'} 👋</h1></div><div class="home-top-right"><button type="button" class="sync-indicator sync-action ${user&&cloudSyncState==="synced"?"is-synced":"is-unsynced"}" onclick="manualSync()" aria-label="Sync progress">${user?(cloudSyncState==="synced"?"✓ Synced":"↻ Sync"):"Local"}</button><span class="coin">🪙 ${Number(S.coins)||0}</span></div></header>
+  <h3 class="home-section-title">Choose a subject</h3>
+  <div class="home-actions home-subject-actions">
+   <button class="home-action primary" onclick="openDirectSubject('sp-math')"><span>🧮</span><b>Mathematics</b><small>Chapters · Practice</small></button>
+   <button class="home-action primary" onclick="openDirectSubject('gold')"><span>📘</span><b>English</b><small>Grammar · Vocabulary</small></button>
   </div>
-  <div class="home-shortcuts"><button class="chip" onclick="v='me';render()">👤 Profile & Settings</button><button class="chip" onclick="v='hist';render()">📈 My Progress</button><button class="chip" onclick="loadLeaderboard();document.getElementById('home-more').open=true;document.getElementById('home-leader').scrollIntoView({behavior:'smooth',block:'start'})">🏆 Leaderboard</button></div>
-  <details class="home-more" id="home-more"><summary>More tools, updates & study insights <span>＋</span></summary>
-   ${coach}
-   ${extraCards()}
-   <div class="card"><div class="row sp"><div><b>Weekly activity</b><p class="mu">Questions attempted this week</p></div><b>${ds.week.reduce((n,x)=>n+x.n,0)}</b></div><div class="week-bars">${ds.week.map(d=>'<div class="week-col"><span>'+d.n+'</span><div class="week-track"><div class="week-fill" style="height:'+(d.n?Math.max(8,d.n/Math.max(1,...ds.week.map(x=>x.n))*100):3)+'%"></div></div><small>'+d.label+'</small></div>').join('')}</div></div>
-   ${mobileLiveDashboard(ds)}
-   ${!isInstalled()?'<div class="card install-home"><b>📲 Install Catalyst</b><p class="mu">Add the app to your home screen for a full-screen experience.</p><button class="btn s" onclick="installApp()">'+(installAvailable?'Install app':'Install / Add to Home Screen')+'</button></div>':''}
-   <div class="card" id="home-leader"><div class="row sp"><div><b>🏆 Student leaderboard</b><p class="mu">Active students · last 7 days</p></div><button class="btn s g" onclick="loadLeaderboard()">Refresh</button></div><div id="leaderboard">${leaderHtml()}</div></div>
-   ${!user?'<div class="card guest-sync"><b>☁️ Save progress across devices</b><p class="mu">Sign in to enable cloud backup and leaderboard participation.</p><button class="btn s" onclick="v=\'me\';render()">Sign in / Sync</button></div>':''}
-  </details>
+  <button class="home-action home-current-affairs" onclick="v='currentaffairs';render();scrollTo(0,0)"><span>📰</span><b>Current Affairs</b><small>Latest updates · Topic-wise quiz</small></button>
+  <div class="home-analysis-head"><h3 class="home-section-title">Analysis & statistics</h3><button class="chip" onclick="v='hist';render();scrollTo(0,0)">Full analysis ↗</button></div>
+  <div class="home-analysis-stats">
+   <div class="metric"><span>Questions</span><strong>${total.toLocaleString('en-IN')}</strong></div>
+   <div class="metric"><span>Accuracy</span><strong>${total?Math.round(correct/total*100):0}%</strong></div>
+   <div class="metric"><span>Correct</span><strong>${correct.toLocaleString('en-IN')}</strong></div>
+   <div class="metric"><span>Review</span><strong>${wrong.toLocaleString('en-IN')}</strong></div>
+  </div>
+  <div class="card home-topic-chart"><div class="row sp"><div><b>📈 Topic-wise quiz performance</b><p class="mu">Accuracy by topic · latest 8 active topics</p></div><span class="tag">LINE CHART</span></div>${chart}</div>
+  <div class="home-progress"><div class="row sp"><b>Today's target</b><strong>${ds.attempted}/${goal}</strong></div><div class="mission-track"><i style="width:${pct}%"></i></div><div class="home-stats"><span>🎯 ${pct}% complete</span><span>✓ ${ds.accuracy}% today</span><span>🔥 ${S.streak||0} day streak</span></div></div>
  </section>`;
 }
+
 
 const resetRange=()=>{cfg.rangeMode=false;cfg.rangeStart=1;cfg.rangeEnd=0};
 const setG=g=>{cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;resetRange();if(g==='daily-super'){cfg.rangeMode=true;cfg.rangeStart=1;cfg.rangeEnd=500;cfg.mode='practice'}if(g==='daily-english-grammar'){cfg.rangeMode=true;cfg.rangeStart=1;cfg.rangeEnd=100;cfg.mode='exam'}render()},setT=t=>{cfg.t=t;cfg.ty='';resetRange();render()},setTy=t=>{cfg.ty=cfg.ty===t?'':t;resetRange();render()},setSeq=x=>{cfg.seq=+x;localStorage.setItem('pscSeq',cfg.seq);render()},setMT=x=>{cfg.mt=x;localStorage.setItem('pscMT',x);render()},setN=n=>{cfg.n=+n;localStorage.setItem('pscN',cfg.n);cfg.rangeMode=false;render()},setNeg=n=>{cfg.neg=+n;render()};
