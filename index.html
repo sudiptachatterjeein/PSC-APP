@@ -549,7 +549,7 @@ let lastExitFlush=0;
 function flushOnBackground(){const now=Date.now();if(now-lastExitFlush<5000)return;lastExitFlush=now;persistBeforeExit();if(user&&navigator.onLine)pushCloud()}
 addEventListener('pagehide',()=>{flushOnBackground();setSync('paused')});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){flushOnBackground();setSync('paused')}else if(user){if(navigator.onLine)pushCloud();else setSync('off')}});
-addEventListener('online',()=>user&&pushCloud());addEventListener('offline',()=>setSync('off'));addEventListener('storage',e=>{if(e.key==='pscTheme2'){const t=e.newValue||'auto';document.documentElement.dataset.theme=t;document.documentElement.dataset.t=(['midnight','emerald','purple','copper'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'dark':'light'}});
+addEventListener('online',()=>user&&pushCloud());addEventListener('offline',()=>setSync('off'));addEventListener('storage',e=>{if(e.key==='pscTheme2'){const t=e.newValue||'auto';document.documentElement.dataset.theme=t;document.documentElement.dataset.t=(['midnight','emerald','purple','copper','ocean','rose','forest','sunset'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'dark':'light'}});
 
 /* ---------- boot ---------- */
 render();
