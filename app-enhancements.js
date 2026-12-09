@@ -123,148 +123,57 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
  #app .coach-card{padding:14px}
 }`;document.head.appendChild(compactStyle);})();
 
-/* Catalyst English topic ticker: replaces the external current-affairs feed. */
+/* Dedicated English and Maths subject workspaces. */
 (function(){
- 'use strict';
- const css=document.createElement('style');
- css.textContent=`
- #catalyst-live{margin:12px 0;border:1px solid var(--bd,#dce3f2);border-radius:13px;background:var(--card,#fff);overflow:hidden;color:var(--tx,#172033)}
- #catalyst-live .cl-subject-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:9px 10px 5px}
- #catalyst-live .cl-subject{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:43px;border:1px solid #354166;border-radius:13px;background:linear-gradient(145deg,#17213f,#121a32);color:#dce3ff;font:800 13px system-ui;letter-spacing:.02em;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
- #catalyst-live .cl-subject.active{border-color:#9b7bff;background:linear-gradient(135deg,#30235f,#1a2445);box-shadow:inset 0 0 0 1px rgba(167,139,250,.18)}
- #catalyst-live .cl-subject.math{border-color:#9c7bff;color:#fff;background:linear-gradient(110deg,#32206b,#202a58,#32206b);background-size:200% 100%;animation:cl-math-glow 2.4s ease-in-out infinite;box-shadow:0 0 9px rgba(167,139,250,.38),0 0 20px rgba(139,92,246,.24),inset 0 0 12px rgba(167,139,250,.12)}
- #catalyst-live .cl-subject.math.active{box-shadow:0 0 12px rgba(167,139,250,.65),0 0 26px rgba(139,92,246,.4),inset 0 0 14px rgba(167,139,250,.18)}
- #catalyst-live .cl-subject:active{transform:scale(.97)}
- @keyframes cl-math-glow{0%,100%{background-position:0% 50%;box-shadow:0 0 7px rgba(167,139,250,.32),0 0 16px rgba(139,92,246,.18)}50%{background-position:100% 50%;box-shadow:0 0 13px rgba(167,139,250,.7),0 0 25px rgba(139,92,246,.42)}}
- @media(prefers-reduced-motion:reduce){#catalyst-live .cl-subject.math{animation:none}}
- #catalyst-live .cl-head{display:flex;justify-content:space-between;align-items:center;padding:8px 11px 5px;font-size:11px;font-weight:800;letter-spacing:.08em}
- #catalyst-live .cl-live{color:#16a36a;display:inline-flex;align-items:center;gap:5px}
- #catalyst-live .cl-dot{width:7px;height:7px;border-radius:50%;background:#16a36a;box-shadow:0 0 0 3px #dcfce7}
- #catalyst-live .cl-window{display:block;overflow:hidden;white-space:nowrap;padding:5px 0 9px;touch-action:pan-x}
- #catalyst-live .cl-track{display:flex;align-items:center;gap:22px;width:max-content;min-width:max-content;animation:cl-marquee 26s linear infinite!important;animation-play-state:running!important;will-change:transform}
- #catalyst-live .cl-track:hover,#catalyst-live .cl-track:focus-within{animation-play-state:running!important}
- #catalyst-live .cl-item{border:1px solid var(--bd,#dce3f2);background:var(--bg,#f7f8fc);color:var(--tx,#263451);font:700 12px system-ui;cursor:pointer;padding:7px 11px;border-radius:20px}
- #catalyst-live .cl-item:before{content:'•';color:#16a36a;margin-right:7px}
- #catalyst-live .cl-foot{padding:0 11px 7px;color:var(--mu,#73809a);font:10px system-ui}
- @keyframes cl-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
- `;
- css.id='catalyst-live-style';
- if(!document.getElementById(css.id))document.head.appendChild(css);
- const topics=[
-  {id:'prepositions',title:'Appropriate Prepositions'},
-  {id:'phrasal',title:'Phrasal Verbs'},
-  {id:'synonyms',title:'Synonyms'},
-  {id:'antonyms',title:'Antonyms'}
- ];
- let host=null,observer=null;
- function openTopic(id){
-  const cat=Array.isArray(CATS)&&CATS.find(c=>c.id===id);
-  if(!cat){if(typeof toast==='function')toast('This topic is still loading. Please try again.');return}
-  cfg.g=cat.g;chooseTopic(cat.id);
- }
- window.catalystOpenEnglishTickerTopic=openTopic;
- function ensure(){
-  const root=document.getElementById('app');
-  if(!root)return;
-  const hero=root.querySelector('.hero');
-  if(!hero){const stale=root.querySelector('#catalyst-live');if(stale)stale.remove();host=null;return}
-  host=root.querySelector('#catalyst-live');
-  if(!host){host=document.createElement('section');host.id='catalyst-live'}
-  if(hero.nextElementSibling!==host)hero.insertAdjacentElement('afterend',host);
-  draw();
- }
- /* Topics follow your progress (due revision, weak accuracy, unseen coverage) instead of a fixed list. */
- let liveKey='',liveVal=null;
- function liveTopics(){
-  try{
-   if(typeof coachRankTopics==='function'&&typeof ENG!=='undefined'&&Array.isArray(DB)&&DB.length&&S){
-    const key=[DB.length,S.upd,typeof todayKey==='function'?todayKey():''].join('|');
-    if(key!==liveKey){liveKey=key;liveVal=coachRankTopics(c=>ENG.has(c.g)&&!c.ng,6).map(c=>({id:c.id,title:String(c.name).replace(/\s*\(\d+\)\s*$/,'')}))}
-    if(liveVal&&liveVal.length)return liveVal;
-   }
-  }catch(err){}
-  return topics;
- }
- let activeSubject='eng';
- function draw(){
-  if(!host||!host.isConnected)return;
-  const english=liveTopics();
-  const maths=(()=>{try{return (typeof catsOf==='function'?catsOf('sp-math'):CATS.filter(c=>c.g==='sp-math')).filter(c=>!c.ng).map(c=>({id:c.id,title:String(c.name).replace(/\\s*\\(\\d+\\)\\s*$/,'')}))}catch(e){return []}})();
-  const list=activeSubject==='math'?maths:english;
-  const repeated=list.concat(list);
-  const heading=activeSubject==='math'?'MATHS PRACTICE TOPICS':'ENGLISH PRACTICE TOPICS';
-  const content=list.length
-   ?'<div class="cl-window"><div class="cl-track">'+repeated.map(x=>'<button class="cl-item" data-topic="'+x.id+'">'+esc(x.title)+'</button>').join('')+'</div></div><div class="cl-foot">Tap a topic to start practice · '+list.slice(0,3).map(x=>esc(x.title)).join(' · ')+'</div>'
-   :'<div class="cl-foot">'+(activeSubject==='math'?'Open the complete Maths question bank and choose a topic.':'English topics are loading…')+'</div>';
-  host.innerHTML='<div class="cl-subject-switch"><button type="button" class="cl-subject '+(activeSubject==='eng'?'active':'')+'" data-subject="eng"><span>📘</span> ENGLISH</button><button type="button" class="cl-subject math '+(activeSubject==='math'?'active':'')+'" data-subject="math"><span>🧮</span> MATHS <span aria-hidden="true">✦</span></button></div><div class="cl-head"><span>'+heading+'</span><span class="cl-live"><i class="cl-dot"></i> READY</span></div>'+content;
-  host.querySelectorAll('.cl-subject').forEach(button=>button.addEventListener('click',()=>{activeSubject=button.dataset.subject;draw()}));
-  host.querySelectorAll('.cl-item').forEach(button=>button.addEventListener('click',()=>openTopic(button.dataset.topic)));
-  if(activeSubject==='math'&&!maths.length){const foot=host.querySelector('.cl-foot');if(foot){foot.style.cursor='pointer';foot.addEventListener('click',()=>chooseTopicGroup('sp-math'))}}
- }
- function watch(){
-  const root=document.getElementById('app');
-  if(root&&!observer){observer=new MutationObserver(()=>requestAnimationFrame(ensure));observer.observe(root,{childList:true})}
-  ensure();
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
-})();
- 
-/* English grammar topic progression: record completed topics and offer the next one. */
-(function(){
- 'use strict';
- const topicBase=c=>String(c&&c.name||'').replace(/\s*[·•—-]\s*Set\s*\d+.*$/i,'').replace(/\s*\(\s*Set\s*\d+\s*\).*$/i,'').replace(/\s*\(\d+\)\s*$/,'').trim().toLowerCase();
- function englishTopics(){
-  if(!Array.isArray(CATS))return [];
-  return CATS.filter(c=>c&&!c.ng&&ENG.has(c.g));
- }
- function nextTopic(current){
-  const list=englishTopics(),idx=list.findIndex(c=>c.id===current.id);
-  if(idx<0||list.length<2)return null;
-  const currentBase=topicBase(current),seen=new Set();
-  for(let step=1;step<=list.length;step++){
-   const c=list[(idx+step)%list.length],base=topicBase(c);
-   if(!base||base===currentBase||seen.has(base))continue;
-   seen.add(base);
-   if(!(S.topicProgress||{})[base])return c;
-  }
-  for(let step=1;step<=list.length;step++){
-   const c=list[(idx+step)%list.length];
-   if(topicBase(c)!==currentBase)return c;
-  }
-  return null;
- }
- window.catalystNextEnglishTopic=function(){
-  if(!R||!S)return;
-  const current=CATS.find(c=>c.id===R.cat),next=current&&nextTopic(current);
-  if(!next){toast('You have completed all English topics. Start revision or a fresh round!');return;}
-  cfg.g=next.g;cfg.t=next.id;cfg.ty='';cfg.mist=false;cfg.sav=false;
-  cfg.dueOnly=false;cfg.rangeMode=false;cfg.seq=0;cfg.n=25;cfg.mode='practice';
-  start();scrollTo(0,0);
- };
- const previousRender=render;
- render=function(){
-  previousRender.apply(this,arguments);
-  if(v!=='result'||!R||R.mode==='exam')return;
-  const current=CATS.find(c=>c.id===R.cat);
-  if(!current||!ENG.has(current.g))return;
-  const base=topicBase(current);
-  if(!base)return;
-  if(!S.topicProgress)S.topicProgress={};
-  if(!S.topicProgress[base]){
-   const score=calc(R);
-   S.topicProgress[base]={name:current.name,completedAt:Date.now(),accuracy:score.r+score.w?Math.round(score.r/(score.r+score.w)*100):0};
-   save();
-  }
-  const next=nextTopic(current),root=document.getElementById('app');
-  if(!root||root.querySelector('#catalyst-next-topic'))return;
-  const hero=root.querySelector('.hero');
-  if(!hero)return;
-  const card=document.createElement('section');
-  card.id='catalyst-next-topic';card.className='card';
-  card.style.cssText='border:1px solid #6652c7;background:linear-gradient(145deg,#20264a,#151d39);color:#f4f5ff;padding:15px';
-  card.innerHTML='<div style="font-size:10px;letter-spacing:.12em;font-weight:800;color:#b9a5ff">TOPIC PROGRESSION</div>'+
-   '<div style="font-size:15px;font-weight:800;margin:5px 0">✓ '+esc(current.name)+' challenge completed</div>'+
-   (next?'<p style="font-size:12px;color:#c5ccef;margin:4px 0 12px">Next topic unlocked: <b>'+esc(next.name.replace(/\s*[·•—-]\s*Set\s*\d+.*$/i,''))+'</b></p><button class="btn" style="min-height:38px;padding:9px 12px;font-size:13px" onclick="catalystNextEnglishTopic()">Continue to next topic →</button>':'<p style="font-size:12px;color:#c5ccef">All English topics completed. You can start another revision round.</p>');
-  hero.insertAdjacentElement('afterend',card);
- };
+'use strict';
+const escS=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st=document.createElement('style');
+st.textContent='#app .subj-page{max-width:1100px;margin:0 auto;padding:4px 0 28px}#app .subj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 16px}#app .subj-hero{padding:20px;border:1px solid var(--bd,#dce3f2);border-radius:22px;background:linear-gradient(135deg,#17243f,#172b35 65%,#28204d);color:#f4f7ff;overflow:hidden}#app .subj-eyebrow{font-size:10px;letter-spacing:.16em;font-weight:850;color:#6ee7d3}#app .subj-hero h1{font-size:clamp(25px,5vw,36px);margin:7px 0}#app .subj-hero p{color:#c1d0df;font-size:13px;max-width:620px;margin:0}#app .subj-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}#app .subj-metric{padding:12px;border:1px solid var(--bd,#dce3f2);border-radius:14px;background:var(--card,#fff);min-width:0}#app .subj-metric b{display:block;font-size:21px;font-weight:850}#app .subj-metric small{font-size:10px;color:var(--mu,#77839a)}#app .subj-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.85fr);gap:12px;align-items:start}#app .subj-panel{padding:15px;border:1px solid var(--bd,#dce3f2);border-radius:17px;background:var(--card,#fff);min-width:0;margin:0 0 12px}#app .subj-panel h3{margin:0 0 4px;font-size:16px}#app .subj-muted{font-size:12px;color:var(--mu,#77839a);margin:4px 0 12px}#app .subj-heat{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:10px 0}#app .subj-heat i{height:13px;border-radius:4px;background:#8793a7}#app .subj-heat i.good{background:#16a36a}#app .subj-heat i.mid{background:#d59a32}#app .subj-heat i.low{background:#d04d5d}#app .subj-topic{padding:11px 0;border-top:1px solid var(--bd,#e4e8ef)}#app .subj-topic-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}#app .subj-track{height:6px;border-radius:99px;background:var(--bg,#e9edf4);overflow:hidden;margin:7px 0}#app .subj-track i{display:block;height:100%;background:linear-gradient(90deg,#20a981,#62d5bc)}#app .subj-topic-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}#app .subj-chip{border:1px solid var(--bd,#dce3f2);border-radius:10px;background:var(--bg,#f7f8fc);color:var(--tx,#172033);padding:7px 10px;font-size:11px;font-weight:750;cursor:pointer}#app .subj-chip.primary{background:#173d49;color:white;border-color:#285b65}#app .subj-rec{border:1px solid #3e6e70;background:linear-gradient(135deg,#142f39,#1c2942);color:#f2fffc;border-radius:15px;padding:13px;margin-top:10px}#app .subj-rec p{font-size:12px;color:#c0d7d5;margin:5px 0 10px}#app .subj-empty{padding:13px;border-radius:12px;background:var(--bg,#f6f7fb);font-size:12px;color:var(--mu,#77839a)}@media(max-width:700px){#app .subj-layout{grid-template-columns:1fr}#app .subj-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#app .subj-heat{grid-template-columns:repeat(7,minmax(0,1fr))}#app .subj-hero{padding:16px}}';
+document.head.appendChild(st);
+let subject='eng';
+function belongs(c){return c&&!c.ng&&(subject==='eng'?ENG.has(c.g):c.g==='sp-math')}
+function name(){return subject==='eng'?'English':'Mathematics'}
+function stats(){
+ const map=new Map(),idx=new Map(DB.map((q,i)=>[String(q.id??i),i]));
+ (S.answerLog||[]).slice(-2000).forEach(a=>{const i=idx.get(String(a.questionId));if(i===undefined)return;const c=CATS.find(x=>x.id===DB[i].c);if(!belongs(c))return;const z=map.get(c.id)||{n:0,r:0};z.n++;if(a.correct)z.r++;map.set(c.id,z)});
+ return map;
+}
+function topics(){
+ const m=stats();return CATS.filter(belongs).map(c=>{const a=m.get(c.id)||{n:0,r:0};return Object.assign({},c,{n:a.n,r:a.r,acc:a.n?Math.round(a.r/a.n*100):0,count:DB.reduce((n,q)=>n+(q.c===c.id?1:0),0)})}).filter(c=>c.count>0);
+}
+function idsFor(filter){return DB.map((q,i)=>({q,i})).filter(x=>belongs(CATS.find(c=>c.id===x.q.c))&&(!filter||filter(x))).map(x=>x.i)}
+function startIds(ids,label){
+ if(!ids.length)return toast('No questions are available in this section yet.');
+ cfg.g=subject==='math'?'sp-math':'all';cfg.t='all';cfg.ty='';cfg.mist=false;cfg.sav=false;cfg.dueOnly=false;cfg.rangeMode=false;cfg.n=Math.min(50,ids.length);cfg.mode='practice';
+ launch(ids.slice(0,Math.min(50,ids.length)),'subject-'+subject,{dur:Math.max(600,Math.min(50,ids.length)*35),note:label});
+}
+function topicPractice(id){const c=CATS.find(x=>x.id===id);if(!c)return;cfg.g=c.g;cfg.t=c.id;cfg.ty='';cfg.mist=false;cfg.sav=false;cfg.dueOnly=false;cfg.rangeMode=false;cfg.n=25;cfg.mode='practice';start();scrollTo(0,0)}
+function renderPage(){
+ const ts=topics(),attempted=ts.reduce((n,x)=>n+x.n,0),correct=ts.reduce((n,x)=>n+x.r,0),acc=attempted?Math.round(correct/attempted*100):0;
+ const due=Object.keys(S.wrong||{}).filter(k=>S.wrong[k]&&S.wrong[k].n>0&&DB[+k]&&belongs(CATS.find(c=>c.id===DB[+k].c))).length;
+ const weak=ts.filter(x=>x.n>=5).sort((a,b)=>a.acc-b.acc)[0],unseen=ts.filter(x=>!x.n).length;
+ const rec=weak&&weak.acc<80?{title:'Priority: '+weak.name,desc:weak.acc+'% accuracy across '+weak.n+' answers. Rebuild accuracy with a focused 25-question round.',id:weak.id,label:'Practise weak topic'}:unseen?{title:'Explore an untouched topic',desc:unseen+' topics have no recorded attempts yet. Start with a short topic test.',id:ts.find(x=>!x.n).id,label:'Start a new topic'}:{title:'Keep your '+name()+' skills active',desc:'Complete a fresh practice set and review every incorrect answer.',id:null,label:'Start mixed practice'};
+ const ordered=ts.slice().sort((a,b)=>(a.n?0:1)-(b.n?0:1)||a.acc-b.acc||a.name.localeCompare(b.name));
+ const heat=ordered.slice(0,48).map(x=>'<i class="'+(x.n<1?'':x.acc>=80?'good':x.acc>=60?'mid':'low')+'" title="'+escS(x.name)+' · '+(x.n?x.acc+'%':'Not attempted')+'"></i>').join('');
+ const list=ordered.map(x=>'<div class="subj-topic"><div class="subj-topic-head"><b>'+escS(x.name)+'</b><span>'+(x.n?x.acc+'% · '+x.n+' Q':'Not attempted')+'</span></div><div class="subj-track"><i style="width:'+x.acc+'%"></i></div><div class="subj-topic-actions"><button class="subj-chip primary" data-topic="'+escS(x.id)+'">Practise 25</button><span class="subj-muted">'+x.count.toLocaleString('en-IN')+' questions in bank</span></div></div>').join('');
+ const label=name(),emoji=subject==='math'?'🧮':'📘';
+ return '<main class="subj-page"><div class="subj-top"><button class="btn s g" id="subj-home">← Dashboard</button><span class="tag">SUBJECT WORKSPACE</span></div><section class="subj-hero"><div class="subj-eyebrow">CATALYST · '+label.toUpperCase()+' COMMAND CENTRE</div><h1>'+emoji+' '+label+'</h1><p>Your complete '+label+' workspace: question bank, personal analysis, knowledge heatmap, smart suggestions and focused practice.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px"><button class="btn" id="subj-start">Start '+label+' practice →</button><button class="btn g" id="subj-review">Review mistakes · '+due+'</button></div></section><div class="subj-metrics"><div class="subj-metric"><b>'+attempted.toLocaleString('en-IN')+'</b><small>Answers attempted</small></div><div class="subj-metric"><b>'+acc+'%</b><small>Overall accuracy</small></div><div class="subj-metric"><b>'+ts.length+'</b><small>Available topics</small></div><div class="subj-metric"><b>'+due+'</b><small>Open mistakes</small></div></div><div class="subj-layout"><div><section class="subj-panel"><h3>Knowledge heatmap</h3><p class="subj-muted">Green = strong · amber = developing · red = needs work · grey = not attempted.</p><div class="subj-heat">'+(heat||'<i></i>')+'</div><p class="subj-muted">'+ts.filter(x=>x.n&&x.acc>=80).length+' strong · '+ts.filter(x=>x.n&&x.acc>=60&&x.acc<80).length+' developing · '+ts.filter(x=>x.n&&x.acc<60).length+' needs work · '+unseen+' untouched</p></section><section class="subj-panel"><h3>Complete '+label+' syllabus</h3><p class="subj-muted">Every available topic from the loaded question bank. Select a topic to open its existing practice setup.</p>'+(list||'<div class="subj-empty">The subject question bank is loading or has no tagged topics.</div>')+'</section></div><aside><section class="subj-panel"><h3>Smart suggestion</h3><p class="subj-muted">Recommendations use your saved answer history, not guesses.</p><div class="subj-rec"><b>'+escS(rec.title)+'</b><p>'+escS(rec.desc)+'</p><button class="subj-chip primary" id="subj-recommend">'+rec.label+' →</button></div></section><section class="subj-panel"><h3>Practice studio</h3><p class="subj-muted">Choose a structured session.</p><div style="display:grid;gap:8px"><button class="subj-chip primary" id="subj-25">Quick practice · 25 Q</button><button class="subj-chip" id="subj-50">Deep practice · 50 Q</button><button class="subj-chip" id="subj-all">Full subject bank · first 50</button><button class="subj-chip" id="subj-weak">Weak topics only</button></div></section><section class="subj-panel"><h3>Progress insight</h3><p class="subj-muted">'+(attempted?'You have answered '+attempted+' '+label+' questions with '+acc+'% accuracy. '+(weak?'Current focus: '+weak.name+'.':'Build at least five attempts per topic for stronger analysis.'):'Your analysis will become meaningful after you answer questions in this subject.')+'</p></section></aside></div></main>';
+}
+function open(which){subject=which==='math'?'math':'eng';v='subject-hub';render();scrollTo(0,0)}
+window.catalystOpenSubject=open;
+window.catalystSubjectHome=function(){v='home';render();scrollTo(0,0)};
+const oldRender=render;
+render=function(){if(v==='subject-hub'){if(!user&&!guestMode){v='home';return oldRender.apply(this,arguments)}$('#nav').style.display='none';$('#app').innerHTML=renderPage();wire();return}return oldRender.apply(this,arguments)};
+function wire(){
+ const root=document.getElementById('app');if(!root)return;
+ root.querySelector('#subj-home')?.addEventListener('click',window.catalystSubjectHome);
+ root.querySelector('#subj-start')?.addEventListener('click',()=>startIds(idsFor(),'Starting '+name()+' practice'));
+ root.querySelector('#subj-all')?.addEventListener('click',()=>startIds(idsFor(),'Full '+name()+' practice'));
+ root.querySelector('#subj-review')?.addEventListener('click',()=>{const ids=Object.keys(S.wrong||{}).map(Number).filter(i=>DB[i]&&belongs(CATS.find(c=>c.id===DB[i].c)));startIds(ids,'Review '+name()+' mistakes')});
+ root.querySelector('#subj-25')?.addEventListener('click',()=>startIds(idsFor().slice(0,25),'Quick '+name()+' practice'));
+ root.querySelector('#subj-50')?.addEventListener('click',()=>startIds(idsFor().slice(0,50),'Deep '+name()+' practice'));
+ root.querySelector('#subj-weak')?.addEventListener('click',()=>{const w=topics().filter(x=>x.n>=5&&x.acc<75).sort((a,b)=>a.acc-b.acc)[0];if(!w)return toast('No weak topics detected yet.');topicPractice(w.id)});
+ root.querySelector('#subj-recommend')?.addEventListener('click',()=>{const ts=topics(),w=ts.filter(x=>x.n>=5).sort((a,b)=>a.acc-b.acc)[0],u=ts.find(x=>!x.n);if(w&&w.acc<80)topicPractice(w.id);else if(u)topicPractice(u.id);else startIds(idsFor(),'Mixed '+name()+' practice')});
+ root.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>topicPractice(b.dataset.topic)));
+}
 })();
