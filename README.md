@@ -309,3 +309,12 @@ Added a new Learning Intelligence hub to the mobile Power Centre with ten connec
 - **Study Groups:** creates local invite codes. Cross-account membership, shared leaderboards and cloud group messaging are not claimed until a secure group service is deployed.
 
 The suite is additive and uses existing question IDs and progress records. The service-worker cache is bumped to v94. Full browser/device QA and cloud group/rank deployment remain separate rollout steps.
+
+
+## v95 — Catalyst 2.0 Unified Learning Dashboard
+
+- Added a unified Command Dashboard with today's answers, recent accuracy, due revisions and seven-day activity.
+- Added PYQ Intelligence that includes only records explicitly marked verified and carrying exam, year and shift provenance. Existing records without those fields are excluded; no PYQ provenance is fabricated.
+- Added Revision Coach, Weakness Elimination, Full Exam Simulator entry point, English Mastery, Maths Speed Lab, Consistency Score, AI Doubt Solver entry point and Weekly Performance Report.
+- Practice launchers use the existing question bank and answer ledger. AI Doubt Solver requires the authenticated backend and configured server secrets. Full Exam Simulator currently launches the existing client-side mock flow; server-authoritative scoring still requires Netlify configuration and published Firestore exam packs.
+- Service-worker cache bumped to `psc-quiz-arena-v95` and includes `catalyst-2.js`.
