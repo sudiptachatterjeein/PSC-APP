@@ -62,12 +62,37 @@ body{background:radial-gradient(70% 50% at 100% 0,rgba(53,212,195,.09),transpare
 .avatar{background:#17413f!important;color:#9af0e6!important}
 @media(max-width:760px){.side{background:#09171d!important}.nav.active{background:#17343b!important}.question{font-size:20px;padding:16px}}
 
-</style></head><body><div class="shell"><aside class="side"><div class="brand"><div class="mark">✦</div><span>CATALYST <small style="color:#8190b3;font-size:10px">DESKTOP</small></span></div><div class="section">STUDY SPACE</div><div class="navwrap" id="navs"><button class="nav active" data-view="home"><span>▦</span>Overview</button><button class="nav" data-view="subjects"><span>▤</span>Subjects & topics</button><button class="nav" data-view="practice"><span>✎</span>Practice session</button><button class="nav" data-view="bank"><span>⌕</span>Question bank</button><button class="nav" data-view="review"><span>↻</span>Revision</button><div class="section">PERFORMANCE</div><button class="nav" data-view="progress"><span>▥</span>My progress</button></div><div class="sidefoot"><b>Same Catalyst study profile</b>Desktop and Android share this browser's local progress record. Cloud account sync is still handled by the Android app.</div></aside><main class="main"><header class="top"><div class="crumb">Workspace <span class="muted">/</span> <b id="crumb">Overview</b></div><div class="topright"><label class="theme-control" title="Choose app theme"><span>Theme</span><select id="themeSelect" aria-label="Choose theme"><option value="midnight">Midnight Pro</option><option value="daylight">Clean Light</option><option value="emerald">Emerald Focus</option><option value="indigo">Royal Purple</option><option value="cream">Warm Paper</option><option value="gaming">Gaming Arena</option><option value="graphite">Graphite</option><option value="amoled">AMOLED</option><option value="classic">Classic</option></select></label><input class="search" id="globalSearch" placeholder="Search questions or topics…"><a class="btn ghost" href="index.html" style="text-decoration:none">Open Android app ↗</a><div class="avatar" id="avatar">S</div></div></header><div class="content" id="view"><div class="empty">Loading your study workspace…</div></div></main></div>
+</style></head><body>
+<style>
+/* Desktop account gate — matches Catalyst mobile sign-in */
+.auth-gate{min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(60% 55% at 50% 0,rgba(53,212,195,.15),transparent 72%),#08151b;color:#eef9f7}
+.auth-card{width:min(100%,440px);padding:34px;border:1px solid #294b51;border-radius:24px;background:linear-gradient(145deg,#142b34,#0e2028);box-shadow:0 25px 80px rgba(0,0,0,.35)}
+.auth-mark{width:58px;height:58px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#8df2e5,#24a99c);color:#062b2a;font-size:30px;box-shadow:0 10px 30px rgba(53,212,195,.18);margin-bottom:23px}
+.auth-card h1{font-size:29px;letter-spacing:-1px;margin:5px 0 8px}.auth-card p{color:#9ab4b7}.auth-card input{width:100%;display:block;margin:10px 0;padding:13px 14px;background:#0c1d24;color:#eef9f7;border:1px solid #31535a;border-radius:11px;outline:none}.auth-card input:focus{border-color:#42d5c6;box-shadow:0 0 0 3px rgba(53,212,195,.1)}
+.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.auth-actions button,.auth-google{border:1px solid #31535a;border-radius:11px;padding:12px;color:#eef9f7;background:#18343b;font-weight:750}.auth-actions .primary,.auth-google{background:linear-gradient(135deg,#43d4c5,#188f88);color:#062b2a;border:0}.auth-google{width:100%;margin-top:12px}.auth-error{color:#ff9aa5!important;font-size:13px;min-height:18px}.account-pill{display:flex;align-items:center;gap:10px;color:#b7cece;font-size:12px}.account-pill button{padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+<div id="authGate" class="auth-gate">
+ <div class="auth-card">
+  <div class="auth-mark">✦</div><div class="eyebrow">WELCOME TO YOUR STUDY ARENA</div>
+  <h1>Learn. Play. Rank.</h1>
+  <p>Sign in to open your Catalyst desktop workspace. Your practice history, coins and progress stay connected to your account.</p>
+  <div id="authError" class="auth-error" role="alert"></div>
+  <input id="authEmail" type="email" autocomplete="email" placeholder="Email address">
+  <input id="authPassword" type="password" autocomplete="current-password" placeholder="Password (6+ characters)">
+  <div class="auth-actions"><button class="primary" onclick="desktopLogin('in')">Sign in</button><button onclick="desktopLogin('new')">Create account</button></div>
+  <button class="auth-google" onclick="desktopLogin('google')">Continue with Google</button>
+  <p style="font-size:12px;margin:18px 0 0">Secure sign-in powered by Firebase.</p>
+ </div>
+</div>
+<div class="shell" id="desktopShell" hidden><aside class="side"><div class="brand"><div class="mark">✦</div><span>CATALYST <small style="color:#8190b3;font-size:10px">DESKTOP</small></span></div><div class="section">STUDY SPACE</div><div class="navwrap" id="navs"><button class="nav active" data-view="home"><span>▦</span>Overview</button><button class="nav" data-view="subjects"><span>▤</span>Subjects & topics</button><button class="nav" data-view="practice"><span>✎</span>Practice session</button><button class="nav" data-view="bank"><span>⌕</span>Question bank</button><button class="nav" data-view="review"><span>↻</span>Revision</button><div class="section">PERFORMANCE</div><button class="nav" data-view="progress"><span>▥</span>My progress</button></div><div class="sidefoot"><b>Same Catalyst study profile</b>Desktop and Android share this browser's local progress record. Cloud account sync is still handled by the Android app.</div></aside><main class="main"><header class="top"><div class="crumb">Workspace <span class="muted">/</span> <b id="crumb">Overview</b></div><div class="topright"><label class="theme-control" title="Choose app theme"><span>Theme</span><select id="themeSelect" aria-label="Choose theme"><option value="midnight">Midnight Pro</option><option value="daylight">Clean Light</option><option value="emerald">Emerald Focus</option><option value="indigo">Royal Purple</option><option value="cream">Warm Paper</option><option value="gaming">Gaming Arena</option><option value="graphite">Graphite</option><option value="amoled">AMOLED</option><option value="classic">Classic</option></select></label><input class="search" id="globalSearch" placeholder="Search questions or topics…"><a class="btn ghost" href="index.html" style="text-decoration:none">Open Android app ↗</a><div class="avatar" id="avatar">S</div></div></header><div class="content" id="view"><div class="empty">Loading your study workspace…</div></div></main></div>
+<script src="config.js"></script>
 <script>
+let desktopAuth=null,desktopDb=null,desktopUser=null,desktopCloudBusy=false,desktopSaveTimer=null;
 const KEY='sscq_v2';let DB=[],CATS=[],GR=[],S={},view='home',selectedGroup='all',selectedCat='all',pool=[],qi=0,answers=[],current=[],revealed=false,goal=50;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function state(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{S={}}S.answerLog=Array.isArray(S.answerLog)?S.answerLog:[];S.coinLog=Array.isArray(S.coinLog)?S.coinLog:[];S.history=Array.isArray(S.history)?S.history:[];S.wrong=S.wrong||{};S.seen=S.seen||[];S.coins=+S.coins||0;S.answered=+S.answered||0;S.correct=+S.correct||0}
-function save(){S.upd=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}
+function save(){S.upd=Date.now();localStorage.setItem(KEY,JSON.stringify(S));if(desktopDb&&desktopUser){clearTimeout(desktopSaveTimer);const uid=desktopUser.uid,body={json:JSON.stringify(S),upd:S.upd};desktopSaveTimer=setTimeout(()=>{if(desktopUser&&desktopUser.uid===uid)desktopDb.doc('users/'+uid).set(body).catch(e=>console.warn('Desktop cloud save pending',e))},450)}}
 const uniq=a=>[...new Set(a)];
 function groupCats(g){return CATS.filter(c=>g==='all'||c.g===g)}
 function questionsFor(g='all',c='all'){return DB.map((q,i)=>({q,i})).filter(x=>(g==='all'||(CATS.find(c=>c.id===x.q.c)||{}).g===g)&&(c==='all'||x.q.c===c))}
@@ -103,5 +128,54 @@ $('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){setView('b
 document.addEventListener('keydown',e=>{if(view==='practice'&&pool.length&&answers[qi]&&e.key==='Enter'||view==='practice'&&pool.length&&answers[qi]&&e.key==='ArrowRight')nextQuestion()});
 function applyDesktopTheme(k){const valid=['midnight','graphite','indigo','amoled','daylight','cream','classic'];if(!valid.includes(k))k='indigo';document.documentElement.dataset.skin=k;try{localStorage.setItem('pscSkin',k)}catch(e){}const meta=document.querySelector('meta[name=theme-color]');if(meta){const colors={midnight:'#0e1318',graphite:'#121212',indigo:'#0b1020',amoled:'#000000',daylight:'#f3f5f9',cream:'#f7f2e9',classic:'#0b1020'};meta.content=colors[k]}const sel=$('#themeSelect');if(sel)sel.value=k}
 const initialDesktopSkin=(()=>{try{return localStorage.getItem('pscSkin')||'indigo'}catch(e){return'indigo'}})();applyDesktopTheme(initialDesktopSkin);$('#themeSelect').addEventListener('change',e=>applyDesktopTheme(e.target.value));window.addEventListener('storage',e=>{if(e.key==='pscSkin')applyDesktopTheme(e.newValue||'indigo')});
-state();loadData();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+async function desktopLogin(mode){
+ const err=$('#authError');err.textContent='';
+ if(!desktopAuth){err.textContent='Sign-in service is not ready. Reload and try again.';return}
+ try{
+  if(mode==='google'){const provider=new firebase.auth.GoogleAuthProvider();await desktopAuth.signInWithPopup(provider);return}
+  const email=$('#authEmail').value.trim(),password=$('#authPassword').value;
+  if(!email||!password){err.textContent='Enter your email and password.';return}
+  if(mode==='new')await desktopAuth.createUserWithEmailAndPassword(email,password);
+  else await desktopAuth.signInWithEmailAndPassword(email,password);
+ }catch(e){err.textContent=({ 'auth/invalid-credential':'Email or password is incorrect.','auth/email-already-in-use':'An account already exists for this email.','auth/weak-password':'Use a password with at least 6 characters.','auth/invalid-email':'Enter a valid email address.','auth/popup-closed-by-user':'Google sign-in was cancelled.','auth/unauthorized-domain':'Add this website domain to Firebase Authentication authorised domains.'})[e.code]||e.message||'Could not sign in. Please try again.'}
+}
+async function desktopSignOut(){if(desktopAuth)await desktopAuth.signOut()}
+function showDesktopAuth(message=''){ $('#desktopShell').hidden=true;$('#authGate').hidden=false;$('#authError').textContent=message; }
+async function startDesktopAccount(u){
+ desktopUser=u;$('#authGate').hidden=true;$('#desktopShell').hidden=false;
+ state();
+ try{
+  const snap=await desktopDb.doc('users/'+u.uid).get();
+  if(desktopUser&&desktopUser.uid===u.uid&&snap.exists){
+   const remote=JSON.parse(snap.data().json||'{}');
+   S={...remote,...S};
+   S.answerLog=[...new Map([...(remote.answerLog||[]),...(S.answerLog||[])].map(x=>[String(x.t)+':'+String(x.questionId),x])).values()].slice(-2000);
+   S.coinLog=[...new Map([...(remote.coinLog||[]),...(S.coinLog||[])].map(x=>[String(x.t)+':'+String(x.delta)+':'+String(x.kind),x])).values()].slice(-2000);
+   S.answered=Math.max(+remote.answered||0,+S.answered||0);S.correct=Math.max(+remote.correct||0,+S.correct||0);S.coins=Math.max(+remote.coins||0,+S.coins||0);
+   S.upd=Math.max(+remote.upd||0,+S.upd||0);localStorage.setItem(KEY,JSON.stringify(S));
+  }
+ }catch(e){console.warn('Could not restore cloud progress on desktop',e)}
+ if(!desktopUser||desktopUser.uid!==u.uid)return;
+ $('#accountEmail').textContent=u.email||u.displayName||'Signed in';
+ loadData();
+}
+async function initDesktopAuth(){
+ try{
+  if(!window.FIREBASE_CONFIG)throw new Error('Firebase configuration is missing from config.js');
+  const base='https://www.gstatic.com/firebasejs/10.12.2/';
+  const load=f=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=base+'firebase-'+f+'-compat.js';script.onload=resolve;script.onerror=()=>reject(new Error('Could not load Firebase '+f));document.head.append(script)});
+  await load('app');await load('auth');await load('firestore');
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  desktopAuth=firebase.auth();desktopDb=firebase.firestore();
+  try{await desktopAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(e){}
+  desktopAuth.onAuthStateChanged(u=>{if(u)startDesktopAccount(u);else{desktopUser=null;showDesktopAuth()}});
+ }catch(e){console.error(e);showDesktopAuth(e.message||'Unable to initialise sign-in. Check your connection.')}
+}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){setView('bank');$('#bankq').value=e.target.value;searchBank()}});
+document.addEventListener('keydown',e=>{if(view==='practice'&&pool.length&&answers[qi]&&(e.key==='Enter'||e.key==='ArrowRight'))nextQuestion()});
+const initialDesktopSkin=(()=>{try{return localStorage.getItem('pscSkin')||'indigo'}catch(e){return'indigo'}})();applyDesktopTheme(initialDesktopSkin);$('#themeSelect').addEventListener('change',e=>applyDesktopTheme(e.target.value));window.addEventListener('storage',e=>{if(e.key==='pscSkin')applyDesktopTheme(e.newValue||'indigo')});
+initDesktopAuth();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 </script></body></html>
