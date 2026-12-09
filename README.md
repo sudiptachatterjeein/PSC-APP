@@ -291,3 +291,21 @@ Publish exam packs as documents in Firestore collection `examPacks`, with docume
 ### Important rollout status
 
 This commit establishes the protected API and deployment contract; it does **not** claim that the live site is already provisioned. The Netlify secrets, Firestore exam packs and production Firestore security rules must be configured before live AI, official server-scored mocks or cloud revision can be enabled. The existing local practice and progress flow remains available. Review the deployment checklist before exposing these endpoints to learners.
+
+
+## v94 — Catalyst Learning Intelligence Suite
+
+Added a new Learning Intelligence hub to the mobile Power Centre with ten connected study tools:
+
+- **Knowledge Heatmap:** topic accuracy from the existing answer ledger, revision-due counts and transparent minimum-sample labels. Response speed is not fabricated because per-question timing is not consistently recorded.
+- **Exam Priority Radar:** ranks topics by the learner's recorded accuracy and attempt count. It explicitly does not claim to predict actual PYQs; verified year/shift-tagged historical data is needed for that.
+- **Smart Flashcards:** generates recall cards from saved mistakes and bookmarked questions, showing the correct answer and stored explanation.
+- **Mission 30:** 30-day challenge, configurable 50/100/200 daily targets and progress calculated from answer records.
+- **All India Rank Simulator:** honest readiness placeholder until a real server-validated cohort is available; no invented ranks or percentiles.
+- **Digital Revision Notebook:** personal notes saved into the existing progress object.
+- **Calculation Battle:** 60-second arithmetic rounds with a locally stored personal best.
+- **Vocabulary Intelligence:** discovers English/vocabulary-tagged questions in the loaded question bank and launches a practice round.
+- **Offline Question Packs:** downloads available question JSON packs into a dedicated device cache; cloud features still require internet.
+- **Study Groups:** creates local invite codes. Cross-account membership, shared leaderboards and cloud group messaging are not claimed until a secure group service is deployed.
+
+The suite is additive and uses existing question IDs and progress records. The service-worker cache is bumped to v94. Full browser/device QA and cloud group/rank deployment remain separate rollout steps.
