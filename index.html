@@ -742,6 +742,39 @@ async function initFb(){if(!window.FIREBASE_CONFIG){authError='Authentication is
    }catch(e){console.warn('Background account sync failed',e);cloudSyncState='pending';toast('Cloud sync delayed; your local progress is available')}})();
   });
  }catch(e){console.error(e);fb=null;authError='Could not connect to the sign-in service. Check your internet connection and retry.';authReady=true;render()}}
+async function login(mode){
+ if(!fb){authError='Firebase is still connecting. Please wait a moment and try again.';render();return}
+ try{
+  authError='';
+  if(mode==='g'){
+   const provider=new firebase.auth.GoogleAuthProvider();
+   await fb.auth.signInWithRedirect(provider);
+   return;
+  }
+  const email=(($('#em')||{}).value||'').trim();
+  const password=(($('#pw')||{}).value||'');
+  if(!email||!password){toast('Enter your email and password');return}
+  if(password.length<6){toast('Password must contain at least 6 characters');return}
+  if(mode==='new')await fb.auth.createUserWithEmailAndPassword(email,password);
+  else await fb.auth.signInWithEmailAndPassword(email,password);
+ }catch(e){
+  console.warn('Firebase sign-in failed',e);
+  const messages={
+   'auth/email-already-in-use':'An account already exists with this email. Please sign in.',
+   'auth/invalid-email':'Enter a valid email address.',
+   'auth/user-not-found':'No account found. Create an account first.',
+   'auth/wrong-password':'Incorrect password. Try again.',
+   'auth/invalid-credential':'Email or password is incorrect.',
+   'auth/weak-password':'Choose a stronger password (at least 6 characters).',
+   'auth/too-many-requests':'Too many attempts. Wait a while and try again.',
+   'auth/network-request-failed':'Network error. Check your internet connection.',
+   'auth/operation-not-allowed':'This sign-in method is disabled in Firebase Authentication settings.',
+   'auth/unauthorized-domain':'This website domain is not authorised in Firebase Authentication settings.'
+  };
+  authError=messages[e.code]||('Sign-in failed: '+(e.message||'Please try again.'));
+  render();
+ }
+}
 function paintSyncStatus(){
  const state=cloudSyncState,ok=!!user&&state==='synced',busy=!!user&&['connecting','merging'].includes(state);
  const badge=document.querySelector('.sync-indicator'),logo=document.querySelector('.brand-mark');
