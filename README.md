@@ -1,6 +1,6 @@
 # Catalyst — Android-installable PWA
 
-Mobile-first quiz app with sign-in, instant answer solutions, coins, question navigation, offline caching and an active-student leaderboard. The question bank has 13,000 questions (7,500 original + 5,500 added in v5).
+Mobile-first quiz app with sign-in, instant answer solutions, coins, question navigation, offline caching and an active-student leaderboard. The question bank has 13,000 questions (7,500 original + 5,500 added in v5).\n\n## Release history\nSee the [consolidated version-wise change log](CHANGELOG.md) for the v107–v118 updates from 9 December 2026.
 
 ## Product roadmap
 
