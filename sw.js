@@ -1,17 +1,35 @@
-const C='psc-quiz-arena-v111',F=['/','/index.html','/questions.json','/english_advanced_packs.json','/error_correction_pack.json','/guide.json','/prepositions_pack.json','/history_science_pack.json','/indian_history_practice_pack.json','/indian_history_batch_01.json','/more_pack.json','/special_pack.json','/wbpsc_sets_pack.json','/ultra_pack.json','/math_pack.json','/general_science_ssc_mts.json','/ca_pack.json','/ca_nov25_pack.json','/daily_super_set_500.json','/daily_english_grammar_50.json','/config.js','/study-planner.js','/bulk-tools.js','/app-version.js','/app-enhancements.js','/intelligence-center.js','/power-centre.js','/catalyst-backend.js','/catalyst-suite.js','/catalyst-2.js','/speed-practice.js','/india-static-gk.js','/desktop.html','/icon.svg','/manifest.json','/icon-192.png','/icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F))));
-self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('psc-quiz-arena-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET'||!e.request.url.startsWith(self.location.origin))return;
- if(e.request.mode==='navigate'){
-  e.respondWith(fetch(e.request).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));}return r;}).catch(()=>caches.match(e.request).then(r=>r||caches.match('/index.html'))));
-  return;
- }
- e.respondWith(caches.open(C).then(async cache=>{
-  const cached=await cache.match(e.request);
-  const network=fetch(e.request).then(r=>{if(r.ok)cache.put(e.request,r.clone()).catch(()=>{});return r;});
-  if(cached){e.waitUntil(network.catch(()=>{}));return cached;}
-  return network.catch(()=>cache.match('/index.html'));
+/* Catalyst service worker v112: resilient install + network-first updates. */
+const C='psc-quiz-arena-v112';
+const F=['/','/index.html','/questions.json','/english_advanced_packs.json','/error_correction_pack.json','/guide.json','/prepositions_pack.json','/history_science_pack.json','/indian_history_practice_pack.json','/indian_history_batch_01.json','/more_pack.json','/special_pack.json','/wbpsc_sets_pack.json','/ultra_pack.json','/math_pack.json','/general_science_ssc_mts.json','/ca_pack.json','/ca_nov25_pack.json','/daily_super_set_500.json','/daily_english_grammar_50.json','/config.js','/study-planner.js','/bulk-tools.js','/app-version.js','/app-enhancements.js','/intelligence-center.js','/power-centre.js','/catalyst-backend.js','/catalyst-suite.js','/catalyst-2.js','/speed-practice.js','/india-static-gk.js','/desktop.html','/icon.svg','/manifest.json','/icon-192.png','/icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(C);
+ // Cache each asset independently: one missing optional asset must not abort the update.
+ await Promise.all(F.map(async url=>{
+  try{const response=await fetch(url,{cache:'no-store'});if(response.ok)await cache.put(url,response);}
+  catch(error){console.warn('Precache skipped:',url,error);}
  }));
+})()));
+self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ const keys=await caches.keys();
+ await Promise.all(keys.filter(key=>key.startsWith('psc-quiz-arena-')&&key!==C).map(key=>caches.delete(key)));
+ await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+ const request=event.request;
+ if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(C);
+  try{
+   // Bypass stale browser HTTP cache so published scripts and data arrive promptly.
+   const freshRequest=new Request(request,{cache:'no-store'});
+   const response=await fetch(freshRequest);
+   if(response&&response.ok)cache.put(request,response.clone()).catch(()=>{});
+   return response;
+  }catch(error){
+   return await cache.match(request)||await cache.match(new URL(request.url).pathname)||(
+    request.mode==='navigate'?await cache.match('/index.html'):undefined
+   )||Response.error();
+  }
+ })());
 });
