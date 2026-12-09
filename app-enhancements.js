@@ -147,7 +147,7 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
   {title:'Catalyst practice coach: adaptive weak-topic practice',url:''},
   {title:'New practice challenges and question-bank improvements',url:''}
  ];
- let headlines=[],lastRefresh=0,host=null,observer=null,refreshing=false;
+ let headlines=[],lastRefresh=0,host=null,observer=null,refreshing=false,feedError=false;
  function ensure(){
   const root=document.getElementById('app');
   if(!root)return;
@@ -167,24 +167,36 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
   if(!host||!host.isConnected)return;
   const all=[...headlines.slice(0,12).map(x=>({...x,kind:'CURRENT AFFAIRS'})),...appItems];
   const repeated=all.concat(all);
-  host.innerHTML='<div class="cl-head"><span>CATALYST LIVE UPDATES</span><span class="cl-live"><i class="cl-dot"></i> LIVE</span></div><div class="cl-window"><div class="cl-track">'+repeated.map((x,i)=>'<button class="cl-item" data-i="'+(i%all.length)+'">'+esc(x.title)+'</button>').join('')+'</div></div><div class="cl-foot"><span>Current Affairs · App Updates</span><span>'+(lastRefresh?'Updated '+new Date(lastRefresh).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Loading current affairs…')+'</span></div>';
+  host.innerHTML='<div class="cl-head"><span>CATALYST LIVE UPDATES</span><span class="cl-live"><i class="cl-dot"></i> LIVE</span></div><div class="cl-window"><div class="cl-track">'+repeated.map((x,i)=>'<button class="cl-item" data-i="'+(i%all.length)+'">'+esc(x.title)+'</button>').join('')+'</div></div><div class="cl-foot"><span>Current Affairs · App Updates</span><span>'+(lastRefresh?'Updated '+new Date(lastRefresh).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):(feedError?'Feed reconnecting…':'Loading current affairs…'))+'</span></div>';
   host.querySelectorAll('.cl-item').forEach(b=>b.addEventListener('click',()=>{const x=all[+b.dataset.i];if(x&&x.url)window.open(x.url,'_blank','noopener');else if(x)alert(x.title)}));
  }
  async function refresh(){
   if(refreshing)return;
   refreshing=true;
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4500);
+  const rss='https://news.google.com/rss/search?q=India+current+affairs+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen';
+  const sources=[
+   'https://proxy.cors.dev/'+rss,
+   'https://api.allorigins.win/raw?url='+encodeURIComponent(rss)
+  ];
   try{
-   const rss='https://news.google.com/rss/search?q=India+current+affairs+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen';
-   const proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(rss);
-   const response=await fetch(proxy,{signal:controller.signal,cache:'no-store'});
-   if(!response.ok)throw Error('Feed unavailable: '+response.status);
-   const xml=new DOMParser().parseFromString(await response.text(),'text/xml');
-   if(xml.querySelector('parsererror'))throw Error('Invalid news feed');
-   const parsed=[...xml.querySelectorAll('item')].slice(0,12).map(n=>({title:n.querySelector('title')?.textContent?.trim(),url:n.querySelector('link')?.textContent?.trim()})).filter(x=>x.title&&x.url);
-   if(parsed.length){headlines=parsed;lastRefresh=Date.now();}
-  }catch(e){console.warn('Catalyst current-affairs feed unavailable; retaining last successful headlines.',e)}
-  finally{clearTimeout(timer);refreshing=false;ensure();}
+   let parsed=[];
+   for(const url of sources){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+    try{
+     const response=await fetch(url,{signal:controller.signal,cache:'no-store'});
+     if(!response.ok)throw Error('Feed unavailable: '+response.status);
+     const xml=new DOMParser().parseFromString(await response.text(),'text/xml');
+     if(xml.querySelector('parsererror'))throw Error('Invalid news feed');
+     parsed=[...xml.querySelectorAll('item')].slice(0,12).map(n=>({title:n.querySelector('title')?.textContent?.trim(),url:n.querySelector('link')?.textContent?.trim()})).filter(x=>x.title&&x.url);
+     if(!parsed.length)throw Error('No current-affairs headlines returned');
+     break;
+    }catch(sourceError){console.warn('Catalyst feed source failed; trying backup.',sourceError)}
+    finally{clearTimeout(timer)}
+   }
+   if(!parsed.length)throw Error('All current-affairs feed sources failed');
+   headlines=parsed;lastRefresh=Date.now();feedError=false;
+  }catch(e){feedError=true;console.warn('Catalyst current-affairs feed unavailable; retaining last successful headlines.',e)}
+  finally{refreshing=false;ensure();}
  }
  function watch(){
   const root=document.getElementById('app');
