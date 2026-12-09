@@ -35,8 +35,8 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 #sync{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;background:var(--s);border:1px solid var(--ln);font-size:13px;font-weight:600}
 #sync svg{width:16px;height:16px}
 #sync i{width:7px;height:7px;border-radius:50%;background:var(--mu)}
-#sync.ok i{background:var(--ok)}#sync.err i{background:var(--no)}#sync.busy svg{animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
+#sync.ok i{background:var(--ok)}#sync.busy i{background:#f59e0b}#sync.off i,#sync.paused i{background:#ef4444}#sync.err i{background:#3b82f6;animation:serverPulse 1s ease-in-out infinite}#sync.busy svg{animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes serverPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 #3b82f680}50%{opacity:.35;box-shadow:0 0 0 5px #3b82f800}}
 main{padding:12px}
 .card{background:var(--s);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px}
 .row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.mu{color:var(--mu);font-size:13px}
@@ -192,8 +192,8 @@ function homeExtras(){
  '<div class="card"><div class="row sp"><b>Data safety</b><span class="mu">'+(user?'Cloud sync on':'Device save')+'</span></div><div class="grid" style="margin-top:8px"><button class="btn o" data-a="bk">Backup</button><button class="btn o" data-a="sync">Sync now</button></div><p class="mu" style="margin-top:7px">Progress, coins, bookmarks and revision history save locally and sync when signed in.</p></div>'+
  '<h2>Leaderboard · Top 2</h2><div id="home-leaderboard" class="card">'+(user?'Loading top learners…':'Sign in and sync to view the top two learners.')+'</div>';
 }
-let leaderboardBusy=false,leaderboardAt=0;
-async function loadHomeLeaderboard(){if(!user||!fb||leaderboardBusy||Date.now()-leaderboardAt<60000)return;leaderboardBusy=true;try{const snap=await fb.db.collection('leaderboard').orderBy('coins','desc').limit(2).get();leaderboardAt=Date.now();const el=$('#home-leaderboard');if(el&&view==='home')el.innerHTML=snap.docs.length?snap.docs.map((d,i)=>{const x=d.data();return '<div class="row sp" style="padding:7px 0"><b>'+(i+1)+'. '+esc(x.name||'Learner')+'</b><span class="mu">🪙 '+Math.max(0,+x.coins||0)+'</span></div>'}).join(''):'<p class="mu">No leaderboard entries yet.</p>'}catch(e){console.warn('Leaderboard read failed',e)}finally{leaderboardBusy=false}}
+let leaderboardBusy=false,leaderboardAt=0,leaderboardUid='';
+async function loadHomeLeaderboard(force){if(!user||!fb||leaderboardBusy)return;if(leaderboardUid!==user.uid){leaderboardUid=user.uid;leaderboardAt=0}if(!force&&Date.now()-leaderboardAt<15000)return;leaderboardBusy=true;const uid=user.uid;try{const snap=await fb.db.collection('leaderboard').orderBy('coins','desc').limit(20).get();if(!user||user.uid!==uid)return;leaderboardAt=Date.now();const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(+b.coins||0)-(+a.coins||0)||(+b.quizzes||0)-(+a.quizzes||0)||(+b.activeAt||0)-(+a.activeAt||0)||a.id.localeCompare(b.id)).slice(0,2);const el=$('#home-leaderboard');if(el&&view==='home')el.innerHTML=rows.length?rows.map((x,i)=>'<div class="row sp" style="padding:7px 0"><b>'+(i+1)+'. '+esc(x.name||'Learner')+'</b><span class="mu">🪙 '+Math.max(0,+x.coins||0)+'</span></div>').join(''):'<p class="mu">No leaderboard entries yet.</p>'}catch(e){console.warn('Leaderboard read failed',e)}finally{leaderboardBusy=false}}
 function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGoal||50,pct=Math.min(100,Math.round(n/g*100)),d=due().length,last=(()=>{try{return JSON.parse(localStorage.pscLast2)}catch{return null}})();
  const acc=S.answered?Math.round(S.correct/S.answered*100):0,hr=S.history.slice(0,4);
  return`<div class="card"><div class="row sp"><b>${S.name?'Hi, '+esc(S.name):'Today'}</b><span class="mu">${S.streak?'🔥 '+S.streak+'-day streak':'Start a streak today'}</span></div>
@@ -288,8 +288,8 @@ function closeSheet(){document.querySelectorAll('.sheet').forEach(s=>s.remove())
 /* ---------- cloud sync (same Firestore document as before: users/<uid> {json, upd}) ---------- */
 let fb=null,user=null,SY={st:'local',at:0},unsub=null,pushing=null;
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
-const syncText=()=>!user?'Progress is saved on this device only':SY.st==='busy'?'Syncing…':SY.st==='err'?'Last sync failed. Tap Sync to retry':SY.st==='off'?'Offline. Will sync when you reconnect':SY.at?'Synced '+ago(SY.at):'Signed in';
-function paintSync(){const b=$('#sync');if(!b)return;const st=!user?'local':SY.st;b.className=st==='ok'?'ok':st==='busy'?'busy':st==='err'||st==='off'?'err':'';$('#sl').textContent=!user?'Sign in':st==='busy'?'Syncing':st==='ok'?'Synced':st==='off'?'Offline':st==='err'?'Retry':'Sync'}
+const syncText=()=>!user?'Progress is saved on this device only':SY.st==='busy'?'Syncing…':SY.st==='err'?'Server error. Tap Sync to retry':SY.st==='off'?'Offline. Will sync when you reconnect':SY.st==='paused'?'Sync paused while app is in background':SY.at?'Synced '+ago(SY.at):'Signed in';
+function paintSync(){const b=$('#sync');if(!b)return;const st=!user?'local':SY.st;b.className=['ok','busy','err','off','paused'].includes(st)?st:'';$('#sl').textContent=!user?'Sign in':st==='busy'?'Syncing':st==='ok'?'Synced':st==='off'?'Offline':st==='paused'?'Paused':st==='err'?'Server issue':'Sync'}
 const setSync=(st,at)=>{SY.st=st;if(at)SY.at=at;paintSync();const e=$('#st');if(e)e.textContent=syncText()};
 async function loadFb(){if(fb)return fb;if(!window.FIREBASE_CONFIG)throw Error('Cloud sync is not configured');const b='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
  const ld=f=>new Promise((r,j)=>{const s=document.createElement('script');s.src=b+f+'-compat.js';s.onload=r;s.onerror=()=>j(Error('Could not load Firebase'));document.head.append(s)});
@@ -305,7 +305,7 @@ function merge(o){o=o||{};const h=new Map();[...S.history,...(o.history||[])].fo
  localStorage[KEY]=JSON.stringify(S)}
 function pushCloud(){if(!user||!fb)return Promise.resolve();const uid=user.uid,p={json:JSON.stringify(S),upd:S.upd||Date.now()};setSync('busy');
  pushing=(pushing||Promise.resolve()).catch(()=>{}).then(()=>{if(!user||user.uid!==uid)return 0;const latest={json:JSON.stringify(S),upd:Math.max(S.upd||0,Date.now())};return fb.db.doc('users/'+uid).set(latest)}).then(()=>{if(user&&user.uid===uid)setSync('ok',Date.now())}).catch(e=>{console.warn(e);setSync(navigator.onLine?'err':'off')});return pushing}
-async function syncBoard(){if(!user||!fb)return;try{await fb.db.doc('leaderboard/'+user.uid).set({name:(S.name||user.displayName||(user.email||'Student').split('@')[0]).slice(0,40),coins:Math.max(0,S.coins),quizzes:Math.max(0,S.quizzes),accuracy:S.answered?Math.round(S.correct/S.answered*100):0,activeAt:Date.now()})}catch(e){console.warn('Leaderboard sync failed',e)}}
+async function syncBoard(){if(!user||!fb)return;const uid=user.uid;try{await fb.db.doc('leaderboard/'+uid).set({name:(S.name||user.displayName||(user.email||'Student').split('@')[0]).slice(0,40),coins:Math.max(0,S.coins),quizzes:Math.max(0,S.quizzes),accuracy:S.answered?Math.round(S.correct/S.answered*100):0,activeAt:Date.now()});if(user&&user.uid===uid){leaderboardAt=0;if(view==='home')loadHomeLeaderboard(true)}}catch(e){console.warn('Leaderboard sync failed',e)}}
 async function syncNow(manual){if(!navigator.onLine){setSync('off');manual&&toast('You are offline');return}
  try{await loadFb()}catch(e){manual&&toast(e.message);return}
  if(!user){manual&&sheet('in');return}
@@ -328,8 +328,8 @@ async function emailIn(){try{await loadFb();await fb.auth.signInWithEmailAndPass
 async function emailUp(){try{await loadFb();await fb.auth.createUserWithEmailAndPassword($('#em').value.trim(),$('#pw').value)}catch(e){authErr(e)}}
 async function googleIn(){try{await loadFb();await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await fb.auth.signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code)){await fb.auth.signInWithRedirect(p);return}throw e}}catch(e){authErr(e)}}
 function persistBeforeExit(){try{if(Q)persistQ();localStorage[KEY]=JSON.stringify(S)}catch(e){console.warn('Local progress flush failed',e)}}
-addEventListener('pagehide',()=>{persistBeforeExit();if(user&&navigator.onLine)pushCloud()});
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){persistBeforeExit();if(user&&navigator.onLine)pushCloud()}});
+addEventListener('pagehide',()=>{persistBeforeExit();if(user&&navigator.onLine)pushCloud();setSync('paused')});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){persistBeforeExit();if(user&&navigator.onLine)pushCloud();setSync('paused')}else if(user){if(navigator.onLine)pushCloud();else setSync('off')}});
 addEventListener('online',()=>user&&pushCloud());addEventListener('offline',()=>setSync('off'));addEventListener('storage',e=>{if(e.key==='pscTheme2'){const t=e.newValue||'auto';document.documentElement.dataset.theme=t;document.documentElement.dataset.t=(['midnight','emerald','purple','copper'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'dark':'light'}});
 
 /* ---------- boot ---------- */
