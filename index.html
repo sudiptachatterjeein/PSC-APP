@@ -225,8 +225,56 @@ function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGo
  <div class="stats card" style="margin-top:10px"><div><b>${S.answered}</b><span>Answered</span></div><div><b>${acc}%</b><span>Accuracy</span></div><div><b>${S.quizzes}</b><span>Quizzes</span></div><div><b>${S.best}</b><span>Best streak</span></div></div>
  ${homeExtras()} ${hr.length?`<h2>Recent</h2><div class="list">${hr.map(a=>{const c=calc(a);return`<button data-a="noop"><span>${esc(catName(a.cat))}</span><small>${c.r}/${c.n} · ${new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`:''}`}
 function catName(c){if(c==='all')return'Full mix';if(c==='mist')return'Mistakes';if(c==='saved')return'Saved';if(c==='retry')return'Retry';if(c==='daily')return'Daily challenge';if(c.startsWith('g:'))return(GR.find(g=>g.id===c.slice(2))||{}).name||c;const x=CATS.find(x=>x.id===c);return x?nm(x.name):c}
+
+/* ---------- generated mental-maths and spelling practice ---------- */
+let SK=null;
+const SPELL_WORDS=['accommodate','accommodation','achievement','aggressive','apparent','argument','beginning','believe','calendar','cemetery','committee','conscience','conscientious','definitely','embarrass','environment','existence','foreign','government','independent','knowledge','maintenance','millennium','necessary','occasion','occurrence','parallel','privilege','pronunciation','questionnaire','receive','recommend','referred','restaurant','rhythm','separate','successful','tomorrow','twelfth','weird'];
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const uniq=(a)=>[...new Set(a.map(Number))];
+function skillQuestion(kind){
+ let q='',ans=0,why='';
+ if(kind==='bodmas'){
+  const a=rnd(3,18),b=rnd(2,12),d=rnd(2,9),op=Math.random()<.5?'+':'-';
+  ans=op==='+'?a+b*d:a-b*d;q=`${a} ${op} ${b} × ${d} = ?`;why=`Multiplication first: ${b} × ${d} = ${b*d}; then ${op} ${a}, giving ${ans}.`;
+ }else if(kind==='series'){
+  const start=rnd(2,18),step=rnd(2,12),sq=Math.random()<.35;
+  if(sq){const n=rnd(2,8);q=[1,2,3,4].map(x=>(n+x-1)**2).join(', ')+', ?';ans=(n+4)**2;why='Consecutive square numbers: '+(n+4)+'² = '+ans+'.'}
+  else{q=[0,1,2,3].map(x=>start+x*step).join(', ')+', ?';ans=start+4*step;why='Add '+step+' each time; next term = '+ans+'.'}
+ }else if(kind==='square'){const n=rnd(11,49);ans=n*n;q=`${n}² = ?`;why=`${n} × ${n} = ${ans}.`}
+ else if(kind==='cube'){const n=rnd(3,15);ans=n**3;q=`${n}³ = ?`;why=`${n} × ${n} × ${n} = ${ans}.`}
+ else if(kind==='percentage'){const base=[80,120,150,160,200,240,360,480,600,750,800,960][rnd(0,11)],p=[5,10,12.5,15,20,25,30,35,40,50,60,75][rnd(0,11)];ans=base*p/100;q=`What is ${p}% of ${base}?`;why=`${base} × ${p}/100 = ${ans}.`}
+ else if(kind==='multiplication'){const a=rnd(12,99),b=rnd(6,25);ans=a*b;q=`${a} × ${b} = ?`;why=`${a} × ${b} = ${ans}.`}
+ else{const a=rnd(125,999),b=rnd(125,999);ans=a+b;q=`${a} + ${b} = ?`;why=`${a} + ${b} = ${ans}.`}
+ const delta=Math.max(2,Math.round(Math.abs(ans)*.08)||2),opts=uniq([ans,ans+delta,ans-delta,ans+(rnd(1,3)*delta)]);
+ while(opts.length<4)opts.push(ans+rnd(-20,20));
+ const shuffled=shuffle(opts).slice(0,4);
+ return{q,o:shuffled.map(String),a:shuffled.indexOf(ans),why};
+}
+function spellingQuestion(){
+ const word=SPELL_WORDS[rnd(0,SPELL_WORDS.length-1)];
+ const variants=[word,word.replace(/([a-z])\\1/,'$1'),word.replace(/ie/,'ei'),word+'e',word.slice(0,-1)];
+ let opts=[...new Set(variants)];while(opts.length<4)opts.push(word+'s'.repeat(opts.length));
+ opts=shuffle(opts.slice(0,4));return{q:'Choose the correctly spelt word:',o:opts,a:opts.indexOf(word),why:`Correct spelling: ${word}.`};
+}
+function newSkillQuestion(){if(!SK)return;SK.cur=SK.mode==='spelling'?spellingQuestion():skillQuestion(SK.mode);SK.answered=false;render()}
+function skillV(){
+ if(!SK)return practiceV();
+ const names={bodmas:'BODMAS',series:'Number Series',square:'Squares',cube:'Cubes',percentage:'Percentage',multiplication:'Multiplication',addition:'Addition',spelling:'Spelling Correction'};
+ const kinds=SK.kind==='math'?['bodmas','series','square','cube','percentage','multiplication','addition']:['spelling'];
+ const kindButtons=kinds.map(k=>`<button class="chip ${SK.mode===k?'on':''}" data-a="skillmode" data-k="${k}">${names[k]}</button>`).join('');
+ const x=SK.cur;
+ return `<div class="row sp" style="margin-bottom:10px"><button class="btn o" style="width:auto" data-a="skillback">‹ Back</button><b>${SK.kind==='math'?'Mind Calculation':'English · Spelling'}</b></div>
+ <div class="chips" style="margin-bottom:12px">${kindButtons}</div>
+ <div class="card"><div class="row sp"><span class="tag">${names[SK.mode]}</span><span class="mu">Score ${SK.right}/${SK.total}</span></div>
+ <div class="bar" style="margin:10px 0"><b style="width:${SK.total?Math.round(SK.right/SK.total*100):0}%"></b></div>
+ <div class="qt" style="font-size:20px;margin:18px 0">${esc(x.q)}</div>
+ <div class="list">${x.o.map((o,i)=>`<button class="card" style="text-align:left;width:100%;${SK.answered&&i===x.a?'border-color:var(--ok);':''}${SK.answered&&i===SK.choice&&i!==x.a?'border-color:var(--no);':''}" data-a="skillpick" data-i="${i}" ${SK.answered?'disabled':''}>${String.fromCharCode(65+i)}. ${esc(o)} ${SK.answered&&i===x.a?' ✓':''}</button>`).join('')}</div>
+ ${SK.answered?`<div class="ex" style="margin-top:12px"><b>${SK.choice===x.a?'Correct!':'Not quite.'}</b> ${esc(x.why)}</div><button class="btn" style="margin-top:12px" data-a="skillnext">Next question →</button>`:''}
+ </div><p class="mu">Questions are generated automatically for unlimited practice. Your score is for this session.</p>`;
+}
+
 function practiceV(){
- if(!P.g){const gs=GR.filter(g=>gCount(g.id)>0);return`<div class="grid" style="margin-bottom:10px"><button class="tile" data-a="open" data-t="all" data-g="all"><em>🎯</em><b>Full mix</b><span>${DB.length-DUP.size} questions</span></button>${gs.map(g=>`<button class="tile" data-a="grp" data-g="${esc(g.id)}"><em>${g.icon||'📚'}</em><b>${esc(nm(g.name))}</b><span>${gCount(g.id)} questions</span></button>`).join('')}</div>`}
+ if(!P.g){const gs=GR.filter(g=>gCount(g.id)>0);return`<div class="grid" style="margin-bottom:10px"><button class="tile" data-a="skillstart" data-k="math"><em>🧠</em><b>Mind Calculation</b><span>BODMAS · Series · Squares · Cubes · %</span></button><button class="tile" data-a="skillstart" data-k="spelling"><em>🔤</em><b>Spelling Correction</b><span>English spelling practice</span></button><button class="tile" data-a="open" data-t="all" data-g="all"><em>🎯</em><b>Full mix</b><span>${DB.length-DUP.size} questions</span></button>${gs.map(g=>`<button class="tile" data-a="grp" data-g="${esc(g.id)}"><em>${g.icon||'📚'}</em><b>${esc(nm(g.name))}</b><span>${gCount(g.id)} questions</span></button>`).join('')}</div>`}
  const g=GR.find(x=>x.id===P.g)||{},q=nz(P.q),cs=CATS.filter(c=>c.g===P.g&&CNT[c.id]&&(!q||nz(c.name).includes(q)));
  return`<div class="row" style="margin-bottom:10px"><button class="btn o" style="width:auto;padding:9px 14px" data-a="grp" data-g="">‹ Back</button><b style="flex:1">${esc(nm(g.name||''))}</b></div>
  <input id="sq" placeholder="Search topics" value="${esc(P.q)}" autocomplete="off" style="margin-bottom:10px">
@@ -268,13 +316,18 @@ function resultV(){const c=calc(R.a),pct=c.n?Math.round(c.r/c.n*100):0,wr=R.a.id
  ${resultAnalysisV(R.a,c)}
  <div class="grid"><button class="btn" data-a="again">Practise again</button><button class="btn o" data-a="go" data-v="home">Done</button></div>
  ${wr.length?`<h2>Review ${wr.length} wrong</h2>${wr.map(id=>{const q=DB[id];return`<div class="card"><div class="qt" style="font-size:15px;margin:0 0 6px">${esc(q.q)}</div><div style="color:var(--ok);font-weight:600">✓ ${esc(q.o[q.a])}</div>${q.explanation?`<div class="ex" style="margin-top:8px">${esc(q.explanation)}</div>`:''}</div>`}).join('')}`:''}`}
-const VIEWS={home:homeV,practice:practiceV,review:reviewV,me:meV,quiz:quizV,study:studyV,result:resultV},TT={study:'Study',home:'Catalyst',practice:'Practice',review:'Review',me:'Me',quiz:'Quiz',result:'Result'};
+const VIEWS={home:homeV,practice:practiceV,skill:skillV,review:reviewV,me:meV,quiz:quizV,study:studyV,result:resultV},TT={study:'Study',home:'Catalyst',practice:'Practice',skill:'Skill Practice',review:'Review',me:'Me',quiz:'Quiz',result:'Result'};
 function render(){const inQ=view==='quiz',inS=view==='study'&&ST;$('#app').classList.toggle('q',inQ||!!inS);$('#v').innerHTML=DB.length?VIEWS[view]():'<p class="empty">Loading questions…</p>';
  $('#ex').hidden=!(inQ||inS);$('#sb').hidden=!inQ;$('#sl').hidden=inQ||!!inS;if(inS)persistST();$('#ttl').textContent=inS?'Study · '+ST.label:inQ&&Q?Q.label+(Q.mock?' · Mock test':''):TT[view];$('#coin').textContent=inQ&&Q&&Q.mock?fmt(Math.max(0,Math.round((Q.end-Date.now())/1000))):'🪙 '+S.coins;$('#tabs').style.display=inQ||inS?'none':'';
  $('#tabs div').innerHTML=TABS.map(([k,l])=>`<button class="${view===k||(view==='result'&&k==='home')?'on':''}" data-a="go" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${l}</button>`).join('');paintSync();if(view==='home'&&user&&fb)loadHomeLeaderboard()}
 
 /* ---------- actions ---------- */
 const ACT={
+ skillstart(d){SK={kind:d.k==='math'?'math':'spelling',mode:d.k==='math'?'bodmas':'spelling',right:0,total:0,cur:null,answered:false};view='skill';newSkillQuestion();scrollTo(0,0)},
+ skillmode(d){if(!SK)return;SK.mode=d.k;newSkillQuestion()},
+ skillpick(d){if(!SK||SK.answered)return;SK.answered=true;SK.choice=+d.i;SK.total++;if(SK.choice===SK.cur.a)SK.right++;render()},
+ skillnext(){newSkillQuestion()},
+ skillback(){SK=null;view='practice';P.g=null;render()},
  goal(d){S.dailyGoal=+d.n;save();render()},
  go(d){if(d.i!==undefined)return go(+d.i);view=d.v;if(d.v==='practice')P.g=null;render();scrollTo(0,0)},
  grp(d){P.g=d.g||null;P.q='';render();scrollTo(0,0)},
