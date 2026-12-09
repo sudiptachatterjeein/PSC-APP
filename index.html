@@ -116,6 +116,10 @@ nav button svg{width:23px;height:23px}
 }
 
 @media(prefers-reduced-motion:reduce){#sync.busy svg{animation:none}}
+
+/* Basic copy deterrence: keep app content non-selectable, but preserve form editing. */
+#app,#tabs,.sheet{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app input,#app select,#app textarea,.sheet input,.sheet select,.sheet textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 </head>
 <body>
@@ -551,6 +555,14 @@ function flushOnBackground(){const now=Date.now();if(now-lastExitFlush<5000)retu
 addEventListener('pagehide',()=>{flushOnBackground();setSync('paused')});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){flushOnBackground();setSync('paused')}else if(user){if(navigator.onLine)pushCloud();else setSync('off')}});
 addEventListener('online',()=>user&&pushCloud());addEventListener('offline',()=>setSync('off'));addEventListener('storage',e=>{if(e.key==='pscTheme2'){const t=e.newValue||'auto';document.documentElement.dataset.theme=t;document.documentElement.dataset.t=(['midnight','emerald','purple','copper','ocean','rose','forest','sunset'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'dark':'light'}});
+
+
+/* Discourage casual copying of displayed app content. This is not DRM/security. */
+document.addEventListener('copy',e=>{if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;if(window.getSelection&&String(window.getSelection())){const a=document.getElementById('app'),t=e.target;if(a&&(a.contains(t)||document.querySelector('.sheet')?.contains(t))){e.preventDefault();toast('Copying is disabled for app content')}}});
+document.addEventListener('cut',e=>{if(!e.target.closest('input,textarea,select,[contenteditable="true"]')&&(document.getElementById('app')?.contains(e.target)||document.querySelector('.sheet')?.contains(e.target)))e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(document.getElementById('app')?.contains(e.target)||document.querySelector('.sheet')?.contains(e.target))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(document.getElementById('app')?.contains(e.target))e.preventDefault()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','x','u','s','a'].includes(e.key.toLowerCase())&&!e.target.closest('input,textarea,select,[contenteditable="true"]')&&(document.getElementById('app')?.contains(e.target)||document.querySelector('.sheet')?.contains(e.target))){e.preventDefault();if(['c','x'].includes(e.key.toLowerCase()))toast('Copying is disabled for app content')} });
 
 /* ---------- boot ---------- */
 render();
