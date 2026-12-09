@@ -266,3 +266,28 @@ The Power Centre is available from the mobile app home screen and bottom navigat
 The Power Centre is additive: existing question IDs, packs, test engine, account flow, coins and theme preferences remain intact. The service-worker cache was bumped to v91 and includes `power-centre.js`.
 
 **Important scope/security note:** browser-only features cannot provide authoritative exam timing, anti-cheat, fraud-proof coin awards or secure administrator publishing. Those require trusted backend functions and Firestore security rules. The in-app Study Tutor currently searches stored questions and displays their saved explanation; it does not call an external AI model.
+
+
+## v92 — Authenticated backend foundation
+
+Catalyst now includes a Netlify Functions API foundation for secure platform services.
+
+- **Authenticated AI Tutor endpoint:** verifies Firebase ID tokens, applies a per-user request limit, and calls the AI provider only from the server. The provider key is never shipped to the browser.
+- **Server-authoritative mock API:** starts attempts from published Firestore `examPacks`, withholds answer keys from the client, records server start/expiry times, and calculates results on the server at submission.
+- **Cloud revision API:** stores each signed-in learner's spaced-revision records in a private user subcollection.
+- **Client helper:** `catalyst-backend.js` exposes authenticated calls after Firebase has initialized.
+- **Netlify Functions:** configured under `netlify/functions`; runtime dependency is `firebase-admin`.
+
+### Required deployment configuration
+
+Set these Netlify environment variables before enabling the backend:
+
+- `FIREBASE_SERVICE_ACCOUNT_JSON`: the Firebase service-account JSON for project `psc1-bebd7` (store as a secret; never commit it).
+- `OPENAI_API_KEY`: server-only AI provider key.
+- Optional `OPENAI_MODEL`: defaults to `gpt-4.1-mini`.
+
+Publish exam packs as documents in Firestore collection `examPacks`, with document ID as `packId`, `published: true`, `title`, `durationSeconds`, and a `questions` array. Each question needs `id`, `question` (or `q`), `options` (or `o`), and `answer` (or `a`); optional `explanation` is returned only after submission. Keep this collection write-protected so only trusted administrators can publish or edit it.
+
+### Important rollout status
+
+This commit establishes the protected API and deployment contract; it does **not** claim that the live site is already provisioned. The Netlify secrets, Firestore exam packs and production Firestore security rules must be configured before live AI, official server-scored mocks or cloud revision can be enabled. The existing local practice and progress flow remains available. Review the deployment checklist before exposing these endpoints to learners.
