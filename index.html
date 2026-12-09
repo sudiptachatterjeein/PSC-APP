@@ -832,30 +832,36 @@ function paintSyncStatus(){
 }
 async function checkAppUpdate(){
  if(!('serviceWorker' in navigator)||!navigator.onLine)return 'unavailable';
- const reg=await navigator.serviceWorker.getRegistration()||await navigator.serviceWorker.register('sw.js');
+ const reg=await navigator.serviceWorker.getRegistration('/')||await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});
  await reg.update();
- let waiting=reg.waiting;
- if(!waiting&&reg.installing){
+ const waitForInstall=async worker=>{
+  if(!worker)return;
+  if(worker.state==='installed'||worker.state==='activated'||worker.state==='redundant')return;
   await new Promise(resolve=>{
-   const installing=reg.installing;
-   if(!installing){resolve();return}
-   const finish=()=>{if(['installed','activated','redundant'].includes(installing.state))resolve()};
-   installing.addEventListener('statechange',finish);
-   finish();
-   setTimeout(resolve,12000);
+   const done=()=>{if(['installed','activated','redundant'].includes(worker.state)){worker.removeEventListener('statechange',done);resolve()}};
+   worker.addEventListener('statechange',done);done();setTimeout(resolve,20000);
   });
-  waiting=reg.waiting;
- }
- if(waiting){
-  waiting.postMessage({type:'SKIP_WAITING'});
-  return 'updating';
+ };
+ let worker=reg.waiting;
+ if(!worker&&reg.installing){await waitForInstall(reg.installing);worker=reg.waiting;}
+ if(worker){
+  const changed=new Promise(resolve=>{
+   const finish=()=>{navigator.serviceWorker.removeEventListener('controllerchange',finish);resolve(true)};
+   navigator.serviceWorker.addEventListener('controllerchange',finish,{once:true});
+   setTimeout(()=>{navigator.serviceWorker.removeEventListener('controllerchange',finish);resolve(false)},12000);
+  });
+  worker.postMessage({type:'SKIP_WAITING'});
+  const activated=await changed;
+  if(activated){window.__catalystReloading=true;location.reload();return 'reloading'}
+  if(reg.active&&reg.active.state==='activated'){location.reload();return 'reloading'}
+  throw new Error('New service worker did not take control');
  }
  return 'current';
 }
 async function checkAppUpdateFromProfile(){
  try{
   const state=await checkAppUpdate();
-  toast(state==='updating'?'New version found. Updating Catalyst…':state==='current'?'Catalyst is already up to date.':'Update check unavailable while offline.');
+  toast(state==='reloading'?'Update installed. Reloading Catalyst…':state==='current'?'Catalyst is already up to date.':'Update check unavailable while offline.');
  }catch(e){console.warn('App update check failed',e);toast('Could not check for updates. Try again shortly.')}
 }
 async function manualSync(){
@@ -881,7 +887,7 @@ async function manualSync(){
   await syncLeaderboard();
   cloudSyncState='synced';paintSyncStatus();
   const update=await checkAppUpdate();
-  toast(update==='updating'?'Cloud sync complete · Installing latest app…':update==='current'?'Cloud sync complete · App is up to date':'Cloud sync complete · Update check unavailable');
+  toast(update==='reloading'?'Cloud sync complete · Installing latest app…':update==='current'?'Cloud sync complete · App is up to date':'Cloud sync complete · Update check unavailable');
  }catch(e){
   console.warn('Manual sync/update check failed',e);
   cloudSyncState='pending';paintSyncStatus();
