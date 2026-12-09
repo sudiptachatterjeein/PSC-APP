@@ -1,2 +1,2 @@
 /* Catalyst release metadata. Update on every published app change. */
-window.CATALYST_BUILD={version:'v117',updatedAt:'2026-12-09'};
+window.CATALYST_BUILD={version:'v118',updatedAt:'2026-12-09'};
