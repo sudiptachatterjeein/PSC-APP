@@ -240,3 +240,12 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 
 - Progress tab: sortable analytics table by subject, topic or day (7 days, 30 days, all saved).
 - Service-worker cache: `psc-quiz-arena-v66`.
+
+## v90 — Coach rotation, revision session size, subject mastery
+
+- **Next best topic now moves on.** The coach ranks topics by due revision, open mistakes, recent accuracy, unseen coverage and days since last practice. Topics you practised lately, or that the coach picked lately, are skipped, and ties rotate daily. Previously it was driven by lifetime mistake counts, so it kept showing the same topic.
+- **Revision session size.** Smart revision lets you pick **50 / 100 / 200 / All** questions per session (default 50, remembered on the device). The oldest-due questions come first and the rest stay queued. The result screen offers **Review next batch**.
+- **Subject mastery (Progress tab).** A daily-goal ring and a coverage ring, then one row per subject: bar length is questions seen, colour is accuracy. Tap a subject for its topics and a one-tap **Practise** button.
+- The **English practice topics** strip on Home is no longer a fixed list of four topics. It shows the six English topics that need you most right now and moves on as you practise.
+- The Smart Coach card on Home no longer repeats the topic the practice coach just suggested or you just practised.
+- Service-worker cache bumped to `psc-quiz-arena-v90`.

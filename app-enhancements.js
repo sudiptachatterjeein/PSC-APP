@@ -46,9 +46,10 @@ function drawCoach(){
  const right=(ds.week||[]).reduce((n,x)=>n+x.correct,0);
  const weekAcc=total?Math.round(right/total*100):0;
  const goal=[50,100,200].includes(+S.dailyGoal)?+S.dailyGoal:50;
- const first=weak[0];
+ const rec=typeof aiPracticeRecommendation==='function'?aiPracticeRecommendation():null,recent=typeof coachRecentTopics==='function'?coachRecentTopics():new Set();
+ const first=weak.find(w=>(!rec||w[0]!==rec.topic.id)&&!recent.has(w[0]));
  let heading='Build your consistency',detail='No urgent revision detected. Continue with a fresh mixed practice set to strengthen recall.',action='catalystStartFresh()',label='Start smart practice';
- if(due){heading='Revision is due';detail=due+' previously missed question'+(due===1?' is':'s are')+' ready for spaced revision. Review these before starting new material.';action='startDueReview()';label='Review due questions'}
+ if(due){heading='Revision is due';detail=due+' previously missed question'+(due===1?' is':'s are')+' ready for spaced revision. Review these before starting new material.';action='startDueReview()';label='Review '+(typeof revCount==='function'?revCount(due):due)+' due questions'}
  else if(first){heading='Focus on a weaker topic';detail=cname(first[0])+' is currently at '+Math.round(first[1].r/first[1].t*100)+'% accuracy across '+first[1].t+' attempts. A short focused set can help.';action='catalystStartWeak(\''+String(first[0]).replace(/[^a-zA-Z0-9_-]/g,'')+'\')';label='Practise weak topic'}
  const card=document.createElement('section');card.className='coach-card';
  card.innerHTML='<div class="coach-kicker">CATALYST SMART COACH</div><h2>'+esc(heading)+'</h2><p>'+esc(detail)+'</p>'+
@@ -165,10 +166,22 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
   if(hero.nextElementSibling!==host)hero.insertAdjacentElement('afterend',host);
   draw();
  }
+ /* Topics follow your progress (due revision, weak accuracy, unseen coverage) instead of a fixed list. */
+ let liveKey='',liveVal=null;
+ function liveTopics(){
+  try{
+   if(typeof coachRankTopics==='function'&&typeof ENG!=='undefined'&&Array.isArray(DB)&&DB.length&&S){
+    const key=[DB.length,S.upd,typeof todayKey==='function'?todayKey():''].join('|');
+    if(key!==liveKey){liveKey=key;liveVal=coachRankTopics(c=>ENG.has(c.g)&&!c.ng,6).map(c=>({id:c.id,title:String(c.name).replace(/\s*\(\d+\)\s*$/,'')}))}
+    if(liveVal&&liveVal.length)return liveVal;
+   }
+  }catch(err){}
+  return topics;
+ }
  function draw(){
   if(!host||!host.isConnected)return;
-  const repeated=topics.concat(topics);
-  host.innerHTML='<div class="cl-head"><span>ENGLISH PRACTICE TOPICS</span><span class="cl-live"><i class="cl-dot"></i> READY</span></div><div class="cl-window"><div class="cl-track">'+repeated.map((x,i)=>'<button class="cl-item" data-topic="'+x.id+'">'+x.title+'</button>').join('')+'</div></div><div class="cl-foot">Tap a topic to start practice · Prepositions · Phrasal Verbs · Synonyms · Antonyms</div>';
+  const list=liveTopics(),repeated=list.concat(list);
+  host.innerHTML='<div class="cl-head"><span>ENGLISH PRACTICE TOPICS</span><span class="cl-live"><i class="cl-dot"></i> READY</span></div><div class="cl-window"><div class="cl-track">'+repeated.map((x,i)=>'<button class="cl-item" data-topic="'+x.id+'">'+esc(x.title)+'</button>').join('')+'</div></div><div class="cl-foot">Tap a topic to start practice · '+list.slice(0,3).map(x=>esc(x.title)).join(' · ')+'</div>';
   host.querySelectorAll('.cl-item').forEach(button=>button.addEventListener('click',()=>openTopic(button.dataset.topic)));
  }
  function watch(){
