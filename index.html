@@ -276,6 +276,25 @@ function homeExtras(){
 let leaderboardBusy=false,leaderboardAt=0,leaderboardUid='';
 function paintLeaderboard(snap,uid){if(!user||user.uid!==uid)return;const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(+b.coins||0)-(+a.coins||0)||(+b.quizzes||0)-(+a.quizzes||0)||(+b.activeAt||0)-(+a.activeAt||0)||a.id.localeCompare(b.id)).slice(0,2);const el=$('#home-leaderboard');if(el&&view==='home')el.innerHTML=rows.length?rows.map((x,i)=>'<div class="row sp" style="padding:7px 0"><b>'+(i+1)+'. '+esc(x.name||'Learner')+'</b><span class="mu">🪙 '+Math.max(0,+x.coins||0)+'</span></div>').join(''):'<p class="mu">No leaderboard entries yet. Complete a quiz and sync to join.</p>'}
 async function loadHomeLeaderboard(force){if(!user||!fb||leaderboardBusy)return;const uid=user.uid;if(leaderboardUid!==uid){leaderboardUid=uid;leaderboardAt=0}if(!force&&Date.now()-leaderboardAt<60000)return;leaderboardBusy=true;const el=$('#home-leaderboard');if(el&&view==='home'&&!leaderboardAt)el.innerHTML='<p class="mu">Loading leaderboard…</p>';try{const snap=await fb.db.collection('leaderboard').orderBy('coins','desc').limit(100).get();if(!user||user.uid!==uid)return;leaderboardAt=Date.now();paintLeaderboard(snap,uid)}catch(e){console.warn('Leaderboard fetch failed',e);if(el&&view==='home')el.innerHTML='<p class="mu">Leaderboard unavailable: '+esc(e.code||e.message||'permission/network error')+'</p>'}finally{leaderboardBusy=false}}
+function intelligenceV(){
+ const weakTopics=weak(),today=todayN(),goal=S.dailyGoal||50;
+ const mission=S.flags&&S.flags.aiMission;
+ const day=mission?Math.min(30,Math.max(1,Math.floor((Date.now()-mission.startedAt)/DAY)+1)):0;
+ const pct=Math.min(100,Math.round(today/goal*100));
+ const focus=weakTopics[0],focusCat=focus&&CATS.find(c=>c.id===focus.c);
+ const learned=CATS.filter(c=>!c.ng&&DB.some(q=>q.c===c.id)).filter(c=>{const a=weakTopics.find(x=>x.c===c.id);return S.completedTopics.includes(c.id)||(a&&a.n>=10&&a.p>=80)}).length;
+ const total=CATS.filter(c=>!c.ng&&DB.some(q=>q.c===c.id)).length;
+ return `<section class="card" style="border-color:var(--ac);background:linear-gradient(145deg,var(--s),var(--s2))">
+ <div class="row sp"><b>🧠 CATALYST INTELLIGENCE</b><span class="tag">Adaptive coach</span></div>
+ <p class="mu" style="margin:5px 0 10px">Your next practice is selected from your real answer history.</p>
+ ${focus?'<div style="padding:10px;border-radius:10px;background:var(--bg);margin-bottom:9px"><div class="row sp"><b style="font-size:13px">Priority topic</b><b style="color:var(--no)">'+focus.p+'% accuracy</b></div><div style="font-size:13px;margin-top:3px">'+esc(focusCat?nm(focusCat.name):focus.c)+' · '+focus.n+' attempts</div><div class="bar" style="margin-top:7px"><b style="width:'+focus.p+'%;background:var(--no)"></b></div></div>':'<div class="mu" style="padding:8px 0">Complete at least 5 answers in a topic to activate weak-topic detection.</div>'}
+ <div class="row sp" style="font-size:12px;margin:6px 0"><span>Daily target · ${today}/${goal}</span><b>${pct}%</b></div><div class="bar"><b style="width:${pct}%"></b></div>
+ <div class="row sp" style="font-size:11px;color:var(--mu);margin-top:9px"><span>Topic mastery</span><b>${learned}/${total} mastered</b></div><div class="bar" style="margin-top:5px"><b style="width:${total?Math.round(learned/total*100):0}%"></b></div>
+ ${mission?'<div style="margin-top:10px;padding:9px;border-radius:9px;background:var(--bg);font-size:12px"><b>30-day exam mission · Day '+day+' of 30</b><div class="mu">'+(day>=30?'Mission window complete — review your results.':'Daily target: '+goal+' questions · '+Math.max(0,goal-today)+' remaining today')+'</div></div>':'<div class="mu" style="margin-top:9px">Start a 30-day mission to track daily targets and consistency.</div>'}
+ <div class="grid" style="margin-top:10px"><button class="btn" data-a="focus">${focus?'Practise weakest topic':'Start adaptive practice'}</button><button class="btn o" data-a="mock100">100-question mock</button></div>
+ ${mission?'':'<button class="btn o" data-a="mission" style="margin-top:7px">Start 30-day exam mission</button>'}
+ </section>`;
+}
 function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGoal||50,pct=Math.min(100,Math.round(n/g*100)),d=due().length,last=(()=>{try{return JSON.parse(localStorage.pscLast2)}catch{return null}})();
  const acc=S.answered?Math.round(S.correct/S.answered*100):0,hr=S.history.slice(0,4);
  return`<div class="card"><div class="row sp"><b>${S.name?'Hi, '+esc(S.name):'Today'}</b><span class="mu">${S.streak?'🔥 '+S.streak+'-day streak':'Start a streak today'}</span></div>
@@ -285,7 +304,7 @@ function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGo
  <div class="grid"><button class="btn" data-a="quick">Quick 10</button>${last?`<button class="btn o" data-a="again">Repeat last</button>`:`<button class="btn o" data-a="go" data-v="practice">Pick a topic</button>`}</div>
  ${d?`<button class="card row sp" style="width:100%;margin-top:10px;text-align:left" data-a="mist" data-due="1"><span><b>${d} mistake${d>1?'s':''} due for review</b><br><span class="mu">Clear them to earn them back</span></span><span style="color:var(--ac);font-weight:700">Start</span></button>`:''}
  <div class="stats card" style="margin-top:10px"><div><b>${S.answered}</b><span>Answered</span></div><div><b>${acc}%</b><span>Accuracy</span></div><div><b>${S.quizzes}</b><span>Quizzes</span></div><div><b>${S.best}</b><span>Best streak</span></div></div>
- ${homeExtras()} ${hr.length?`<h2>Recent</h2><div class="list">${hr.map(a=>{const c=calc(a);return`<button data-a="noop"><span>${esc(catName(a.cat))}</span><small>${c.r}/${c.n} · ${new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`:''}`}
+ ${intelligenceV()} ${homeExtras()} ${hr.length?`<h2>Recent</h2><div class="list">${hr.map(a=>{const c=calc(a);return`<button data-a="noop"><span>${esc(catName(a.cat))}</span><small>${c.r}/${c.n} · ${new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`:''}`}
 function catName(c){if(c==='all')return'Full mix';if(c==='mist')return'Mistakes';if(c==='saved')return'Saved';if(c==='retry')return'Retry';if(c==='daily')return'Daily challenge';if(c.startsWith('g:'))return(GR.find(g=>g.id===c.slice(2))||{}).name||c;const x=CATS.find(x=>x.id===c);return x?nm(x.name):c}
 
 /* ---------- generated mental-maths and spelling practice ---------- */
@@ -397,6 +416,9 @@ const ACT={
  skillnext(){newSkillQuestion()},
  skillback(){const g=SK&&SK.kind==='math'?'sp-math':'eng';SK=null;P.g=g;P.q='';view='practice';render()},
  goal(d){S.dailyGoal=+d.n;save();render()},
+ focus(){const w=weak()[0];if(w){const c=CATS.find(x=>x.id===w.c);startPractice(c?c.g:'all',w.c,25,false)}else startPractice('all','all',25,false)},
+ mock100(){startPractice('all','all',100,true)},
+ mission(){S.flags=S.flags||{};S.flags.aiMission={startedAt:Date.now(),version:1};save();render();toast('30-day exam mission started')},
  go(d){if(d.i!==undefined)return go(+d.i);view=d.v;if(d.v==='practice')P.g=null;render();scrollTo(0,0)},
  grp(d){P.g=d.g||null;P.q='';render();scrollTo(0,0)},
  open(d){sheet('count',d)},
