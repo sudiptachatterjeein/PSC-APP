@@ -187,7 +187,7 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
  }
  function watch(){
   const root=document.getElementById('app');
-  if(root&&!observer){observer=new MutationObserver(()=>requestAnimationFrame(ensure));observer.observe(root,{childList:true,subtree:true});}
+  if(root&&!observer){observer=new MutationObserver(()=>requestAnimationFrame(ensure));observer.observe(root,{childList:true});}
   ensure();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
