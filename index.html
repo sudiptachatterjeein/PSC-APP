@@ -285,6 +285,18 @@ const ACT={
  fs(d){localStorage.pscFs=d.k;document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[d.k]);render()},
  close(){closeSheet()}
 };
+/* ---------- Android / browser back navigation ---------- */
+// Keep two in-app history entries so device Back is handled here rather than
+// closing the installed PWA or leaving the app.
+const seedBackHistory=()=>history.pushState({pscAppBackGuard:true},'',location.href);
+seedBackHistory();seedBackHistory();
+window.addEventListener('popstate',()=>{
+ if(document.querySelector('.sheet'))closeSheet();
+ else if(view==='quiz'||view==='study')ACT.exit();
+ else if(view!=='home'){view='home';render();scrollTo(0,0)}
+ // Re-arm the guard after every Back press, including while already Home.
+ seedBackHistory();
+});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=Object.assign({},b.dataset,{el:b});ACT[b.dataset.a]&&ACT[b.dataset.a](d)});
 document.addEventListener('input',e=>{if(e.target.id==='sq'){P.q=e.target.value;const p=e.target.selectionStart;render();const i=$('#sq');i.focus();i.setSelectionRange(p,p)}
  if(e.target.id==='nm'){S.name=e.target.value.slice(0,40);save()}if(e.target.id==='gl'){S.dailyGoal=Math.max(5,Math.min(500,+e.target.value||50));save()}});
