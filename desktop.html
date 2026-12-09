@@ -133,7 +133,15 @@ async function desktopLogin(mode){
  const err=$('#authError');err.textContent='';
  if(!desktopAuth){err.textContent='Sign-in service is not ready. Reload and try again.';return}
  try{
-  if(mode==='google'){const provider=new firebase.auth.GoogleAuthProvider();await desktopAuth.signInWithPopup(provider);return}
+  if(mode==='google'){
+   const provider=new firebase.auth.GoogleAuthProvider();
+   provider.setCustomParameters({prompt:'select_account'});
+   try{await desktopAuth.signInWithPopup(provider);return}
+   catch(e){
+    if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported','auth/cancelled-popup-request'].includes(e.code)){await desktopAuth.signInWithRedirect(provider);return}
+    throw e;
+   }
+  }
   const email=$('#authEmail').value.trim(),password=$('#authPassword').value;
   if(!email||!password){err.textContent='Enter your email and password.';return}
   if(mode==='new')await desktopAuth.createUserWithEmailAndPassword(email,password);
