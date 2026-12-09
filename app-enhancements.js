@@ -223,3 +223,65 @@ function wire(){
  render=function(){const out=previous.apply(this,arguments);if(v==='home')requestAnimationFrame(mountFixed);return out};
  if(v==='home')requestAnimationFrame(mountFixed);
 })();
+
+
+/* Restore the main app authentication entry points used by the login and profile screens. */
+(function(){
+ 'use strict';
+ function authMessage(e){
+  const code=e&&e.code||'';
+  const messages={
+   'auth/unauthorized-domain':'This website domain is not authorised in Firebase. Add the current app domain under Firebase Authentication → Settings → Authorised domains.',
+   'auth/operation-not-allowed':'Google sign-in is disabled in Firebase. Enable the Google provider in Authentication → Sign-in method.',
+   'auth/popup-blocked':'The browser blocked the Google sign-in popup. Please allow popups or retry.',
+   'auth/popup-closed-by-user':'Google sign-in was cancelled before completion.',
+   'auth/cancelled-popup-request':'Another sign-in window is already open. Please try again.',
+   'auth/network-request-failed':'Network connection failed. Check your internet and try again.',
+   'auth/invalid-credential':'The sign-in response was invalid. Please retry.',
+   'auth/account-exists-with-different-credential':'An account already exists with this email using another sign-in method. Sign in with that method first.',
+   'auth/email-already-in-use':'An account already exists for this email address.',
+   'auth/invalid-email':'Enter a valid email address.',
+   'auth/user-not-found':'No account was found for this email.',
+   'auth/wrong-password':'The password is incorrect.',
+   'auth/weak-password':'Choose a password with at least 6 characters.',
+   'auth/too-many-requests':'Too many attempts. Wait a little and try again.'
+  };
+  return messages[code]||((e&&e.message)||'Sign-in failed. Please try again.');
+ }
+ window.authMessage=authMessage;
+ window.login=async function(mode){
+  if(!fb||!fb.auth){authError='Sign-in service is still loading. Please wait a moment and try again.';render();return}
+  if(!navigator.onLine){authError='You are offline. Connect to the internet to sign in.';render();return}
+  authError='';
+  const buttons=[...document.querySelectorAll('button[onclick*="login("]')];
+  buttons.forEach(b=>{b.disabled=true;b.dataset.authBusy='1'});
+  try{
+   if(mode==='g'){
+    const provider=new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:'select_account'});
+    const ua=navigator.userAgent||'';
+    const mobile=/android|iphone|ipad|ipod/i.test(ua)||window.matchMedia('(display-mode: standalone)').matches;
+    if(mobile){await fb.auth.signInWithRedirect(provider);return}
+    try{await fb.auth.signInWithPopup(provider)}
+    catch(e){
+     if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code)){await fb.auth.signInWithRedirect(provider);return}
+     throw e;
+    }
+   }else{
+    const email=(document.getElementById('em')||{}).value?.trim()||'';
+    const password=(document.getElementById('pw')||{}).value||'';
+    if(!email||!password)throw Object.assign(new Error('Enter your email address and password.'),{code:'auth/invalid-input'});
+    if(mode==='new'){
+     if(password.length<6)throw Object.assign(new Error('Choose a password with at least 6 characters.'),{code:'auth/weak-password'});
+     await fb.auth.createUserWithEmailAndPassword(email,password);
+    }else await fb.auth.signInWithEmailAndPassword(email,password);
+   }
+  }catch(e){
+   console.error('Catalyst sign-in failed',e);
+   authError=e&&e.code==='auth/invalid-input'?e.message:authMessage(e);
+   render();
+  }finally{
+   buttons.forEach(b=>{b.disabled=false;delete b.dataset.authBusy});
+  }
+ };
+})();
