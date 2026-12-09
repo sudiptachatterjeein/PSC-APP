@@ -62,6 +62,45 @@ body{background:radial-gradient(70% 50% at 100% 0,rgba(53,212,195,.09),transpare
 .avatar{background:#17413f!important;color:#9af0e6!important}
 @media(max-width:760px){.side{background:#09171d!important}.nav.active{background:#17343b!important}.question{font-size:20px;padding:16px}}
 
+</style><style id="desktop-responsive-v110">
+html,body{width:100%;min-width:0;overflow-x:hidden}
+.shell,.main,.content{min-width:0;max-width:100%}
+img,svg,video,canvas{max-width:100%}
+.panel,.stat,.subject,.qcard{min-width:0;max-width:100%}
+.field,.search,input,select{min-width:0;max-width:100%;font-size:16px}
+@media(max-width:760px){
+ .shell{width:100%;min-width:0}
+ .side{width:100%;max-width:100%;overflow:hidden}
+ .navwrap{width:100%;max-width:100%;padding-bottom:4px;overscroll-behavior-x:contain}
+ .nav{flex:0 0 auto;padding:10px 11px;font-size:12px}
+ .top{width:100%;min-width:0;gap:8px;padding:0 12px}
+ .topright{min-width:0;gap:7px}
+ .content{width:100%;max-width:100%;padding:16px 12px calc(30px + env(safe-area-inset-bottom))}
+ .heading{align-items:flex-start;gap:10px;flex-wrap:wrap}
+ .heading h1{font-size:clamp(22px,6vw,27px);overflow-wrap:anywhere}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{padding:13px}
+ .stat strong{font-size:clamp(21px,6vw,27px)}
+ .grid2{grid-template-columns:minmax(0,1fr);gap:12px}
+ .subjectgrid,.topiclist{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .subject{padding:12px}
+ .panel{padding:14px}
+ .setup{align-items:stretch}
+ .setup>*{min-width:0;max-width:100%}
+ .setup label{flex:1 1 140px}
+ .options{grid-template-columns:minmax(0,1fr)}
+ .question{font-size:clamp(18px,5vw,22px);overflow-wrap:anywhere}
+ .activity{gap:8px;flex-wrap:wrap}
+}
+@media(max-width:380px){
+ .content{padding-inline:9px}
+ .top{padding-inline:9px}
+ .subjectgrid,.topiclist{gap:6px}
+ .subject{padding:10px}
+ .stats{gap:7px}
+ .stat{padding:11px}
+ .panel{padding:12px}
+}
 </style></head><body>
 <style>
 /* Desktop account gate — matches Catalyst mobile sign-in */
