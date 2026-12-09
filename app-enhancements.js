@@ -132,14 +132,13 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
  #catalyst-live .cl-head{display:flex;justify-content:space-between;align-items:center;padding:8px 11px 5px;font-size:11px;font-weight:800;letter-spacing:.08em}
  #catalyst-live .cl-live{color:#16a36a;display:inline-flex;align-items:center;gap:5px}
  #catalyst-live .cl-dot{width:7px;height:7px;border-radius:50%;background:#16a36a;box-shadow:0 0 0 3px #dcfce7}
- #catalyst-live .cl-window{overflow:hidden;white-space:nowrap;padding:5px 0 9px}
- #catalyst-live .cl-track{display:inline-flex;align-items:center;gap:22px;min-width:max-content;animation:cl-marquee 34s linear infinite}
- #catalyst-live .cl-track:hover{animation-play-state:paused}
+ #catalyst-live .cl-window{display:block;overflow:hidden;white-space:nowrap;padding:5px 0 9px;touch-action:pan-x}
+ #catalyst-live .cl-track{display:flex;align-items:center;gap:22px;width:max-content;min-width:max-content;animation:cl-marquee 26s linear infinite!important;animation-play-state:running!important;will-change:transform}
+ #catalyst-live .cl-track:hover,#catalyst-live .cl-track:focus-within{animation-play-state:running!important}
  #catalyst-live .cl-item{border:1px solid var(--bd,#dce3f2);background:var(--bg,#f7f8fc);color:var(--tx,#263451);font:700 12px system-ui;cursor:pointer;padding:7px 11px;border-radius:20px}
  #catalyst-live .cl-item:before{content:'•';color:#16a36a;margin-right:7px}
  #catalyst-live .cl-foot{padding:0 11px 7px;color:var(--mu,#73809a);font:10px system-ui}
- @keyframes cl-marquee{from{transform:translateX(-15%)}to{transform:translateX(-65%)}}
- @media(prefers-reduced-motion:reduce){#catalyst-live .cl-track{animation:none;white-space:normal;flex-wrap:wrap;padding:4px 10px}}
+ @keyframes cl-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
  `;
  css.id='catalyst-live-style';
  if(!document.getElementById(css.id))document.head.appendChild(css);
