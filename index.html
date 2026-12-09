@@ -1116,7 +1116,7 @@ function pick(i){
 const go=i=>{if(T&&i!==T.i)trackQuestionTime();T.i=i;T.qStart=Date.now();T.pal=0;render();scrollTo(0,0)};
 /* ===== v13 — topic-first navigation and protected admin shell ===== */
 var TS='subj';
-function openTopicSelection(){cfg.mist=false;cfg.sav=false;TS='subj';v='topics';render();window.scrollTo(0,0)}
+function openDirectSubject(groupId){cfg.g=groupId;cfg.t='all';cfg.ty='';cfg.mist=false;cfg.sav=false;resetRange();TS='topic';v='topics';render();window.scrollTo(0,0)} function openTopicSelection(){cfg.mist=false;cfg.sav=false;TS='subj';v='topics';render();window.scrollTo(0,0)}
 function tBack(){if(TS==='setup')TS=cfg.g==='all'?'subj':'topic';else if(TS==='topic')TS='subj';else v='home';render();scrollTo(0,0)}
 function nextBatch(){if(!R||!R.cf)return;Object.assign(cfg,R.cf);cfg.seq=1;cfg.mist=false;cfg.sav=false;cfg.rangeMode=false;start();scrollTo(0,0)}
 function toTopics(){if(R&&R.cf)Object.assign(cfg,R.cf);cfg.t='all';TS=cfg.g==='all'?'subj':'topic';v='topics';render();scrollTo(0,0)}
@@ -1306,7 +1306,7 @@ function vHome() {
    <button class="home-action" onclick="readStart()"><span>📖</span><b>Reading Mode</b><small>Learn with explanations</small></button>
    <button class="home-action" onclick="startDaily()"><span>⚡</span><b>Daily Challenge</b><small>10 mixed questions</small></button>
    <button class="home-action" onclick="v='currentaffairs';render();scrollTo(0,0)"><span>📰</span><b>Current Affairs</b><small>Topic-wise MCQs</small></button>
-   <button class="home-action" onclick="quickEnglish()"><span>📘</span><b>English Practice</b><small>Grammar & vocabulary</small></button>
+   <button class="home-action primary" onclick="openDirectSubject('sp-math')"><span>🧮</span><b>Math</b><small>Chapters, formulas & practice</small></button>    <button class="home-action primary" onclick="openDirectSubject('gold')"><span>📘</span><b>English</b><small>Grammar & vocabulary topics</small></button>
    <button class="home-action" onclick="quickMixed()"><span>🎯</span><b>Mixed Practice</b><small>All subjects · 25 Qs</small></button>
    <button class="home-action" onclick="cfg.mist=true;cfg.dueOnly=false;cfg.sav=false;cfg.n=25;start()" ${m?"":"disabled"}><span>🔁</span><b>Weak Questions</b><small>${m} to revise</small></button>
    <button class="home-action" onclick="v='hist';render();scrollTo(0,0)"><span>📊</span><b>Performance</b><small>Accuracy & progress</small></button>
