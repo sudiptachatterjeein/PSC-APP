@@ -93,3 +93,9 @@ The following are ongoing app capabilities, not newly introduced in every versio
 - Mock test mode: 1 minute per question, countdown timer, 0.25 negative marking, answers shown only after submit.
 - Resume an unfinished quiz or mock test from Home.
 - Weakest topics list on the Review tab; text size setting (small, medium, large).
+
+## v126
+- Pause button in quizzes, mock tests and study: progress (and the mock timer) is saved and a Resume card appears on Home.
+- Submit button with confirmation in quizzes and mock tests.
+- Question range (for example 101 to 300) and sizes up to 200 for practice, mock tests and study.
+- Study mode: flashcards (Again / Knew it) and reading mode with answers shown.
