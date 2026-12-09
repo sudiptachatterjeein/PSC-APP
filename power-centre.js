@@ -11,10 +11,10 @@ function qid(i){const q=DB[i];return String(q&&q.id!=null?q.id:i)}
 function questionIndex(id){return DB.findIndex((q,i)=>qid(i)===String(id))}
 function answerRows(){return Array.isArray(S.answerLog)?S.answerLog:[]}
 function accuracy(rows){return rows.length?Math.round(rows.filter(x=>x.correct).length/rows.length*100):0}
-function dueItems(){const p=state(),now=Date.now();return Object.entries(p.review).filter(([id,r])=>!r.done&&(+r.due||0)<=now).map(([id,r])=>({id,r,i:questionIndex(id)})).filter(x=>x.i>=0)}
+function dueItems(){const p=state(),now=Date.now(),out=new Map();if(typeof dueMistIds==='function')dueMistIds().forEach(i=>{if(DB[i])out.set(qid(i),{id:qid(i),r:S.wrong&&S.wrong[i]||{},i})});Object.entries(p.review).filter(([id,r])=>!r.done&&(+r.due||0)<=now).forEach(([id,r])=>{const i=questionIndex(id);if(i>=0)out.set(id,{id,r,i})});return [...out.values()]}
 function weakTopics(){const map={};answerRows().slice(-1200).forEach(a=>{const i=questionIndex(a.questionId);if(i<0)return;const q=DB[i],k=String(q.c||'Other');map[k]=map[k]||{n:0,c:0};map[k].n++;if(a.correct)map[k].c++});return Object.entries(map).filter(x=>x[1].n>=5).map(([id,x])=>({id,n:x.n,acc:Math.round(x.c/x.n*100),name:typeof cname==='function'?cname(id):id})).sort((a,b)=>a.acc-b.acc)}
 function savePower(){S.upd=Date.now();save()}
-function setReview(id,rating){const p=state(),old=p.review[id]||{count:0};const intervals={again:1,hard:3,good:7,easy:15};const days=intervals[rating]||1; p.review[id]={count:old.count+1,last:Date.now(),due:Date.now()+days*86400000,rating,done:false};savePower();drawPower();toast('Revision scheduled: '+days+' day(s)')}
+function setReview(id,rating){const p=state(),old=p.review[id]||{count:0},intervals={again:1,hard:3,good:7,easy:15},days=intervals[rating]||1,due=Date.now()+days*86400000;p.review[id]={count:old.count+1,last:Date.now(),due,rating,done:false};const i=questionIndex(id);if(i>=0&&S.wrong&&S.wrong[i]){S.wrong[i].stage=rating==='again'?0:Math.min(3,(S.wrong[i].stage||0)+1);S.wrong[i].dueAt=due;S.wrong[i].n=Math.max(1,S.wrong[i].n||1)}savePower();drawPower();toast('Revision scheduled: '+days+' day(s)')}
 function resolveReview(id){const p=state();p.review[id]=Object.assign({},p.review[id],{done:true,resolved:Date.now()});savePower();drawPower()}
 function toggleBookmark(id){const p=state();if(p.bookmarks[id])delete p.bookmarks[id];else p.bookmarks[id]={at:Date.now()};savePower();drawPower()}
 function addNote(){const title=($('#pc-note-title')||{}).value||'',body=($('#pc-note-body')||{}).value||'';if(!body.trim())return toast('Write a note first');const p=state();p.notes.unshift({id:'n'+Date.now(),title:title.trim()||'Study note',body:body.trim(),created:Date.now(),updated:Date.now()});savePower();drawPower();toast('Note saved')}
@@ -53,7 +53,7 @@ function drawPower(){
 function launchPool(ids,label){if(!ids.length)return toast('No questions are available for this selection');cfg.g='all';cfg.t='all';cfg.ty='';cfg.mist=false;cfg.sav=false;cfg.dueOnly=false;cfg.rangeMode=false;cfg.n=ids.length;cfg.mode='practice';launch(ids,label||'power-centre',{dur:Math.max(600,ids.length*35)}); }
 window.powerRate=setReview;window.powerRemoveNote=removeNote;window.powerAddNote=addNote;window.powerExport=exportCSV;
 window.powerDue=function(){const ids=dueItems().map(x=>x.i);if(!ids.length)return toast('No revision is due');launchPool(ids,'Spaced revision')};
-window.powerMistakes=function(){const ids=Object.keys(S.wrong||{}).map(questionIndex).filter(i=>i>=0);if(!ids.length)return toast('No saved mistakes yet');launchPool(ids,'Mistake Master')};
+window.powerMistakes=function(){const ids=Object.keys(S.wrong||{}).map(k=>+k).filter(i=>Number.isInteger(i)&&i>=0&&DB[i]);if(!ids.length)return toast('No saved mistakes yet');launchPool(ids,'Mistake Master')};
 window.powerWeak=function(cat){const ids=DB.map((q,i)=>({q,i})).filter(x=>String(x.q.c)===String(cat)).map(x=>x.i);launchPool(ids.slice(0,50),'Weak topic practice')};
 window.powerFresh=function(){const ids=DB.map((q,i)=>i).sort(()=>Math.random()-.5).slice(0,25);launchPool(ids,'Smart mixed practice')};
 window.powerAnalytics=function(){powerClose();v='hist';render()};
@@ -61,7 +61,7 @@ window.powerMission=function(){const val=prompt('Daily question target: enter 50
 window.powerLibrary=function(){powerClose();v='bank';render()};
 window.powerCompetition=function(){powerClose();v='me';render()};
 window.powerTutor=function(){const term=prompt('Enter a keyword from the question you want explained');if(!term)return;const q=DB.find(x=>String(x.q||'').toLowerCase().includes(term.toLowerCase()));if(!q)return toast('No matching question found');alert('QUESTION\n'+q.q+'\n\nANSWER\n'+(q.o||[])[q.a]+'\n\nEXPLANATION\n'+(q.explanation||q.exp||'No explanation is stored for this question.'));};
-window.powerBookmarks=function(){const ids=Object.keys(S.saved||{}).map(questionIndex).filter(i=>i>=0);if(!ids.length)return toast('No saved questions yet');launchPool(ids,'Bookmarks')};
+window.powerBookmarks=function(){const ids=Object.keys(S.saved||{}).map(k=>+k).filter(i=>Number.isInteger(i)&&i>=0&&DB[i]);if(!ids.length)return toast('No saved questions yet');launchPool(ids,'Bookmarks')};
 window.powerClose=function(){v='home';render();scrollTo(0,0)};
 window.powerAdmin=function(){powerClose();v='admin';render()};
 const baseRender=render;
