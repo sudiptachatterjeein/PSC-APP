@@ -1,5 +1,5 @@
 /* Catalyst service worker v123: versioned registration + automatic activation. */
-const C='psc-quiz-arena-v126';
+const C='psc-quiz-arena-v127';
 const F=['/','/index.html','/classic.html','/questions.json','/english_advanced_packs.json','/error_correction_pack.json','/guide.json','/prepositions_pack.json','/history_science_pack.json','/indian_history_practice_pack.json','/indian_history_batch_01.json','/more_pack.json','/special_pack.json','/wbpsc_sets_pack.json','/ultra_pack.json','/math_pack.json','/general_science_ssc_mts.json','/ca_pack.json','/ca_nov25_pack.json','/daily_super_set_500.json','/daily_english_grammar_50.json','/config.js','/study-planner.js','/bulk-tools.js','/app-version.js','/app-enhancements.js','/intelligence-center.js','/catalyst-backend.js','/catalyst-suite.js','/catalyst-2.js','/speed-practice.js','/india-static-gk.js','/desktop.html','/icon.svg','/manifest.json','/icon-192.png','/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(C);

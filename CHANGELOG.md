@@ -99,3 +99,6 @@ The following are ongoing app capabilities, not newly introduced in every versio
 - Submit button with confirmation in quizzes and mock tests.
 - Question range (for example 101 to 300) and sizes up to 200 for practice, mock tests and study.
 - Study mode: flashcards (Again / Knew it) and reading mode with answers shown.
+
+## v127
+- New minimal app icon (white C with an amber dot on teal) and matching manifest colours.

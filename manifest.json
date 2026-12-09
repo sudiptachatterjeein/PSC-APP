@@ -6,8 +6,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#111827",
-  "theme_color": "#111827",
+  "background_color": "#0f766e",
+  "theme_color": "#0f766e",
   "description": "Catalyst — full-screen competitive exam preparation with smart practice, revision, mock tests and offline question banks.",
   "icons": [
     {
