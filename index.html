@@ -748,6 +748,32 @@ function paintSyncStatus(){
  if(badge){badge.classList.toggle('is-synced',ok);badge.classList.toggle('is-syncing',busy);badge.classList.toggle('is-unsynced',!ok&&!busy);badge.textContent=!user?'Local only':ok?'Synced':busy?'Syncing':state==='pending'?'Waiting to sync':'Not synced'}
  if(logo){logo.classList.toggle('is-synced',ok);logo.classList.toggle('is-unsynced',!ok)}
 }
+async function manualSync(){
+ if(!user||!fb){toast('Sign in first to enable cloud sync');v='profile';render();return}
+ if(!navigator.onLine){cloudSyncState='offline';paintSyncStatus();toast('You are offline. Reconnect and tap Sync again.');return}
+ const uid=user.uid;
+ try{
+  cloudSyncState='connecting';paintSyncStatus();
+  const ref=fb.db.doc('users/'+uid),snap=await ref.get();
+  if(!user||user.uid!==uid)return;
+  if(snap.exists){
+   const remote=snap.data(),remoteState=JSON.parse(remote.json||'{}');
+   merge(remoteState);
+   S.upd=Math.max(S.upd||0,remote.upd||remoteState.upd||0);
+   localStorage[KEY]=JSON.stringify(S);
+  }
+  await push();
+  if(!user||user.uid!==uid)return;
+  if(cloudSyncState!=='synced')throw new Error('Cloud write did not confirm success');
+  await syncLeaderboard();
+  cloudSyncState='synced';paintSyncStatus();
+  toast('Cloud sync completed');
+ }catch(e){
+  console.warn('Manual cloud sync failed',e);
+  cloudSyncState='pending';paintSyncStatus();
+  toast('Sync failed. Check your connection and Firebase access.');
+ }
+}
 async function push(){
  if(!user||!fb){cloudSyncState='offline';paintSyncStatus();return}
  const uid=user.uid,payload={json:JSON.stringify(S),upd:S.upd||Date.now()};
@@ -1062,7 +1088,7 @@ function vHome() {
   const maxWeek=Math.max(1,...ds.week.map(x=>x.n)),weekAttempted=ds.week.reduce((n,x)=>n+x.n,0),weekCorrect=ds.week.reduce((n,x)=>n+x.correct,0),weekAccuracy=weekAttempted?Math.round(weekCorrect/weekAttempted*100):0;
   const weekBars=ds.week.map(d=>{const acc=d.n?Math.round(d.correct/d.n*100):0;return `<div class="week-col"><span>${d.n}</span><div class="week-track"><div class="week-fill" style="height:${d.n?Math.max(8,d.n/maxWeek*100):3}%"></div></div><small>${d.label}</small><small class="week-accuracy">${d.n?acc+'%':'—'}</small></div>`}).join("");
   return `
-    <div class="hero compact"><div class="hrow"><h1 class="brand-mark ${user?(cloudSyncState==="synced"?"is-synced":"is-unsynced"):"is-unsynced"}">Catalyst</h1><span class="hi">Hi, ${S.name?esc(S.name):"there"} 👋</span><span class="coin">🪙 ${S.coins||0}</span><span class="sync-indicator ${user&&cloudSyncState==="synced"?"is-synced":user&&["connecting","merging"].includes(cloudSyncState)?"is-syncing":"is-unsynced"}" title="Cloud sync status">${user?(cloudSyncState==="synced"?"Synced":["connecting","merging"].includes(cloudSyncState)?"Syncing":cloudSyncState==="pending"?"Waiting to sync":"Not synced"):"Local only"}</span></div>
+    <div class="hero compact"><div class="hrow"><h1 class="brand-mark ${user?(cloudSyncState==="synced"?"is-synced":"is-unsynced"):"is-unsynced"}">Catalyst</h1><span class="hi">Hi, ${S.name?esc(S.name):"there"} 👋</span><span class="coin">🪙 ${S.coins||0}</span><button type="button" class="sync-indicator sync-action ${user&&cloudSyncState==="synced"?"is-synced":user&&["connecting","merging"].includes(cloudSyncState)?"is-syncing":"is-unsynced"}" onclick="manualSync()" title="${user?'Tap to sync now':'Tap to sign in and enable cloud sync'}" aria-label="Sync progress now">${user?(cloudSyncState==="synced"?"Synced":["connecting","merging"].includes(cloudSyncState)?"Syncing":cloudSyncState==="pending"?"Waiting to sync":"Not synced"):"Local only"}</button></div>
       <p class="mu hsub">${UNIQ.toLocaleString("en-IN")} questions${last?` · Last ${calc(last).sc}/${last.ids.length} · ${esc(cname(last.cat))}`:""}</p>
 
     </div>
