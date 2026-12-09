@@ -198,7 +198,7 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
 /* English grammar topic progression: record completed topics and offer the next one. */
 (function(){
  'use strict';
- const topicBase=c=>String(c&&c.name||'').replace(/\\s*[·•—-]\\s*Set\\s*\\d+.*$/i,'').replace(/\\s*\\(\\s*Set\\s*\\d+\\s*\\).*$/i,'').replace(/\\s*\\(\\d+\\)\\s*$/,'').trim().toLowerCase();
+ const topicBase=c=>String(c&&c.name||'').replace(/\s*[·•—-]\s*Set\s*\\d+.*$/i,'').replace(/\s*\\(\s*Set\s*\\d+\s*\\).*$/i,'').replace(/\s*\\(\\d+\\)\s*$/,'').trim().toLowerCase();
  function englishTopics(){
   if(!Array.isArray(CATS))return [];
   return CATS.filter(c=>c&&!c.ng&&ENG.has(c.g));
@@ -250,7 +250,7 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
   card.style.cssText='border:1px solid #6652c7;background:linear-gradient(145deg,#20264a,#151d39);color:#f4f5ff;padding:15px';
   card.innerHTML='<div style="font-size:10px;letter-spacing:.12em;font-weight:800;color:#b9a5ff">TOPIC PROGRESSION</div>'+
    '<div style="font-size:15px;font-weight:800;margin:5px 0">✓ '+esc(current.name)+' challenge completed</div>'+
-   (next?'<p style="font-size:12px;color:#c5ccef;margin:4px 0 12px">Next topic unlocked: <b>'+esc(next.name.replace(/\\s*[·•—-]\\s*Set\\s*\\d+.*$/i,''))+'</b></p><button class="btn" style="min-height:38px;padding:9px 12px;font-size:13px" onclick="catalystNextEnglishTopic()">Continue to next topic →</button>':'<p style="font-size:12px;color:#c5ccef">All English topics completed. You can start another revision round.</p>');
+   (next?'<p style="font-size:12px;color:#c5ccef;margin:4px 0 12px">Next topic unlocked: <b>'+esc(next.name.replace(/\s*[·•—-]\s*Set\s*\\d+.*$/i,''))+'</b></p><button class="btn" style="min-height:38px;padding:9px 12px;font-size:13px" onclick="catalystNextEnglishTopic()">Continue to next topic →</button>':'<p style="font-size:12px;color:#c5ccef">All English topics completed. You can start another revision round.</p>');
   hero.insertAdjacentElement('afterend',card);
  };
 })();
