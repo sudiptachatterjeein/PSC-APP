@@ -747,6 +747,7 @@ input,textarea,select{border-radius:13px!important}
 @media(max-width:430px){.catalyst-command{border-radius:20px!important}.cc-head h2{font-size:21px}.cc-goal-copy b{font-size:23px}.cc-metrics>div{border-radius:13px}}
 
 </style></head><body><div id="app"></div><nav id="nav"></nav>
+<script src="app-version.js"></script>
 <script src="config.js"></script>
 <script src="study-planner.js"></script>
 <script src="bulk-tools.js"></script>
@@ -829,9 +830,40 @@ function paintSyncStatus(){
  if(badge){badge.classList.toggle('is-synced',ok);badge.classList.toggle('is-syncing',busy);badge.classList.toggle('is-unsynced',!ok&&!busy);badge.textContent=!user?'Local only':ok?'Synced':busy?'Syncing':state==='pending'?'Waiting to sync':'Not synced'}
  if(logo){logo.classList.toggle('is-synced',ok);logo.classList.toggle('is-unsynced',!ok)}
 }
+async function checkAppUpdate(){
+ if(!('serviceWorker' in navigator)||!navigator.onLine)return 'unavailable';
+ const reg=await navigator.serviceWorker.getRegistration()||await navigator.serviceWorker.register('sw.js');
+ await reg.update();
+ let waiting=reg.waiting;
+ if(!waiting&&reg.installing){
+  await new Promise(resolve=>{
+   const installing=reg.installing;
+   if(!installing){resolve();return}
+   const finish=()=>{if(['installed','activated','redundant'].includes(installing.state))resolve()};
+   installing.addEventListener('statechange',finish);
+   finish();
+   setTimeout(resolve,12000);
+  });
+  waiting=reg.waiting;
+ }
+ if(waiting){
+  waiting.postMessage({type:'SKIP_WAITING'});
+  return 'updating';
+ }
+ return 'current';
+}
+async function checkAppUpdateFromProfile(){
+ try{
+  const state=await checkAppUpdate();
+  toast(state==='updating'?'New version found. Updating Catalyst…':state==='current'?'Catalyst is already up to date.':'Update check unavailable while offline.');
+ }catch(e){console.warn('App update check failed',e);toast('Could not check for updates. Try again shortly.')}
+}
 async function manualSync(){
- if(!user||!fb){toast('Sign in first to enable cloud sync');v='profile';render();return}
- if(!navigator.onLine){cloudSyncState='offline';paintSyncStatus();toast('You are offline. Reconnect and tap Sync again.');return}
+ if(!navigator.onLine){cloudSyncState='offline';paintSyncStatus();toast('You are offline. Reconnect to sync and check for updates.');return}
+ if(!user||!fb){
+  try{const update=await checkAppUpdate();if(update==='updating')return}catch(e){console.warn('Update check failed',e)}
+  toast('Sign in to enable cloud sync');v='profile';render();return
+ }
  const uid=user.uid;
  try{
   cloudSyncState='connecting';paintSyncStatus();
@@ -848,11 +880,12 @@ async function manualSync(){
   if(cloudSyncState!=='synced')throw new Error('Cloud write did not confirm success');
   await syncLeaderboard();
   cloudSyncState='synced';paintSyncStatus();
-  toast('Cloud sync completed');
+  const update=await checkAppUpdate();
+  toast(update==='updating'?'Cloud sync complete · Installing latest app…':update==='current'?'Cloud sync complete · App is up to date':'Cloud sync complete · Update check unavailable');
  }catch(e){
-  console.warn('Manual cloud sync failed',e);
+  console.warn('Manual sync/update check failed',e);
   cloudSyncState='pending';paintSyncStatus();
-  toast('Sync failed. Check your connection and Firebase access.');
+  toast('Sync or update check failed. Check your connection and try again.');
  }
 }
 async function push(){
@@ -1363,7 +1396,7 @@ function vMe(){const cl=!!window.FIREBASE_CONFIG;
 <div class="card"><b>☁️ Account</b>${user?`<p>Signed in as <b>${esc(user.email||user.displayName||'Student')}</b></p><button class="btn s g" onclick="fb.auth.signOut()">Sign out</button>`:''}</div><div class="card"><b>☁️ Cloud sync</b>${!cl?'<p class="mu">Not configured yet. Add your free Firebase keys in <code>config.js</code> (see README) to sync progress across phone and laptop.</p>':user?`<p>Signed in as <b>${esc(user.email||user.displayName)}</b></p><p class="mu">Progress syncs automatically.</p><div class="row"><button class="btn s" onclick="push().then(()=>toast('Synced ✓'))">Sync now</button><button class="btn s g" onclick="fb.auth.signOut()">Sign out</button></div>`:`<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password (6+ chars)"><div class="row"><button class="btn s" onclick="login('in')">Sign in</button><button class="btn s g" onclick="login('new')">Create account</button><button class="btn s g" onclick="login('g')">Google</button></div>`}</div>
 <div class="card install-profile"><div class="row sp"><div><b>Install application</b><p class="mu">Install Catalyst on Android as a standalone app with its own home-screen icon.</p></div><span class="profile-icon">⇩</span></div><button class="btn s" onclick="installApp()">${isInstalled()?'Already installed':installAvailable?'Install app':'Install on Android'}</button></div>
 <div class="card"><b>💾 Backup</b><p class="mu">Download your data (history + mistakes) as a file, or restore it.</p><div class="row"><button class="btn s" onclick="dl('ssc-quiz-backup.json',JSON.stringify(S),'application/json')">Download backup</button><button class="btn s g" onclick="$('#fi').click()">Restore</button></div><input id="fi" type="file" accept=".json" hidden onchange="restore(this)"></div>
-<div class="card app-version-card"><div class="row sp"><div><b>✦ Catalyst</b><p class="mu" style="margin:4px 0 0">Learning Intelligence Suite · Latest release</p></div><span class="tag">VERSION v95</span></div><p class="mu" style="margin:10px 0 0">You are using Catalyst v95. App updates are delivered automatically when a new release is available.</p></div>
+<div class="card app-version-card"><div class="row sp"><div><b>✦ Catalyst</b><p class="mu" style="margin:4px 0 0">Learning Intelligence Suite</p></div><span class="tag">VERSION ${window.CATALYST_BUILD?.version||'v99'}</span></div><p class="mu" style="margin:10px 0 6px">Last updated: <b>${window.CATALYST_BUILD?.updatedAt?new Date(window.CATALYST_BUILD.updatedAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}):'December 9, 2026 · 11:44 AM IST'}</b></p><p class="mu" style="margin:0 0 10px">Tap below to check for the latest app release.</p><button class="btn s g" onclick="checkAppUpdateFromProfile()">↻ Check for updates</button></div>
 <div class="card"><button class="btn r s" onclick="if(confirm('Erase all local progress?')){S=blank();save();render()}">Reset progress</button></div>`}
 function restore(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{merge(JSON.parse(t));save();toast('Restored ✓');render()}catch(e){toast('Invalid file')}})}
 function render(){if(!window.__studyReminderLoop){window.__studyReminderLoop=true;checkStudyReminder();setInterval(checkStudyReminder,60000)}bulkEnhanceViews();if(!authReady&&!guestMode){$('#nav').style.display='none';$('#app').innerHTML='<div class="login-wrap"><div class="login-logo">✦</div><h1>Restoring your session…</h1><p class="mu">Checking your saved sign-in. You will only need to log in if your session has expired.</p><div class="bar"><i style="width:45%"></i></div></div>';return}if(!user&&!guestMode){$('#nav').style.display='none';$('#app').innerHTML=vLogin();return}const tabs=[['home','🏠','Home'],['plan','🗓','Plan'],['bank','🔎','Bank'],['mist','🔁','Review'],['hist','📊','Progress'],['super','⚡','Super'],['me','👤','Profile']];
