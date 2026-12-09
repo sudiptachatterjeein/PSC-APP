@@ -252,7 +252,7 @@ function skillQuestion(kind){
 }
 function spellingQuestion(){
  const word=SPELL_WORDS[rnd(0,SPELL_WORDS.length-1)];
- const variants=[word,word.replace(/([a-z])\\1/,'$1'),word.replace(/ie/,'ei'),word+'e',word.slice(0,-1)];
+ const variants=[word,word.replace(/([a-z])\1/,'$1'),word.replace(/ie/,'ei'),word+'e',word.slice(0,-1)];
  let opts=[...new Set(variants)];while(opts.length<4)opts.push(word+'s'.repeat(opts.length));
  opts=shuffle(opts.slice(0,4));return{q:'Choose the correctly spelt word:',o:opts,a:opts.indexOf(word),why:`Correct spelling: ${word}.`};
 }
