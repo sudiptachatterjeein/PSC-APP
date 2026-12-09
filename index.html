@@ -1014,6 +1014,34 @@ function mobileLiveDashboard(ds){
  const weeklyN=ds.week.reduce((n,x)=>n+x.n,0),weeklyC=ds.week.reduce((n,x)=>n+x.correct,0);
  return '<div class="card live-dashboard"><div class="row sp"><div><span class="live-kicker">LIVE STUDY ANALYTICS</span><h2 style="margin:3px 0">Your learning dashboard</h2><p class="mu">Updates after every answer</p></div><span class="tag">7 days</span></div><div class="live-week">'+bars+'</div><div class="live-summary"><div><b>'+weeklyN+'</b><small>Questions this week</small></div><div><b>'+(weeklyN?Math.round(weeklyC/weeklyN*100):0)+'%</b><small>Weekly accuracy</small></div><div><b>'+nWrong()+'</b><small>Need revision</small></div></div><div class="live-split"><section><h3>Subject performance</h3>'+(top.length?top.map(x=>'<div class="live-subject"><div class="row sp"><b>'+esc(x.name)+'</b><small>'+x.n+' · '+Math.round(x.correct/x.n*100)+'%</small></div><div class="live-track horizontal"><i style="width:'+Math.round(x.correct/x.n*100)+'%"></i></div></div>').join(''):'<p class="mu">Answer more questions to see subject-wise performance.</p>')+'</section><section><h3>Recent activity</h3>'+(recent||'<p class="mu">Answered questions appear here.</p>')+'</section></div>'+(weak?'<div class="live-weak"><h3>Topics to revisit</h3>'+weak+'</div>':'')+'</div>';
 }
+
+function aiPracticeRecommendation(){
+ const wrongByCat={};
+ Object.keys(S.wrong||{}).forEach(k=>{const q=DB[+k],w=S.wrong[k];if(q&&w&&w.n>0)wrongByCat[q.c]=(wrongByCat[q.c]||0)+w.n});
+ const dueCats={};dueMistIds().forEach(i=>{const c=DB[i]?.c;if(c)dueCats[c]=(dueCats[c]||0)+1});
+ const cats=CATS.filter(c=>DB.some((q,i)=>q.c===c.id&&!DUP.has(i)));
+ const ranked=cats.map(c=>({c,score:(wrongByCat[c.id]||0)*3+(dueCats[c.id]||0)*2})).sort((a,b)=>b.score-a.score);
+ let chosen=ranked.find(x=>x.score>0)?.c,reason='Build consistency with a focused topic today';
+ if(chosen)reason=dueCats[chosen.id]?'Revision is due in this chapter':'Your recorded mistakes show room to improve here';
+ else{const seen={};(S.answerLog||[]).slice(-300).forEach(a=>{const q=DB.find(x=>String(x.id)===String(a.questionId));if(q)seen[q.c]=(seen[q.c]||0)+1});chosen=cats.sort((a,b)=>(seen[a.id]||0)-(seen[b.id]||0))[0]||cats[0]}
+ if(!chosen)return null;
+ return {topic:chosen,group:GR.find(g=>g.id===chosen.g),reason,wrong:wrongByCat[chosen.id]||0,due:dueCats[chosen.id]||0,count:DB.filter((q,i)=>q.c===chosen.id&&!DUP.has(i)).length};
+}
+function startCoachChallenge(){
+ const r=aiPracticeRecommendation();if(!r)return toast('No practice topics are available yet');
+ cfg.g=r.group?.id||'all';cfg.t=r.topic.id;cfg.ty='';cfg.n=30;cfg.mist=false;cfg.dueOnly=false;cfg.sav=false;cfg.seq=false;cfg.rangeMode=false;cfg.mode='practice';
+ const ids=shuffle(DB.map((q,i)=>i).filter(i=>!DUP.has(i)&&DB[i].c===r.topic.id)).slice(0,30);
+ if(!ids.length)return toast('No questions found for this topic');
+ launch(ids,r.topic.id,{dur:1800,note:'30-minute challenge · '+r.topic.name});
+}
+function startCoachPractice(){
+ const r=aiPracticeRecommendation();if(!r)return toast('No practice topics are available yet');
+ cfg.g=r.group?.id||'all';cfg.t=r.topic.id;cfg.ty='';cfg.n=20;cfg.mist=false;cfg.dueOnly=false;cfg.sav=false;cfg.seq=false;cfg.rangeMode=false;cfg.mode='practice';
+ const ids=shuffle(DB.map((q,i)=>i).filter(i=>!DUP.has(i)&&DB[i].c===r.topic.id)).slice(0,20);
+ if(!ids.length)return toast('No questions found for this topic');
+ launch(ids,r.topic.id,{dur:1800,note:'AI recommended · '+r.topic.name+' · 30-minute focused practice'});
+}
+
 function vHome() {
   const m=nWrong(),last=S.history[0],ds=todayStats();
   const countByCat={}; DB.forEach((q,i)=>{if(!DUP.has(i))countByCat[q.c]=(countByCat[q.c]||0)+1});
@@ -1036,7 +1064,9 @@ function vHome() {
   return `
     <div class="hero compact"><div class="hrow"><h1 class="brand-mark ${user?(cloudSyncState==="synced"?"is-synced":"is-unsynced"):"is-unsynced"}">Catalyst</h1><span class="hi">Hi, ${S.name?esc(S.name):"there"} 👋</span><span class="coin">🪙 ${S.coins||0}</span><span class="sync-indicator ${user&&cloudSyncState==="synced"?"is-synced":user&&["connecting","merging"].includes(cloudSyncState)?"is-syncing":"is-unsynced"}" title="Cloud sync status">${user?(cloudSyncState==="synced"?"Synced":["connecting","merging"].includes(cloudSyncState)?"Syncing":cloudSyncState==="pending"?"Waiting to sync":"Not synced"):"Local only"}</span></div>
       <p class="mu hsub">${UNIQ.toLocaleString("en-IN")} questions${last?` · Last ${calc(last).sc}/${last.ids.length} · ${esc(cname(last.cat))}`:""}</p>
+
     </div>
+    ${(()=>{const r=aiPracticeRecommendation();if(!r)return '';return '<section class="card" style="margin-top:14px;border:1px solid var(--bd);background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(16,185,129,.10))"><div class="row sp"><div><span class="eyebrow">✦ CATALYST AI PRACTICE COACH</span><h2 style="margin:6px 0 2px">Your next best topic</h2><p class="mu" style="margin:0">'+esc(r.reason)+'</p></div><span class="tag">AI pick</span></div><div style="padding:14px 0"><div class="row sp"><div><div style="font-size:20px;font-weight:800">'+esc(r.topic.name)+'</div><p class="mu" style="margin:4px 0">'+esc(r.group?.name||'Focused practice')+' · '+r.count+' questions available</p></div><span style="font-size:30px">🎯</span></div><p class="mu">'+(r.due?r.due+' revision questions due · ':'')+(r.wrong?r.wrong+' recorded mistakes · ':'')+'Recommended focused practice</p></div><div class="quick-grid"><button class="btn" onclick="startCoachPractice()">Practise this topic</button><button class="btn g" onclick="startCoachChallenge()">⚡ Start 30-minute challenge</button></div><p class="mu" style="margin:10px 0 0">Challenge format: 30 questions maximum · 30-minute countdown · chapter-specific</p></section>'})()}
     <div class="card ca-home-banner" role="button" tabindex="0" onclick="v='currentaffairs';render();scrollTo(0,0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();v='currentaffairs';render();scrollTo(0,0)}"><div class="ca-banner-icon">📰</div><div class="ca-banner-copy"><span class="eyebrow">LATEST UPDATES · TOPIC-WISE</span><b>Current Affairs MCQ</b><small>Practice topic-wise current-affairs questions</small></div><span class="ca-banner-arrow">›</span></div><div class="card" style="margin-top:14px"><div class="row sp"><div><h2 style="margin:0">Choose learning mode</h2><p class="mu">Learn at your own pace or test yourself</p></div><span class="tag">2 modes</span></div><div class="quick-grid"><button class="quick-tile" onclick="readStart()"><span>📖</span><b>Reading Mode</b><small>Read questions, correct answers and explanations without a timer</small></button><button class="quick-tile" onclick="openTopicSelection()"><span>✍️</span><b>MCQ Practice</b><small>Choose a subject and topic</small></button></div></div>
     ${extraCards()}${mobileLiveDashboard(ds)}${!isInstalled()?`<div class="card install-home"><div class="row sp"><div><b>📲 Install Catalyst on your Android</b><p class="mu">Add the full-screen app to your phone. Practice offline after the first load.</p></div><span class="profile-icon">⇩</span></div><button class="btn s" style="margin-top:12px" onclick="installApp()">${installAvailable?"Install app":"Install / Add to Home Screen"}</button></div>`:""}<div class="card quick-start"><div class="row sp"><div><h2 style="margin:0">Quick start</h2><p class="mu">Start a focused session in one tap</p></div><span class="tag">25 questions</span></div><div class="quick-grid"><button class="quick-tile" onclick="quickEnglish()"><span>📘</span><b>English practice</b><small>Grammar · Vocabulary</small></button><button class="quick-tile" onclick="quickMixed()"><span>🎯</span><b>Mixed practice</b><small>All subjects</small></button><button class="quick-tile" onclick="cfg.mist=true;cfg.dueOnly=false;cfg.sav=false;cfg.n=25;start()"><span>🔁</span><b>Weak questions</b><small>${nWrong()} to revise</small></button><button class="quick-tile" onclick="startDaily()"><span>⚡</span><b>Daily challenge</b><small>10 questions</small></button></div></div><div class="card"><div class="row sp"><div><h2 style="margin:0">Your progress</h2><p class="mu">Today at a glance</p></div><button class="chip" onclick="v='hist';render()">Details →</button></div><div class="dashboard-grid"><div class="metric"><span>Questions today</span><strong>${ds.attempted}</strong><small>Daily target ${dailyGoal}</small></div><div class="metric"><span>Accuracy</span><strong>${ds.accuracy}%</strong><small>Today</small></div><div class="metric"><span>Coins</span><strong>${S.coins||0}</strong><small>Available balance</small></div></div><div class="mission-track"><i style="width:${goalPct}%"></i></div><p class="mu">${Math.min(ds.attempted,dailyGoal)} / ${dailyGoal} questions completed</p></div>
 <div class="card"><button class="btn g" onclick="v='me';render()">Profile & Settings</button></div>
