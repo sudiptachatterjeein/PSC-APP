@@ -14,9 +14,9 @@ button,.btn,.chip,.topic-card,.opt{touch-action:manipulation}
 .coach-card h2{margin:5px 0 4px;font-size:18px}
 .coach-card p{color:#aeb9dc;font-size:13px;margin:4px 0 12px}
 .coach-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.coach-actions .btn{flex:1;min-width:125px}
+.coach-actions .btn{flex:0 1 auto;min-width:0;padding:10px 12px;font-size:13px;line-height:1.25;border-radius:12px;white-space:normal}
 .coach-goals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.coach-goals button{border:1px solid #354166;background:#141e39;color:#e7eaff;border-radius:13px;padding:9px 5px;font:inherit;font-size:13px;font-weight:750}
+.coach-goals button{border:1px solid #354166;background:#141e39;color:#e7eaff;border-radius:11px;padding:8px 5px;font:inherit;font-size:12px;font-weight:750;min-height:40px}
 .coach-goals button.active{background:#8b5cf6;border-color:#a78bfa;color:white}
 .coach-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .coach-stat{background:#202b4b;border-radius:12px;padding:8px 10px;font-size:12px;color:#dbe2ff}
@@ -56,7 +56,7 @@ function drawCoach(){
  '<div class="coach-actions"><button class="btn" onclick="'+action+'">'+label+'</button><button class="btn g" onclick="catalystStartMock()">Start 100-question mock</button></div>'+
  '<div style="margin-top:13px;font-size:12px;color:#aeb9dc;font-weight:700">DAILY QUESTION TARGET</div>'+
  '<div class="coach-goals">'+[50,100,200].map(n=>'<button class="'+(goal===n?'active':'')+'" onclick="setDailyGoal('+n+')">'+n+' questions</button>').join('')+'</div>';
- const hero=root.querySelector('.hero');if(hero)hero.insertAdjacentElement('afterend',card);else root.prepend(card);
+ const aiCoach=[...root.querySelectorAll('section.card')].find(el=>el.textContent.includes('CATALYST AI PRACTICE COACH'));const hero=root.querySelector('.hero');if(aiCoach)aiCoach.insertAdjacentElement('afterend',card);else if(hero)hero.insertAdjacentElement('afterend',card);else root.prepend(card);
 }
 window.catalystStartWeak=function(category){
  if(!category)return;
