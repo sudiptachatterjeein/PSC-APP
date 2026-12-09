@@ -176,6 +176,24 @@ function studyV(){const id=ST.ids[ST.i],q=DB[id],sh=ST.rd||ST.show,left=ST.ids.l
 /* ---------- views ---------- */
 const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',practice:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',review:'<path d="M4 4h16v13H8l-4 4z"/><path d="M9 9h6M9 13h4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
 const TABS=[['home','Home'],['practice','Practice'],['review','Review'],['me','Me']];
+function homeExtras(){
+ const n=todayN(),g=[50,100,200].includes(+S.dailyGoal)?+S.dailyGoal:50,p=Math.min(100,Math.round(n/g*100)),sv=saved().length,o=open().length;
+ const recent=S.history.slice(0,6),a=recent.slice(0,3),b=recent.slice(3,6);
+ const avg=x=>x.length?Math.round(x.reduce((z,h)=>{const q=calc(h);return z+(q.r+q.w?q.r/(q.r+q.w)*100:0)},0)/x.length):null;
+ const cur=avg(a),old=avg(b),delta=cur!==null&&old!==null?cur-old:null;
+ const timed=recent.filter(h=>h.sec>0&&(calc(h).r+calc(h).w)>0),speed=timed.length?Math.round(timed.reduce((z,h)=>z+h.sec/Math.max(1,calc(h).r+calc(h).w),0)/timed.length):null;
+ const cats=new Set(S.answerLog.map(x=>{const q=DB.find(q=>String(q.id??DB.indexOf(q))===String(x.questionId));return q&&q.c}).filter(Boolean)).size;
+ const acc=S.answered?Math.round(S.correct/S.answered*100):0,days=new Set(S.answerLog.filter(x=>Date.now()-x.t<7*DAY).map(x=>dk(x.t))).size;
+ const ready=S.answered>=30?Math.round(acc*.55+Math.min(100,cats/Math.max(1,CATS.length)*100)*.2+Math.min(100,S.history.length*10)*.15+Math.min(100,days/5*100)*.1):null;
+ return '<div class="card"><div class="row sp"><b>Daily target</b><span class="mu">'+n+' / '+g+' · '+p+'%</span></div><div class="bar" style="margin:8px 0"><b style="width:'+p+'%"></b></div><div class="chips">'+[50,100,200].map(x=>'<button data-a="goal" data-n="'+x+'" class="'+(g===x?'on':'')+'">'+x+'/day</button>').join('')+'</div></div>'+
+ '<div class="grid"><button class="btn o" data-a="saved" '+(sv?'':'disabled')+'>★ Bookmarks ('+sv+')</button><button class="btn o" data-a="mist" '+(o?'':'disabled')+'>Reattempt mistakes ('+o+')</button></div>'+
+ '<h2>Performance insights</h2><div class="stats card"><div><b>'+(cur===null?'—':cur+'%')+'</b><span>Recent accuracy</span></div><div><b>'+(delta===null?'—':(delta>0?'+':'')+delta+'%')+'</b><span>Vs previous</span></div><div><b>'+(speed===null?'—':fmt(speed))+'</b><span>Avg / question</span></div><div><b>'+(ready===null?'—':ready+'%')+'</b><span>Readiness</span></div></div>'+
+ '<p class="mu">Readiness is a study indicator, not an exam prediction. Speed is calculated from completed-test duration.</p>'+
+ '<div class="card"><div class="row sp"><b>Data safety</b><span class="mu">'+(user?'Cloud sync on':'Device save')+'</span></div><div class="grid" style="margin-top:8px"><button class="btn o" data-a="bk">Backup</button><button class="btn o" data-a="sync">Sync / restore</button></div><p class="mu" style="margin-top:7px">Progress, coins, bookmarks and revision history save locally and sync when signed in.</p></div>'+
+ '<h2>Leaderboard · Top 2</h2><div id="home-leaderboard" class="card">'+(user?'Loading top learners…':'Sign in and sync to view the top two learners.')+'</div>';
+}
+let leaderboardBusy=false,leaderboardAt=0;
+async function loadHomeLeaderboard(){if(!user||!fb||leaderboardBusy||Date.now()-leaderboardAt<60000)return;leaderboardBusy=true;try{const snap=await fb.db.collection('leaderboard').orderBy('coins','desc').limit(2).get();leaderboardAt=Date.now();const el=$('#home-leaderboard');if(el&&view==='home')el.innerHTML=snap.docs.length?snap.docs.map((d,i)=>{const x=d.data();return '<div class="row sp" style="padding:7px 0"><b>'+(i+1)+'. '+esc(x.name||'Learner')+'</b><span class="mu">🪙 '+Math.max(0,+x.coins||0)+'</span></div>'}).join(''):'<p class="mu">No leaderboard entries yet.</p>'}catch(e){console.warn('Leaderboard read failed',e)}finally{leaderboardBusy=false}}
 function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGoal||50,pct=Math.min(100,Math.round(n/g*100)),d=due().length,last=(()=>{try{return JSON.parse(localStorage.pscLast2)}catch{return null}})();
  const acc=S.answered?Math.round(S.correct/S.answered*100):0,hr=S.history.slice(0,4);
  return`<div class="card"><div class="row sp"><b>${S.name?'Hi, '+esc(S.name):'Today'}</b><span class="mu">${S.streak?'🔥 '+S.streak+'-day streak':'Start a streak today'}</span></div>
@@ -185,7 +203,7 @@ function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGo
  <div class="grid"><button class="btn" data-a="quick">Quick 10</button>${last?`<button class="btn o" data-a="again">Repeat last</button>`:`<button class="btn o" data-a="go" data-v="practice">Pick a topic</button>`}</div>
  ${d?`<button class="card row sp" style="width:100%;margin-top:10px;text-align:left" data-a="mist" data-due="1"><span><b>${d} mistake${d>1?'s':''} due for review</b><br><span class="mu">Clear them to earn them back</span></span><span style="color:var(--ac);font-weight:700">Start</span></button>`:''}
  <div class="stats card" style="margin-top:10px"><div><b>${S.answered}</b><span>Answered</span></div><div><b>${acc}%</b><span>Accuracy</span></div><div><b>${S.quizzes}</b><span>Quizzes</span></div><div><b>${S.best}</b><span>Best streak</span></div></div>
- ${hr.length?`<h2>Recent</h2><div class="list">${hr.map(a=>{const c=calc(a);return`<button data-a="noop"><span>${esc(catName(a.cat))}</span><small>${c.r}/${c.n} · ${new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`:''}`}
+ ${homeExtras()} ${hr.length?`<h2>Recent</h2><div class="list">${hr.map(a=>{const c=calc(a);return`<button data-a="noop"><span>${esc(catName(a.cat))}</span><small>${c.r}/${c.n} · ${new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`:''}`}
 function catName(c){if(c==='all')return'Full mix';if(c==='mist')return'Mistakes';if(c==='saved')return'Saved';if(c==='retry')return'Retry';if(c==='daily')return'Daily challenge';if(c.startsWith('g:'))return(GR.find(g=>g.id===c.slice(2))||{}).name||c;const x=CATS.find(x=>x.id===c);return x?nm(x.name):c}
 function practiceV(){
  if(!P.g){const gs=GR.filter(g=>gCount(g.id)>0);return`<div class="grid" style="margin-bottom:10px"><button class="tile" data-a="open" data-t="all" data-g="all"><em>🎯</em><b>Full mix</b><span>${DB.length-DUP.size} questions</span></button>${gs.map(g=>`<button class="tile" data-a="grp" data-g="${esc(g.id)}"><em>${g.icon||'📚'}</em><b>${esc(nm(g.name))}</b><span>${gCount(g.id)} questions</span></button>`).join('')}</div>`}
@@ -219,10 +237,11 @@ function resultV(){const c=calc(R.a),pct=c.n?Math.round(c.r/c.n*100):0,wr=R.a.id
 const VIEWS={home:homeV,practice:practiceV,review:reviewV,me:meV,quiz:quizV,study:studyV,result:resultV},TT={study:'Study',home:'Catalyst',practice:'Practice',review:'Review',me:'Me',quiz:'Quiz',result:'Result'};
 function render(){const inQ=view==='quiz',inS=view==='study'&&ST;$('#app').classList.toggle('q',inQ||!!inS);$('#v').innerHTML=DB.length?VIEWS[view]():'<p class="empty">Loading questions…</p>';
  $('#ex').hidden=!(inQ||inS);$('#sb').hidden=!inQ;$('#sl').hidden=inQ||!!inS;if(inS)persistST();$('#ttl').textContent=inS?'Study · '+ST.label:inQ&&Q?Q.label+(Q.mock?' · Mock test':''):TT[view];$('#coin').textContent=inQ&&Q&&Q.mock?fmt(Math.max(0,Math.round((Q.end-Date.now())/1000))):'🪙 '+S.coins;$('#tabs').style.display=inQ||inS?'none':'';
- $('#tabs div').innerHTML=TABS.map(([k,l])=>`<button class="${view===k||(view==='result'&&k==='home')?'on':''}" data-a="go" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${l}</button>`).join('');paintSync()}
+ $('#tabs div').innerHTML=TABS.map(([k,l])=>`<button class="${view===k||(view==='result'&&k==='home')?'on':''}" data-a="go" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${l}</button>`).join('');paintSync();if(view==='home'&&user&&fb)loadHomeLeaderboard()}
 
 /* ---------- actions ---------- */
 const ACT={
+ goal(d){S.dailyGoal=+d.n;save();render()},
  go(d){if(d.i!==undefined)return go(+d.i);view=d.v;if(d.v==='practice')P.g=null;render();scrollTo(0,0)},
  grp(d){P.g=d.g||null;P.q='';render();scrollTo(0,0)},
  open(d){sheet('count',d)},
