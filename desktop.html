@@ -129,7 +129,7 @@ document.addEventListener('keydown',e=>{if(view==='practice'&&pool.length&&answe
 function applyDesktopTheme(k){const valid=['midnight','graphite','indigo','amoled','daylight','cream','classic'];if(!valid.includes(k))k='indigo';document.documentElement.dataset.skin=k;try{localStorage.setItem('pscSkin',k)}catch(e){}const meta=document.querySelector('meta[name=theme-color]');if(meta){const colors={midnight:'#0e1318',graphite:'#121212',indigo:'#0b1020',amoled:'#000000',daylight:'#f3f5f9',cream:'#f7f2e9',classic:'#0b1020'};meta.content=colors[k]}const sel=$('#themeSelect');if(sel)sel.value=k}
 const initialDesktopSkin=(()=>{try{return localStorage.getItem('pscSkin')||'indigo'}catch(e){return'indigo'}})();applyDesktopTheme(initialDesktopSkin);$('#themeSelect').addEventListener('change',e=>applyDesktopTheme(e.target.value));window.addEventListener('storage',e=>{if(e.key==='pscSkin')applyDesktopTheme(e.newValue||'indigo')});
 
-async function desktopLogin(mode){
+async async function desktopLogin(mode){
  const err=$('#authError');err.textContent='';
  if(!desktopAuth){err.textContent='Sign-in service is not ready. Reload and try again.';return}
  try{
