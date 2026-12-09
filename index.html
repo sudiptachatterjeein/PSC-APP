@@ -9,16 +9,28 @@
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>(function(){var t=localStorage.pscTheme2||'auto',d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[localStorage.pscFs||'m'])})()</script>
+<script>(function(){var t=localStorage.pscTheme2||'auto',p=t==='dark'?'midnight':t,d=['midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(p)||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=p;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[localStorage.pscFs||'m'])})()</script>
 <style>
 :root{--bg:#f1f5f3;--s:#fff;--s2:#e7eeea;--ink:#13231f;--mu:#5d716b;--ln:#d5dfda;--ac:#0f766e;--acx:#fff;--ok:#15803d;--okb:#dcf3e3;--no:#c2410c;--nob:#fde4d8;--gold:#b45309;--tab:64px}
 :root[data-t=dark]{--bg:#0e1614;--s:#16211e;--s2:#1e2d29;--ink:#e6efec;--mu:#8fa39d;--ln:#294039;--ac:#2dd4bf;--acx:#06201c;--ok:#4ade80;--okb:#12341f;--no:#fb923c;--nob:#3a1f12;--gold:#fbbf24}
+:root[data-theme=midnight]{--bg:#111827;--s:#1f2937;--s2:#263449;--ink:#f1f5f9;--mu:#a8b5c7;--ln:#34445b;--ac:#38bdf8;--acx:#082f49;--ok:#4ade80;--okb:#123524;--no:#fb923c;--nob:#422006;--gold:#fbbf24}
+:root[data-theme=amoled]{--bg:#000;--s:#080808;--s2:#121212;--ink:#f5f5f5;--mu:#a3a3a3;--ln:#242424;--ac:#22d3ee;--acx:#001316;--ok:#4ade80;--okb:#092414;--no:#fb923c;--nob:#2b1609;--gold:#fbbf24}
+:root[data-theme=emerald]{--bg:#052e2b;--s:#0b3b35;--s2:#164e45;--ink:#ecfdf5;--mu:#9cc9bb;--ln:#286356;--ac:#34d399;--acx:#052e2b;--ok:#6ee7b7;--okb:#104e3b;--no:#fdba74;--nob:#512d1b;--gold:#fcd34d}
+:root[data-theme=purple]{--bg:#24143b;--s:#301b4a;--s2:#42245d;--ink:#faf5ff;--mu:#c4addb;--ln:#563875;--ac:#c084fc;--acx:#2e1065;--ok:#86efac;--okb:#173d2a;--no:#fdba74;--nob:#512d1b;--gold:#fcd34d}
+:root[data-theme=copper]{--bg:#292524;--s:#35302e;--s2:#44403c;--ink:#fafaf9;--mu:#c4b9ad;--ln:#57504a;--ac:#d6a75d;--acx:#292524;--ok:#86efac;--okb:#173d2a;--no:#fdba74;--nob:#512d1b;--gold:#fcd34d}
+:root[data-theme=ocean]{--bg:#0b1f33;--s:#102a43;--s2:#173b5e;--ink:#eaf4ff;--mu:#9bb8d2;--ln:#285071;--ac:#38bdf8;--acx:#082f49;--ok:#4ade80;--okb:#123524;--no:#fb923c;--nob:#422006;--gold:#fbbf24}
+:root[data-theme=rose]{--bg:#2b1722;--s:#3b1f2d;--s2:#51283b;--ink:#fff1f5;--mu:#d6a9b9;--ln:#704055;--ac:#fb7185;--acx:#4c0519;--ok:#86efac;--okb:#173d2a;--no:#fdba74;--nob:#512d1b;--gold:#fcd34d}
+:root[data-theme=forest]{--bg:#14251d;--s:#1c3428;--s2:#284737;--ink:#effcf3;--mu:#a7c8b1;--ln:#3b6049;--ac:#86efac;--acx:#123524;--ok:#6ee7b7;--okb:#104e3b;--no:#fdba74;--nob:#512d1b;--gold:#fcd34d}
+:root[data-theme=sunset]{--bg:#2c1d17;--s:#3d281e;--s2:#563727;--ink:#fff7ed;--mu:#d6b69f;--ln:#76503b;--ac:#fb923c;--acx:#431407;--ok:#86efac;--okb:#173d2a;--no:#fda4af;--nob:#4c0519;--gold:#fcd34d}
+:root[data-theme=light]{--bg:#f8fafc;--s:#fff;--s2:#e2e8f0;--ink:#0f172a;--mu:#64748b;--ln:#dbe3ec;--ac:#2563eb;--acx:#fff;--ok:#15803d;--okb:#dcfce7;--no:#c2410c;--nob:#ffedd5;--gold:#b45309}
+:root[data-theme=midnight],:root[data-theme=amoled],:root[data-theme=emerald],:root[data-theme=purple],:root[data-theme=copper],:root[data-theme=ocean],:root[data-theme=rose],:root[data-theme=forest],:root[data-theme=sunset]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{color-scheme:light dark}
 :root[data-t=dark]{color-scheme:dark}:root[data-t=light]{color-scheme:light}
 body{font:var(--fs,15px)/1.45 'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);min-height:100dvh}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #app{max-width:640px;margin:0 auto;min-height:100dvh;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom))}
 #app.q{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -27,15 +39,19 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 .coin{font-weight:600;color:var(--gold);font-size:13px;padding:4px 8px;border-radius:99px;background:var(--s)}
 #sync{display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;background:var(--s);border:1px solid var(--ln);font-size:13px;font-weight:600}
 #sync svg{width:16px;height:16px}
-#sync i{width:7px;height:7px;border-radius:50%;background:var(--mu)}
-#sync.ok i{background:var(--ok)}#sync.err i{background:var(--no)}#sync.busy svg{animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
+#sync i{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#94a3b8;box-shadow:0 0 0 3px #94a3b822;animation:syncGlow 1.8s ease-in-out infinite}
+#sync.ok i{background:#22c55e;box-shadow:0 0 0 3px #22c55e26}#sync.busy i{background:#f59e0b;box-shadow:0 0 0 3px #f59e0b30}#sync.off i,#sync.paused i{background:#ef4444;box-shadow:0 0 0 3px #ef444430}#sync.err i{background:#3b82f6;box-shadow:0 0 0 3px #3b82f630}#sync.busy svg{animation:sp .8s linear infinite}
+.sy{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 11px;border:1px solid var(--ln);border-radius:9px;background:var(--s2);color:var(--ink);font-size:12px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 1px 2px #00000012}
+#sb.sy{background:var(--ac);border-color:var(--ac);color:var(--acx);padding-inline:13px}
+.sy:active{transform:scale(.97);filter:brightness(.96)}.sy:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes syncGlow{0%,100%{opacity:1;filter:brightness(1);box-shadow:0 0 0 2px currentColor; }50%{opacity:.72;filter:brightness(1.25);box-shadow:0 0 0 5px transparent}}
 main{padding:12px}
 .card{background:var(--s);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px}
 .row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.mu{color:var(--mu);font-size:13px}
 h2{font-size:15px;font-weight:700;margin:14px 2px 8px}
 .btn{display:block;width:100%;padding:11px 14px;border-radius:10px;background:var(--ac);color:var(--acx);font-weight:700;text-align:center}
 .btn.o{background:var(--s);color:var(--ink);border:1px solid var(--ln)}
+.theme-choice{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:40px;padding:8px 9px;font-size:12px;text-align:left}.theme-dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px;box-shadow:0 0 0 2px var(--ln)}.theme-check{margin-left:auto;color:var(--ac);font-weight:900}.theme-choice.active{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac);background:var(--s2)}
 .btn:disabled{opacity:.45}
 .bar{height:8px;border-radius:9px;background:var(--s2);overflow:hidden}.bar b{display:block;height:100%;background:var(--ac)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -50,7 +66,7 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--s);border-
 nav div{max-width:640px;margin:0 auto;display:flex;height:var(--tab)}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--mu);font-weight:600}
 nav button.on{color:var(--ac)}nav svg{width:22px;height:22px}
-.strip{display:flex;gap:2px;padding:2px 0 12px}.strip button{flex:1;height:7px;border-radius:4px;background:var(--ln);padding:0}
+.qprogress{margin:0 0 10px;padding:9px 11px;background:var(--s);border:1px solid var(--ln);border-radius:10px}.qprogress-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mu);margin-bottom:6px}.qprogress-top b{color:var(--ink);font-variant-numeric:tabular-nums}.qprogress-track{height:7px;background:var(--ln);border-radius:10px;overflow:hidden}.qprogress-fill{height:100%;width:0;background:var(--ac);border-radius:10px;transition:width .22s ease}.strip{display:flex;gap:2px;padding:2px 0 12px}.strip button{flex:1;height:7px;border-radius:4px;background:var(--ln);padding:0}
 .strip .r{background:var(--ok)}.strip .w{background:var(--no)}.strip .c{outline:2px solid var(--ac);outline-offset:1px}
 .qt{white-space:pre-line;font-size:1.13em;font-weight:600;line-height:1.5;margin:6px 0 12px}
 .opt{display:flex;gap:10px;width:100%;text-align:left;padding:11px 12px;margin-bottom:8px;border-radius:10px;background:var(--s);border:1.5px solid var(--ln)}
@@ -72,7 +88,42 @@ nav button.on{color:var(--ac)}nav svg{width:22px;height:22px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:7px 14px;border-radius:99px;border:1px solid var(--ln);background:var(--s);font-weight:600}.chips .on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
 .toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:14px;z-index:30;max-width:90%}
 .empty{text-align:center;color:var(--mu);padding:28px 12px}
+
+/* One-handed mobile ergonomics: right-thumb navigation and generous touch targets */
+:root{--tab:72px}
+button{touch-action:manipulation}
+.btn,.tile,.list button,.seg button,.chips button{min-height:44px}
+.tile{min-height:76px;padding:12px}
+.opt{min-height:54px;padding:14px 13px;align-items:center}
+.seg button{min-height:42px}
+.chips button{min-height:40px;padding:8px 15px}
+nav div{height:var(--tab);padding:4px 7px}
+nav button{min-height:62px;border-radius:12px;gap:3px}
+nav button[data-v="home"]{order:1}
+nav button[data-v="review"]{order:2}
+nav button[data-v="me"]{order:3}
+nav button[data-v="practice"]{order:4}
+nav button[data-v="practice"].on{background:var(--ac);color:var(--acx)}
+nav button svg{width:23px;height:23px}
+.qbar{padding:9px 12px calc(10px + env(safe-area-inset-bottom))}
+.qbar div{gap:10px;align-items:center}
+.qbar .btn{min-height:50px;padding:12px 14px}
+.qbar .btn.o{width:88px;flex:0 0 88px}
+.qbar .btn:not(.o){flex:1}
+#app{scroll-padding-bottom:calc(var(--tab) + 16px)}
+@media(max-width:420px){
+ main{padding:10px}
+ .card{padding:11px}
+ .qbar{padding-left:10px;padding-right:10px}
+ nav div{padding-left:5px;padding-right:5px}
+ nav button{font-size:11px}
+}
+
 @media(prefers-reduced-motion:reduce){#sync.busy svg{animation:none}}
+
+/* Basic copy deterrence: keep app content non-selectable, but preserve form editing. */
+#app,#tabs,.sheet{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app input,#app select,#app textarea,.sheet input,.sheet select,.sheet textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 </head>
 <body>
@@ -82,33 +133,106 @@ nav button.on{color:var(--ac)}nav svg{width:22px;height:22px}
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='sscq_v2',L='ABCD',DAY=864e5,dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const blank=()=>({name:'',dailyGoal:50,history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],upd:0,seen:[],seqpos:{},saved:{},completedTopics:[],badges:[],flags:{},best:0,cleared:0});
+const KEY='sscq_v2',L='ABCD',DAY=864e5,dk=t=>new Date(t).toISOString().slice(0,10);
+const blank=()=>({name:'',dailyGoal:50,history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],rewardIds:[],upd:0,seen:[],seqpos:{},saved:{},completedTopics:[],badges:[],flags:{},revision:{},best:0,cleared:0});
 let S;try{S=Object.assign(blank(),JSON.parse(localStorage[KEY]))}catch{S=blank()}
-['history','coinLog','answerLog','seen','completedTopics'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['wrong','saved','flags','seqpos'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});
+['history','coinLog','answerLog','rewardIds','seen','completedTopics'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['wrong','saved','flags','seqpos','revision'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});
 ['coins','quizzes','correct','answered','streak','best','cleared','dailyGoal'].forEach(k=>S[k]=+S[k]||0);
 let DB=[],CATS=[],GR=[],DUP=new Set(),CNT={},CG={},view='home',P={g:null,q:''},Q=null,R=null,tabBusy=0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2400)};
 const nm=n=>String(n).replace(/\s*\(\d+\)$/,'');
-function save(){S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);clearTimeout(save.t);save.t=setTimeout(()=>pushCloud(),1500)}
+function save(){S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);clearTimeout(save.t);save.t=setTimeout(()=>pushCloud(),6000)}
 
 /* ---------- data (same pack order as before, so saved question numbers stay valid) ---------- */
-const PACKS=['english_advanced_packs','error_correction_pack','prepositions_pack','history_science_pack','indian_history_practice_pack','indian_history_batch_01','more_pack','special_pack','wbpsc_sets_pack','ultra_pack','math_pack','general_science_ssc_mts','ca_pack','ca_nov25_pack','daily_super_set_500','daily_english_grammar_50'];
-const nz=s=>String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim(),ak=i=>nz(DB[i].o[DB[i].a]);
-function buildDup(){DUP=new Set();const g=new Map();DB.forEach((q,i)=>{const s=nz(q.q);if(!s)return;(g.get(s)||g.set(s,[]).get(s)).push(i)});
+const PACKS=['english_advanced_packs','error_correction_pack','prepositions_pack','history_science_pack','indian_history_practice_pack','indian_history_batch_01','more_pack','special_pack','wbpsc_sets_pack','ultra_pack','math_pack','general_science_ssc_mts','ca_pack','ca_nov25_pack','daily_super_set_500','daily_english_grammar_50','everyday_science_pack'];
+const nz=s=>String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim(),ak=i=>{const q=DB[i];return q&&Array.isArray(q.o)&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&q.o[q.a]!=null?nz(q.o[q.a]):''};
+function buildDup(){DUP=new Set();const g=new Map();DB.forEach((q,i)=>{if(!q||typeof q.q!=='string'||!Array.isArray(q.o)||!Number.isInteger(q.a)||q.a<0||q.a>=q.o.length)return;const s=nz(q.q);if(!s)return;(g.get(s)||g.set(s,[]).get(s)).push(i)});
  g.forEach(ix=>{if(ix.length<2)return;let parts=[ix];if(ix.length>=8){const m=new Map();ix.forEach(i=>{const a=ak(i);(m.get(a)||m.set(a,[]).get(a)).push(i)});parts=[...m.values()]}
   parts.forEach(gx=>{if(gx.length<2)return;const cnt={};gx.forEach(i=>cnt[ak(i)]=(cnt[ak(i)]||0)+1);let keep=gx[0],best=-1;
    gx.forEach(i=>{const sc=(String(DB[i].c||'').startsWith('dss-')?1e5:0)+cnt[ak(i)];if(sc>best){best=sc;keep=i}});gx.forEach(i=>{if(i!==keep)DUP.add(i)})})})}
-async function loadData(){
- const core=await fetch('questions.json').then(r=>{if(!r.ok)throw Error('Question bank unavailable');return r.json()});
- DB=core.qs||[];CATS=core.cats||[];GR=core.groups||[];
- const res=await Promise.allSettled(PACKS.map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw Error(f);return r.json()})));
- res.forEach((r,i)=>{if(r.status!=='fulfilled')return;const p=r.value||{};DB=DB.concat(p.qs||[]);CATS=CATS.concat(p.cats||[]);if(p.groups)GR=GR.concat(p.groups);
-  if(PACKS[i]==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}});
+function finalizeQuestionData(cleanProgress){
+ // Reject malformed rows before any screen can access q.a or q.o.
+ DB=DB.filter(q=>q&&typeof q.q==='string'&&q.q.trim()&&Array.isArray(q.o)&&q.o.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&q.o[q.a]!=null&&typeof q.c==='string');
+ CATS=CATS.filter(c=>c&&typeof c.id==='string'&&typeof c.g==='string');
+ GR=GR.filter(g=>g&&typeof g.id==='string');
+ CATS.forEach(c=>{if(!GR.some(g=>g.id===c.g))GR.push({id:c.g,name:c.g,icon:'📚'})});
+ DUP=new Set();CNT={};CG={};
  buildDup();CATS.forEach(c=>CG[c.id]=c.g);
  DB.forEach((q,i)=>{if(!DUP.has(i))CNT[q.c]=(CNT[q.c]||0)+1});
- S.seen=S.seen.filter(i=>DB[i]);Object.keys(S.wrong).forEach(k=>{if(!DB[k])delete S.wrong[k]});Object.keys(S.saved).forEach(k=>{if(!DB[k])delete S.saved[k]});
+ if(cleanProgress){
+  S.seen=S.seen.filter(i=>Number.isInteger(i)&&DB[i]);
+  Object.keys(S.wrong).forEach(k=>{if(!DB[+k])delete S.wrong[k]});
+  Object.keys(S.saved).forEach(k=>{if(!DB[+k])delete S.saved[k]});
+ }
+}
+async function fetchQuestionAsset(file){
+ const urls=[...new Set([
+  new URL('/'+file,location.origin).href,
+  new URL(file,document.baseURI).href,
+  'https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encodeURIComponent(file)
+ ])];
+ let last;
+ for(const url of urls){
+  try{
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+   try{
+    const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+    if(!response.ok)throw Error(file+' returned HTTP '+response.status);
+    const data=await response.json();
+    if(!data||typeof data!=='object')throw Error(file+' has an invalid data format');
+    return data;
+   }finally{clearTimeout(timer)}
+  }catch(e){last=e;console.warn('Question asset source failed:',url,e)}
+ }
+ throw last||Error('Unable to load '+file);
+}
+let optionalPackLoad=null;
+async function loadOptionalQuestionPacks(){
+ if(optionalPackLoad)return optionalPackLoad;
+ optionalPackLoad=(async()=>{
+  const results=await Promise.allSettled(PACKS.map(f=>fetchQuestionAsset(f+'.json')));
+  let added=0;
+  results.forEach((r,i)=>{
+   if(r.status!=='fulfilled'){console.warn('Question pack skipped:',PACKS[i],r.reason);return}
+   const p=r.value;
+   if(Array.isArray(p.qs))DB=DB.concat(p.qs);
+   if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
+   if(Array.isArray(p.groups))GR=GR.concat(p.groups);
+   if(PACKS[i]==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
+   added++;
+  });
+  if(added){finalizeQuestionData(false);render()}
+  console.info('Optional question packs:',added+'/'+PACKS.length,'loaded; total questions:',DB.length);
+  return added;
+ })().catch(e=>{optionalPackLoad=null;console.warn('Optional question packs could not be loaded:',e);return 0});
+ return optionalPackLoad;
+}
+async function loadData(){
+ let coreError=null;
+ try{
+  const core=await fetchQuestionAsset('questions.json');
+  if(!Array.isArray(core.qs)||!Array.isArray(core.cats)||!Array.isArray(core.groups))throw Error('questions.json is missing qs, cats or groups');
+  DB=core.qs;CATS=core.cats;GR=core.groups;
+  finalizeQuestionData(false);
+  render();
+  loadOptionalQuestionPacks();
+  console.info('Core question bank loaded:',DB.length,'questions');
+  return;
+ }catch(e){coreError=e;console.warn('Primary question bank unavailable; trying backup packs:',e)}
+ const results=await Promise.allSettled(PACKS.map(f=>fetchQuestionAsset(f+'.json')));
+ results.forEach((r,i)=>{
+  if(r.status!=='fulfilled'){console.warn('Question pack skipped:',PACKS[i],r.reason);return}
+  const p=r.value;
+  if(Array.isArray(p.qs))DB=DB.concat(p.qs);
+  if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
+  if(Array.isArray(p.groups))GR=GR.concat(p.groups);
+  if(PACKS[i]==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
+ });
+ finalizeQuestionData(false);
+ if(!DB.length)throw Error('Unable to load the core question bank ('+(coreError&&coreError.message||'network error')+') and no backup question packs were available. Check your internet connection and tap Retry.');
+ render();
+ console.info('Backup question banks loaded:',DB.length,'questions');
 }
 const gCount=g=>CATS.reduce((n,c)=>n+(c.g===g?CNT[c.id]||0:0),0);
 const pool=(g,t)=>DB.map((_,i)=>i).filter(i=>!DUP.has(i)&&(t==='all'||DB[i].c===t)&&(g==='all'||CG[DB[i].c]===g));
@@ -116,7 +240,6 @@ function markSeen(id){const i=S.seen.lastIndexOf(id);if(i>=0)S.seen.splice(i,1);
 function pickFresh(p,n){const ss=new Set(S.seen),out=shuffle(p.filter(i=>!ss.has(i))).slice(0,n),f=out.length;
  if(out.length<n){const rk=new Map(S.seen.map((x,k)=>[x,k]));out.push(...p.filter(i=>ss.has(i)).sort((a,b)=>rk.get(a)-rk.get(b)).slice(0,n-out.length))}
  return{ids:shuffle(out),fresh:f}}
-function toggleSave(id){S.unsaved=S.unsaved||{};if(S.saved[id]){delete S.saved[id];S.unsaved[id]=Date.now()}else{S.saved[id]=Date.now();delete S.unsaved[id]}save()}
 function weak(){const m=new Map(DB.map((q,i)=>[q.id??i,q.c])),t={};S.answerLog.slice(-1500).forEach(a=>{const c=m.get(a.questionId);if(!c)return;(t[c]=t[c]||{c,n:0,r:0}).n++;if(a.correct)t[c].r++});
  return Object.values(t).filter(x=>x.n>=5).map(x=>({...x,p:Math.round(x.r/x.n*100)})).sort((a,b)=>a.p-b.p).slice(0,5)}
 const due=()=>Object.keys(S.wrong).filter(k=>S.wrong[k].n>0&&DB[k]&&(S.wrong[k].dueAt||0)<=Date.now()).map(Number);
@@ -125,26 +248,29 @@ const saved=()=>Object.keys(S.saved).filter(k=>S.saved[k]&&DB[k]).map(Number);
 const todayN=()=>{const d=dk(Date.now());return S.answerLog.filter(a=>dk(a.t)===d).length};
 
 /* ---------- quiz engine ---------- */
-let tk=0;
-function persistQ(){try{Q?localStorage.pscQ=JSON.stringify(Q):localStorage.removeItem('pscQ')}catch{}}
-function resumable(){try{const r=JSON.parse(localStorage.pscQ);if(r&&r.ids&&r.ids.every(i=>DB[i])&&(!r.mock||r.rem>0||r.end>Date.now())&&r.ch.some(x=>x<0))return r}catch{}return null}
+let tk=0,autoAdvanceTimer=0;
+function persistQ(){try{Q?localStorage.pscQ=JSON.stringify(Q):localStorage.removeItem('pscQ');S.activeQuiz=Q?JSON.parse(JSON.stringify(Q)):null;save()}catch(e){console.warn('Could not save active quiz locally',e)}}
+function resumable(){try{const r=JSON.parse(localStorage.pscQ||JSON.stringify(S.activeQuiz||null));if(r&&Array.isArray(r.ids)&&r.ids.length&&Array.isArray(r.ch)&&r.ch.length===r.ids.length&&r.ids.every(i=>DB[i])&&r.ch.some(x=>x>=0||x<0))return r}catch(e){console.warn('Could not recover active quiz',e)}return null}
+function scheduleAutoAdvance(delay){clearTimeout(autoAdvanceTimer);if(!Q||Q.ch[Q.i]<0)return;const answeredAt=Q.i;autoAdvanceTimer=setTimeout(()=>{if(!Q||view!=='quiz'||Q.i!==answeredAt||Q.ch[answeredAt]<0)return;if(answeredAt<Q.ids.length-1)go(answeredAt+1);else finish()},Math.max(0,delay))}
 function tick(){clearInterval(tk);if(!Q||!Q.mock)return;tk=setInterval(()=>{if(!Q||view!=='quiz')return clearInterval(tk);const left=Math.round((Q.end-Date.now())/1000);if(left<=0){toast('Time is up. Submitting your test.');return finish()}$('#coin').textContent=fmt(left)},1000)}
-function launch(ids,cat,label,o){if(!ids.length)return toast('No questions available here yet');if(!(o&&o.force)&&resumable()){launch.p=[ids,cat,label,o];return sheet('replace')}const mock=o&&o.mock?1:0;Q={ids,ch:ids.map(()=>-1),i:0,cat,label,t0:Date.now(),mock,end:mock?Date.now()+ids.length*60000:0};persistQ();view='quiz';render();scrollTo(0,0);tick()}
-function startPractice(g,t,n,mock,r){localStorage.pscLast2=JSON.stringify({g,t,n,mock:mock?1:0,r:r||null});const p=pool(g,t),ids=r?p.slice(r[0]-1,r[1]):pickFresh(p,n).ids;
+function flushQuestionTime(){if(!Q)return;const now=Date.now(),i=Q.i;Q.qt=Q.qt||{};Q.qt[i]=Math.max(0,(Q.qt[i]||0)+now-(Q.qStartedAt||now));Q.qStartedAt=now}
+function scheduleRevision(id,correct,confidence){S.revision=S.revision||{};const old=S.revision[id]||{stage:0};let days;if(!correct||confidence==='low'){days=1;old.stage=0}else{old.stage=Math.min(4,(old.stage||0)+1);days=[1,3,7,15,30][old.stage]||30}S.revision[id]={stage:old.stage,dueAt:Date.now()+days*DAY,lastAt:Date.now(),confidence:confidence||'medium'};save()}
+function launch(ids,cat,label,o){if(!ids.length)return toast('No questions available here yet');const mock=o&&o.mock?1:0;Q={ids,ch:ids.map(()=>-1),conf:{},qt:{},qStartedAt:Date.now(),i:0,cat,label,t0:Date.now(),mock,end:mock?Date.now()+(o&&o.duration?o.duration:ids.length*60000):0,sid:'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)};persistQ();view='quiz';render();scrollTo(0,0);tick()}
+function startPractice(g,t,n,mock,r){localStorage.pscLast2=JSON.stringify({g,t,n,mock:mock?1:0,r:r||null});const p=pool(g,t),key='pr:'+g+':'+t;let pos=r?r[0]-1:(S.seqpos[key]||0);if(pos>=p.length)pos=0;const ids=r?p.slice(r[0]-1,r[1]):Array.from({length:Math.min(n,p.length)},(_,k)=>p[(pos+k)%p.length]);
  const lab=(t!=='all'?nm((CATS.find(c=>c.id===t)||{}).name||''):g==='all'?'Full mix':(GR.find(x=>x.id===g)||{}).name||'')+(r?' · Q'+r[0]+'–'+r[1]:'');
- launch(ids,t!=='all'?t:g==='all'?'all':'g:'+g,lab,{mock})}
-function record(id,ok,mode){const ts=Date.now(),d=ok?10:0;S.answered++;S.coins+=d;
+ launch(ids,t!=='all'?t:g==='all'?'all':'g:'+g,lab,{mock});if(!r&&Q){Q.seq={key,next:(pos+ids.length)%p.length};persistQ()}}
+function record(id,ok,mode,rewardId){if(rewardId){if(!Array.isArray(S.rewardIds))S.rewardIds=[];if(S.rewardIds.includes(rewardId))return false;S.rewardIds.push(rewardId);S.rewardIds=S.rewardIds.slice(-10000)}const ts=Date.now(),d=ok?20:0;S.answered++;S.coins+=d;
  S.coinLog=S.coinLog.concat({t:ts,delta:d,kind:'earn'}).slice(-2000);S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:DB[id].id||id}).slice(-2000);
  if(ok)S.correct++;const today=dk(ts),y=dk(ts-DAY);if(S.lastPractice!==today){S.streak=S.lastPractice===y?S.streak+1:1;S.lastPractice=today}S.best=Math.max(S.best,S.streak);markSeen(id);
  const w=S.wrong[id]||{n:0};
  if(!ok)S.wrong[id]={n:w.n+1,ts,stage:0,dueAt:ts+DAY};
  else if(mode==='mist'&&w.n){const st=Math.min(3,(w.stage||0)+1);if(st>=3){S.wrong[id]={n:0,ts,stage:3,dueAt:0};S.cleared++}else S.wrong[id]={...w,ts,stage:st,dueAt:ts+(st===1?3:7)*DAY}}
- save()}
-function pick(k){if(!Q)return;if(Q.mock){Q.ch[Q.i]=Q.ch[Q.i]===k?-1:k;persistQ();return render()}if(Q.ch[Q.i]>=0)return;const id=Q.ids[Q.i];Q.ch[Q.i]=k;record(id,k===DB[id].a,Q.cat);persistQ();render()}
-function go(i){if(!Q||i<0||i>=Q.ids.length)return;Q.i=i;persistQ();render();scrollTo(0,0)}
-function finish(){if(!Q)return;clearInterval(tk);const mk=Q.mock;if(mk)Q.ids.forEach((id,k)=>{if(Q.ch[k]>=0)record(id,Q.ch[k]===DB[id].a,'exam')});const a={t:Date.now(),seq:null,cf:null,cat:Q.cat,ids:Q.ids,ch:Q.ch,neg:mk?.25:0,mode:mk?'exam':'practice',sec:Math.floor((Date.now()-Q.t0)/1000),qt:{}};
+ save();return true}
+function pick(k){if(!Q||Q.ch[Q.i]>=0)return;flushQuestionTime();const index=Q.i,id=Q.ids[index],ok=k===DB[id].a;Q.ch[index]=k;Q.qStartedAt=0;Q.answeredAt=Date.now();scheduleRevision(id,ok,'medium');if(!Q.mock)record(id,ok,Q.cat,Q.sid+':'+index);persistQ();render();scheduleAutoAdvance(1500)}
+function go(i){if(!Q||i<0||i>=Q.ids.length)return;clearTimeout(autoAdvanceTimer);flushQuestionTime();Q.i=i;Q.qStartedAt=Q.ch[i]>=0?0:Date.now();delete Q.answeredAt;persistQ();render();scrollTo(0,0)}
+function finish(){if(!Q)return;clearTimeout(autoAdvanceTimer);clearInterval(tk);if(Q.seq){S.seqpos[Q.seq.key]=Q.seq.next;save()}const mk=Q.mock;if(mk)Q.ids.forEach((id,k)=>{if(Q.ch[k]>=0)record(id,Q.ch[k]===DB[id].a,'exam',Q.sid+':'+k)});flushQuestionTime();const a={t:Date.now(),seq:null,cf:null,cat:Q.cat,ids:Q.ids,ch:Q.ch,conf:Q.conf||{},neg:mk?.25:0,mode:mk?'exam':'practice',sec:Math.floor((Date.now()-Q.t0)/1000),qt:Object.fromEntries(Object.entries(Q.qt||{}).map(([k,v])=>[k,Math.round(v/1000)]))};
  const c=calc(a);if(c.r+c.w===0){Q=null;persistQ();view='practice';return render()}
- if(c.n>0&&c.r===c.n){const b=c.r*10;S.coins+=b;S.coinLog.push({t:Date.now(),delta:b,kind:'perfect-double'});toast('Perfect quiz · +'+b+' bonus coins')}
+ if(c.n>0&&c.r===c.n){const bonusId=Q.sid+':perfect-double';if(!S.rewardIds.includes(bonusId)){S.rewardIds.push(bonusId);S.rewardIds=S.rewardIds.slice(-10000);const b=c.r*20;S.coins+=b;S.coinLog.push({t:Date.now(),delta:b,kind:'perfect-double'});toast('Perfect score · coins doubled! +'+b+' bonus coins')}}
  S.history.unshift(a);S.history=S.history.slice(0,150);S.quizzes++;save();syncBoard();R={a,label:Q.label};Q=null;persistQ();view='result';render();scrollTo(0,0)}
 const calc=a=>{let r=0,w=0,s=0;a.ids.forEach((id,k)=>{const c=a.ch[k];c<0?s++:c===DB[id].a?r++:w++});return{r,w,s,n:a.ids.length,sc:+(r-w*(a.neg||0)).toFixed(2)}};
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -169,6 +295,45 @@ function studyV(){const id=ST.ids[ST.i],q=DB[id],sh=ST.rd||ST.show,left=ST.ids.l
 /* ---------- views ---------- */
 const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',practice:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',review:'<path d="M4 4h16v13H8l-4 4z"/><path d="M9 9h6M9 13h4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
 const TABS=[['home','Home'],['practice','Practice'],['review','Review'],['me','Me']];
+function homeExtras(){
+ const n=todayN(),g=[50,100,200].includes(+S.dailyGoal)?+S.dailyGoal:50,p=Math.min(100,Math.round(n/g*100)),sv=saved().length,o=open().length;
+ const recent=S.history.slice(0,6),a=recent.slice(0,3),b=recent.slice(3,6);
+ const avg=x=>x.length?Math.round(x.reduce((z,h)=>{const q=calc(h);return z+(q.r+q.w?q.r/(q.r+q.w)*100:0)},0)/x.length):null;
+ const cur=avg(a),old=avg(b),delta=cur!==null&&old!==null?cur-old:null;
+ const timed=recent.filter(h=>h.sec>0&&(calc(h).r+calc(h).w)>0),speed=timed.length?Math.round(timed.reduce((z,h)=>z+h.sec/Math.max(1,calc(h).r+calc(h).w),0)/timed.length):null;
+ const cats=new Set(S.answerLog.map(x=>{const q=DB.find(q=>String(q.id??DB.indexOf(q))===String(x.questionId));return q&&q.c}).filter(Boolean)).size;
+ const acc=S.answered?Math.round(S.correct/S.answered*100):0,days=new Set(S.answerLog.filter(x=>Date.now()-x.t<7*DAY).map(x=>dk(x.t))).size;
+ const ready=S.answered>=30?Math.round(acc*.55+Math.min(100,cats/Math.max(1,CATS.length)*100)*.2+Math.min(100,S.history.length*10)*.15+Math.min(100,days/5*100)*.1):null;
+ return '<div class="card"><div class="row sp"><b>Daily target</b><span class="mu">'+n+' / '+g+' · '+p+'%</span></div><div class="bar" style="margin:8px 0"><b style="width:'+p+'%"></b></div><div class="chips">'+[50,100,200].map(x=>'<button data-a="goal" data-n="'+x+'" class="'+(g===x?'on':'')+'">'+x+'/day</button>').join('')+'</div></div>'+
+ '<div class="grid"><button class="btn o" data-a="saved" '+(sv?'':'disabled')+'>★ Bookmarks ('+sv+')</button><button class="btn o" data-a="mist" '+(o?'':'disabled')+'>Reattempt mistakes ('+o+')</button></div>'+
+ '<h2>Performance insights</h2><div class="stats card"><div><b>'+(cur===null?'—':cur+'%')+'</b><span>Recent accuracy</span></div><div><b>'+(delta===null?'—':(delta>0?'+':'')+delta+'%')+'</b><span>Vs previous</span></div><div><b>'+(speed===null?'—':fmt(speed))+'</b><span>Avg / question</span></div><div><b>'+(ready===null?'—':ready+'%')+'</b><span>Readiness</span></div></div>'+
+ '<p class="mu">Readiness is a study indicator, not an exam prediction. Speed is calculated from completed-test duration.</p>'+
+ '<div class="card"><div class="row sp"><b>Data safety</b><span class="mu">'+(user?'Cloud sync on':'Device save')+'</span></div><div class="grid" style="margin-top:8px"><button class="btn o" data-a="bk">Backup</button><button class="btn o" data-a="sync">Sync now</button></div><p class="mu" style="margin-top:7px">Progress, coins, bookmarks and revision history save locally and sync when signed in.</p></div>'+
+ '<h2>Leaderboard · Top 2</h2><div id="home-leaderboard" class="card">'+(user?'Loading top learners…':'Sign in and sync to view the top two learners.')+'</div>';
+}
+let leaderboardBusy=false,leaderboardAt=0,leaderboardUid='';
+function paintLeaderboard(snap,uid){if(!user||user.uid!==uid)return;const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(+b.coins||0)-(+a.coins||0)||(+b.quizzes||0)-(+a.quizzes||0)||(+b.activeAt||0)-(+a.activeAt||0)||a.id.localeCompare(b.id)).slice(0,2);const el=$('#home-leaderboard');if(el&&view==='home')el.innerHTML=rows.length?rows.map((x,i)=>'<div class="row sp" style="padding:7px 0"><b>'+(i+1)+'. '+esc(x.name||'Learner')+'</b><span class="mu">🪙 '+Math.max(0,+x.coins||0)+'</span></div>').join(''):'<p class="mu">No leaderboard entries yet. Complete a quiz and sync to join.</p>'}
+async function loadHomeLeaderboard(force){if(!user||!fb||leaderboardBusy)return;const uid=user.uid;if(leaderboardUid!==uid){leaderboardUid=uid;leaderboardAt=0}if(!force&&Date.now()-leaderboardAt<60000)return;leaderboardBusy=true;const el=$('#home-leaderboard');if(el&&view==='home'&&!leaderboardAt)el.innerHTML='<p class="mu">Loading leaderboard…</p>';try{const snap=await fb.db.collection('leaderboard').orderBy('coins','desc').limit(100).get();if(!user||user.uid!==uid)return;leaderboardAt=Date.now();paintLeaderboard(snap,uid)}catch(e){console.warn('Leaderboard fetch failed',e);if(el&&view==='home')el.innerHTML='<p class="mu">Leaderboard unavailable: '+esc(e.code||e.message||'permission/network error')+'</p>'}finally{leaderboardBusy=false}}
+function intelligenceV(){
+ const weakTopics=weak(),today=todayN(),goal=S.dailyGoal||50;
+ const mission=S.flags&&S.flags.aiMission;
+ const day=mission?Math.min(30,Math.max(1,Math.floor((Date.now()-mission.startedAt)/DAY)+1)):0;
+ const pct=Math.min(100,Math.round(today/goal*100));
+ const focus=weakTopics[0],focusCat=focus&&CATS.find(c=>c.id===focus.c);
+ const topicStats={},questionCats=new Map(DB.map((q,i)=>[String(q.id||i),q.c]));S.answerLog.slice(-1500).forEach(a=>{const c=questionCats.get(String(a.questionId));if(!c)return;const z=topicStats[c]||(topicStats[c]={n:0,r:0});z.n++;if(a.correct)z.r++});
+ const learned=CATS.filter(c=>!c.ng&&DB.some(q=>q.c===c.id)).filter(c=>{const a=topicStats[c.id];return S.completedTopics.includes(c.id)||(a&&a.n>=10&&Math.round(a.r/a.n*100)>=80)}).length;
+ const total=CATS.filter(c=>!c.ng&&DB.some(q=>q.c===c.id)).length;
+ return `<section class="card" style="border-color:var(--ac);background:linear-gradient(145deg,var(--s),var(--s2))">
+ <div class="row sp"><b>🧠 CATALYST INTELLIGENCE</b><span class="tag">Adaptive coach</span></div>
+ <p class="mu" style="margin:5px 0 10px">Your next practice is selected from your real answer history.</p>
+ ${focus?'<div style="padding:10px;border-radius:10px;background:var(--bg);margin-bottom:9px"><div class="row sp"><b style="font-size:13px">Priority topic</b><b style="color:var(--no)">'+focus.p+'% accuracy</b></div><div style="font-size:13px;margin-top:3px">'+esc(focusCat?nm(focusCat.name):focus.c)+' · '+focus.n+' attempts</div><div class="bar" style="margin-top:7px"><b style="width:'+focus.p+'%;background:var(--no)"></b></div></div>':'<div class="mu" style="padding:8px 0">Complete at least 5 answers in a topic to activate weak-topic detection.</div>'}
+ <div class="row sp" style="font-size:12px;margin:6px 0"><span>Daily target · ${today}/${goal}</span><b>${pct}%</b></div><div class="bar"><b style="width:${pct}%"></b></div>
+ <div class="row sp" style="font-size:11px;color:var(--mu);margin-top:9px"><span>Topic mastery</span><b>${learned}/${total} mastered</b></div><div class="bar" style="margin-top:5px"><b style="width:${total?Math.round(learned/total*100):0}%"></b></div>
+ ${mission?'<div style="margin-top:10px;padding:9px;border-radius:9px;background:var(--bg);font-size:12px"><b>30-day exam mission · Day '+day+' of 30</b><div class="mu">'+(day>=30?'Mission window complete — review your results.':'Daily target: '+goal+' questions · '+Math.max(0,goal-today)+' remaining today')+'</div></div>':'<div class="mu" style="margin-top:9px">Start a 30-day mission to track daily targets and consistency.</div>'}
+ <div class="grid" style="margin-top:10px"><button class="btn" data-a="focus">${focus?'Practise weakest topic':'Start adaptive practice'}</button><button class="btn o" data-a="mock100">100-question mock</button></div>
+ ${mission?'':'<button class="btn o" data-a="mission" style="margin-top:7px">Start 30-day exam mission</button>'}<div class="grid" style="margin-top:7px"><button class="btn o" data-a="uncertain">Confidence practice</button><button class="btn o" data-a="simulation">Exam simulation · 100 Q</button></div>
+ </section>`;
+}
 function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGoal||50,pct=Math.min(100,Math.round(n/g*100)),d=due().length,last=(()=>{try{return JSON.parse(localStorage.pscLast2)}catch{return null}})();
  const acc=S.answered?Math.round(S.correct/S.answered*100):0,hr=S.history.slice(0,4);
  return`<div class="card"><div class="row sp"><b>${S.name?'Hi, '+esc(S.name):'Today'}</b><span class="mu">${S.streak?'🔥 '+S.streak+'-day streak':'Start a streak today'}</span></div>
@@ -178,47 +343,121 @@ function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGo
  <div class="grid"><button class="btn" data-a="quick">Quick 10</button>${last?`<button class="btn o" data-a="again">Repeat last</button>`:`<button class="btn o" data-a="go" data-v="practice">Pick a topic</button>`}</div>
  ${d?`<button class="card row sp" style="width:100%;margin-top:10px;text-align:left" data-a="mist" data-due="1"><span><b>${d} mistake${d>1?'s':''} due for review</b><br><span class="mu">Clear them to earn them back</span></span><span style="color:var(--ac);font-weight:700">Start</span></button>`:''}
  <div class="stats card" style="margin-top:10px"><div><b>${S.answered}</b><span>Answered</span></div><div><b>${acc}%</b><span>Accuracy</span></div><div><b>${S.quizzes}</b><span>Quizzes</span></div><div><b>${S.best}</b><span>Best streak</span></div></div>
- ${hr.length?`<h2>Recent</h2><div class="list">${hr.map(a=>{const c=calc(a);return`<button data-a="noop"><span>${esc(catName(a.cat))}</span><small>${c.r}/${c.n} · ${new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`:''}`}
+ <div id="home-intelligence-slot"></div> ${homeExtras()} ${hr.length?`<h2>Recent</h2><div class="list">${hr.map(a=>{const c=calc(a);return`<button data-a="noop"><span>${esc(catName(a.cat))}</span><small>${c.r}/${c.n} · ${new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`:''}`}
 function catName(c){if(c==='all')return'Full mix';if(c==='mist')return'Mistakes';if(c==='saved')return'Saved';if(c==='retry')return'Retry';if(c==='daily')return'Daily challenge';if(c.startsWith('g:'))return(GR.find(g=>g.id===c.slice(2))||{}).name||c;const x=CATS.find(x=>x.id===c);return x?nm(x.name):c}
+
+/* ---------- generated mental-maths and spelling practice ---------- */
+let SK=null;
+const SPELL_WORDS=['accommodate','accommodation','achievement','aggressive','apparent','argument','beginning','believe','calendar','cemetery','committee','conscience','conscientious','definitely','embarrass','environment','existence','foreign','government','independent','knowledge','maintenance','millennium','necessary','occasion','occurrence','parallel','privilege','pronunciation','questionnaire','receive','recommend','referred','restaurant','rhythm','separate','successful','tomorrow','twelfth','weird'];
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const uniq=(a)=>[...new Set(a.map(Number))];
+function skillQuestion(kind){
+ let q='',ans=0,why='';
+ if(kind==='bodmas'){
+  const a=rnd(3,18),b=rnd(2,12),d=rnd(2,9),op=Math.random()<.5?'+':'-';
+  ans=op==='+'?a+b*d:a-b*d;q=`${a} ${op} ${b} × ${d} = ?`;why=`Multiplication first: ${b} × ${d} = ${b*d}; then ${op} ${a}, giving ${ans}.`;
+ }else if(kind==='series'){
+  const start=rnd(2,18),step=rnd(2,12),sq=Math.random()<.35;
+  if(sq){const n=rnd(2,8);q=[1,2,3,4].map(x=>(n+x-1)**2).join(', ')+', ?';ans=(n+4)**2;why='Consecutive square numbers: '+(n+4)+'² = '+ans+'.'}
+  else{q=[0,1,2,3].map(x=>start+x*step).join(', ')+', ?';ans=start+4*step;why='Add '+step+' each time; next term = '+ans+'.'}
+ }else if(kind==='square'){const n=rnd(11,49);ans=n*n;q=`${n}² = ?`;why=`${n} × ${n} = ${ans}.`}
+ else if(kind==='cube'){const n=rnd(3,15);ans=n**3;q=`${n}³ = ?`;why=`${n} × ${n} × ${n} = ${ans}.`}
+ else if(kind==='percentage'){const base=[80,120,150,160,200,240,360,480,600,750,800,960][rnd(0,11)],p=[5,10,12.5,15,20,25,30,35,40,50,60,75][rnd(0,11)];ans=base*p/100;q=`What is ${p}% of ${base}?`;why=`${base} × ${p}/100 = ${ans}.`}
+ else if(kind==='multiplication'){const a=rnd(12,99),b=rnd(6,25);ans=a*b;q=`${a} × ${b} = ?`;why=`${a} × ${b} = ${ans}.`}
+ else{const a=rnd(125,999),b=rnd(125,999);ans=a+b;q=`${a} + ${b} = ?`;why=`${a} + ${b} = ${ans}.`}
+ const delta=Math.max(2,Math.round(Math.abs(ans)*.08)||2),opts=uniq([ans,ans+delta,ans-delta,ans+(rnd(1,3)*delta)]);
+ while(opts.length<4)opts.push(ans+rnd(-20,20));
+ const shuffled=shuffle(opts).slice(0,4);
+ return{q,o:shuffled.map(String),a:shuffled.indexOf(ans),why};
+}
+function spellingQuestion(){
+ const word=SPELL_WORDS[rnd(0,SPELL_WORDS.length-1)];
+ const variants=[word,word.replace(/([a-z])\1/,'$1'),word.replace(/ie/,'ei'),word+'e',word.slice(0,-1)];
+ let opts=[...new Set(variants)];while(opts.length<4)opts.push(word+'s'.repeat(opts.length));
+ opts=shuffle(opts.slice(0,4));return{q:'Choose the correctly spelt word:',o:opts,a:opts.indexOf(word),why:`Correct spelling: ${word}.`};
+}
+function newSkillQuestion(){if(!SK)return;SK.cur=SK.mode==='spelling'?spellingQuestion():skillQuestion(SK.mode);SK.answered=false;render()}
+function skillV(){
+ if(!SK)return practiceV();
+ const names={bodmas:'BODMAS',series:'Number Series',square:'Squares',cube:'Cubes',percentage:'Percentage',multiplication:'Multiplication',addition:'Addition',spelling:'Spelling Correction'};
+ const kinds=SK.kind==='math'?['bodmas','series','square','cube','percentage','multiplication','addition']:['spelling'];
+ const kindButtons=kinds.map(k=>`<button class="chip ${SK.mode===k?'on':''}" data-a="skillmode" data-k="${k}">${names[k]}</button>`).join('');
+ const x=SK.cur;
+ return `<div class="row sp" style="margin-bottom:10px"><button class="btn o" style="width:auto" data-a="skillback">‹ Back</button><b>${SK.kind==='math'?'Mind Calculation':'English · Spelling'}</b></div>
+ <div class="chips" style="margin-bottom:12px">${kindButtons}</div>
+ <div class="card"><div class="row sp"><span class="tag">${names[SK.mode]}</span><span class="mu">Score ${SK.right}/${SK.total}</span></div>
+ <div class="bar" style="margin:10px 0"><b style="width:${SK.total?Math.round(SK.right/SK.total*100):0}%"></b></div>
+ <div class="qt" style="font-size:20px;margin:18px 0">${esc(x.q)}</div>
+ <div class="list">${x.o.map((o,i)=>`<button class="card" style="text-align:left;width:100%;${SK.answered&&i===x.a?'border-color:var(--ok);':''}${SK.answered&&i===SK.choice&&i!==x.a?'border-color:var(--no);':''}" data-a="skillpick" data-i="${i}" ${SK.answered?'disabled':''}>${String.fromCharCode(65+i)}. ${esc(o)} ${SK.answered&&i===x.a?' ✓':''}</button>`).join('')}</div>
+ ${SK.answered?`<div class="ex" style="margin-top:12px"><b>${SK.choice===x.a?'Correct!':'Not quite.'}</b> ${esc(x.why)}</div><button class="btn" style="margin-top:12px" data-a="skillnext">Next question →</button>`:''}
+ </div><p class="mu">Questions are generated automatically for unlimited practice. Your score is for this session.</p>`;
+}
+
 function practiceV(){
- if(!P.g){const gs=GR.filter(g=>gCount(g.id)>0),q0=nz(P.q),hits=q0?CATS.filter(c=>CNT[c.id]&&nz(c.name).includes(q0)).slice(0,40):[];
-  const sb=`<input id="sq" placeholder="Search all topics" value="${esc(P.q)}" autocomplete="off" style="margin-bottom:10px">`;
-  if(q0)return sb+(hits.length?`<div class="list">${hits.map(c=>`<button data-a="open" data-g="${esc(c.g||'all')}" data-t="${esc(c.id)}"><span>${esc(nm(c.name))}</span><small>${CNT[c.id]}</small></button>`).join('')}</div>`:'<p class="empty">No topic matches your search.</p>');
-  return sb+`<div class="grid" style="margin-bottom:10px"><button class="tile" data-a="open" data-t="all" data-g="all"><em>🎯</em><b>Full mix</b><span>${DB.length-DUP.size} questions</span></button>${gs.map(g=>`<button class="tile" data-a="grp" data-g="${esc(g.id)}"><em>${g.icon||'📚'}</em><b>${esc(nm(g.name))}</b><span>${gCount(g.id)} questions</span></button>`).join('')}</div>`}
+ if(!P.g){const gs=GR.filter(g=>gCount(g.id)>0);return`<div class="grid" style="margin-bottom:10px"><button class="tile" data-a="open" data-t="all" data-g="all"><em>🎯</em><b>Full mix</b><span>${DB.length-DUP.size} questions</span></button>${gs.map(g=>`<button class="tile" data-a="grp" data-g="${esc(g.id)}"><em>${g.icon||'📚'}</em><b>${esc(nm(g.name))}</b><span>${gCount(g.id)} questions</span></button>`).join('')}</div>`}
  const g=GR.find(x=>x.id===P.g)||{},q=nz(P.q),cs=CATS.filter(c=>c.g===P.g&&CNT[c.id]&&(!q||nz(c.name).includes(q)));
  return`<div class="row" style="margin-bottom:10px"><button class="btn o" style="width:auto;padding:9px 14px" data-a="grp" data-g="">‹ Back</button><b style="flex:1">${esc(nm(g.name||''))}</b></div>
+ ${g.id==='sp-math'?'<button class="tile" style="width:100%;margin-bottom:10px" data-a="skillstart" data-k="math"><em>🧠</em><b>Mind Calculation Practice</b><span>BODMAS · Number Series · Squares · Cubes · Percentage · Multiplication · Addition</span></button>':''}
+ ${g.id==='eng'?'<button class="tile" style="width:100%;margin-bottom:10px" data-a="skillstart" data-k="spelling"><em>🔤</em><b>Spelling Correction Practice</b><span>Choose the correct spelling · unlimited generated questions</span></button>':''}
  <input id="sq" placeholder="Search topics" value="${esc(P.q)}" autocomplete="off" style="margin-bottom:10px">
  <div class="list"><button data-a="open" data-g="${esc(P.g)}" data-t="all"><b>All topics</b><small>${gCount(P.g)}</small></button>${cs.map(c=>`<button data-a="open" data-g="${esc(P.g)}" data-t="${esc(c.id)}"><span>${esc(nm(c.name))}</span><small>${CNT[c.id]}</small></button>`).join('')}</div>${cs.length?'':'<p class="empty">No topic matches your search.</p>'}`}
-function reviewV(){const wk=weak(),o=open(),d=due().length,sv=saved(),rows=o.sort((a,b)=>(S.wrong[a].dueAt||0)-(S.wrong[b].dueAt||0)).slice(0,40);
- return`<div class="grid"><button class="btn" data-a="mist" ${o.length?'':'disabled'}>Practise ${o.length||''} mistakes</button><button class="btn o" data-a="saved" ${sv.length?'':'disabled'}>Saved (${sv.length})</button></div>
+function reviewV(){const wk=weak(),o=open(),d=due().length,sv=saved(),revDue=Object.keys(S.revision||{}).filter(k=>DB[+k]&&(S.revision[k].dueAt||0)<=Date.now()).map(Number),rows=o.sort((a,b)=>(S.wrong[a].dueAt||0)-(S.wrong[b].dueAt||0)).slice(0,40);
+ return`<div class="grid"><button class="btn" data-a="mist" ${o.length?'':'disabled'}>Practise ${o.length||''} mistakes</button><button class="btn o" data-a="saved" ${sv.length?'':'disabled'}>Saved (${sv.length})</button></div><div class="card"><div class="row sp"><b>Smart revision scheduler</b><b style="color:var(--ac)">${revDue.length} due</b></div><p class="mu" style="margin:5px 0 8px">Revisit difficult or uncertain questions after 1, 3, 7, 15 and 30 days.</p><button class="btn" data-a="revision" ${revDue.length?'':'disabled'}>Revise due questions</button></div>
  ${wk.length?`<h2>Weakest topics</h2><div class="list">${wk.map(x=>`<button data-a="open" data-g="${esc(CG[x.c]||'all')}" data-t="${esc(x.c)}"><span>${esc(catName(x.c))}</span><small>${x.p}% · ${x.n} answered</small></button>`).join('')}</div>`:''}
  <p class="mu" style="margin:8px 2px">${d} due now · ${S.cleared} cleared so far. A mistake is cleared after 3 correct reviews.</p>
  ${rows.length?`<h2>Mistakes</h2>${rows.map(k=>{const q=DB[k],w=S.wrong[k];return`<div class="card"><div class="tag">${esc(catName(q.c))} · missed ${w.n}×</div><div class="qt" style="font-size:15px;margin:4px 0">${esc(q.q)}</div><div style="color:var(--ok);font-weight:600">✓ ${esc(q.o[q.a])}</div></div>`}).join('')}`:'<p class="empty">No mistakes saved. Wrong answers will appear here.</p>'}`}
-function meV(){const days=[...Array(7)].map((_,i)=>{const t=Date.now()-(6-i)*DAY,k=dk(t);return{l:new Date(t).toLocaleDateString('en',{weekday:'narrow'}),n:S.answerLog.filter(a=>dk(a.t)===k).length}}),mx=Math.max(1,...days.map(d=>d.n)),th=localStorage.pscTheme2||'auto',fs=localStorage.pscFs||'m';
- return`<div class="card"><div class="chart">${days.map(d=>`<div><span>${d.n||''}</span><i style="height:${d.n/mx*44}px"></i>${d.l}</div>`).join('')}</div></div>
+function meV(){const qt=S.history.flatMap(h=>Object.entries(h.qt||{}).map(([i,v])=>({id:h.ids[+i],sec:+v||0}))).filter(x=>x.sec>0),avgSec=qt.length?Math.round(qt.reduce((a,x)=>a+x.sec,0)/qt.length):0,slowCats=(()=>{const m={};qt.forEach(x=>{const q=DB[x.id],k=q?q.c:'Other';(m[k]||(m[k]={n:0,s:0})).n++;m[k].s+=x.sec});return Object.entries(m).map(([k,v])=>({k,s:Math.round(v.s/v.n)})).sort((a,b)=>b.s-a.s).slice(0,3)})();const lowConf=S.history.reduce((n,h)=>n+Object.values(h.conf||{}).filter(v=>v==='low').length,0),days=[...Array(7)].map((_,i)=>{const t=Date.now()-(6-i)*DAY,k=dk(t);return{l:new Date(t).toLocaleDateString('en',{weekday:'narrow'}),n:S.answerLog.filter(a=>dk(a.t)===k).length}}),mx=Math.max(1,...days.map(d=>d.n)),th=localStorage.pscTheme2||'auto',fs=localStorage.pscFs||'m';
+ const mocks=S.history.filter(a=>a.mode==='exam').slice(0,10).reverse().map((a,i)=>{const c=calc(a);return{n:i+1,p:Math.max(0,Math.min(100,Math.round(c.sc/Math.max(1,c.n)*100))),date:new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'}),score:c.sc,total:c.n}});
+ const mockTrend=mocks.length?(()=>{const W=500,H=150,step=mocks.length>1?460/(mocks.length-1):0,pts=mocks.map((m,i)=>(20+i*step)+','+(120-m.p*1.05)).join(' ');return '<section class="card"><div class="row sp"><b>Last 10 mock-test scores</b><span class="mu">'+mocks.length+' tests</span></div><div class="mu" style="font-size:12px;margin-top:3px">Net score as percentage of total marks · latest 10 completed mocks</div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Last ten mock test score trend" style="width:100%;height:auto;margin-top:8px"><path d="M20 15H480 M20 67.5H480 M20 120H480" stroke="var(--ln)" stroke-dasharray="3 4" fill="none"/><text x="2" y="18" fill="var(--mu)" font-size="10">100%</text><text x="5" y="70" fill="var(--mu)" font-size="10">50%</text><text x="10" y="123" fill="var(--mu)" font-size="10">0%</text><polyline points="'+pts+'" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+mocks.map((m,i)=>'<circle cx="'+(20+i*step)+'" cy="'+(120-m.p*1.05)+'" r="4" fill="var(--ac)"/><text x="'+(20+i*step)+'" y="'+Math.max(11,112-m.p*1.05)+'" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="600">'+m.p+'%</text>').join('')+'</svg><div style="display:flex;justify-content:space-between;gap:3px;font-size:10px;color:var(--mu)">'+mocks.map((m,i)=>'<span style="flex:1;text-align:center">'+(m.n===1?'#1':'#'+m.n)+'<br>'+m.date+'</span>').join('')+'</div><div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px">'+mocks.slice(-4).map(m=>'<div style="background:var(--bg);border-radius:8px;padding:7px;font-size:12px"><b>Mock '+m.n+'</b><span style="float:right;color:var(--ac);font-weight:700">'+m.p+'%</span><div class="mu">'+m.score+' / '+m.total+' · '+m.date+'</div></div>').join('')+'</div></section>'})():'<section class="card"><b>Last 10 mock-test scores</b><p class="mu" style="margin-top:5px">Complete a mock test to start tracking your score trend here.</p></section>';
+ const readiness=S.answered>=30?Math.round((S.correct/Math.max(1,S.answered))*45+Math.min(100,qt.length)*.15+Math.min(100,S.history.filter(h=>h.mode==='exam').length*10)*.2+Math.min(100,new Set(S.answerLog.filter(x=>Date.now()-x.t<7*DAY).map(x=>dk(x.t))).size/5*100)*.1+Math.min(100,CATS.length?new Set(S.answerLog.map(x=>{const q=DB.find(q=>String(q.id??DB.indexOf(q))===String(x.questionId));return q&&q.c}).filter(Boolean)).size/CATS.length*100:0)*.1):null;
+  return`${mockTrend}<div class="card"><div class="row sp"><b>Exam readiness</b><b style="color:var(--ac)">${readiness===null?'Build your data':readiness+'/100'}</b></div><div class="bar" style="margin:8px 0"><b style="width:${readiness||0}%"></b></div><div class="mu">Based on accuracy, speed, mock experience and topic coverage. Not an exam prediction.</div></div><div class="card"><b>Question time tracker</b><div class="stats" style="margin-top:8px"><div><b>${avgSec||'—'}</b><span>Avg sec / Q</span></div><div><b>${qt.length}</b><span>Timed Qs</span></div><div><b>${lowConf}</b><span>Low confidence</span></div><div><b>${slowCats.length?slowCats[0].s+'s':'—'}</b><span>Slowest topic avg</span></div></div>${slowCats.length?'<div class="mu" style="margin-top:8px">Slow topics: '+slowCats.map(x=>esc(catName(x.k))+' · '+x.s+'s').join(' | ')+'</div>':''}</div><div class="card"><div class="chart">${days.map(d=>`<div><span>${d.n||''}</span><i style="height:${d.n/mx*44}px"></i>${d.l}</div>`).join('')}</div></div>
  <div class="card" style="display:grid;gap:10px"><label class="mu">Name<input id="nm" value="${esc(S.name)}" placeholder="Your name"></label><label class="mu">Daily goal (questions)<input id="gl" type="number" min="5" max="500" value="${S.dailyGoal||50}"></label>
- <div><div class="mu" style="margin-bottom:4px">Theme</div><div class="seg">${['auto','light','dark'].map(t=>`<button class="${th===t?'on':''}" data-a="theme" data-t="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div></div><div><div class="mu" style="margin-bottom:4px">Text size</div><div class="seg">${[['s','Small'],['m','Medium'],['l','Large']].map(([k,l])=>`<button class="${fs===k?'on':''}" data-a="fs" data-k="${k}">${l}</button>`).join('')}</div></div></div>
+ <div><div class="mu" style="margin-bottom:6px">Appearance · Theme</div><div class="grid theme-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:7px"><button class="btn o theme-choice ${th==='auto'?'active':''}" data-a="theme" data-theme="auto"><span class="theme-dot" style="background:#94a3b8"></span><span>System Default</span><span class="theme-check">${th==='auto'?'✓':''}</span></button><button class="btn o theme-choice ${th==='midnight'?'active':''}" data-a="theme" data-theme="midnight"><span class="theme-dot" style="background:#38bdf8"></span><span>Midnight Dark</span><span class="theme-check">${th==='midnight'?'✓':''}</span></button><button class="btn o theme-choice ${th==='amoled'?'active':''}" data-a="theme" data-theme="amoled"><span class="theme-dot" style="background:#000;border:1px solid #555"></span><span>AMOLED Black</span><span class="theme-check">${th==='amoled'?'✓':''}</span></button><button class="btn o theme-choice ${th==='light'?'active':''}" data-a="theme" data-theme="light"><span class="theme-dot" style="background:#64748b"></span><span>Clean Light</span><span class="theme-check">${th==='light'?'✓':''}</span></button><button class="btn o theme-choice ${th==='emerald'?'active':''}" data-a="theme" data-theme="emerald"><span class="theme-dot" style="background:#34d399"></span><span>Emerald</span><span class="theme-check">${th==='emerald'?'✓':''}</span></button><button class="btn o theme-choice ${th==='purple'?'active':''}" data-a="theme" data-theme="purple"><span class="theme-dot" style="background:#a78bfa"></span><span>Royal Purple</span><span class="theme-check">${th==='purple'?'✓':''}</span></button><button class="btn o theme-choice ${th==='copper'?'active':''}" data-a="theme" data-theme="copper"><span class="theme-dot" style="background:#d6a75d"></span><span>Graphite Copper</span><span class="theme-check">${th==='copper'?'✓':''}</span></button><button class="btn o theme-choice ${th==='ocean'?'active':''}" data-a="theme" data-theme="ocean"><span class="theme-dot" style="background:#38bdf8"></span><span>Ocean Blue</span><span class="theme-check">${th==='ocean'?'✓':''}</span></button><button class="btn o theme-choice ${th==='rose'?'active':''}" data-a="theme" data-theme="rose"><span class="theme-dot" style="background:#fb7185"></span><span>Rose Night</span><span class="theme-check">${th==='rose'?'✓':''}</span></button><button class="btn o theme-choice ${th==='forest'?'active':''}" data-a="theme" data-theme="forest"><span class="theme-dot" style="background:#86efac"></span><span>Forest Night</span><span class="theme-check">${th==='forest'?'✓':''}</span></button><button class="btn o theme-choice ${th==='sunset'?'active':''}" data-a="theme" data-theme="sunset"><span class="theme-dot" style="background:#fb923c"></span><span>Sunset Glow</span><span class="theme-check">${th==='sunset'?'✓':''}</span></button></div><div class="mu" style="font-size:11px;margin-top:7px">Selected: <b style="color:var(--ink)">${({auto:'System Default',midnight:'Midnight Dark',amoled:'AMOLED Black',light:'Clean Light',emerald:'Emerald',purple:'Royal Purple',copper:'Graphite Copper',ocean:'Ocean Blue',rose:'Rose Night',forest:'Forest Night',sunset:'Sunset Glow'})[th]||'System Default'}</b></div></div></div><div><div class="mu" style="margin-bottom:4px">Text size</div><div class="seg">${[['s','Small'],['m','Medium'],['l','Large']].map(([k,l])=>`<button class="${fs===k?'on':''}" data-a="fs" data-k="${k}">${l}</button>`).join('')}</div></div></div>
  <div class="card"><div class="row sp"><span><b>${user?esc(user.displayName||user.email||'Signed in'):'Not signed in'}</b><br><span class="mu" id="st">${syncText()}</span></span>${user?'<button class="btn o" style="width:auto" data-a="out">Sign out</button>':'<button class="btn" style="width:auto" data-a="sheet" data-s="in">Sign in</button>'}</div></div>
  <div class="grid"><button class="btn o" data-a="bk">Download backup</button><button class="btn o" data-a="rs">Restore backup</button></div><input id="fi" type="file" accept=".json" hidden>
  <p class="mu" style="margin:12px 2px">Catalyst ${window.CATALYST_BUILD?CATALYST_BUILD.version:''} · <a href="classic.html" style="color:var(--ac)">Open classic app</a> for reading mode, flashcards and leaderboard.</p>`}
-function quizV(){const id=Q.ids[Q.i],q=DB[id],ch=Q.ch[Q.i],done=ch>=0,last=Q.i===Q.ids.length-1,ans=Q.ch.filter(x=>x>=0).length;
- return`<div class="strip">${Q.ids.map((x,i)=>`<button data-a="go" data-i="${i}" aria-label="Question ${i+1}" class="${Q.ch[i]<0?'':Q.mock?'s':Q.ch[i]===DB[x].a?'r':'w'} ${i===Q.i?'c':''}"></button>`).join('')}</div>
+function quizV(){const id=Q.ids[Q.i],q=DB[id],ch=Q.ch[Q.i],done=ch>=0,last=Q.i===Q.ids.length-1,ans=Q.ch.filter(x=>x>=0).length,pct=Math.round(ans/Q.ids.length*100),elapsed=Math.round(((Q.qt&&Q.qt[Q.i])||0)/1000+(done?0:(Date.now()-(Q.qStartedAt||Date.now()))/1000));
+ return`<div class="qprogress"><div class="qprogress-top"><span>Questions completed · ${elapsed}s on this question</span><b>${ans} / ${Q.ids.length} · ${pct}%</b></div><div class="qprogress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.ids.length}" aria-valuenow="${ans}"><div class="qprogress-fill" style="width:${pct}%"></div></div></div><div class="strip">${Q.ids.map((x,i)=>`<button data-a="go" data-i="${i}" aria-label="Question ${i+1}" class="${Q.ch[i]<0?'':Q.mock?'s':Q.ch[i]===DB[x].a?'r':'w'} ${i===Q.i?'c':''}"></button>`).join('')}</div>
  <div><div class="row sp"><span class="tag">${esc(catName(q.c))}</span><span class="row"><span class="tag">${Q.i+1} / ${Q.ids.length}</span><button class="star ${S.saved[id]?'on':''}" data-a="star" aria-label="Save question">${S.saved[id]?'★':'☆'}</button></span></div>
  <div class="qt">${esc(q.q)}</div>
- ${q.o.map((o,k)=>`<button class="opt ${done?(Q.mock?(k===ch?'sel':''):(k===q.a?'ok':k===ch?'no':'dim')):''}" data-a="pick" data-k="${k}" ${done?'aria-disabled="true"':''}><b>${L[k]}</b><div>${esc(o)}${done&&!Q.mock&&q.ex&&q.ex[k]?`<small>${esc(q.ex[k])}</small>`:''}</div></button>`).join('')}
- ${done&&!Q.mock&&q.explanation?`<div class="ex">${esc(q.explanation)}</div>`:''}</div>
+ ${q.o.map((o,k)=>`<button class="opt ${done?(k===q.a?'ok':k===ch?'no':'dim'):''}" data-a="pick" data-k="${k}" ${done?'aria-disabled="true"':''}><b>${L[k]}</b><div>${esc(o)}${done&&q.ex&&q.ex[k]?`<small>${esc(q.ex[k])}</small>`:''}</div></button>`).join('')}
+ ${done?`<div class="ex" style="border-left-color:${ch===q.a?'var(--ok)':'var(--no)'}"><b style="color:${ch===q.a?'var(--ok)':'var(--no)'}">${ch===q.a?'Correct answer!':'Incorrect. Correct answer: '+L[q.a]}</b>${q.explanation?`<div style="margin-top:5px">${esc(q.explanation)}</div>`:''}</div><div class="card" style="padding:8px;margin-top:8px"><div class="row sp"><span class="mu">Confidence</span><span class="mu">${elapsed}s</span></div><div class="chips" style="margin-top:7px"><button data-a="confidence" data-c="low" class="${Q.conf&&Q.conf[Q.i]==='low'?'on':''}">Low</button><button data-a="confidence" data-c="medium" class="${!Q.conf||!Q.conf[Q.i]||Q.conf[Q.i]==='medium'?'on':''}">Medium</button><button data-a="confidence" data-c="high" class="${Q.conf&&Q.conf[Q.i]==='high'?'on':''}">High</button></div></div>`:''}</div>
  <div class="qbar"><div><button class="btn o" data-a="go" data-i="${Q.i-1}" ${Q.i?'':'disabled'}>Back</button><button class="btn" data-a="${last?'fin':'go'}" data-i="${Q.i+1}">${last?(Q.mock?'Submit test':'Finish')+' ('+ans+'/'+Q.ids.length+')':done?'Next':'Skip'}</button></div></div>`}
+function resultAnalysisV(a,c){
+ const groups=new Map();
+ a.ids.forEach((id,k)=>{const q=DB[id];if(!q)return;const cat=CATS.find(x=>x.id===q.c);const name=cat?cat.name:'Other';const z=groups.get(name)||{n:0,r:0,w:0,s:0};const ans=a.ch[k];z.n++;if(ans<0)z.s++;else if(ans===q.a)z.r++;else z.w++;groups.set(name,z)});
+ const rows=[...groups.entries()].sort((x,y)=>y[1].n-x[1].n).map(([name,z])=>{const p=z.n?Math.round(z.r/(z.r+z.w||1)*100):0;return '<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><b>'+esc(name)+'</b><span>'+p+'% · '+z.r+'/'+(z.r+z.w)+' correct</span></div><div style="height:9px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:6px"><i style="display:block;width:'+p+'%;height:100%;background:var(--ok);border-radius:99px"></i></div><div class="mu" style="font-size:11px;margin-top:3px">'+z.n+' attempted · '+z.w+' wrong · '+z.s+' skipped</div></div>'}).join('');
+ const questionStrip='<div role="img" aria-label="Question-by-question results: green correct, orange wrong, grey skipped" style="display:flex;gap:2px;width:100%;height:18px;margin:10px 0 5px;overflow:hidden;border-radius:5px;background:var(--bg)">'+a.ids.map((id,k)=>{const ans=a.ch[k],color=ans<0?'var(--mu)':ans===DB[id].a?'var(--ok)':'var(--no)';return '<i title="Q'+(k+1)+' · '+(ans<0?'Skipped':ans===DB[id].a?'Correct':'Wrong')+'" style="display:block;flex:1 1 0;min-width:1px;background:'+color+';border-radius:2px"></i>'}).join('')+'</div>';
+ const bars='<div style="display:flex;height:13px;border-radius:99px;overflow:hidden;background:var(--bg);margin:12px 0"><i style="width:'+(c.n?c.r/c.n*100:0)+'%;background:var(--ok)"></i><i style="width:'+(c.n?c.w/c.n*100:0)+'%;background:var(--no)"></i><i style="width:'+(c.n?c.s/c.n*100:0)+'%;background:var(--mu)"></i></div>';
+ return '<section class="card"><h3 style="margin:0 0 4px">Performance breakdown</h3><div class="mu" style="font-size:12px">Answer distribution</div>'+bars+'<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px"><span style="color:var(--ok)">● Correct '+c.r+'</span><span style="color:var(--no)">● Wrong '+c.w+'</span><span class="mu">● Skipped '+c.s+'</span></div></section>'+
+ '<section class="card" style="padding:10px 12px"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Question-wise results</h3><span class="mu" style="font-size:11px">'+a.ids.length+' questions</span></div>'+questionStrip+'<div class="mu" style="display:flex;justify-content:space-between;font-size:10px"><span>Q1</span><span>Q'+a.ids.length+'</span></div><div style="display:flex;gap:12px;flex-wrap:wrap;font-size:10px;margin-top:7px"><span style="color:var(--ok)">● Correct</span><span style="color:var(--no)">● Wrong</span><span class="mu">● Skipped</span></div></section>'+
+ '<section class="card"><h3 style="margin:0 0 4px">Topic-wise accuracy</h3><div class="mu" style="font-size:12px">Accuracy is calculated from answered questions only.</div>'+(rows||'<div class="mu">No topic data available.</div>')+'</section>';
+}
 function resultV(){const c=calc(R.a),pct=c.n?Math.round(c.r/c.n*100):0,wr=R.a.ids.filter((id,k)=>R.a.ch[k]>=0&&R.a.ch[k]!==DB[id].a);
  return`<div class="card" style="text-align:center"><div class="tag">${esc(R.label)}</div><div class="big" style="margin:8px 0">${R.a.mode==='exam'?c.sc:c.r}<span class="mu" style="font-size:22px"> / ${c.n}</span></div><div class="mu">${R.a.mode==='exam'?'Mock test · 0.25 off per wrong answer · ':''}${pct}% · ${c.w} wrong · ${c.s} skipped · ${fmt(R.a.sec)}</div></div>
+ ${resultAnalysisV(R.a,c)}
  <div class="grid"><button class="btn" data-a="again">Practise again</button><button class="btn o" data-a="go" data-v="home">Done</button></div>
  ${wr.length?`<h2>Review ${wr.length} wrong</h2>${wr.map(id=>{const q=DB[id];return`<div class="card"><div class="qt" style="font-size:15px;margin:0 0 6px">${esc(q.q)}</div><div style="color:var(--ok);font-weight:600">✓ ${esc(q.o[q.a])}</div>${q.explanation?`<div class="ex" style="margin-top:8px">${esc(q.explanation)}</div>`:''}</div>`}).join('')}`:''}`}
-const VIEWS={home:homeV,practice:practiceV,review:reviewV,me:meV,quiz:quizV,study:studyV,result:resultV},TT={study:'Study',home:'Catalyst',practice:'Practice',review:'Review',me:'Me',quiz:'Quiz',result:'Result'};
+const VIEWS={home:homeV,practice:practiceV,skill:skillV,review:reviewV,me:meV,quiz:quizV,study:studyV,result:resultV},TT={study:'Study',home:'Catalyst',practice:'Practice',skill:'Skill Practice',review:'Review',me:'Me',quiz:'Quiz',result:'Result'};
 function render(){const inQ=view==='quiz',inS=view==='study'&&ST;$('#app').classList.toggle('q',inQ||!!inS);$('#v').innerHTML=DB.length?VIEWS[view]():'<p class="empty">Loading questions…</p>';
  $('#ex').hidden=!(inQ||inS);$('#sb').hidden=!inQ;$('#sl').hidden=inQ||!!inS;if(inS)persistST();$('#ttl').textContent=inS?'Study · '+ST.label:inQ&&Q?Q.label+(Q.mock?' · Mock test':''):TT[view];$('#coin').textContent=inQ&&Q&&Q.mock?fmt(Math.max(0,Math.round((Q.end-Date.now())/1000))):'🪙 '+S.coins;$('#tabs').style.display=inQ||inS?'none':'';
- hist();$('#tabs div').innerHTML=TABS.map(([k,l])=>`<button class="${view===k||(view==='result'&&k==='home')?'on':''}" data-a="go" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${l}</button>`).join('');paintSync()}
+ $('#tabs div').innerHTML=TABS.map(([k,l])=>`<button class="${view===k||(view==='result'&&k==='home')?'on':''}" data-a="go" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${l}</button>`).join('');paintSync();if(view==='home'){const slot=$('#home-intelligence-slot');if(slot){const fill=()=>{if(view==='home'&&slot.isConnected)slot.innerHTML=intelligenceV()};if('requestIdleCallback'in window)requestIdleCallback(fill,{timeout:700});else setTimeout(fill,80)}if(user&&fb)loadHomeLeaderboard()}}
 
 /* ---------- actions ---------- */
 const ACT={
+ skillstart(d){SK={kind:d.k==='math'?'math':'spelling',mode:d.k==='math'?'bodmas':'spelling',right:0,total:0,cur:null,answered:false};view='skill';newSkillQuestion();scrollTo(0,0)},
+ skillmode(d){if(!SK)return;SK.mode=d.k;newSkillQuestion()},
+ skillpick(d){if(!SK||SK.answered)return;SK.answered=true;SK.choice=+d.i;SK.total++;if(SK.choice===SK.cur.a)SK.right++;render()},
+ skillnext(){newSkillQuestion()},
+ skillback(){const g=SK&&SK.kind==='math'?'sp-math':'eng';SK=null;P.g=g;P.q='';view='practice';render()},
+ goal(d){S.dailyGoal=+d.n;save();render()},
+ focus(){const w=weak()[0];if(w){const c=CATS.find(x=>x.id===w.c);startPractice(c?c.g:'all',w.c,25,false)}else startPractice('all','all',25,false)},
+  simulation(){const ids=shuffle(pool('all','all')).slice(0,100);launch(ids,'all','Advanced Exam Simulation',{mock:true,duration:90*60000})},
+  revision(){const ids=Object.keys(S.revision||{}).filter(k=>DB[+k]&&(S.revision[k].dueAt||0)<=Date.now()).map(Number).sort((a,b)=>(S.revision[a].dueAt||0)-(S.revision[b].dueAt||0)).slice(0,50);if(ids.length)launch(ids,'revision','Smart Revision')},
+  uncertain(){const m=new Map();S.history.forEach(h=>Object.entries(h.conf||{}).forEach(([i,v])=>{if(v==='low')m.set(h.ids[+i],1)}));const ids=[...m.keys()].filter(i=>DB[i]);if(ids.length)launch(shuffle(ids).slice(0,50),'uncertain','Confidence Practice');else toast('Answer questions and mark confidence to build this set.')},
+  confidence(d){if(!Q)return;Q.conf=Q.conf||{};Q.conf[Q.i]=d.c;scheduleRevision(Q.ids[Q.i],Q.ch[Q.i]===DB[Q.ids[Q.i]].a,d.c);persistQ();render()},
+ mock100(){startPractice('all','all',100,true)},
+ mission(){S.flags=S.flags||{};S.flags.aiMission={startedAt:Date.now(),version:1};save();render();toast('30-day exam mission started')},
  go(d){if(d.i!==undefined)return go(+d.i);view=d.v;if(d.v==='practice')P.g=null;render();scrollTo(0,0)},
  grp(d){P.g=d.g||null;P.q='';render();scrollTo(0,0)},
  open(d){sheet('count',d)},
@@ -226,27 +465,39 @@ const ACT={
  again(){try{const l=JSON.parse(localStorage.pscLast2);startPractice(l.g,l.t,l.n,l.mock,l.r)}catch{startPractice('all','all',10)}},
  mist(d){const ids=(d.due?due():open()).sort((a,b)=>(S.wrong[a].dueAt||0)-(S.wrong[b].dueAt||0)).slice(0,20);launch(ids,'mist','Mistakes')},
  saved(){launch(shuffle(saved()).slice(0,30),'saved','Saved questions')},
- pick(d){pick(+d.k)},star(){toggleSave(Q.ids[Q.i]);render()},
+ pick(d){pick(+d.k)},star(){const id=Q.ids[Q.i];S.saved[id]?delete S.saved[id]:S.saved[id]=1;save();render()},
  fin(){finish()},noop(){}, 
- exit(){if(view==='study'){ST=null;toast('Paused. Resume from Home.')}else{clearInterval(tk);const none=Q&&Q.ch.every(x=>x<0);if(Q&&!none){if(Q.mock)Q.rem=Math.max(0,Q.end-Date.now());persistQ();toast('Paused. Resume from Home.')}Q=null;if(none)persistQ()}view='home';render();scrollTo(0,0)},
- ask(){sheet('submit')},force(){closeSheet();const a=launch.p;launch(a[0],a[1],a[2],Object.assign({},a[3],{force:1}))},subok(){closeSheet();finish()},
+ exit(){if(view==='study'){ST=null;persistST();toast('Paused. Resume from Home.')}else{clearInterval(tk);clearTimeout(autoAdvanceTimer);flushQuestionTime();const saved=Q&&!Q.ch.every(x=>x<0);if(saved){if(Q.mock)Q.rem=Math.max(0,Q.end-Date.now());try{localStorage.pscQ=JSON.stringify(Q);S.activeQuiz=Q}catch(e){console.warn('Pause save failed',e)}toast('Paused. Resume from Home.')}else{Q=null;try{localStorage.removeItem('pscQ');S.activeQuiz=null}catch(e){}}Q=null;if(saved){const persist=()=>save();if('requestIdleCallback'in window)requestIdleCallback(persist,{timeout:1000});else setTimeout(persist,0)}}view='home';render();scrollTo(0,0)},
+ ask(){sheet('submit')},subok(){closeSheet();finish()},
  rstudy(){const r=resumableStudy();if(!r)return;ST=r;view='study';render()},
  sflip(){ST.show=1;render()},sknew(){ST.ids.splice(ST.i,1);ST.show=0;if(!ST.ids.length)return studyDone();if(ST.i>=ST.ids.length)ST.i=0;render();scrollTo(0,0)},
  sagain(){const c=ST.ids.splice(ST.i,1)[0];ST.ids.push(c);ST.show=0;if(ST.i>=ST.ids.length)ST.i=0;render();scrollTo(0,0)},
  snav(d){const n=ST.i+ +d.d;if(n>=ST.ids.length)return studyDone();if(n<0)return;ST.i=n;render();scrollTo(0,0)},
- strd(d){ST.rd=+d.r;ST.show=0;render()},sstar(){toggleSave(ST.ids[ST.i]);render()},
- theme(d){localStorage.pscTheme2=d.t;document.documentElement.dataset.t=d.t==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):d.t;render()},
- sync(){syncNow(true)},sheet(d){sheet(d.s)},out(){fb.auth.signOut().then(()=>{toast('Signed out');render()})},
+ strd(d){ST.rd=+d.r;ST.show=0;render()},sstar(){const id=ST.ids[ST.i];S.saved[id]?delete S.saved[id]:S.saved[id]=1;save();render()},
+ theme(d){const t=d.theme||d.t||'auto';localStorage.pscTheme2=t;document.documentElement.dataset.theme=t;const dark=['midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.t=dark?'dark':'light';render()},
+ sync(){syncNow(true)},sheet(d){sheet(d.s)},out(){fb.auth.signOut().then(()=>{toast('Signed out');render()}).catch(e=>{console.warn(e);toast('Sign out failed. Please try again.')})},
  bk(){const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));x.download='catalyst-backup.json';x.click()},
  rs(){$('#fi').click()},
  cnt(d){document.querySelectorAll('.sheet .chips button').forEach(b=>b.classList.toggle('on',b===d.el));sheet.n=+d.n},
  begin(d){const f=$('#rf').value,e=$('#rt').value;let r=null;if(f||e){const n=pool(d.g,d.t).length,a=+f,b=+e;if(!(a>=1&&b>=a&&b<=n))return $('#mh').textContent='Enter a valid range between 1 and '+n+'.';if(b-a+1>200)return $('#mh').textContent='A range can cover at most 200 questions.';r=[a,b]}
   closeSheet();sheet.m===2?startStudy(d.g,d.t,sheet.n||20,r):startPractice(d.g,d.t,sheet.n||20,sheet.m,r)},
- resume(){const r=resumable();if(!r)return;Q=r;if(Q.mock&&Q.rem!=null){Q.end=Date.now()+Q.rem;delete Q.rem}persistQ();view='quiz';render();tick()},
+ resume(){const r=resumable();if(!r)return;Q=r;Q.qStartedAt=Q.ch[Q.i]>=0?0:Date.now();persistQ();view='quiz';render();if(Q.mock&&Q.end<=Date.now()){toast('Mock-test time expired. Submitting your saved answers.');finish();return}tick();if(Q.ch[Q.i]>=0)scheduleAutoAdvance(Math.max(0,1500-(Date.now()-(Q.answeredAt||Date.now()))))},
  mode(d){document.querySelectorAll('.sheet .seg button').forEach(b=>b.classList.toggle('on',b===d.el));sheet.m=+d.m;$('#mh').textContent=['New questions first, with instant answers.','1 minute per question. Each wrong answer costs 0.25. Answers show after you submit.','Go through questions in order as flashcards or read them with answers shown. Not scored.'][sheet.m]},
  fs(d){localStorage.pscFs=d.k;document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[d.k]);render()},
  close(){closeSheet()}
 };
+/* ---------- Android / browser back navigation ---------- */
+// Keep two in-app history entries so device Back is handled here rather than
+// closing the installed PWA or leaving the app.
+const seedBackHistory=()=>history.pushState({pscAppBackGuard:true},'',location.href);
+seedBackHistory();seedBackHistory();
+window.addEventListener('popstate',()=>{
+ if(document.querySelector('.sheet'))closeSheet();
+ else if(view==='quiz'||view==='study')ACT.exit();
+ else if(view!=='home'){view='home';render();scrollTo(0,0)}
+ // Re-arm the guard after every Back press, including while already Home.
+ seedBackHistory();
+});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=Object.assign({},b.dataset,{el:b});ACT[b.dataset.a]&&ACT[b.dataset.a](d)});
 document.addEventListener('input',e=>{if(e.target.id==='sq'){P.q=e.target.value;const p=e.target.selectionStart;render();const i=$('#sq');i.focus();i.setSelectionRange(p,p)}
  if(e.target.id==='nm'){S.name=e.target.value.slice(0,40);save()}if(e.target.id==='gl'){S.dailyGoal=Math.max(5,Math.min(500,+e.target.value||50));save()}});
@@ -254,26 +505,19 @@ document.addEventListener('change',e=>{if(e.target.id!=='fi'||!e.target.files[0]
 document.addEventListener('keydown',e=>{if(view!=='quiz'||!Q||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key>='1'&&e.key<='4')pick(+e.key-1);else if(e.key==='ArrowRight')go(Q.i+1);else if(e.key==='ArrowLeft')go(Q.i-1)});
 let tx=0;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)<70)return;if(view==='study'&&ST&&ST.rd)return ACT.snav({d:dx<0?1:-1});if(view!=='quiz'||!Q)return;go(Q.i+(dx<0?1:-1))},{passive:true});
-function sheet(kind,d){rmSheets();const s=document.createElement('div');s.className='sheet';s.onclick=e=>{if(e.target===s)closeSheet()};
+function sheet(kind,d){closeSheet();const s=document.createElement('div');s.className='sheet';s.onclick=e=>{if(e.target===s)closeSheet()};
  if(kind==='count'){sheet.n=20;sheet.m=0;const n=pool(d.g,d.t).length,t=d.t==='all'?(d.g==='all'?'Full mix':nm((GR.find(g=>g.id===d.g)||{}).name||'')):nm((CATS.find(c=>c.id===d.t)||{}).name||'');
   s.innerHTML=`<div><b>${esc(t)}</b><span class="mu">${n} questions available</span><div class="seg"><button class="on" data-a="mode" data-m="0">Practice</button><button data-a="mode" data-m="1">Mock test</button><button data-a="mode" data-m="2">Study</button></div><span class="mu" id="mh">New questions first, with instant answers.</span><div class="chips">${[10,20,50,100,200].map(x=>`<button data-a="cnt" data-n="${x}" class="${x===20?'on':''}">${x}</button>`).join('')}</div><div class="row"><input id="rf" type="number" inputmode="numeric" min="1" placeholder="From Q"><input id="rt" type="number" inputmode="numeric" placeholder="To Q (max ${n})"></div><span class="mu">Optional. Type a range such as 101 to 200 to go through those questions in order, up to 200 at a time.</span><button class="btn" data-a="begin" data-g="${esc(d.g)}" data-t="${esc(d.t)}">Start</button></div>`}
- else if(kind==='replace')s.innerHTML=`<div><b>Replace your paused quiz?</b><span class="mu">Starting a new one discards the paused quiz. Your recorded answers stay saved.</span><button class="btn" data-a="force">Start new</button><button class="btn o" data-a="close">Cancel</button></div>`
  else if(kind==='submit'){const un=Q?Q.ch.filter(x=>x<0).length:0;s.innerHTML=`<div><b>Submit now?</b><span class="mu">${un} of ${Q?Q.ids.length:0} questions are unanswered.</span><button class="btn" data-a="subok">Submit</button><button class="btn o" data-a="close">Keep going</button></div>`}
  else s.innerHTML=`<div><b>Sign in to sync across devices</b><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button class="btn" onclick="emailIn()">Sign in</button><button class="btn o" onclick="emailUp()">Create account</button><button class="btn o" onclick="googleIn()">Continue with Google</button><span class="mu" id="se"></span></div>`;
- document.body.append(s);hist()}
-const rmSheets=()=>document.querySelectorAll('.sheet').forEach(s=>s.remove());
-function closeSheet(){rmSheets();hist()}
-let pushed=0,ign=0;
-function hist(){const deep=view!=='home'||!!$('.sheet');if(deep&&!pushed){history.pushState({d:1},'');pushed=1}else if(!deep&&pushed){pushed=0;ign=1;history.back()}}
-addEventListener('popstate',()=>{if(ign){ign=0;return}pushed=0;
- if($('.sheet'))rmSheets();else if(view==='quiz'||view==='study')ACT.exit();else if(view==='practice'&&P.g)P.g=null;else if(view!=='home')view='home';else return;
- if(view!=='quiz'&&view!=='study')render();hist()})
+ document.body.append(s)}
+function closeSheet(){document.querySelectorAll('.sheet').forEach(s=>s.remove())}
 
 /* ---------- cloud sync (same Firestore document as before: users/<uid> {json, upd}) ---------- */
 let fb=null,user=null,SY={st:'local',at:0},unsub=null,pushing=null;
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
-const syncText=()=>!user?'Progress is saved on this device only':SY.st==='busy'?'Syncing…':SY.st==='err'?'Last sync failed. Tap Sync to retry':SY.st==='off'?'Offline. Will sync when you reconnect':SY.at?'Synced '+ago(SY.at):'Signed in';
-function paintSync(){const b=$('#sync');if(!b)return;const st=!user?'local':SY.st;b.className=st==='ok'?'ok':st==='busy'?'busy':st==='err'||st==='off'?'err':'';$('#sl').textContent=!user?'Sign in':st==='busy'?'Syncing':st==='ok'?'Synced':st==='off'?'Offline':st==='err'?'Retry':'Sync'}
+const syncText=()=>!user?'Progress is saved on this device only':SY.st==='busy'?'Syncing…':SY.st==='err'?'Server error. Tap Sync to retry':SY.st==='off'?'Offline. Will sync when you reconnect':SY.st==='paused'?'Sync paused while app is in background':SY.at?'Synced '+ago(SY.at):'Signed in';
+function paintSync(){const b=$('#sync');if(!b)return;const st=!user?'local':SY.st;b.className=['ok','busy','err','off','paused'].includes(st)?st:'';$('#sl').textContent=!user?'Sign in':st==='busy'?'Syncing':st==='ok'?'Synced':st==='off'?'Offline':st==='paused'?'Paused':st==='err'?'Server issue':'Sync'}
 const setSync=(st,at)=>{SY.st=st;if(at)SY.at=at;paintSync();const e=$('#st');if(e)e.textContent=syncText()};
 async function loadFb(){if(fb)return fb;if(!window.FIREBASE_CONFIG)throw Error('Cloud sync is not configured');const b='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
  const ld=f=>new Promise((r,j)=>{const s=document.createElement('script');s.src=b+f+'-compat.js';s.onload=r;s.onerror=()=>j(Error('Could not load Firebase'));document.head.append(s)});
@@ -282,36 +526,57 @@ function merge(o){o=o||{};const h=new Map();[...S.history,...(o.history||[])].fo
  for(const[k,w]of Object.entries(o.wrong||{}))if(!S.wrong[k]||S.wrong[k].ts<w.ts)S.wrong[k]=w;
  for(const k of['coinLog','answerLog']){const m=new Map();[...S[k],...(o[k]||[])].forEach(a=>m.set(k==='coinLog'?a.t+':'+a.delta+':'+(a.kind||''):a.t+':'+(a.questionId??'')+':'+a.correct,a));S[k]=[...m.values()].sort((a,b)=>a.t-b.t).slice(-2000)}
  const sn=new Set(S.seen);(o.seen||[]).forEach(x=>{x=+x;if(Number.isInteger(x)&&x>=0&&!sn.has(x)){sn.add(x);S.seen.push(x)}});
- {const us={...(o.unsaved||{})};for(const k in S.unsaved||{})us[k]=Math.max(us[k]||0,S.unsaved[k]);const sv={};for(const k of new Set([...Object.keys(o.saved||{}),...Object.keys(S.saved)])){const st=Math.max(+(o.saved||{})[k]||0,+S.saved[k]||0)||1;if((us[k]||0)<st)sv[k]=st}S.saved=sv;S.unsaved=us}S.completedTopics=[...new Set([...(o.completedTopics||[]),...S.completedTopics])];
+ S.rewardIds=[...new Set([...(o.rewardIds||[]),...(S.rewardIds||[])])].slice(-10000);S.saved=Object.assign({},o.saved||{},S.saved);{const rv={...(o.revision||{})};for(const[k,v]of Object.entries(S.revision||{}))if(!rv[k]||(v.lastAt||0)>=(rv[k].lastAt||0))rv[k]=v;S.revision=rv}if(o.activeQuiz&&(!S.activeQuiz||(+o.upd||0)>(+S.upd||0))){S.activeQuiz=o.activeQuiz;try{localStorage.pscQ=JSON.stringify(o.activeQuiz)}catch{}}S.completedTopics=[...new Set([...(o.completedTopics||[]),...S.completedTopics])];
  if(!S.name)S.name=o.name||'';for(const k of['coins','quizzes','correct','answered','streak','best','cleared'])S[k]=Math.max(S[k]||0,o[k]||0);
  if(!S.lastPractice||(o.lastPractice||'')>S.lastPractice)S.lastPractice=o.lastPractice||'';
  for(const k of Object.keys(o))if(S[k]===undefined)S[k]=o[k]; /* keep fields from other screens (planner, custom questions) */
  localStorage[KEY]=JSON.stringify(S)}
-function pushCloud(){if(!user||!fb)return Promise.resolve();const uid=user.uid,p={json:JSON.stringify(S),upd:S.upd||Date.now()};setSync('busy');
- pushing=(pushing||Promise.resolve()).then(()=>user&&user.uid===uid?fb.db.doc('users/'+uid).set(p):0).then(()=>setSync('ok',Date.now())).catch(e=>{console.warn(e);setSync(navigator.onLine?'err':'off')});return pushing}
-async function syncBoard(){if(!user||!fb)return;try{await fb.db.doc('leaderboard/'+user.uid).set({name:(S.name||user.displayName||(user.email||'Student').split('@')[0]).slice(0,40),coins:Math.max(0,S.coins),quizzes:Math.max(0,S.quizzes),accuracy:S.answered?Math.round(S.correct/S.answered*100):0,activeAt:Date.now()})}catch(e){console.warn('Leaderboard sync failed',e)}}
-async function syncNow(manual){if(!navigator.onLine){setSync('off');manual&&toast('You are offline');return}
- try{await loadFb()}catch(e){manual&&toast(e.message);return}
+function pushCloud(){if(!user||!fb||!navigator.onLine)return Promise.resolve();const uid=user.uid;setSync('busy');
+ const task=(pushing||Promise.resolve()).catch(()=>{}).then(()=>{if(!user||user.uid!==uid)return 0;const latest={json:JSON.stringify(S),upd:Math.max(S.upd||0,Date.now())};return fb.db.doc('users/'+uid).set(latest)});pushing=task;
+ task.then(()=>{if(pushing===task&&user&&user.uid===uid)setSync('ok',Date.now())},e=>{console.warn(e);if(pushing===task)setSync(navigator.onLine?'err':'off')});return task}
+async function syncBoard(){if(!user||!fb)return;const uid=user.uid;try{await fb.db.doc('leaderboard/'+uid).set({name:(S.name||user.displayName||(user.email||'Student').split('@')[0]).slice(0,40),coins:Math.max(0,S.coins),quizzes:Math.max(0,S.quizzes),accuracy:S.answered?Math.round(S.correct/S.answered*100):0,activeAt:Date.now()});if(user&&user.uid===uid){leaderboardAt=0;if(view==='home')loadHomeLeaderboard(true)}}catch(e){console.warn('Leaderboard sync failed',e)}}
+async function syncNow(manual){if(!navigator.onLine){setSync('off');manual&&toast('Offline. Your progress is saved locally and will sync when connected.');return}
+ try{await loadFb()}catch(e){setSync('err');manual&&toast('Cloud sync unavailable: '+(e.message||'check your connection'));return}
  if(!user){manual&&sheet('in');return}
- setSync('busy');try{const snap=await fb.db.doc('users/'+user.uid).get();if(snap.exists){const r=snap.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0)}
-  S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);await pushCloud();await syncBoard();render();
-  if(manual){const u=await checkUpdate().catch(()=>'x');toast(u==='reloading'?'Synced. Installing the latest app…':'Synced · app is up to date')}}
- catch(e){console.warn(e);setSync('err');manual&&toast('Sync failed. Check your connection and try again.')}}
-async function checkUpdate(){if(!('serviceWorker'in navigator))return'x';const reg=await navigator.serviceWorker.getRegistration('/')||await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});await reg.update();
- if(reg.installing)await new Promise(r=>{reg.installing.addEventListener('statechange',function(){if(this.state!=='installing')r()});setTimeout(r,15000)});
- if(reg.waiting){reg.waiting.postMessage({type:'SKIP_WAITING'});await new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});setTimeout(r,8000)});location.reload();return'reloading'}return'current'}
-function watch(uid){unsub&&unsub();unsub=fb.db.doc('users/'+uid).onSnapshot(s=>{if(!user||user.uid!==uid||!s.exists||s.metadata.hasPendingWrites)return;try{const r=s.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0);localStorage[KEY]=JSON.stringify(S);if(JSON.stringify(S)!==r.json)pushCloud();else setSync('ok',Date.now());if(view==='home'||view==='review')render()}catch(e){console.warn(e)}},()=>setSync('off'))}
-async function initAuth(){try{await loadFb()}catch{return}fb.auth.onAuthStateChanged(async u=>{unsub&&unsub();unsub=null;user=u;if(!u){setSync('local');return render()}
+ const uid=user.uid;setSync('busy');try{const snap=await fb.db.doc('users/'+uid).get();if(!user||user.uid!==uid)return;if(snap.exists){const r=snap.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0)}
+  S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);await pushCloud();if(!user||user.uid!==uid)return;await syncBoard();render();
+  if(manual){const u=await checkUpdate().catch(e=>{console.warn('App update check failed',e);return'failed'});toast(u==='reloading'?'Progress synced. Installing the latest app…':u==='current'?'Progress synced · '+(window.CATALYST_BUILD?.version||'App')+' is current.':u==='pending'?'Progress synced. App update is still activating; tap Sync again shortly.':'Progress synced, but the app update check failed. Retry when online.')}} 
+ catch(e){console.warn(e);setSync('err');manual&&toast('Cloud sync failed. Your local progress is safe; tap Sync to retry.')}}
+async function checkUpdate(){if(!('serviceWorker'in navigator))return'unsupported';
+ const reg=await navigator.serviceWorker.getRegistration('/')||await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});
+ await reg.update();
+ const worker=reg.installing;
+ if(worker)await new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;worker.removeEventListener('statechange',check);clearTimeout(timer);resolve()};const check=()=>{if(worker.state!=='installing')finish()};const timer=setTimeout(finish,20000);if(worker.state!=='installing')finish();else worker.addEventListener('statechange',check)});
+ const waiting=reg.waiting;
+ if(waiting){const changed=await new Promise(resolve=>{let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(timer);navigator.serviceWorker.removeEventListener('controllerchange',onChange);resolve(v)};const onChange=()=>finish(true);const timer=setTimeout(()=>finish(false),20000);navigator.serviceWorker.addEventListener('controllerchange',onChange);waiting.postMessage({type:'SKIP_WAITING'})});if(changed){location.reload();return'reloading'}if(reg.active&&reg.active.state==='activated'&&navigator.serviceWorker.controller===reg.active){location.reload();return'reloading'}return'pending'}
+ return reg.active&&reg.active.state==='activated'?'current':'pending'}
+function watch(uid){loadHomeLeaderboard(true);unsub&&unsub();unsub=fb.db.doc('users/'+uid).onSnapshot(s=>{if(!user||user.uid!==uid||!s.exists||s.metadata.hasPendingWrites)return;try{const r=s.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0);localStorage[KEY]=JSON.stringify(S);if(JSON.stringify(S)!==r.json)pushCloud();else setSync('ok',Date.now());if(view==='home'||view==='review')render()}catch(e){console.warn(e)}},()=>setSync('off'))}
+async function initAuth(){try{await loadFb();await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);try{await fb.auth.getRedirectResult()}catch(e){authErr(e)}}catch(e){console.warn('Firebase auth initialization failed',e);setSync('err');return}fb.auth.onAuthStateChanged(async u=>{unsub&&unsub();unsub=null;user=u;if(!u){leaderboardUid='';setSync('local');return render()}
   closeSheet();if(S.ownerUid&&S.ownerUid!==u.uid)S=Object.assign(blank(),{ownerUid:u.uid});S.ownerUid=u.uid;await syncNow(false);watch(u.uid)})}
-const authErr=e=>{$('#se')&&($('#se').textContent=(e.code||'').includes('password')||(e.code||'').includes('credential')?'Email or password is incorrect.':e.message||'Sign-in failed.')};
+const authErr=e=>{const msg=(e.code||'').includes('password')||(e.code||'').includes('credential')?'Email or password is incorrect.':(e.code==='auth/unauthorized-domain'?'This website domain is not authorised in Firebase Authentication.':e.message||'Sign-in failed.');const el=$('#se');if(el)el.textContent=msg;else toast(msg)};
 async function emailIn(){try{await loadFb();await fb.auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value)}catch(e){authErr(e)}}
 async function emailUp(){try{await loadFb();await fb.auth.createUserWithEmailAndPassword($('#em').value.trim(),$('#pw').value)}catch(e){authErr(e)}}
-async function googleIn(){try{await loadFb();const p=new firebase.auth.GoogleAuthProvider();try{await fb.auth.signInWithPopup(p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')await fb.auth.signInWithRedirect(p);else throw e}}catch(e){authErr(e)}}
-addEventListener('online',()=>user&&pushCloud());addEventListener('offline',()=>setSync('off'));
+async function googleIn(){try{await loadFb();await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await fb.auth.signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code)){await fb.auth.signInWithRedirect(p);return}throw e}}catch(e){authErr(e)}}
+function persistBeforeExit(){try{if(Q){flushQuestionTime();persistQ()}localStorage[KEY]=JSON.stringify(S)}catch(e){console.warn('Local progress flush failed',e)}}
+let lastExitFlush=0;
+function flushOnBackground(){const now=Date.now();if(now-lastExitFlush<5000)return;lastExitFlush=now;persistBeforeExit();if(user&&navigator.onLine)pushCloud()}
+addEventListener('pagehide',()=>{flushOnBackground();setSync('paused')});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){flushOnBackground();setSync('paused')}else if(user){if(navigator.onLine)pushCloud();else setSync('off')}});
+addEventListener('online',()=>user&&pushCloud());addEventListener('offline',()=>setSync('off'));addEventListener('storage',e=>{if(e.key==='pscTheme2'){const t=e.newValue||'auto';document.documentElement.dataset.theme=t;document.documentElement.dataset.t=(['midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'dark':'light'}});
+
+
+/* Discourage casual copying of displayed app content. This is not DRM/security. */
+document.addEventListener('copy',e=>{if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;if(window.getSelection&&String(window.getSelection())){const a=document.getElementById('app'),t=e.target;if(a&&(a.contains(t)||document.querySelector('.sheet')?.contains(t))){e.preventDefault();toast('Copying is disabled for app content')}}});
+document.addEventListener('cut',e=>{if(!e.target.closest('input,textarea,select,[contenteditable="true"]')&&(document.getElementById('app')?.contains(e.target)||document.querySelector('.sheet')?.contains(e.target)))e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(document.getElementById('app')?.contains(e.target)||document.querySelector('.sheet')?.contains(e.target))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(document.getElementById('app')?.contains(e.target))e.preventDefault()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','x','u','s','a'].includes(e.key.toLowerCase())&&!e.target.closest('input,textarea,select,[contenteditable="true"]')&&(document.getElementById('app')?.contains(e.target)||document.querySelector('.sheet')?.contains(e.target))){e.preventDefault();if(['c','x'].includes(e.key.toLowerCase()))toast('Copying is disabled for app content')} });
 
 /* ---------- boot ---------- */
 render();
-loadData().then(()=>{render();initAuth()}).catch(e=>{$('#v').innerHTML='<p class="empty">Could not load questions. Check your connection and reload.</p>';console.error(e)});
+loadData().then(()=>render()).catch(e=>{$('#v').innerHTML='<div class="empty"><b>Questions could not be loaded.</b><p>'+esc(e&&e.message?e.message:'Please check your connection.')+'</p><button class="btn" onclick="location.reload()">Retry loading</button></div>';console.error('Question bank startup failed:',e)});
+// Cloud sign-in and progress sync must not wait for optional question packs.
+initAuth();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{}));
 </script>
 </body>
