@@ -903,7 +903,7 @@ function paintSyncStatus(){
 }
 async function checkAppUpdate(){
  if(!('serviceWorker' in navigator)||!navigator.onLine)return 'unavailable';
- const reg=await navigator.serviceWorker.getRegistration('/')||await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});
+ const reg=await navigator.serviceWorker.getRegistration('/')||await navigator.serviceWorker.register('/sw.js?build='+encodeURIComponent(window.CATALYST_BUILD?.version||'v115'),{updateViaCache:'none'});
  await reg.update();
  const waitForInstall=async worker=>{
   if(!worker)return;
@@ -1684,7 +1684,7 @@ function showCatalystUpdate(){
  bar.style.display='flex';
 }
 if('serviceWorker' in navigator){
- navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(reg=>{
+ navigator.serviceWorker.register('/sw.js?build='+encodeURIComponent(window.CATALYST_BUILD?.version||'v115'),{updateViaCache:'none'}).then(reg=>{
   reg.update().catch(()=>{});
   if(reg.waiting){catalystWaitingWorker=reg.waiting;showCatalystUpdate()}
   reg.addEventListener('updatefound',()=>{
