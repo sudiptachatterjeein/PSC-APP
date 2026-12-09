@@ -128,35 +128,44 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
  'use strict';
  const css=document.createElement('style');
  css.textContent=`
- #catalyst-live{margin:12px 0;border:1px solid #dce3f2;border-radius:13px;background:#fff;overflow:hidden;color:#172033}
+ #catalyst-live{margin:12px 0;border:1px solid var(--bd,#dce3f2);border-radius:13px;background:var(--card,#fff);overflow:hidden;color:var(--tx,#172033)}
  #catalyst-live .cl-head{display:flex;align-items:center;justify-content:space-between;padding:8px 11px 5px;font-size:11px;font-weight:800;letter-spacing:.08em}
  #catalyst-live .cl-live{color:#dc2626;display:inline-flex;align-items:center;gap:5px}
  #catalyst-live .cl-dot{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 3px #fee2e2}
  #catalyst-live .cl-window{overflow:hidden;white-space:nowrap;padding:5px 0 9px}
  #catalyst-live .cl-track{display:inline-flex;align-items:center;gap:30px;min-width:max-content;animation:cl-marquee 42s linear infinite}
  #catalyst-live .cl-track:hover{animation-play-state:paused}
- #catalyst-live .cl-item{border:0;background:transparent;color:#263451;font:600 12px system-ui;cursor:pointer;padding:3px 0}
+ #catalyst-live .cl-item{border:0;background:transparent;color:var(--tx,#263451);font:600 12px system-ui;cursor:pointer;padding:3px 0}
  #catalyst-live .cl-item:before{content:'•';color:#6d5ce7;margin-right:8px}
- #catalyst-live .cl-foot{display:flex;justify-content:space-between;padding:0 11px 7px;color:#73809a;font:10px system-ui}
+ #catalyst-live .cl-foot{display:flex;justify-content:space-between;padding:0 11px 7px;color:var(--mu,#73809a);font:10px system-ui}
  @keyframes cl-marquee{from{transform:translateX(-45%)}to{transform:translateX(0)}}
  @media(prefers-reduced-motion:reduce){#catalyst-live .cl-track{animation:none;white-space:normal;flex-wrap:wrap;padding:4px 10px}}
  `;
- document.head.appendChild(css);
+ css.id='catalyst-live-style';
+ if(!document.getElementById(css.id))document.head.appendChild(css);
  const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const appItems=[
-  {title:'Catalyst practice coach: adaptive weak-topic practice',url:'',kind:'APP UPDATE'},
-  {title:'New practice challenges and question-bank improvements',url:'',kind:'APP UPDATE'}
+  {title:'Catalyst practice coach: adaptive weak-topic practice',url:''},
+  {title:'New practice challenges and question-bank improvements',url:''}
  ];
- let headlines=[],lastRefresh=0,host;
+ let headlines=[],lastRefresh=0,host=null,observer=null;
  function ensure(){
-  if(!document.getElementById('catalyst-live-style')){css.id='catalyst-live-style'}
-  const root=document.getElementById('app');if(!root)return;
-  host=document.getElementById('catalyst-live');
-  if(!host){host=document.createElement('section');host.id='catalyst-live';const hero=root.querySelector('.hero');if(hero)hero.insertAdjacentElement('afterend',host);else root.prepend(host)}
+  const root=document.getElementById('app');
+  if(!root)return;
+  const hero=root.querySelector('.hero');
+  if(!hero){
+   const stale=root.querySelector('#catalyst-live');
+   if(stale)stale.remove();
+   host=null;
+   return;
+  }
+  host=root.querySelector('#catalyst-live');
+  if(!host){host=document.createElement('section');host.id='catalyst-live';}
+  if(hero.nextElementSibling!==host)hero.insertAdjacentElement('afterend',host);
   draw();
  }
  function draw(){
-  if(!host)return;
+  if(!host||!host.isConnected)return;
   const all=[...headlines.slice(0,12).map(x=>({...x,kind:'CURRENT AFFAIRS'})),...appItems];
   const repeated=all.concat(all);
   host.innerHTML='<div class="cl-head"><span>CATALYST LIVE UPDATES</span><span class="cl-live"><i class="cl-dot"></i> LIVE</span></div><div class="cl-window"><div class="cl-track">'+repeated.map((x,i)=>'<button class="cl-item" data-i="'+(i%all.length)+'">'+esc(x.title)+'</button>').join('')+'</div></div><div class="cl-foot"><span>Current Affairs · App Updates</span><span>'+(lastRefresh?'Updated '+new Date(lastRefresh).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Loading current affairs…')+'</span></div>';
@@ -167,19 +176,22 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
    const rss='https://news.google.com/rss/search?q=India+current+affairs+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen';
    const proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(rss);
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
-   const response=await fetch(proxy,{signal:controller.signal,cache:'no-store'});clearTimeout(timer);
+   const response=await fetch(proxy,{signal:controller.signal,cache:'no-store'});
+   clearTimeout(timer);
    if(!response.ok)throw Error('Feed unavailable');
    const xml=new DOMParser().parseFromString(await response.text(),'text/xml');
    const parsed=[...xml.querySelectorAll('item')].slice(0,12).map(n=>({title:n.querySelector('title')?.textContent?.trim(),url:n.querySelector('link')?.textContent?.trim()})).filter(x=>x.title&&x.url);
    if(parsed.length)headlines=parsed;
-  }catch(e){console.warn('Catalyst current-affairs feed unavailable; retaining cached headlines.',e)}
+  }catch(e){console.warn('Catalyst current-affairs feed unavailable; retaining available updates.',e)}
   lastRefresh=Date.now();ensure();
  }
- const original=window.render;
- if(typeof original==='function'){
-  window.render=function(){const out=original.apply(this,arguments);if(v==='home')requestAnimationFrame(ensure);return out};
+ function watch(){
+  const root=document.getElementById('app');
+  if(root&&!observer){observer=new MutationObserver(()=>requestAnimationFrame(ensure));observer.observe(root,{childList:true,subtree:true});}
+  ensure();
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{ensure();refresh()},{once:true});else{ensure();refresh()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
+ refresh();
  setInterval(refresh,30*60*1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastRefresh>30*60*1000)refresh()});
 })();
