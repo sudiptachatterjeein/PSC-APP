@@ -139,7 +139,7 @@ function record(id,ok,mode){const ts=Date.now(),d=ok?10:0;S.answered++;S.coins+=
  if(!ok)S.wrong[id]={n:w.n+1,ts,stage:0,dueAt:ts+DAY};
  else if(mode==='mist'&&w.n){const st=Math.min(3,(w.stage||0)+1);if(st>=3){S.wrong[id]={n:0,ts,stage:3,dueAt:0};S.cleared++}else S.wrong[id]={...w,ts,stage:st,dueAt:ts+(st===1?3:7)*DAY}}
  save()}
-function pick(k){if(!Q||Q.ch[Q.i]>=0)return;const id=Q.ids[Q.i];Q.ch[Q.i]=k;if(!Q.mock)record(id,k===DB[id].a,Q.cat);persistQ();render();if(Q.mock){clearTimeout(autoAdvanceTimer);const answeredAt=Q.i;autoAdvanceTimer=setTimeout(()=>{if(!Q||view!=='quiz'||Q.i!==answeredAt||Q.ch[answeredAt]<0)return;if(answeredAt<Q.ids.length-1)go(answeredAt+1);else finish()},1500)}}
+function pick(k){if(!Q||Q.ch[Q.i]>=0)return;const id=Q.ids[Q.i];Q.ch[Q.i]=k;if(!Q.mock)record(id,k===DB[id].a,Q.cat);persistQ();render();clearTimeout(autoAdvanceTimer);const answeredAt=Q.i;autoAdvanceTimer=setTimeout(()=>{if(!Q||view!=='quiz'||Q.i!==answeredAt||Q.ch[answeredAt]<0)return;if(answeredAt<Q.ids.length-1)go(answeredAt+1);else finish()},1500)}
 function go(i){if(!Q||i<0||i>=Q.ids.length)return;clearTimeout(autoAdvanceTimer);Q.i=i;persistQ();render();scrollTo(0,0)}
 function finish(){if(!Q)return;clearInterval(tk);const mk=Q.mock;if(mk)Q.ids.forEach((id,k)=>{if(Q.ch[k]>=0)record(id,Q.ch[k]===DB[id].a,'exam')});const a={t:Date.now(),seq:null,cf:null,cat:Q.cat,ids:Q.ids,ch:Q.ch,neg:mk?.25:0,mode:mk?'exam':'practice',sec:Math.floor((Date.now()-Q.t0)/1000),qt:{}};
  const c=calc(a);if(c.r+c.w===0){Q=null;persistQ();view='practice';return render()}
