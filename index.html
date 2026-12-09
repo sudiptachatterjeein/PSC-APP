@@ -823,7 +823,7 @@ async function initFb(){if(!window.FIREBASE_CONFIG){authError='Authentication is
     if(user&&user.uid===uid){watchCloud(uid);await push();await syncLeaderboard();loadLeaderboard()}
    }catch(e){console.warn('Background account sync failed',e);cloudSyncState='pending';toast('Cloud sync delayed; your local progress is available')}})();
   });
-  fb.auth.getRedirectResult().catch(e=>{console.warn('Google redirect sign-in failed',e);authError=authMessage(e);render()});
+  fb.auth.getRedirectResult().catch(e=>{console.warn('Google redirect sign-in failed',e);authError=typeof authMessage==='function'?authMessage(e):((e&&e.message)||'Google sign-in failed. Please retry.');render()});
  }catch(e){console.error(e);fb=null;authError='Could not connect to the sign-in service. Check your internet connection and retry.';authReady=true;render()}}
 function paintSyncStatus(){
  const state=cloudSyncState,ok=!!user&&state==='synced',busy=!!user&&['connecting','merging'].includes(state);
