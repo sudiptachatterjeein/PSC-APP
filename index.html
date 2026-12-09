@@ -266,7 +266,7 @@ function record(id,ok,mode,rewardId){if(rewardId){if(!Array.isArray(S.rewardIds)
  if(!ok)S.wrong[id]={n:w.n+1,ts,stage:0,dueAt:ts+DAY};
  else if(mode==='mist'&&w.n){const st=Math.min(3,(w.stage||0)+1);if(st>=3){S.wrong[id]={n:0,ts,stage:3,dueAt:0};S.cleared++}else S.wrong[id]={...w,ts,stage:st,dueAt:ts+(st===1?3:7)*DAY}}
  save();return true}
-function pick(k){if(!Q||Q.ch[Q.i]>=0)return;flushQuestionTime();const index=Q.i,id=Q.ids[index],ok=k===DB[id].a;Q.ch[index]=k;Q.qStartedAt=0;Q.answeredAt=Date.now();if(!ok)scheduleRevision(id,false,'medium');if(!Q.mock)record(id,ok,Q.cat,Q.sid+':'+index);persistQ();render();scheduleAutoAdvance(1500)}
+function pick(k){if(!Q||Q.ch[Q.i]>=0)return;flushQuestionTime();const index=Q.i,id=Q.ids[index],ok=k===DB[id].a;Q.ch[index]=k;Q.qStartedAt=0;Q.answeredAt=Date.now();if(!ok)scheduleRevision(id,false,'medium');else if(Q.cat==='revision')scheduleRevision(id,true,'medium');if(!Q.mock)record(id,ok,Q.cat,Q.sid+':'+index);persistQ();render();scheduleAutoAdvance(1500)}
 function go(i){if(!Q||i<0||i>=Q.ids.length)return;clearTimeout(autoAdvanceTimer);flushQuestionTime();Q.i=i;Q.qStartedAt=Q.ch[i]>=0?0:Date.now();delete Q.answeredAt;persistQ();render();scrollTo(0,0)}
 function finish(){if(!Q)return;clearTimeout(autoAdvanceTimer);clearInterval(tk);if(Q.seq){S.seqpos[Q.seq.key]=Q.seq.next;save()}const mk=Q.mock;if(mk)Q.ids.forEach((id,k)=>{if(Q.ch[k]>=0)record(id,Q.ch[k]===DB[id].a,'exam',Q.sid+':'+k)});flushQuestionTime();const a={t:Date.now(),seq:null,cf:null,cat:Q.cat,ids:Q.ids,ch:Q.ch,conf:Q.conf||{},neg:mk?.25:0,mode:mk?'exam':'practice',sec:Math.floor((Date.now()-Q.t0)/1000),qt:Object.fromEntries(Object.entries(Q.qt||{}).map(([k,v])=>[k,Math.round(v/1000)]))};
  const c=calc(a);if(c.r+c.w===0){Q=null;persistQ();view='practice';return render()}
@@ -455,7 +455,7 @@ const ACT={
   simulation(){const ids=shuffle(pool('all','all')).slice(0,100);launch(ids,'all','Advanced Exam Simulation',{mock:true,duration:90*60000})},
   revision(){const ids=Object.keys(S.revision||{}).filter(k=>DB[+k]&&(S.revision[k].dueAt||0)<=Date.now()).map(Number).sort((a,b)=>(S.revision[a].dueAt||0)-(S.revision[b].dueAt||0)).slice(0,50);if(ids.length)launch(ids,'revision','Smart Revision')},
   uncertain(){const m=new Map();S.history.forEach(h=>Object.entries(h.conf||{}).forEach(([i,v])=>{if(v==='low')m.set(h.ids[+i],1)}));const ids=[...m.keys()].filter(i=>DB[i]);if(ids.length)launch(shuffle(ids).slice(0,50),'uncertain','Confidence Practice');else toast('Answer questions and mark confidence to build this set.')},
-  confidence(d){if(!Q)return;Q.conf=Q.conf||{};Q.conf[Q.i]=d.c;const id=Q.ids[Q.i],ok=Q.ch[Q.i]===DB[id].a;if(!ok||d.c==='low')scheduleRevision(id,ok,d.c);else{delete S.revision[id];save()}persistQ();render()},
+  confidence(d){if(!Q)return;Q.conf=Q.conf||{};Q.conf[Q.i]=d.c;const id=Q.ids[Q.i],ok=Q.ch[Q.i]===DB[id].a;if(!ok||d.c==='low')scheduleRevision(id,ok,d.c);else if(Q.cat==='revision')scheduleRevision(id,true,d.c);else{delete S.revision[id];save()}persistQ();render()},
  mock100(){startPractice('all','all',100,true)},
  mission(){S.flags=S.flags||{};S.flags.aiMission={startedAt:Date.now(),version:1};save();render();toast('30-day exam mission started')},
  go(d){if(d.i!==undefined)return go(+d.i);view=d.v;if(d.v==='practice')P.g=null;render();scrollTo(0,0)},
