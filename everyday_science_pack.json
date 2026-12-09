@@ -1,0 +1,689 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "everyday-science",
+      "name": "Everyday Science",
+      "icon": "🏠"
+    }
+  ],
+  "cats": [
+    {
+      "id": "eds-daily-life",
+      "name": "Science in Daily Life",
+      "g": "everyday-science"
+    },
+    {
+      "id": "eds-human-body",
+      "name": "Human Body & Health",
+      "g": "everyday-science"
+    },
+    {
+      "id": "eds-physics",
+      "name": "Physics Around Us",
+      "g": "everyday-science"
+    },
+    {
+      "id": "eds-chemistry",
+      "name": "Everyday Chemistry",
+      "g": "everyday-science"
+    },
+    {
+      "id": "eds-environment",
+      "name": "Environment & Biology",
+      "g": "everyday-science"
+    }
+  ],
+  "qs": [
+    {
+      "id": "eds-001",
+      "c": "eds-daily-life",
+      "q": "Why does a pressure cooker cook food faster?",
+      "o": [
+        "Higher pressure raises water's boiling point",
+        "It creates oxygen",
+        "It removes gravity",
+        "Steam has no heat"
+      ],
+      "a": 0,
+      "explanation": "Higher pressure raises the boiling point, allowing food to cook at a higher temperature."
+    },
+    {
+      "id": "eds-002",
+      "c": "eds-daily-life",
+      "q": "Why are pan handles often made of wood or plastic?",
+      "o": [
+        "They conduct heat well",
+        "They are poor conductors of heat",
+        "They increase flame temperature",
+        "They absorb water"
+      ],
+      "a": 1,
+      "explanation": "Wood and many plastics are thermal insulators."
+    },
+    {
+      "id": "eds-003",
+      "c": "eds-daily-life",
+      "q": "Why does a metal spoon feel colder than a wooden spoon in the same room?",
+      "o": [
+        "Metal is always colder",
+        "Metal conducts heat away from the hand faster",
+        "Wood produces heat",
+        "Metal has no temperature"
+      ],
+      "a": 1,
+      "explanation": "Metal has higher thermal conductivity, so it draws heat from your hand faster."
+    },
+    {
+      "id": "eds-004",
+      "c": "eds-daily-life",
+      "q": "How does an earthen pot cool water?",
+      "o": [
+        "Condensation",
+        "Evaporation through tiny pores",
+        "Freezing",
+        "Chemical reaction"
+      ],
+      "a": 1,
+      "explanation": "Evaporation takes latent heat from the water remaining in the pot."
+    },
+    {
+      "id": "eds-005",
+      "c": "eds-daily-life",
+      "q": "Why are ventilators placed near the ceiling?",
+      "o": [
+        "Warm air rises",
+        "Cold air rises",
+        "Sound rises",
+        "Oxygen is heavier"
+      ],
+      "a": 0,
+      "explanation": "Warm air is less dense and rises by convection."
+    },
+    {
+      "id": "eds-006",
+      "c": "eds-daily-life",
+      "q": "Why does a ceiling fan make us feel cooler?",
+      "o": [
+        "It greatly cools the room",
+        "It increases sweat evaporation and air movement",
+        "It removes oxygen",
+        "It reduces gravity"
+      ],
+      "a": 1,
+      "explanation": "Moving air increases convective and evaporative heat loss."
+    },
+    {
+      "id": "eds-007",
+      "c": "eds-daily-life",
+      "q": "Why is a vacuum used between the walls of a thermos flask?",
+      "o": [
+        "To increase conduction",
+        "To reduce conduction and convection",
+        "To create heat",
+        "To increase pressure"
+      ],
+      "a": 1,
+      "explanation": "A vacuum has almost no particles, reducing conduction and preventing convection."
+    },
+    {
+      "id": "eds-008",
+      "c": "eds-daily-life",
+      "q": "Why does a metal jar lid loosen when warm water is poured over it?",
+      "o": [
+        "The lid contracts",
+        "The metal lid expands",
+        "The glass melts",
+        "Water reduces gravity"
+      ],
+      "a": 1,
+      "explanation": "Metal expands slightly on heating, making the lid easier to turn."
+    },
+    {
+      "id": "eds-009",
+      "c": "eds-daily-life",
+      "q": "Why is salt spread on icy roads?",
+      "o": [
+        "It raises freezing point",
+        "It lowers water's freezing point",
+        "It creates heat by friction",
+        "It absorbs oxygen"
+      ],
+      "a": 1,
+      "explanation": "Salt lowers the freezing point of water and helps ice melt."
+    },
+    {
+      "id": "eds-010",
+      "c": "eds-daily-life",
+      "q": "Which gases are the main components of LPG?",
+      "o": [
+        "Propane and butane",
+        "Oxygen and nitrogen",
+        "Hydrogen and helium",
+        "Carbon dioxide and argon"
+      ],
+      "a": 0,
+      "explanation": "LPG mainly contains propane, butane, or mixtures of these gases."
+    },
+    {
+      "id": "eds-011",
+      "c": "eds-human-body",
+      "q": "Which organ produces insulin?",
+      "o": [
+        "Liver",
+        "Pancreas",
+        "Kidney",
+        "Spleen"
+      ],
+      "a": 1,
+      "explanation": "Insulin is produced by beta cells in the pancreatic islets."
+    },
+    {
+      "id": "eds-012",
+      "c": "eds-human-body",
+      "q": "Which blood component helps in clotting?",
+      "o": [
+        "Red blood cells",
+        "White blood cells",
+        "Platelets",
+        "Plasma water"
+      ],
+      "a": 2,
+      "explanation": "Platelets help form clots and reduce blood loss."
+    },
+    {
+      "id": "eds-013",
+      "c": "eds-human-body",
+      "q": "Which substance in red blood cells transports most oxygen?",
+      "o": [
+        "Haemoglobin",
+        "Insulin",
+        "Bile",
+        "Keratin"
+      ],
+      "a": 0,
+      "explanation": "Haemoglobin binds oxygen and transports it through the blood."
+    },
+    {
+      "id": "eds-014",
+      "c": "eds-human-body",
+      "q": "Which organs filter blood and form urine?",
+      "o": [
+        "Lungs",
+        "Kidneys",
+        "Stomach",
+        "Pancreas"
+      ],
+      "a": 1,
+      "explanation": "The kidneys filter blood and produce urine."
+    },
+    {
+      "id": "eds-015",
+      "c": "eds-human-body",
+      "q": "Which vitamin is essential for normal blood clotting?",
+      "o": [
+        "Vitamin A",
+        "Vitamin C",
+        "Vitamin K",
+        "Vitamin D"
+      ],
+      "a": 2,
+      "explanation": "Vitamin K is needed to produce several blood-clotting proteins."
+    },
+    {
+      "id": "eds-016",
+      "c": "eds-human-body",
+      "q": "Deficiency of vitamin C causes:",
+      "o": [
+        "Rickets",
+        "Scurvy",
+        "Beriberi",
+        "Night blindness"
+      ],
+      "a": 1,
+      "explanation": "Vitamin C deficiency causes scurvy."
+    },
+    {
+      "id": "eds-017",
+      "c": "eds-human-body",
+      "q": "Deficiency of vitamin D in children may cause:",
+      "o": [
+        "Rickets",
+        "Scurvy",
+        "Pellagra",
+        "Goitre"
+      ],
+      "a": 0,
+      "explanation": "Vitamin D deficiency can impair bone mineralisation and cause rickets."
+    },
+    {
+      "id": "eds-018",
+      "c": "eds-human-body",
+      "q": "Which part of the eye regulates the amount of incoming light?",
+      "o": [
+        "Retina",
+        "Iris",
+        "Cornea",
+        "Optic nerve"
+      ],
+      "a": 1,
+      "explanation": "The iris changes pupil size to regulate incoming light."
+    },
+    {
+      "id": "eds-019",
+      "c": "eds-human-body",
+      "q": "What is the largest gland in the human body?",
+      "o": [
+        "Thyroid",
+        "Liver",
+        "Pancreas",
+        "Pituitary"
+      ],
+      "a": 1,
+      "explanation": "The liver is the largest gland in the human body."
+    },
+    {
+      "id": "eds-020",
+      "c": "eds-human-body",
+      "q": "Where is bile produced?",
+      "o": [
+        "Gall bladder",
+        "Liver",
+        "Pancreas",
+        "Small intestine"
+      ],
+      "a": 1,
+      "explanation": "The liver produces bile; the gall bladder stores it."
+    },
+    {
+      "id": "eds-021",
+      "c": "eds-physics",
+      "q": "Which principle explains why a steel ship can float?",
+      "o": [
+        "Archimedes' principle",
+        "Ohm's law",
+        "Newton's cooling law",
+        "Law of reflection"
+      ],
+      "a": 0,
+      "explanation": "A ship displaces enough water for buoyancy to balance its weight."
+    },
+    {
+      "id": "eds-022",
+      "c": "eds-physics",
+      "q": "Why does a sharp knife cut more easily?",
+      "o": [
+        "It applies less pressure",
+        "It produces greater pressure over a smaller area",
+        "It removes friction",
+        "It has no mass"
+      ],
+      "a": 1,
+      "explanation": "The same force on a smaller area produces greater pressure."
+    },
+    {
+      "id": "eds-023",
+      "c": "eds-physics",
+      "q": "What type of energy is stored in a stretched spring?",
+      "o": [
+        "Chemical",
+        "Elastic potential",
+        "Nuclear",
+        "Sound"
+      ],
+      "a": 1,
+      "explanation": "A deformed spring stores elastic potential energy."
+    },
+    {
+      "id": "eds-024",
+      "c": "eds-physics",
+      "q": "What is the main function of an electric fuse?",
+      "o": [
+        "Increase voltage",
+        "Protect against excessive current",
+        "Store electricity",
+        "Convert AC to DC"
+      ],
+      "a": 1,
+      "explanation": "A fuse melts and breaks the circuit when current exceeds its safe rating."
+    },
+    {
+      "id": "eds-025",
+      "c": "eds-physics",
+      "q": "Which device converts mechanical energy into electrical energy?",
+      "o": [
+        "Motor",
+        "Generator",
+        "Transformer",
+        "Heater"
+      ],
+      "a": 1,
+      "explanation": "A generator converts mechanical energy into electrical energy by electromagnetic induction."
+    },
+    {
+      "id": "eds-026",
+      "c": "eds-physics",
+      "q": "Why are electric wires covered with plastic or rubber?",
+      "o": [
+        "They are electrical insulators",
+        "They are magnetic",
+        "They increase current",
+        "They generate power"
+      ],
+      "a": 0,
+      "explanation": "Plastic and rubber resist electric current and help prevent electric shock."
+    },
+    {
+      "id": "eds-027",
+      "c": "eds-physics",
+      "q": "Which quantity is measured in decibels?",
+      "o": [
+        "Temperature",
+        "Sound level",
+        "Electric current",
+        "Mass"
+      ],
+      "a": 1,
+      "explanation": "Decibel is a logarithmic unit used to express sound level."
+    },
+    {
+      "id": "eds-028",
+      "c": "eds-physics",
+      "q": "Which colour of visible light has the longest wavelength?",
+      "o": [
+        "Violet",
+        "Blue",
+        "Green",
+        "Red"
+      ],
+      "a": 3,
+      "explanation": "Red has the longest wavelength in the visible spectrum."
+    },
+    {
+      "id": "eds-029",
+      "c": "eds-physics",
+      "q": "Which mirror is commonly used as a vehicle rear-view mirror?",
+      "o": [
+        "Plane",
+        "Concave",
+        "Convex",
+        "Parabolic"
+      ],
+      "a": 2,
+      "explanation": "A convex mirror provides an erect, diminished image and a wider field of view."
+    },
+    {
+      "id": "eds-030",
+      "c": "eds-physics",
+      "q": "Which mode of heat transfer can occur through vacuum?",
+      "o": [
+        "Conduction",
+        "Convection",
+        "Radiation",
+        "All three"
+      ],
+      "a": 2,
+      "explanation": "Radiation travels through vacuum as electromagnetic waves."
+    },
+    {
+      "id": "eds-031",
+      "c": "eds-chemistry",
+      "q": "What is the chemical name of baking soda?",
+      "o": [
+        "Sodium carbonate",
+        "Sodium hydrogen carbonate",
+        "Calcium carbonate",
+        "Sodium chloride"
+      ],
+      "a": 1,
+      "explanation": "Baking soda is sodium hydrogen carbonate (NaHCO₃)."
+    },
+    {
+      "id": "eds-032",
+      "c": "eds-chemistry",
+      "q": "Which acid is present in vinegar?",
+      "o": [
+        "Citric acid",
+        "Acetic acid",
+        "Lactic acid",
+        "Tartaric acid"
+      ],
+      "a": 1,
+      "explanation": "Vinegar is a dilute solution of acetic acid."
+    },
+    {
+      "id": "eds-033",
+      "c": "eds-chemistry",
+      "q": "Which acid is naturally present in lemon?",
+      "o": [
+        "Citric acid",
+        "Hydrochloric acid",
+        "Sulphuric acid",
+        "Formic acid"
+      ],
+      "a": 0,
+      "explanation": "Citric acid gives lemons their sour taste."
+    },
+    {
+      "id": "eds-034",
+      "c": "eds-chemistry",
+      "q": "Which gas causes the characteristic smell of rotten eggs?",
+      "o": [
+        "Ammonia",
+        "Hydrogen sulphide",
+        "Carbon monoxide",
+        "Ozone"
+      ],
+      "a": 1,
+      "explanation": "Hydrogen sulphide has a rotten-egg odour and is toxic."
+    },
+    {
+      "id": "eds-035",
+      "c": "eds-chemistry",
+      "q": "Rusting of iron mainly requires:",
+      "o": [
+        "Nitrogen and sunlight",
+        "Oxygen and moisture",
+        "Carbon dioxide only",
+        "Hydrogen only"
+      ],
+      "a": 1,
+      "explanation": "Iron rusts in the presence of oxygen and water."
+    },
+    {
+      "id": "eds-036",
+      "c": "eds-chemistry",
+      "q": "Which gas is released when baking soda reacts with vinegar?",
+      "o": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Hydrogen",
+        "Chlorine"
+      ],
+      "a": 1,
+      "explanation": "Acetic acid reacts with sodium bicarbonate and releases carbon dioxide."
+    },
+    {
+      "id": "eds-037",
+      "c": "eds-chemistry",
+      "q": "Which chemical is widely used to disinfect municipal drinking water?",
+      "o": [
+        "Chlorine",
+        "Nitrogen",
+        "Helium",
+        "Argon"
+      ],
+      "a": 0,
+      "explanation": "Chlorine-based compounds are widely used to kill harmful microorganisms in water."
+    },
+    {
+      "id": "eds-038",
+      "c": "eds-chemistry",
+      "q": "What is the pH of neutral pure water at 25°C?",
+      "o": [
+        "0",
+        "5",
+        "7",
+        "14"
+      ],
+      "a": 2,
+      "explanation": "At 25°C, neutral aqueous solution has pH 7."
+    },
+    {
+      "id": "eds-039",
+      "c": "eds-chemistry",
+      "q": "What is the 'lead' in an ordinary pencil made of?",
+      "o": [
+        "Metallic lead",
+        "Graphite",
+        "Charcoal",
+        "Silicon"
+      ],
+      "a": 1,
+      "explanation": "Pencil cores are made mainly of graphite mixed with clay."
+    },
+    {
+      "id": "eds-040",
+      "c": "eds-chemistry",
+      "q": "Why is soap less effective in hard water?",
+      "o": [
+        "It evaporates quickly",
+        "It forms insoluble scum with calcium and magnesium ions",
+        "It becomes acidic",
+        "It turns into sugar"
+      ],
+      "a": 1,
+      "explanation": "Calcium and magnesium ions react with soap to form insoluble scum."
+    },
+    {
+      "id": "eds-041",
+      "c": "eds-environment",
+      "q": "Which process allows green plants to prepare food using sunlight?",
+      "o": [
+        "Respiration",
+        "Photosynthesis",
+        "Transpiration",
+        "Fermentation"
+      ],
+      "a": 1,
+      "explanation": "Photosynthesis uses light energy to make sugars from carbon dioxide and water."
+    },
+    {
+      "id": "eds-042",
+      "c": "eds-environment",
+      "q": "Which gas do plants mainly absorb during photosynthesis?",
+      "o": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "a": 1,
+      "explanation": "Plants use carbon dioxide as a carbon source during photosynthesis."
+    },
+    {
+      "id": "eds-043",
+      "c": "eds-environment",
+      "q": "Which plant structure mainly absorbs water from soil?",
+      "o": [
+        "Flower",
+        "Root hairs",
+        "Fruit",
+        "Bark"
+      ],
+      "a": 1,
+      "explanation": "Root hairs increase surface area for water and mineral absorption."
+    },
+    {
+      "id": "eds-044",
+      "c": "eds-environment",
+      "q": "Which bacterium is commonly involved in converting milk into curd?",
+      "o": [
+        "Lactobacillus",
+        "Plasmodium",
+        "Rhizobium",
+        "Amoeba"
+      ],
+      "a": 0,
+      "explanation": "Lactobacillus ferments lactose into lactic acid, forming curd."
+    },
+    {
+      "id": "eds-045",
+      "c": "eds-environment",
+      "q": "Which microorganism is commonly used in bread-making?",
+      "o": [
+        "Yeast",
+        "Virus",
+        "Algae",
+        "Protozoa"
+      ],
+      "a": 0,
+      "explanation": "Yeast releases carbon dioxide during fermentation, making dough rise."
+    },
+    {
+      "id": "eds-046",
+      "c": "eds-environment",
+      "q": "Most of the atmospheric ozone layer is in which layer?",
+      "o": [
+        "Troposphere",
+        "Stratosphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "a": 1,
+      "explanation": "Most atmospheric ozone is concentrated in the stratosphere."
+    },
+    {
+      "id": "eds-047",
+      "c": "eds-environment",
+      "q": "Which is a major human-caused greenhouse gas?",
+      "o": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Neon",
+        "Hydrogen"
+      ],
+      "a": 1,
+      "explanation": "Carbon dioxide is a major long-lived greenhouse gas."
+    },
+    {
+      "id": "eds-048",
+      "c": "eds-environment",
+      "q": "Which of these is biodegradable?",
+      "o": [
+        "Plastic bottle",
+        "Vegetable peels",
+        "Aluminium can",
+        "Glass jar"
+      ],
+      "a": 1,
+      "explanation": "Microorganisms can decompose organic waste such as vegetable peels."
+    },
+    {
+      "id": "eds-049",
+      "c": "eds-environment",
+      "q": "Which organisms are primary producers in most ecosystems?",
+      "o": [
+        "Carnivores",
+        "Green plants and algae",
+        "Fungi",
+        "Top predators"
+      ],
+      "a": 1,
+      "explanation": "Photosynthetic organisms form the base of most food chains."
+    },
+    {
+      "id": "eds-050",
+      "c": "eds-environment",
+      "q": "Which mosquito transmits malaria?",
+      "o": [
+        "Female Anopheles",
+        "Male Anopheles",
+        "Housefly",
+        "Aedes only"
+      ],
+      "a": 0,
+      "explanation": "Malaria is transmitted by infected female Anopheles mosquitoes."
+    }
+  ]
+}
