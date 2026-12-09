@@ -233,7 +233,7 @@ const ACT={
  snav(d){const n=ST.i+ +d.d;if(n>=ST.ids.length)return studyDone();if(n<0)return;ST.i=n;render();scrollTo(0,0)},
  strd(d){ST.rd=+d.r;ST.show=0;render()},sstar(){const id=ST.ids[ST.i];S.saved[id]?delete S.saved[id]:S.saved[id]=1;save();render()},
  theme(d){localStorage.pscTheme2=d.t;document.documentElement.dataset.t=d.t==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):d.t;render()},
- sync(){syncNow(true)},sheet(d){sheet(d.s)},out(){fb.auth.signOut().then(()=>{toast('Signed out');render()})},
+ sync(){syncNow(true)},sheet(d){sheet(d.s)},out(){fb.auth.signOut().then(()=>{toast('Signed out');render()}).catch(e=>{console.warn(e);toast('Sign out failed. Please try again.')})},
  bk(){const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));x.download='catalyst-backup.json';x.click()},
  rs(){$('#fi').click()},
  cnt(d){document.querySelectorAll('.sheet .chips button').forEach(b=>b.classList.toggle('on',b===d.el));sheet.n=+d.n},
@@ -287,9 +287,13 @@ async function syncNow(manual){if(!navigator.onLine){setSync('off');manual&&toas
   S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);await pushCloud();await syncBoard();render();
   if(manual){const u=await checkUpdate().catch(()=>'x');toast(u==='reloading'?'Synced. Installing the latest app…':'Synced · app is up to date')}}
  catch(e){console.warn(e);setSync('err');manual&&toast('Sync failed. Check your connection and try again.')}}
-async function checkUpdate(){if(!('serviceWorker'in navigator))return'x';const reg=await navigator.serviceWorker.getRegistration('/')||await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});await reg.update();
- if(reg.installing)await new Promise(r=>{reg.installing.addEventListener('statechange',function(){if(this.state!=='installing')r()});setTimeout(r,15000)});
- if(reg.waiting){reg.waiting.postMessage({type:'SKIP_WAITING'});await new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});setTimeout(r,8000)});location.reload();return'reloading'}return'current'}
+async function checkUpdate(){if(!('serviceWorker'in navigator))return'x';const reg=await navigator.serviceWorker.getRegistration('/')||await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});let changed=false,resolveChange;const changedP=new Promise(r=>resolveChange=r);const onChange=()=>{changed=true;resolveChange(true)};navigator.serviceWorker.addEventListener('controllerchange',onChange,{once:true});
+ try{await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
+  if(reg.installing)await Promise.race([new Promise(r=>{const w=reg.installing;if(!w||w.state==='installed'||w.state==='activated'||w.state==='redundant')return r();w.addEventListener('statechange',()=>{if(w.state!=='installing')r()})}),new Promise(r=>setTimeout(r,12000))]);
+  if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
+  if(!changed)await Promise.race([changedP,new Promise(r=>setTimeout(r,5000))]);
+  if(changed){location.reload();return'reloading'}return'current'
+ }finally{navigator.serviceWorker.removeEventListener('controllerchange',onChange)}}
 function watch(uid){unsub&&unsub();unsub=fb.db.doc('users/'+uid).onSnapshot(s=>{if(!user||user.uid!==uid||!s.exists||s.metadata.hasPendingWrites)return;try{const r=s.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0);localStorage[KEY]=JSON.stringify(S);if(JSON.stringify(S)!==r.json)pushCloud();else setSync('ok',Date.now());if(view==='home'||view==='review')render()}catch(e){console.warn(e)}},()=>setSync('off'))}
 async function initAuth(){try{await loadFb();await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);try{await fb.auth.getRedirectResult()}catch(e){authErr(e)}}catch(e){console.warn('Firebase auth initialization failed',e);setSync('err');return}fb.auth.onAuthStateChanged(async u=>{unsub&&unsub();unsub=null;user=u;if(!u){setSync('local');return render()}
   closeSheet();if(S.ownerUid&&S.ownerUid!==u.uid)S=Object.assign(blank(),{ownerUid:u.uid});S.ownerUid=u.uid;await syncNow(false);watch(u.uid)})}
