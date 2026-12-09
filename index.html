@@ -123,16 +123,23 @@ function finalizeQuestionData(cleanProgress){
  }
 }
 async function fetchQuestionAsset(file){
- const urls=[new URL('/'+file,location.origin).href,new URL(file,document.baseURI).href];
+ const urls=[...new Set([
+  new URL('/'+file,location.origin).href,
+  new URL(file,document.baseURI).href,
+  'https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encodeURIComponent(file)
+ ])];
  let last;
- for(const url of [...new Set(urls)]){
+ for(const url of urls){
   try{
-   const response=await fetch(url,{cache:'no-store'});
-   if(!response.ok)throw Error(file+' returned HTTP '+response.status);
-   const data=await response.json();
-   if(!data||typeof data!=='object')throw Error(file+' has an invalid data format');
-   return data;
-  }catch(e){last=e;console.warn('Question asset failed:',url,e)}
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+   try{
+    const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+    if(!response.ok)throw Error(file+' returned HTTP '+response.status);
+    const data=await response.json();
+    if(!data||typeof data!=='object')throw Error(file+' has an invalid data format');
+    return data;
+   }finally{clearTimeout(timer)}
+  }catch(e){last=e;console.warn('Question asset source failed:',url,e)}
  }
  throw last||Error('Unable to load '+file);
 }
