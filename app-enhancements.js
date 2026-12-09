@@ -104,3 +104,20 @@ window.addEventListener('offline',function(){if(typeof toast==='function')toast(
 const speedScript=document.createElement('script');speedScript.src='/speed-practice.js?v=1';speedScript.defer=true;document.body.appendChild(speedScript);
 const staticGkScript=document.createElement('script');staticGkScript.src='/india-static-gk.js?v=3';staticGkScript.defer=true;document.body.appendChild(staticGkScript);
 })();
+
+/* Compact touch-first controls across the app. */
+#app .btn,#app button.btn{min-height:36px;padding:8px 11px;font-size:13px;line-height:1.2;border-radius:11px}
+#app .quick-grid{gap:8px}
+#app .quick-grid .btn{min-height:38px;padding:9px 12px;font-size:13px;line-height:1.2}
+#app .coach-actions{gap:7px}
+#app .coach-actions .btn{min-height:36px;padding:8px 10px;font-size:12px}
+#app .sync-action{appearance:none;-webkit-appearance:none;cursor:pointer;font:inherit;min-height:32px;padding:6px 10px;transition:transform .12s,opacity .12s}
+#app .sync-action:active{transform:scale(.96)}
+#app .sync-action:disabled{opacity:.65;cursor:wait}
+#app .chip,#app .tag{font-size:11px;padding:5px 9px}
+#app nav button{padding:6px 4px;min-height:48px;font-size:11px}
+@media(max-width:420px){
+ #app .quick-grid .btn{min-height:36px;padding:8px 9px;font-size:12px}
+ #app .card{padding:14px}
+ #app .coach-card{padding:14px}
+}
