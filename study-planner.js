@@ -37,6 +37,7 @@ function vPlan(){
     }).join('');
   } else html+='<p class="mu">No sessions planned yet. Add your first study block above.</p>';
   html+='</div>';
+  html+=accountabilityCard();
   html+='<div class="card"><b>Smart revision recommendations</b><p class="mu">Based on your saved mistakes and recent performance.</p><div class="row sp"><span>Due mistake questions</span><span class="tag">'+due+' due</span></div><button class="btn s" '+(due?'':'disabled')+' onclick="startDueReview()">Revise due questions →</button>';
   if(weak.length){
     html+=weak.map(function(item){const c=item[0],b=item[1];return '<div class="row sp" style="margin-top:12px"><span>'+esc(cname(c))+' · '+Math.round(b.r/b.t*100)+'% accuracy</span><button class="btn s g" onclick="cfg.g=\''+gOf(c)+'\';cfg.t=\''+c+'\';cfg.mist=false;cfg.n=25;start()">Practise</button></div>'}).join('');
