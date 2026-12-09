@@ -132,8 +132,8 @@ const todayN=()=>{const d=dk(Date.now());return S.answerLog.filter(a=>dk(a.t)===
 
 /* ---------- quiz engine ---------- */
 let tk=0,autoAdvanceTimer=0;
-function persistQ(){try{Q?localStorage.pscQ=JSON.stringify(Q):localStorage.removeItem('pscQ')}catch(e){console.warn('Could not save active quiz locally',e)}}
-function resumable(){try{const r=JSON.parse(localStorage.pscQ);if(r&&Array.isArray(r.ids)&&r.ids.length&&Array.isArray(r.ch)&&r.ch.length===r.ids.length&&r.ids.every(i=>DB[i])&&r.ch.some(x=>x>=0||x<0))return r}catch(e){console.warn('Could not recover active quiz',e)}return null}
+function persistQ(){try{Q?localStorage.pscQ=JSON.stringify(Q):localStorage.removeItem('pscQ');S.activeQuiz=Q?JSON.parse(JSON.stringify(Q)):null;save()}catch(e){console.warn('Could not save active quiz locally',e)}}
+function resumable(){try{const r=JSON.parse(localStorage.pscQ||JSON.stringify(S.activeQuiz||null));if(r&&Array.isArray(r.ids)&&r.ids.length&&Array.isArray(r.ch)&&r.ch.length===r.ids.length&&r.ids.every(i=>DB[i])&&r.ch.some(x=>x>=0||x<0))return r}catch(e){console.warn('Could not recover active quiz',e)}return null}
 function scheduleAutoAdvance(delay){clearTimeout(autoAdvanceTimer);if(!Q||Q.ch[Q.i]<0)return;const answeredAt=Q.i;autoAdvanceTimer=setTimeout(()=>{if(!Q||view!=='quiz'||Q.i!==answeredAt||Q.ch[answeredAt]<0)return;if(answeredAt<Q.ids.length-1)go(answeredAt+1);else finish()},Math.max(0,delay))}
 function tick(){clearInterval(tk);if(!Q||!Q.mock)return;tk=setInterval(()=>{if(!Q||view!=='quiz')return clearInterval(tk);const left=Math.round((Q.end-Date.now())/1000);if(left<=0){toast('Time is up. Submitting your test.');return finish()}$('#coin').textContent=fmt(left)},1000)}
 function launch(ids,cat,label,o){if(!ids.length)return toast('No questions available here yet');const mock=o&&o.mock?1:0;Q={ids,ch:ids.map(()=>-1),i:0,cat,label,t0:Date.now(),mock,end:mock?Date.now()+ids.length*60000:0,sid:'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)};persistQ();view='quiz';render();scrollTo(0,0);tick()}
@@ -189,7 +189,7 @@ function homeExtras(){
  '<div class="grid"><button class="btn o" data-a="saved" '+(sv?'':'disabled')+'>★ Bookmarks ('+sv+')</button><button class="btn o" data-a="mist" '+(o?'':'disabled')+'>Reattempt mistakes ('+o+')</button></div>'+
  '<h2>Performance insights</h2><div class="stats card"><div><b>'+(cur===null?'—':cur+'%')+'</b><span>Recent accuracy</span></div><div><b>'+(delta===null?'—':(delta>0?'+':'')+delta+'%')+'</b><span>Vs previous</span></div><div><b>'+(speed===null?'—':fmt(speed))+'</b><span>Avg / question</span></div><div><b>'+(ready===null?'—':ready+'%')+'</b><span>Readiness</span></div></div>'+
  '<p class="mu">Readiness is a study indicator, not an exam prediction. Speed is calculated from completed-test duration.</p>'+
- '<div class="card"><div class="row sp"><b>Data safety</b><span class="mu">'+(user?'Cloud sync on':'Device save')+'</span></div><div class="grid" style="margin-top:8px"><button class="btn o" data-a="bk">Backup</button><button class="btn o" data-a="sync">Sync / restore</button></div><p class="mu" style="margin-top:7px">Progress, coins, bookmarks and revision history save locally and sync when signed in.</p></div>'+
+ '<div class="card"><div class="row sp"><b>Data safety</b><span class="mu">'+(user?'Cloud sync on':'Device save')+'</span></div><div class="grid" style="margin-top:8px"><button class="btn o" data-a="bk">Backup</button><button class="btn o" data-a="sync">Sync now</button></div><p class="mu" style="margin-top:7px">Progress, coins, bookmarks and revision history save locally and sync when signed in.</p></div>'+
  '<h2>Leaderboard · Top 2</h2><div id="home-leaderboard" class="card">'+(user?'Loading top learners…':'Sign in and sync to view the top two learners.')+'</div>';
 }
 let leaderboardBusy=false,leaderboardAt=0;
