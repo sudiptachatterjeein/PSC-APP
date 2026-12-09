@@ -174,16 +174,39 @@ async function fetchQuestionAsset(file){
  }
  throw last||Error('Unable to load '+file);
 }
+let optionalPackLoad=null;
+async function loadOptionalQuestionPacks(){
+ if(optionalPackLoad)return optionalPackLoad;
+ optionalPackLoad=(async()=>{
+  const results=await Promise.allSettled(PACKS.map(f=>fetchQuestionAsset(f+'.json')));
+  let added=0;
+  results.forEach((r,i)=>{
+   if(r.status!=='fulfilled'){console.warn('Question pack skipped:',PACKS[i],r.reason);return}
+   const p=r.value;
+   if(Array.isArray(p.qs))DB=DB.concat(p.qs);
+   if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
+   if(Array.isArray(p.groups))GR=GR.concat(p.groups);
+   if(PACKS[i]==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
+   added++;
+  });
+  if(added){finalizeQuestionData(false);render()}
+  console.info('Optional question packs:',added+'/'+PACKS.length,'loaded; total questions:',DB.length);
+  return added;
+ })().catch(e=>{optionalPackLoad=null;console.warn('Optional question packs could not be loaded:',e);return 0});
+ return optionalPackLoad;
+}
 async function loadData(){
- let coreLoaded=false,coreError=null;
- // Try the primary bank first. If the CDN or origin temporarily fails,
- // continue with the independently hosted question packs instead of blocking startup.
+ let coreError=null;
  try{
   const core=await fetchQuestionAsset('questions.json');
   if(!Array.isArray(core.qs)||!Array.isArray(core.cats)||!Array.isArray(core.groups))throw Error('questions.json is missing qs, cats or groups');
-  DB=core.qs;CATS=core.cats;GR=core.groups;coreLoaded=true;
-  finalizeQuestionData(false);render();
- }catch(e){coreError=e;console.warn('Primary question bank unavailable; using question packs:',e)}
+  DB=core.qs;CATS=core.cats;GR=core.groups;
+  finalizeQuestionData(false);
+  render();
+  loadOptionalQuestionPacks();
+  console.info('Core question bank loaded:',DB.length,'questions');
+  return;
+ }catch(e){coreError=e;console.warn('Primary question bank unavailable; trying backup packs:',e)}
  const results=await Promise.allSettled(PACKS.map(f=>fetchQuestionAsset(f+'.json')));
  results.forEach((r,i)=>{
   if(r.status!=='fulfilled'){console.warn('Question pack skipped:',PACKS[i],r.reason);return}
@@ -193,10 +216,10 @@ async function loadData(){
   if(Array.isArray(p.groups))GR=GR.concat(p.groups);
   if(PACKS[i]==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
  });
- finalizeQuestionData(true);
- if(!DB.length)throw Error(coreError?'Primary bank and all backup packs failed to load. Check your connection and retry.':'No valid questions were found in the available question banks.');
+ finalizeQuestionData(false);
+ if(!DB.length)throw Error('Unable to load the core question bank ('+(coreError&&coreError.message||'network error')+') and no backup question packs were available. Check your internet connection and tap Retry.');
  render();
- console.info('Question loading complete:',DB.length,'questions; primary bank:',coreLoaded?'loaded':'fallback mode','; optional packs:',results.filter(x=>x.status==='fulfilled').length+'/'+PACKS.length);
+ console.info('Backup question banks loaded:',DB.length,'questions');
 }
 const gCount=g=>CATS.reduce((n,c)=>n+(c.g===g?CNT[c.id]||0:0),0);
 const pool=(g,t)=>DB.map((_,i)=>i).filter(i=>!DUP.has(i)&&(t==='all'||DB[i].c===t)&&(g==='all'||CG[DB[i].c]===g));
@@ -526,7 +549,9 @@ addEventListener('online',()=>user&&pushCloud());addEventListener('offline',()=>
 
 /* ---------- boot ---------- */
 render();
-loadData().then(()=>{render();initAuth()}).catch(e=>{$('#v').innerHTML='<div class="empty"><b>Questions could not be loaded.</b><p>'+esc(e&&e.message?e.message:'Please check your connection.')+'</p><button class="btn" onclick="location.reload()">Retry loading</button></div>';console.error('Question bank startup failed:',e)});
+loadData().then(()=>render()).catch(e=>{$('#v').innerHTML='<div class="empty"><b>Questions could not be loaded.</b><p>'+esc(e&&e.message?e.message:'Please check your connection.')+'</p><button class="btn" onclick="location.reload()">Retry loading</button></div>';console.error('Question bank startup failed:',e)});
+// Cloud sign-in and progress sync must not wait for optional question packs.
+initAuth();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{}));
 </script>
 </body>
