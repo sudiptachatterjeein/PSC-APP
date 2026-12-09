@@ -195,3 +195,31 @@ function wire(){
  render=function(){const out=prior.apply(this,arguments);if(v==='home')requestAnimationFrame(mount);return out};
  if(v==='home')requestAnimationFrame(mount);
 })();
+
+
+/* Fixed subject launch tiles: tap to open the dedicated chapter workspace.
+   These are ordinary dashboard tiles, never a horizontal carousel or swipe strip. */
+(function(){
+ 'use strict';
+ const css=document.createElement('style');
+ css.textContent='#app #catalyst-subject-launcher{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%;overflow:visible!important;transform:none!important;scroll-snap-type:none!important;touch-action:pan-y!important}#app #catalyst-subject-launcher [data-subject-open]{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;width:100%;min-width:0;min-height:66px;padding:12px 14px;border-radius:15px;text-align:left;white-space:normal;transform:none!important;scroll-snap-align:none!important}#app #catalyst-subject-launcher [data-subject-open] small{font-size:10px;line-height:1.35;opacity:.82;font-weight:600}@media(max-width:360px){#app #catalyst-subject-launcher{gap:7px!important}#app #catalyst-subject-launcher [data-subject-open]{padding:10px;min-height:60px;font-size:12px}}';
+ document.head.appendChild(css);
+ function mountFixed(){
+  if(v!=='home')return;
+  const root=document.getElementById('app');if(!root)return;
+  let box=root.querySelector('#catalyst-subject-launcher');
+  if(!box){
+   const hero=root.querySelector('.hero');if(!hero)return;
+   box=document.createElement('section');box.id='catalyst-subject-launcher';
+   hero.insertAdjacentElement('afterend',box);
+  }
+  box.innerHTML='<button type="button" class="btn" data-subject-open="math" aria-label="Open Mathematics chapters" style="background:linear-gradient(120deg,#30205d,#1c2850);border:1px solid #9275df;box-shadow:0 0 14px #8b5cf633">🧮 MATHEMATICS<small>Arithmetic · chapters · analysis</small></button><button type="button" class="btn" data-subject-open="eng" aria-label="Open English chapters" style="background:linear-gradient(120deg,#183c4b,#172a40);border:1px solid #39717b">📘 ENGLISH<small>Grammar · chapters · analysis</small></button>';
+  if(!box.dataset.bound){
+   box.addEventListener('click',e=>{const b=e.target.closest('[data-subject-open]');if(b){e.preventDefault();e.stopPropagation();window.catalystOpenSubject(b.dataset.subjectOpen)}});
+   box.dataset.bound='1';
+  }
+ }
+ const previous=render;
+ render=function(){const out=previous.apply(this,arguments);if(v==='home')requestAnimationFrame(mountFixed);return out};
+ if(v==='home')requestAnimationFrame(mountFixed);
+})();
