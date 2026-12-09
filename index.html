@@ -794,7 +794,7 @@ input,select,textarea,button{max-width:100%;font-size:16px}
  nav{bottom:calc(5px + env(safe-area-inset-bottom))}
  .hero{padding:14px 18px}
 }
-</style></head><body><div id="app"></div><nav id="nav"></nav>
+\n/* v113: compact topic picker — show topic titles only */\n.topic-stack .topic-name-only{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px 15px;text-align:left;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:600 14px/1.35 inherit;cursor:pointer;box-shadow:none}\n.topic-stack .topic-name-only span:first-child{min-width:0;overflow-wrap:anywhere}\n.topic-stack .topic-name-only span:last-child{flex:none;color:var(--mu);font-size:20px}\n.topic-stack .topic-name-only:active{transform:scale(.99)}\n</style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="app-version.js"></script>
 <script src="config.js"></script>
 <script src="study-planner.js"></script>
@@ -1116,7 +1116,7 @@ function vTopics(){
   const cats=cfg.g==='all'?[]:catsOf(cfg.g),nm=gname(cfg.g),gk='g:'+cfg.g;
   return top('STEP 2 · TOPIC')+`<h1>${esc(nm)}</h1><p class="mu">Only ${esc(nm)} topics are shown.</p>
   <div class="topic-stack"><button class="topic-card selected" onclick="chooseTopic('all')"><span class="topic-icon">▶</span><span class="topic-copy"><strong>All ${esc(nm)} · in order</strong><small>Go through every question from Q1 to the end</small>${bar(gk,gcount(cfg.g))}</span><span class="topic-count">${gcount(cfg.g).toLocaleString('en-IN')} Qs</span><span class="topic-arrow">›</span></button>
-  ${cats.map(x=>`<button class="topic-card" onclick="chooseTopic('${x.id}')"><span class="topic-icon">📘</span><span class="topic-copy"><strong>${esc(x.name)}</strong>${bar(x.id,countByCat[x.id]||0)||'<small>Tap to practise</small>'}</span><span class="topic-count">${(countByCat[x.id]||0).toLocaleString('en-IN')} Qs</span>${topicDoneBadge('c:'+x.id)}<span class="topic-arrow">›</span></button>`).join('')}</div>`;
+  ${cats.map(x=>`<button class="topic-name-only" onclick="chooseTopic('${x.id}')"><span>${esc(x.name)}</span><span aria-hidden="true">›</span></button>`).join('')}</div>`;
  }
  const chosen=cfg.t==='all'?null:CATS.find(x=>x.id===cfg.t),label=chosen?chosen.name:'All '+gname(cfg.g)+(cfg.g==='all'?'':' topics'),tot=poolSize();
  const sel=(on,fn,txt)=>`<button class="chip ${on?'on':''}" onclick="${fn}">${txt}</button>`;
