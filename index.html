@@ -746,6 +746,18 @@ input,textarea,select{border-radius:13px!important}
 .solution,.explain{border-radius:17px!important;border-color:rgba(53,212,195,.3)!important;background:linear-gradient(145deg,rgba(18,65,59,.7),rgba(13,43,43,.75))!important}
 @media(max-width:430px){.catalyst-command{border-radius:20px!important}.cc-head h2{font-size:21px}.cc-goal-copy b{font-size:23px}.cc-metrics>div{border-radius:13px}}
 
+
+/* v121 home brand header + inline deadline island */
+.home-brand-header{display:block;padding:4px 2px 14px}
+.home-brand-title .eyebrow{display:block;color:var(--mu);font-size:10px;font-weight:800;letter-spacing:.18em}
+.home-brand-title h1{font-size:clamp(23px,5vw,30px)!important;letter-spacing:.015em;margin:2px 0 10px!important}
+.home-dynamic-row{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-width:0}
+.home-dynamic-slot{display:flex;align-items:center;min-width:0;flex:1}
+.home-dynamic-row .sync-indicator{min-height:34px;padding:7px 13px;cursor:pointer;flex:none}
+.home-dynamic-row .home-coin{flex:none}
+#dl.home-inline-island{position:relative!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important;z-index:2!important;margin:0;min-width:132px;max-width:min(100%,260px);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#dl.home-inline-island.open{width:min(94vw,380px);max-width:min(100%,380px)}
+@media(max-width:480px){.home-dynamic-row{gap:6px}.home-dynamic-row .sync-indicator{font-size:10px;padding:6px 9px}.home-dynamic-row .home-coin{font-size:11px;padding:6px 8px}#dl.home-inline-island{min-width:112px}}
 </style><style id="catalyst-responsive-v110">
 /* Fluid layout: fit the actual device width without horizontal page overflow. */
 html{width:100%;min-width:0;overflow-x:hidden;scrollbar-gutter:stable}
@@ -1139,6 +1151,7 @@ function tBack(){if(TS==='setup')TS=cfg.g==='all'?'subj':'topic';else if(TS==='t
 function nextBatch(){if(!R||!R.cf)return;Object.assign(cfg,R.cf);cfg.seq=1;cfg.mist=false;cfg.sav=false;cfg.rangeMode=false;start();scrollTo(0,0)}
 function toTopics(){if(R&&R.cf)Object.assign(cfg,R.cf);cfg.t='all';TS=cfg.g==='all'?'subj':'topic';v='topics';render();scrollTo(0,0)}
 function chooseTopicGroup(g){cfg.g=g;cfg.t='all';cfg.ty='';cfg.mist=false;resetRange();TS=g==='all'?'setup':'topic';v='topics';render();window.scrollTo(0,0)}
+function openDirectSubject(g){if(!GR.some(x=>x.id===g)){toast('This subject is still loading. Please try again.');return}chooseTopicGroup(g)}
 function chooseTopic(t){cfg.t=t;cfg.ty='';resetRange();TS='setup';v='topics';render();window.scrollTo(0,0)}
 function vTopics(){
  const countByCat={};DB.forEach((q,i)=>{if(!DUP.has(i))countByCat[q.c]=(countByCat[q.c]||0)+1});
@@ -1334,7 +1347,7 @@ function vHome() {
  const chart=topicRows.length?'<svg viewBox="0 0 500 150" role="img" aria-label="Topic-wise quiz accuracy line chart" style="display:block;width:100%;height:auto;overflow:visible"><line x1="28" y1="24" x2="492" y2="24" stroke="var(--bd)" stroke-dasharray="4 5"/><line x1="28" y1="68" x2="492" y2="68" stroke="var(--bd)" stroke-dasharray="4 5"/><line x1="28" y1="112" x2="492" y2="112" stroke="var(--bd)" stroke-dasharray="4 5"/><text x="23" y="27" text-anchor="end" font-size="9" fill="var(--mu)">100%</text><text x="23" y="71" text-anchor="end" font-size="9" fill="var(--mu)">50%</text><text x="23" y="115" text-anchor="end" font-size="9" fill="var(--mu)">0%</text><polyline points="'+chartPoints+'" fill="none" stroke="var(--pr)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+chartValues.map((v,i)=>{const x=28+(chartValues.length<=1?0:i*464/(chartValues.length-1)),y=112-v*.88;return'<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--pr)"><title>'+esc(topicRows[i].name)+': '+v+'% ('+topicRows[i].n+' questions)</title></circle>'}).join('')+'</svg><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px">'+topicRows.map(x=>'<div class="row sp" style="font-size:10px;gap:6px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.name)+'</span><b>'+Math.round(x.correct/x.n*100)+'%</b></div>').join('')+'</div>':'<p class="mu">Your topic-wise line chart will appear after you answer quiz questions.</p>';
  return `
  <section class="home-compact home-simple">
-  <header class="home-top"><div><span class="eyebrow">PSC QUIZ ARENA</span><h1 class="brand-mark">${S.name?esc(S.name):'Welcome'} 👋</h1></div><div class="home-top-right"><button type="button" class="sync-indicator sync-action ${user&&cloudSyncState==="synced"?"is-synced":"is-unsynced"}" onclick="manualSync()" aria-label="Sync progress">${user?(cloudSyncState==="synced"?"✓ Synced":"↻ Sync"):"Local"}</button><span class="coin">🪙 ${Number(S.coins)||0}</span></div></header>
+  <header class="home-top home-brand-header"><div class="home-brand-title"><span class="eyebrow">WELCOME TO</span><h1 class="brand-mark">PSC QUIZ ARENA</h1></div><div class="home-dynamic-row"><div class="home-dynamic-slot" aria-label="Exam deadline"></div><button type="button" class="sync-indicator sync-action ${user&&cloudSyncState==="synced"?"is-synced":"is-unsynced"}" onclick="manualSync()" aria-label="Sync progress">${user?(cloudSyncState==="synced"?"✓ Synced":"↻ Sync"):"Local"}</button><span class="coin home-coin">🪙 ${Number(S.coins)||0}</span></div></header>
   <h3 class="home-section-title">Choose a subject</h3>
   <div class="home-actions home-subject-actions">
    <button class="home-action primary" onclick="openDirectSubject('sp-math')"><span>🧮</span><b>Mathematics</b><small>Chapters · Practice</small></button>
@@ -1737,6 +1750,7 @@ function dd(){try{return S&&S.deadline&&S.deadline.t?S.deadline:null}catch(e){re
 function ready(){try{return authReady&&(user||guestMode)}catch(e){return false}}
 function cls(ms){return ms<=0?'done':ms<36e5?'crit':ms<864e5?'warn':''}
 function draw(){
+ const slot=document.querySelector('.home-dynamic-slot');if(slot&&el.parentElement!==slot){el.classList.add('home-inline-island');slot.appendChild(el)}else if(!slot&&el.classList.contains('home-inline-island')){el.classList.remove('home-inline-island');document.body.appendChild(el)}
  if(!ready()){el.style.display=bar.style.display='none';return}
  el.style.display='';bar.style.display='';
  const d=dd(),ms=d?d.t-Date.now():0,p=parts(ms),c=d?cls(ms):'';
