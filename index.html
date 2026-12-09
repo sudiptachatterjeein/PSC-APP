@@ -803,7 +803,7 @@ function start(){const sav=cfg.sav;cfg.sav=false;let ids,cat,note='',seq=null;
   if(r.recycled)note=r.fresh?'Only '+r.fresh+' new question'+(r.fresh>1?'s':'')+' left here — filled the rest with the ones you saw longest ago':'You have seen every question here — repeating the ones you saw longest ago'}}
  if(!ids.length)return toast(cfg.mist?'No mistakes saved yet':sav?'No saved questions yet':'No questions yet');
  launch(ids,cat,Object.assign({note,seq},mathTimer(cat)))}
-function submit(){if(!T)return;clearInterval(T.tid);if(T.seq){S.seqpos=S.seqpos||{};S.seqpos[T.seq.key]=T.seq.next}const ex=T.mode==='exam',a={t:Date.now(),seq:T.seq||null,cf:T.cf||null,cat:T.cat,ids:T.ids,ch:T.ch,neg:T.neg,mode:T.mode||'practice',sec:Math.min(T.dur,Math.floor((Date.now()-T.t0)/1000))};
+function submit(){if(!T)return;trackQuestionTime();clearInterval(T.tid);if(T.seq){S.seqpos=S.seqpos||{};S.seqpos[T.seq.key]=T.seq.next}const ex=T.mode==='exam',a={t:Date.now(),seq:T.seq||null,cf:T.cf||null,cat:T.cat,ids:T.ids,ch:T.ch,neg:T.neg,mode:T.mode||'practice',sec:Math.min(T.dur,Math.floor((Date.now()-T.t0)/1000)),qt:Object.assign({},T.qt||{})};
  if(ex){const ts=Date.now();a.ids.forEach((id,k)=>{if(a.ch[k]>=0)recordAnswer(id,a.ch[k]===DB[id].a,ts)})}
  a.ids.forEach((id,k)=>{const c=a.ch[k];if(c<0)return;const w=S.wrong[id]||{n:0};if(c!==DB[id].a){const now=Date.now();S.wrong[id]={n:(w.n||0)+1,ts:now,stage:0,dueAt:now+86400000}}else if((a.cat==='mist'||a.cat==='retry')&&w.n){const stage=Math.min(3,(w.stage||0)+1),now=Date.now();if(stage>=3){S.wrong[id]={n:0,ts:now,stage:3,dueAt:0};S.cleared=(S.cleared||0)+1}else S.wrong[id]={...w,n:w.n,ts:now,stage,dueAt:now+(stage===1?3:7)*86400000}}});
  S.flags=S.flags||{};const c1=calc(a);if(c1.n>=10&&c1.w===0&&c1.s===0)S.flags.perfect=1;if(ex)S.flags.exam=1;
@@ -872,12 +872,20 @@ function persistTest(){if(!T)return;try{localStorage[TKEY]=JSON.stringify(Object
 function clearTest(){try{localStorage.removeItem(TKEY)}catch(e){}}
 function pausedTest(){try{const p=JSON.parse(localStorage[TKEY]||'null');if(!p||!Array.isArray(p.ids)||!Array.isArray(p.ch)||!p.ids.length||p.ids.length!==p.ch.length||!DB.length||!p.ids.every(i=>DB[i])||Date.now()-(p.saved||0)>7*864e5)return null;return p}catch(e){return null}}
 function guardPaused(){if(!pausedTest())return true;if(confirm('You have an unfinished test. Starting a new one will discard it. Continue?')){clearTest();return true}return false}
+function trackQuestionTime(){
+ if(!T||T.i==null)return;
+ const now=Date.now(),start=Number(T.qStart)||now;
+ T.qt=T.qt||{};
+ const key=String(T.ids[T.i]);
+ T.qt[key]=(Number(T.qt[key])||0)+Math.max(0,Math.min(3600000,now-start));
+ T.qStart=now;
+}
 function launch(ids,cat,o){o=o||{};if(!guardPaused())return false;if(T)clearInterval(T.tid);
- T={seq:o.seq||null,ids,ch:ids.map(()=>-1),mk:{},revealed:{},rewarded:{},fifty:{},lf:3,i:0,t0:Date.now(),pq:o.pq||0,nt:o.nt?1:0,ql:{},dur:o.dur||(cat==='g:daily-super'?2700:cat==='g:daily-english-grammar'?3600:(o.pq?ids.length*o.pq*20:o.nt?864000:ids.length*24)),neg:o.neg!=null?o.neg:cfg.neg,cat,pal:0,mode:o.mode||cfg.mode,cf:{g:cfg.g,t:cfg.t,ty:cfg.ty,n:cfg.n}};
+ T={seq:o.seq||null,ids,ch:ids.map(()=>-1),mk:{},revealed:{},rewarded:{},fifty:{},lf:3,i:0,t0:Date.now(),qStart:Date.now(),qt:{},pq:o.pq||0,nt:o.nt?1:0,ql:{},dur:o.dur||(cat==='g:daily-super'?2700:cat==='g:daily-english-grammar'?3600:(o.pq?ids.length*o.pq*20:o.nt?864000:ids.length*24)),neg:o.neg!=null?o.neg:cfg.neg,cat,pal:0,mode:o.mode||cfg.mode,cf:{g:cfg.g,t:cfg.t,ty:cfg.ty,n:cfg.n}};
  runTimer();v='test';render();scrollTo(0,0);if(o.note)setTimeout(()=>toast(o.note,4200),350);return true}
-function resumeTest(){const p=pausedTest();if(!p)return;if(T)clearInterval(T.tid);T=p;T.t0=Date.now()-(p.el||0)*1000;T.paused=false;delete T.el;delete T.saved;T.fifty=T.fifty||{};T.mk=T.mk||{};T.revealed=T.revealed||{};if(T.lf==null)T.lf=3;T.mode=T.mode||'practice';runTimer();v='test';render();scrollTo(0,0)}
+function resumeTest(){const p=pausedTest();if(!p)return;p.qStart=Date.now();p.qt=p.qt||{};if(T)clearInterval(T.tid);T=p;T.t0=Date.now()-(p.el||0)*1000;T.paused=false;delete T.el;delete T.saved;T.fifty=T.fifty||{};T.mk=T.mk||{};T.revealed=T.revealed||{};if(T.lf==null)T.lf=3;T.mode=T.mode||'practice';runTimer();v='test';render();scrollTo(0,0)}
 function discardPaused(){clearTest();render()}
-function pauseTest(){if(!T)return;const elapsed=Math.floor((Date.now()-T.t0)/1000);clearInterval(T.tid);T.t0=Date.now()-elapsed*1000;T.el=elapsed;T.paused=true;persistTest();T=null;v='home';render();scrollTo(0,0);toast('Test paused — answers and remaining time saved')}
+function pauseTest(){if(!T)return;trackQuestionTime();const elapsed=Math.floor((Date.now()-T.t0)/1000);clearInterval(T.tid);T.t0=Date.now()-elapsed*1000;T.el=elapsed;T.paused=true;persistTest();T=null;v='home';render();scrollTo(0,0);toast('Test paused — answers and remaining time saved')}
 function resumeCard(){const p=pausedTest();if(!p)return'';const n=p.ids.length,done=p.ch.filter(x=>x>=0).length,left=Math.max(0,p.dur-(p.el||0));
  return `<div class="card resume"><span class="eyebrow">UNFINISHED TEST</span><h2 style="margin:6px 0 2px">${esc(cname(p.cat))}</h2><p class="mu">${done} of ${n} answered · ${fmt(left)} left${p.mode==='exam'?' · Exam mode':''}</p><div class="row" style="margin-top:12px"><button class="btn s" onclick="resumeTest()">▶ Resume</button><button class="btn s g" onclick="if(confirm('Discard this unfinished test?'))discardPaused()">Discard</button></div></div>`}
 /* Saved (bookmarked) questions */
@@ -914,7 +922,7 @@ function pick(i){
   fx(correct);save();syncLeaderboard();render();
   if(FX.auto)autoNext(k);
 }
-const go=i=>{T.i=i;T.pal=0;render();scrollTo(0,0)};
+const go=i=>{if(T&&i!==T.i)trackQuestionTime();T.i=i;T.qStart=Date.now();T.pal=0;render();scrollTo(0,0)};
 /* ===== v13 — topic-first navigation and protected admin shell ===== */
 var TS='subj';
 function openTopicSelection(){cfg.mist=false;cfg.sav=false;TS='subj';v='topics';render();window.scrollTo(0,0)}
@@ -1135,13 +1143,32 @@ ${Object.keys(by).length>1?`<div class="card"><b>By topic</b>${Object.entries(by
 ${list.map(x=>`<div class="card"><div class="row sp"><span class="tag">#${x.k+1} · ${x.ch<0?'Skipped':x.ch===DB[x.id].a?'✓ Correct':'✗ Wrong'}</span><button class="ibtn s ${S.saved&&S.saved[x.id]?'':'dim'}" onclick="toggleSave(${x.id})" aria-label="Save question">🔖</button></div>${qCard(x.id,x.ch,1)}${solutionBox(x.id,x.ch)}</div>`).join('')||'<p class="mu">Nothing here 🎯</p>'}
 <button class="btn noprint" onclick="v='home';render()">Back to Home</button>`}
 const setH=h=>{H=h;render()};
+function topicTimeLossCard(){
+ const byId=new Map(DB.map((q,i)=>[String(i),q])),stats=new Map();
+ (S.history||[]).forEach(test=>{
+  const qt=test.qt||{},ids=test.ids||[],ch=test.ch||[];
+  ids.forEach((id,k)=>{
+   const q=DB[id];if(!q)return;
+   const key=q.c||'other',x=stats.get(key)||{ms:0,n:0,w:0,r:0,last:0};
+   x.ms+=Math.max(0,Number(qt[String(id)])||0);const ans=ch[k];
+   if(ans>=0){x.n++;if(ans===q.a)x.r++;else x.w++}
+   x.last=Math.max(x.last,Number(test.t)||0);stats.set(key,x);
+  });
+ });
+ const rows=[...stats.entries()].map(([id,x])=>({id,...x,acc:x.n?Math.round(x.r/x.n*100):0,loss:x.n?Math.round(x.w/x.n*100):0})).filter(x=>x.n||x.ms>0);
+ const weak=[...rows].filter(x=>x.n>=3).sort((a,b)=>b.loss-a.loss||a.acc-b.acc||b.w-a.w);
+ const timeRows=[...rows].filter(x=>x.ms>0).sort((a,b)=>b.ms-a.ms);
+ const fmtTime=ms=>{const m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+'h '+(m%60)+'m'};
+ const line=x=>{const c=CATS.find(z=>z.id===x.id);return '<div style="margin:12px 0"><div class="row sp" style="gap:8px"><b>'+esc(c?c.name:cname(x.id))+'</b><span class="tag">'+x.loss+'% wrong · '+x.w+'/'+x.n+'</span></div><div class="mission-track"><i style="width:'+Math.max(2,x.loss)+'%;background:var(--danger,#e76b6b)"></i></div><small class="mu">'+fmtTime(x.ms)+' practice time · '+x.acc+'% accuracy</small></div>'};
+ return '<div class="card"><div class="row sp"><div><b>⏱ Time-wise topic analysis</b><p class="mu">Active time spent on each question, grouped by chapter</p></div><span class="tag">By topic</span></div>'+(weak.length?'<b>Where you lose the most marks</b><p class="mu">Ranked by wrong-answer rate (minimum 3 answered questions).</p>'+weak.slice(0,5).map(line).join(''):'<p class="mu">Complete at least 3 questions in a chapter to identify your weakest topic.</p>')+(timeRows.length?'<div style="margin-top:16px"><b>Most time spent</b>'+timeRows.slice(0,5).map(x=>{const c=CATS.find(z=>z.id===x.id);return '<div class="row sp" style="margin:9px 0"><span>'+esc(c?c.name:cname(x.id))+'</span><b>'+fmtTime(x.ms)+'</b></div>'}).join('')+'</div>':'<p class="mu">Time tracking starts with your next practice session.</p>')+'</div>';
+}
 function advancedAnalyticsCard(){
  const byId=new Map(DB.map((q,i)=>[String(q.id??i),q])),topics=new Map();
  (S.answerLog||[]).forEach(a=>{const q=byId.get(String(a.questionId));if(!q)return;const key=q.c||'other',z=topics.get(key)||{n:0,correct:0};z.n++;if(a.correct)z.correct++;topics.set(key,z)});
  const rows=[...topics.entries()].map(([id,x])=>({id,...x,pct:Math.round(x.correct/x.n*100)})).filter(x=>x.n>=5).sort((a,b)=>a.pct-b.pct);
  const ds=todayStats(),weekN=ds.week.reduce((n,x)=>n+x.n,0),weekC=ds.week.reduce((n,x)=>n+x.correct,0),max=Math.max(1,...ds.week.map(x=>x.n));
  const bars=ds.week.map(d=>{const h=Math.max(3,Math.round(d.n/max*44));return '<div style="flex:1;text-align:center;min-width:0"><div style="height:48px;display:flex;align-items:end;justify-content:center"><i style="display:block;width:65%;height:'+h+'px;background:var(--accent,#5486c7);border-radius:5px 5px 2px 2px"></i></div><small class="mu">'+esc(d.label)+'</small><div><small>'+d.n+'</small></div></div>'}).join('');
- return '<div class="card"><div class="row sp"><div><b>📈 Learning trends</b><p class="mu">Calculated from your saved answer history</p></div><span class="tag">7 days</span></div><div style="display:flex;gap:8px;align-items:end;margin:12px 0">'+bars+'</div><div class="dashboard-grid"><div class="metric"><span>This week</span><strong>'+weekN+'</strong><small>Questions attempted</small></div><div class="metric"><span>Weekly accuracy</span><strong>'+(weekN?Math.round(weekC/weekN*100):0)+'%</strong><small>'+weekC+' correct answers</small></div></div><b>Topic-level accuracy</b><p class="mu">At least 5 recorded answers per topic; sorted from weakest to strongest.</p>'+(rows.length?rows.slice(0,10).map(x=>'<div style="margin:12px 0"><div class="row sp"><b>'+esc(cname(x.id))+'</b><span class="tag">'+x.pct+'% · '+x.correct+'/'+x.n+'</span></div><div class="mission-track"><i style="width:'+x.pct+'%"></i></div></div>').join(''):'<p class="mu">Keep practising. Topic insights appear after at least 5 answers in a topic.</p>')+'</div>';
+ return topicTimeLossCard()+'<div class="card"><div class="row sp"><div><b>📈 Learning trends</b><p class="mu">Calculated from your saved answer history</p></div><span class="tag">7 days</span></div><div style="display:flex;gap:8px;align-items:end;margin:12px 0">'+bars+'</div><div class="dashboard-grid"><div class="metric"><span>This week</span><strong>'+weekN+'</strong><small>Questions attempted</small></div><div class="metric"><span>Weekly accuracy</span><strong>'+(weekN?Math.round(weekC/weekN*100):0)+'%</strong><small>'+weekC+' correct answers</small></div></div><b>Topic-level accuracy</b><p class="mu">At least 5 recorded answers per topic; sorted from weakest to strongest.</p>'+(rows.length?rows.slice(0,10).map(x=>'<div style="margin:12px 0"><div class="row sp"><b>'+esc(cname(x.id))+'</b><span class="tag">'+x.pct+'% · '+x.correct+'/'+x.n+'</span></div><div class="mission-track"><i style="width:'+x.pct+'%"></i></div></div>').join(''):'<p class="mu">Keep practising. Topic insights appear after at least 5 answers in a topic.</p>')+'</div>';
 }
 /* v66 advanced analytics table */
 let AT={by:'subject',days:30,key:'n',dir:-1};
