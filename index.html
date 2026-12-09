@@ -136,7 +136,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&'
 const KEY='sscq_v2',L='ABCD',DAY=864e5,dk=t=>new Date(t).toISOString().slice(0,10);
 const blank=()=>({name:'',dailyGoal:50,history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],rewardIds:[],upd:0,seen:[],seqpos:{},saved:{},completedTopics:[],badges:[],flags:{},revision:{},best:0,cleared:0});
 let S;try{S=Object.assign(blank(),JSON.parse(localStorage[KEY]))}catch{S=blank()}
-['history','coinLog','answerLog','rewardIds','seen','completedTopics'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['wrong','saved','flags','seqpos','revision'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});
+['history','coinLog','answerLog','rewardIds','seen','completedTopics'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['wrong','saved','savedAt','flags','seqpos','revision'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});
 ['coins','quizzes','correct','answered','streak','best','cleared','dailyGoal'].forEach(k=>S[k]=+S[k]||0);
 let DB=[],CATS=[],GR=[],DUP=new Set(),CNT={},CG={},view='home',P={g:null,q:''},Q=null,R=null,tabBusy=0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -244,8 +244,10 @@ function weak(){const m=new Map(DB.map((q,i)=>[q.id??i,q.c])),t={};S.answerLog.s
  return Object.values(t).filter(x=>x.n>=5).map(x=>({...x,p:Math.round(x.r/x.n*100)})).sort((a,b)=>a.p-b.p).slice(0,5)}
 const due=()=>Object.keys(S.wrong).filter(k=>S.wrong[k].n>0&&DB[k]&&(S.wrong[k].dueAt||0)<=Date.now()).map(Number);
 const open=()=>Object.keys(S.wrong).filter(k=>S.wrong[k].n>0&&DB[k]).map(Number);
-const saved=()=>Object.keys(S.saved).filter(k=>S.saved[k]&&DB[k]).map(Number);
-const todayN=()=>{const d=dk(Date.now());return S.answerLog.filter(a=>dk(a.t)===d).length};
+const saved=()=>Object.keys(S.saved).filter(k=>(S.saved[k]===true||S.saved[k]===1)&&DB[k]).map(Number);
+// UTC date keys align with the 05:30 IST study-day boundary.
+const studyDayKey=t=>dk(t);
+const todayN=()=>{const d=studyDayKey(Date.now());return S.answerLog.filter(a=>studyDayKey(a.t)===d).length};
 
 /* ---------- quiz engine ---------- */
 let tk=0,autoAdvanceTimer=0;
@@ -261,7 +263,7 @@ function startPractice(g,t,n,mock,r){localStorage.pscLast2=JSON.stringify({g,t,n
  launch(ids,t!=='all'?t:g==='all'?'all':'g:'+g,lab,{mock});if(!r&&Q){Q.seq={key,next:(pos+ids.length)%p.length};persistQ()}}
 function record(id,ok,mode,rewardId){if(rewardId){if(!Array.isArray(S.rewardIds))S.rewardIds=[];if(S.rewardIds.includes(rewardId))return false;S.rewardIds.push(rewardId);S.rewardIds=S.rewardIds.slice(-10000)}const ts=Date.now(),d=ok?20:0;S.answered++;S.coins+=d;
  S.coinLog=S.coinLog.concat({t:ts,delta:d,kind:'earn'}).slice(-2000);S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:DB[id].id||id}).slice(-2000);
- if(ok)S.correct++;const today=dk(ts),y=dk(ts-DAY);if(S.lastPractice!==today){S.streak=S.lastPractice===y?S.streak+1:1;S.lastPractice=today}S.best=Math.max(S.best,S.streak);markSeen(id);
+ if(ok)S.correct++;const today=studyDayKey(ts),y=studyDayKey(ts-DAY);if(S.lastPractice!==today){S.streak=S.lastPractice===y?S.streak+1:1;S.lastPractice=today}S.best=Math.max(S.best,S.streak);markSeen(id);
  const w=S.wrong[id]||{n:0};
  if(!ok)S.wrong[id]={n:w.n+1,ts,stage:0,dueAt:ts+DAY};
  else if(mode==='mist'&&w.n){const st=Math.min(3,(w.stage||0)+1);if(st>=3){S.wrong[id]={n:0,ts,stage:3,dueAt:0};S.cleared++}else S.wrong[id]={...w,ts,stage:st,dueAt:ts+(st===1?3:7)*DAY}}
@@ -465,7 +467,7 @@ const ACT={
  again(){try{const l=JSON.parse(localStorage.pscLast2);startPractice(l.g,l.t,l.n,l.mock,l.r)}catch{startPractice('all','all',10)}},
  mist(d){const ids=(d.due?due():open()).sort((a,b)=>(S.wrong[a].dueAt||0)-(S.wrong[b].dueAt||0)).slice(0,20);launch(ids,'mist','Mistakes')},
  saved(){launch(shuffle(saved()).slice(0,30),'saved','Saved questions')},
- pick(d){pick(+d.k)},star(){const id=Q.ids[Q.i];S.saved[id]?delete S.saved[id]:S.saved[id]=1;save();render()},
+ pick(d){pick(+d.k)},star(){const id=Q.ids[Q.i];S.saved[id]=!(S.saved[id]===true||S.saved[id]===1);S.savedAt[id]=Date.now();save();render()},
  fin(){finish()},noop(){}, 
  exit(){if(view==='study'){ST=null;persistST();toast('Paused. Resume from Home.')}else{clearInterval(tk);clearTimeout(autoAdvanceTimer);flushQuestionTime();const saved=Q&&!Q.ch.every(x=>x<0);if(saved){if(Q.mock)Q.rem=Math.max(0,Q.end-Date.now());try{localStorage.pscQ=JSON.stringify(Q);S.activeQuiz=Q}catch(e){console.warn('Pause save failed',e)}toast('Paused. Resume from Home.')}else{Q=null;try{localStorage.removeItem('pscQ');S.activeQuiz=null}catch(e){}}Q=null;if(saved){const persist=()=>save();if('requestIdleCallback'in window)requestIdleCallback(persist,{timeout:1000});else setTimeout(persist,0)}}view='home';render();scrollTo(0,0)},
  ask(){sheet('submit')},subok(){closeSheet();finish()},
@@ -473,7 +475,7 @@ const ACT={
  sflip(){ST.show=1;render()},sknew(){ST.ids.splice(ST.i,1);ST.show=0;if(!ST.ids.length)return studyDone();if(ST.i>=ST.ids.length)ST.i=0;render();scrollTo(0,0)},
  sagain(){const c=ST.ids.splice(ST.i,1)[0];ST.ids.push(c);ST.show=0;if(ST.i>=ST.ids.length)ST.i=0;render();scrollTo(0,0)},
  snav(d){const n=ST.i+ +d.d;if(n>=ST.ids.length)return studyDone();if(n<0)return;ST.i=n;render();scrollTo(0,0)},
- strd(d){ST.rd=+d.r;ST.show=0;render()},sstar(){const id=ST.ids[ST.i];S.saved[id]?delete S.saved[id]:S.saved[id]=1;save();render()},
+ strd(d){ST.rd=+d.r;ST.show=0;render()},sstar(){const id=ST.ids[ST.i];S.saved[id]=!(S.saved[id]===true||S.saved[id]===1);S.savedAt[id]=Date.now();save();render()},
  theme(d){const t=d.theme||d.t||'auto';localStorage.pscTheme2=t;document.documentElement.dataset.theme=t;const dark=['midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.t=dark?'dark':'light';render()},
  sync(){syncNow(true)},sheet(d){sheet(d.s)},out(){fb.auth.signOut().then(()=>{toast('Signed out');render()}).catch(e=>{console.warn(e);toast('Sign out failed. Please try again.')})},
  bk(){const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));x.download='catalyst-backup.json';x.click()},
@@ -490,13 +492,13 @@ const ACT={
 // Keep two in-app history entries so device Back is handled here rather than
 // closing the installed PWA or leaving the app.
 const seedBackHistory=()=>history.pushState({pscAppBackGuard:true},'',location.href);
-seedBackHistory();seedBackHistory();
+seedBackHistory();
 window.addEventListener('popstate',()=>{
  if(document.querySelector('.sheet'))closeSheet();
  else if(view==='quiz'||view==='study')ACT.exit();
  else if(view!=='home'){view='home';render();scrollTo(0,0)}
- // Re-arm the guard after every Back press, including while already Home.
- seedBackHistory();
+ // Re-arm only inside the app; allow Android Back to exit from Home.
+ if(view!=='home'||document.querySelector('.sheet'))seedBackHistory();
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=Object.assign({},b.dataset,{el:b});ACT[b.dataset.a]&&ACT[b.dataset.a](d)});
 document.addEventListener('input',e=>{if(e.target.id==='sq'){P.q=e.target.value;const p=e.target.selectionStart;render();const i=$('#sq');i.focus();i.setSelectionRange(p,p)}
@@ -526,7 +528,7 @@ function merge(o){o=o||{};const h=new Map();[...S.history,...(o.history||[])].fo
  for(const[k,w]of Object.entries(o.wrong||{}))if(!S.wrong[k]||S.wrong[k].ts<w.ts)S.wrong[k]=w;
  for(const k of['coinLog','answerLog']){const m=new Map();[...S[k],...(o[k]||[])].forEach(a=>m.set(k==='coinLog'?a.t+':'+a.delta+':'+(a.kind||''):a.t+':'+(a.questionId??'')+':'+a.correct,a));S[k]=[...m.values()].sort((a,b)=>a.t-b.t).slice(-2000)}
  const sn=new Set(S.seen);(o.seen||[]).forEach(x=>{x=+x;if(Number.isInteger(x)&&x>=0&&!sn.has(x)){sn.add(x);S.seen.push(x)}});
- S.rewardIds=[...new Set([...(o.rewardIds||[]),...(S.rewardIds||[])])].slice(-10000);S.saved=Object.assign({},o.saved||{},S.saved);{const rv={...(o.revision||{})};for(const[k,v]of Object.entries(S.revision||{}))if(!rv[k]||(v.lastAt||0)>=(rv[k].lastAt||0))rv[k]=v;S.revision=rv}if(o.activeQuiz&&(!S.activeQuiz||(+o.upd||0)>(+S.upd||0))){S.activeQuiz=o.activeQuiz;try{localStorage.pscQ=JSON.stringify(o.activeQuiz)}catch{}}S.completedTopics=[...new Set([...(o.completedTopics||[]),...S.completedTopics])];
+ S.rewardIds=[...new Set([...(o.rewardIds||[]),...(S.rewardIds||[])])].slice(-10000);{const ls=S.saved||{},rs=o.saved||{},la=S.savedAt||{},ra=o.savedAt||{},keys=new Set([...Object.keys(rs),...Object.keys(ls)]),m={},st={...ra,...la};keys.forEach(k=>{const lt=+la[k]||0,rt=+ra[k]||0;m[k]=(lt||rt)?(lt>=rt?!!ls[k]:!!rs[k]):!!(ls[k]||rs[k])});S.saved=m;S.savedAt=st}{const rv={...(o.revision||{})};for(const[k,v]of Object.entries(S.revision||{}))if(!rv[k]||(v.lastAt||0)>=(rv[k].lastAt||0))rv[k]=v;S.revision=rv}if(o.activeQuiz&&(!S.activeQuiz||(+o.upd||0)>(+S.upd||0))){S.activeQuiz=o.activeQuiz;try{localStorage.pscQ=JSON.stringify(o.activeQuiz)}catch{}}S.completedTopics=[...new Set([...(o.completedTopics||[]),...S.completedTopics])];
  if(!S.name)S.name=o.name||'';for(const k of['coins','quizzes','correct','answered','streak','best','cleared'])S[k]=Math.max(S[k]||0,o[k]||0);
  if(!S.lastPractice||(o.lastPractice||'')>S.lastPractice)S.lastPractice=o.lastPractice||'';
  for(const k of Object.keys(o))if(S[k]===undefined)S[k]=o[k]; /* keep fields from other screens (planner, custom questions) */
@@ -535,13 +537,14 @@ function pushCloud(){if(!user||!fb||!navigator.onLine)return Promise.resolve();c
  const task=(pushing||Promise.resolve()).catch(()=>{}).then(()=>{if(!user||user.uid!==uid)return 0;const latest={json:JSON.stringify(S),upd:Math.max(S.upd||0,Date.now())};return fb.db.doc('users/'+uid).set(latest)});pushing=task;
  task.then(()=>{if(pushing===task&&user&&user.uid===uid)setSync('ok',Date.now())},e=>{console.warn(e);if(pushing===task)setSync(navigator.onLine?'err':'off')});return task}
 async function syncBoard(){if(!user||!fb)return;const uid=user.uid;try{await fb.db.doc('leaderboard/'+uid).set({name:(S.name||user.displayName||(user.email||'Student').split('@')[0]).slice(0,40),coins:Math.max(0,S.coins),quizzes:Math.max(0,S.quizzes),accuracy:S.answered?Math.round(S.correct/S.answered*100):0,activeAt:Date.now()});if(user&&user.uid===uid){leaderboardAt=0;if(view==='home')loadHomeLeaderboard(true)}}catch(e){console.warn('Leaderboard sync failed',e)}}
+function syncFailureMessage(e){const c=e&&e.code||'',m=e&&e.message||'';if(c==='permission-denied')return'Firebase permission denied. Check Firestore rules for users/{uid}.';if(c==='unauthenticated')return'Sign-in expired. Sign in again and retry.';if(c==='unavailable'||c==='deadline-exceeded')return'Firebase temporarily unavailable. Check connection.';return'Cloud sync failed'+(c?' ('+c+')':'')+(m?': '+m:'')+'. Local progress is safe.'}
 async function syncNow(manual){if(!navigator.onLine){setSync('off');manual&&toast('Offline. Your progress is saved locally and will sync when connected.');return}
  try{await loadFb()}catch(e){setSync('err');manual&&toast('Cloud sync unavailable: '+(e.message||'check your connection'));return}
  if(!user){manual&&sheet('in');return}
  const uid=user.uid;setSync('busy');try{const snap=await fb.db.doc('users/'+uid).get();if(!user||user.uid!==uid)return;if(snap.exists){const r=snap.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0)}
   S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);await pushCloud();if(!user||user.uid!==uid)return;await syncBoard();render();
   if(manual){const u=await checkUpdate().catch(e=>{console.warn('App update check failed',e);return'failed'});toast(u==='reloading'?'Progress synced. Installing the latest app…':u==='current'?'Progress synced · '+(window.CATALYST_BUILD?.version||'App')+' is current.':u==='pending'?'Progress synced. App update is still activating; tap Sync again shortly.':'Progress synced, but the app update check failed. Retry when online.')}} 
- catch(e){console.warn(e);setSync('err');manual&&toast('Cloud sync failed. Your local progress is safe; tap Sync to retry.')}}
+ catch(e){console.error('Catalyst cloud sync failed',e);setSync('err');manual&&toast(syncFailureMessage(e))}}
 async function checkUpdate(){if(!('serviceWorker'in navigator))return'unsupported';
  const reg=await navigator.serviceWorker.getRegistration('/')||await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});
  await reg.update();
