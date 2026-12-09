@@ -249,3 +249,20 @@ Added three topics under the **English** section (pack `wbpsc_sets_pack.json`): 
 - The **English practice topics** strip on Home is no longer a fixed list of four topics. It shows the six English topics that need you most right now and moves on as you practise.
 - The Smart Coach card on Home no longer repeats the topic the practice coach just suggested or you just practised.
 - Service-worker cache bumped to `psc-quiz-arena-v90`.
+
+## Power Centre — v91
+
+The Power Centre is available from the mobile app home screen and bottom navigation, and as a dedicated overview in the desktop workspace.
+
+- **Smart recommendations:** transparent, local rules prioritise due revision, then weaker topics with at least five recorded attempts, otherwise a mixed practice baseline. This is not a hosted generative-AI service.
+- **Mistake Master and spaced revision:** connects to the existing incorrect-answer scheduler and adds recall ratings with 1, 3, 7 and 15-day review intervals.
+- **Exam simulator:** launches the existing 100-question timed exam flow; it is a practice simulator, not a proctored or server-validated examination.
+- **Performance intelligence:** uses the answer ledger for recent accuracy, daily activity and topic-level evidence; CSV export is available.
+- **Daily mission:** uses existing 50 / 100 / 200 question target controls.
+- **Learning library, speed practice, leaderboard, countdown and role-protected content tools:** links into existing app sections rather than duplicating their data.
+- **Personal notes:** stored in the user's progress object so they can travel with the existing account sync/backup path.
+- **Offline readiness:** reports browser connectivity and service-worker control. Question practice remains local-first; Firebase auth and live leaderboard need a connection.
+
+The Power Centre is additive: existing question IDs, packs, test engine, account flow, coins and theme preferences remain intact. The service-worker cache was bumped to v91 and includes `power-centre.js`.
+
+**Important scope/security note:** browser-only features cannot provide authoritative exam timing, anti-cheat, fraud-proof coin awards or secure administrator publishing. Those require trusted backend functions and Firestore security rules. The in-app Study Tutor currently searches stored questions and displays their saved explanation; it does not call an external AI model.
