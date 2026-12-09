@@ -846,6 +846,48 @@ input,select,textarea,button{max-width:100%;font-size:16px}
 .home-topic-chart .row{gap:8px}
 @media(max-width:420px){.home-analysis-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-simple .home-top h1{font-size:19px}.home-simple .home-top-right{gap:6px}.home-topic-chart{padding:11px}}
 
+</style><style id="home-basic-v122">
+.home-basic{width:100%;max-width:860px;margin:0 auto;padding:4px 0 24px;color:var(--tx)}
+.home-basic-header{padding:8px 2px 18px;border-bottom:1px solid var(--bd);margin-bottom:16px}
+.home-basic-brand>span{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--mu)}
+.home-basic-brand h1{font-size:clamp(23px,5vw,30px);line-height:1.15;margin:4px 0 13px;letter-spacing:.01em}
+.home-basic-tools{display:flex;align-items:center;gap:8px;min-width:0}
+.home-basic-tools .home-dynamic-slot{display:flex;align-items:center;flex:1;min-width:0}
+.home-basic-tools .sync-indicator{cursor:pointer;flex:none;min-height:34px;padding:7px 11px}
+.home-basic-coins{white-space:nowrap;flex:none}
+.home-basic-section{margin:17px 0}
+.home-basic-section h2,.home-basic-chart h2{font-size:15px;margin:0;font-weight:800}
+.home-basic-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.home-basic-tile{min-width:0;min-height:112px;border:1px solid var(--bd);border-radius:16px;padding:14px;background:var(--card);color:var(--tx);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;text-align:left;cursor:pointer;font:inherit;box-shadow:var(--sh)}
+.home-basic-tile>span{font-size:25px;line-height:1.2}
+.home-basic-tile b{font-size:15px}
+.home-basic-tile small{font-size:11px;color:var(--mu)}
+.home-basic-tile.math{border-color:rgba(139,92,246,.55)}
+.home-basic-tile.english{border-color:rgba(56,189,248,.45)}
+.home-basic-tile:active,.home-basic-current:active{transform:scale(.985)}
+.home-basic-current{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;border:1px solid var(--bd);border-radius:15px;background:var(--card);color:var(--tx);text-align:left;cursor:pointer;font:inherit}
+.home-basic-current>span:first-child{font-size:23px}
+.home-basic-current>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px}
+.home-basic-current b{font-size:14px}
+.home-basic-current small{font-size:11px;color:var(--mu)}
+.home-arrow{font-size:24px;color:var(--mu)}
+.home-basic-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.home-basic-link{border:0;background:none;color:var(--pr2);font:600 12px inherit;cursor:pointer;white-space:nowrap}
+.home-basic-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.home-basic-stats>div{min-width:0;padding:11px 9px;border:1px solid var(--bd);border-radius:13px;background:var(--card);display:flex;flex-direction:column;gap:5px}
+.home-basic-stats small{font-size:10px;color:var(--mu)}
+.home-basic-stats b{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.home-basic-chart{padding:14px;border:1px solid var(--bd);border-radius:16px;background:var(--card);margin-top:16px;overflow:hidden}
+.home-basic-chart p{font-size:11px;color:var(--mu);margin:4px 0 10px}
+.home-topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.home-topic-list>div{display:flex;justify-content:space-between;gap:6px;font-size:10px;min-width:0}
+.home-topic-list span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}
+.home-topic-list b{flex:none}
+.home-empty{font-size:12px;margin:12px 0}
+#dl.home-inline-island{position:relative!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important;z-index:2!important;margin:0;min-width:112px;max-width:min(100%,250px);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#dl.home-inline-island.open{width:min(94vw,380px);max-width:min(100%,380px)}
+@media(max-width:520px){.home-basic-tools{gap:6px}.home-basic-tools .sync-indicator{font-size:10px;padding:6px 8px}.home-basic-coins{font-size:11px;padding:6px 8px}.home-basic-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-basic-tile{min-height:104px;padding:12px}.home-basic-chart{padding:11px}}
+@media(max-width:350px){.home-basic-brand h1{font-size:22px}.home-basic-tools{gap:4px}.home-basic-tools .sync-indicator{padding:5px 6px;font-size:9px}}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="app-version.js"></script>
 <script src="config.js"></script>
@@ -1323,46 +1365,34 @@ function startCoachPractice(){
 }
 
 function vHome() {
- const ds=todayStats(), goal=[50,100,200].includes(Number(S.dailyGoal))?Number(S.dailyGoal):50;
- const pct=Math.min(100,Math.round(ds.attempted/goal*100));
  const logs=(S.answerLog||[]).slice(-1000);
- const total=logs.length, correct=logs.filter(x=>x.correct).length, wrong=total-correct;
- const topicMap=new Map();
- const questionById=new Map(DB.map((item,i)=>[String(item.id??i),item]));
- logs.forEach(a=>{
-  const q=questionById.get(String(a.questionId));
-  if(!q)return;
-  const key=String(q.c),name=cname(q.c);
-  const z=topicMap.get(key)||{name,n:0,correct:0};
-  z.n++;if(a.correct)z.correct++;
-  topicMap.set(key,z);
- });
- const topicRows=[...topicMap.values()].sort((a,b)=>b.n-a.n).slice(0,8);
- const chartValues=topicRows.map(x=>Math.round(x.correct/x.n*100));
- const chartPoints=chartValues.map((v,i)=>{
-  const x=28+(chartValues.length<=1?0:i*464/(chartValues.length-1));
-  const y=112-v*.88;
-  return x.toFixed(1)+','+y.toFixed(1);
- }).join(' ');
- const chart=topicRows.length?'<svg viewBox="0 0 500 150" role="img" aria-label="Topic-wise quiz accuracy line chart" style="display:block;width:100%;height:auto;overflow:visible"><line x1="28" y1="24" x2="492" y2="24" stroke="var(--bd)" stroke-dasharray="4 5"/><line x1="28" y1="68" x2="492" y2="68" stroke="var(--bd)" stroke-dasharray="4 5"/><line x1="28" y1="112" x2="492" y2="112" stroke="var(--bd)" stroke-dasharray="4 5"/><text x="23" y="27" text-anchor="end" font-size="9" fill="var(--mu)">100%</text><text x="23" y="71" text-anchor="end" font-size="9" fill="var(--mu)">50%</text><text x="23" y="115" text-anchor="end" font-size="9" fill="var(--mu)">0%</text><polyline points="'+chartPoints+'" fill="none" stroke="var(--pr)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+chartValues.map((v,i)=>{const x=28+(chartValues.length<=1?0:i*464/(chartValues.length-1)),y=112-v*.88;return'<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--pr)"><title>'+esc(topicRows[i].name)+': '+v+'% ('+topicRows[i].n+' questions)</title></circle>'}).join('')+'</svg><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px">'+topicRows.map(x=>'<div class="row sp" style="font-size:10px;gap:6px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.name)+'</span><b>'+Math.round(x.correct/x.n*100)+'%</b></div>').join('')+'</div>':'<p class="mu">Your topic-wise line chart will appear after you answer quiz questions.</p>';
+ const total=logs.length,correct=logs.filter(x=>x.correct).length,review=total-correct;
+ const byTopic=new Map(),byId=new Map(DB.map((q,i)=>[String(q.id??i),q]));
+ logs.forEach(a=>{const q=byId.get(String(a.questionId));if(!q)return;const k=String(q.c),v=byTopic.get(k)||{name:cname(q.c),n:0,ok:0};v.n++;if(a.correct)v.ok++;byTopic.set(k,v)});
+ const rows=[...byTopic.values()].sort((x,y)=>y.n-x.n).slice(0,8);
+ const vals=rows.map(x=>Math.round(x.ok/x.n*100));
+ const pts=vals.map((v,i)=>{const x=28+(vals.length<2?0:i*464/(vals.length-1));return x.toFixed(1)+','+(112-v*.88).toFixed(1)}).join(' ');
+ const chart=rows.length
+  ? '<svg viewBox="0 0 500 140" role="img" aria-label="Topic accuracy line chart" style="display:block;width:100%;height:auto"><line x1="28" y1="24" x2="492" y2="24" stroke="var(--bd)" stroke-dasharray="4 5"/><line x1="28" y1="68" x2="492" y2="68" stroke="var(--bd)" stroke-dasharray="4 5"/><line x1="28" y1="112" x2="492" y2="112" stroke="var(--bd)" stroke-dasharray="4 5"/><text x="23" y="27" text-anchor="end" font-size="9" fill="var(--mu)">100%</text><text x="23" y="71" text-anchor="end" font-size="9" fill="var(--mu)">50%</text><text x="23" y="115" text-anchor="end" font-size="9" fill="var(--mu)">0%</text><polyline points="'+pts+'" fill="none" stroke="var(--pr)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+vals.map((v,i)=>{const x=28+(vals.length<2?0:i*464/(vals.length-1)),y=112-v*.88;return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--pr)"><title>'+esc(rows[i].name)+': '+v+'%</title></circle>'}).join('')+'</svg><div class="home-topic-list">'+rows.map(x=>'<div><span>'+esc(x.name)+'</span><b>'+Math.round(x.ok/x.n*100)+'%</b></div>').join('')+'</div>'
+  : '<p class="mu home-empty">Your topic performance will appear here after your first quiz.</p>';
  return `
- <section class="home-compact home-simple">
-  <header class="home-top home-brand-header"><div class="home-brand-title"><span class="eyebrow">WELCOME TO</span><h1 class="brand-mark">PSC QUIZ ARENA</h1></div><div class="home-dynamic-row"><div class="home-dynamic-slot" aria-label="Exam deadline"></div><button type="button" class="sync-indicator sync-action ${user&&cloudSyncState==="synced"?"is-synced":"is-unsynced"}" onclick="manualSync()" aria-label="Sync progress">${user?(cloudSyncState==="synced"?"✓ Synced":"↻ Sync"):"Local"}</button><span class="coin home-coin">🪙 ${Number(S.coins)||0}</span></div></header>
-  <h3 class="home-section-title">Choose a subject</h3>
-  <div class="home-actions home-subject-actions">
-   <button class="home-action primary" onclick="openDirectSubject('sp-math')"><span>🧮</span><b>Mathematics</b><small>Chapters · Practice</small></button>
-   <button class="home-action primary" onclick="openDirectSubject('gold')"><span>📘</span><b>English</b><small>Grammar · Vocabulary</small></button>
-  </div>
-  <button class="home-action home-current-affairs" onclick="v='currentaffairs';render();scrollTo(0,0)"><span>📰</span><b>Current Affairs</b><small>Latest updates · Topic-wise quiz</small></button>
-  <div class="home-analysis-head"><h3 class="home-section-title">Analysis & statistics</h3><button class="chip" onclick="v='hist';render();scrollTo(0,0)">Full analysis ↗</button></div>
-  <div class="home-analysis-stats">
-   <div class="metric"><span>Questions</span><strong>${total.toLocaleString('en-IN')}</strong></div>
-   <div class="metric"><span>Accuracy</span><strong>${total?Math.round(correct/total*100):0}%</strong></div>
-   <div class="metric"><span>Correct</span><strong>${correct.toLocaleString('en-IN')}</strong></div>
-   <div class="metric"><span>Review</span><strong>${wrong.toLocaleString('en-IN')}</strong></div>
-  </div>
-  <div class="card home-topic-chart"><div class="row sp"><div><b>📈 Topic-wise quiz performance</b><p class="mu">Accuracy by topic · latest 8 active topics</p></div><span class="tag">LINE CHART</span></div>${chart}</div>
- </section>`;
+ <main class="home-basic">
+  <header class="home-basic-header">
+   <div class="home-basic-brand"><span>YOUR DAILY PRACTICE SPACE</span><h1>PSC QUIZ ARENA</h1></div>
+   <div class="home-basic-tools"><div class="home-dynamic-slot" aria-label="Exam deadline"></div><button type="button" class="sync-indicator sync-action ${user&&cloudSyncState==="synced"?"is-synced":"is-unsynced"}" onclick="manualSync()" aria-label="Sync progress">${user?(cloudSyncState==="synced"?"✓ Synced":"↻ Sync"):"Local"}</button><span class="coin home-basic-coins">🪙 ${Number(S.coins)||0}</span></div>
+  </header>
+  <section class="home-basic-section"><h2>Choose your subject</h2><div class="home-basic-subjects">
+   <button type="button" class="home-basic-tile math" onclick="openDirectSubject('sp-math')"><span>🧮</span><b>Mathematics</b><small>Chapters and practice</small></button>
+   <button type="button" class="home-basic-tile english" onclick="openDirectSubject('gold')"><span>📘</span><b>English</b><small>Grammar and vocabulary</small></button>
+  </div></section>
+  <button type="button" class="home-basic-current" onclick="v='currentaffairs';render();window.scrollTo(0,0)"><span>📰</span><span><b>Current Affairs</b><small>Daily updates and quizzes</small></span><span class="home-arrow">›</span></button>
+  <section class="home-basic-section"><div class="home-basic-section-head"><h2>Analysis &amp; statistics</h2><button type="button" class="home-basic-link" onclick="v='hist';render();window.scrollTo(0,0)">Full analysis →</button></div>
+   <div class="home-basic-stats">
+    <div><small>Questions</small><b>${total.toLocaleString('en-IN')}</b></div><div><small>Accuracy</small><b>${total?Math.round(correct/total*100):0}%</b></div><div><small>Correct</small><b>${correct.toLocaleString('en-IN')}</b></div><div><small>Review</small><b>${review.toLocaleString('en-IN')}</b></div>
+   </div>
+  </section>
+  <section class="home-basic-chart"><div><h2>Topic-wise performance</h2><p>Accuracy across your latest active topics</p></div>${chart}</section>
+ </main>`;
 }
 
 
@@ -1754,7 +1784,7 @@ function draw(){
  if(!ready()){el.style.display=bar.style.display='none';return}
  el.style.display='';bar.style.display='';
  const d=dd(),ms=d?d.t-Date.now():0,p=parts(ms),c=d?cls(ms):'';
- el.className=(open||edit?'open ':'')+c;
+ el.className=(open||edit?'open ':'')+c+(el.parentElement&&el.parentElement.classList.contains('home-dynamic-slot')?' home-inline-island':'');
  if(edit||(open&&!d)){
   const lbl=d?d.label:'',val=d?fmtLocal(d.t):'';
   el.innerHTML=`<div class="big2"><div class="lbl">${d?'Edit deadline':'Set your deadline'}</div><input id="dlL" placeholder="Label (e.g. WBPSC Clerkship exam)" maxlength="40" value="${esc(lbl)}"><input id="dlT" type="datetime-local" value="${val}"><div class="qk"><button data-a="7">+1 week</button><button data-a="30">+1 month</button><button data-a="90">+3 months</button></div><div class="acts"><button class="pr" data-x="save">Save</button><button data-x="cancel">Cancel</button></div></div>`;return;
