@@ -259,12 +259,16 @@ function wire(){
    if(mode==='g'){
     const provider=new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({prompt:'select_account'});
-    const ua=navigator.userAgent||'';
-    const mobile=/android|iphone|ipad|ipod/i.test(ua)||window.matchMedia('(display-mode: standalone)').matches;
-    if(mobile){await fb.auth.signInWithRedirect(provider);return}
-    try{await fb.auth.signInWithPopup(provider)}
-    catch(e){
-     if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code)){await fb.auth.signInWithRedirect(provider);return}
+    // Try the same-origin popup flow first on mobile, desktop and installed PWA.
+    // Redirect is retained as a fallback for browsers that block popups.
+    try{
+     await fb.auth.signInWithPopup(provider);
+     return;
+    }catch(e){
+     if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported','auth/cancelled-popup-request'].includes(e.code)){
+      await fb.auth.signInWithRedirect(provider);
+      return;
+     }
      throw e;
     }
    }else{
