@@ -83,3 +83,13 @@ The following are ongoing app capabilities, not newly introduced in every versio
 - Latest service-worker cache namespace: **psc-quiz-arena-v118**.
 - Main branch contains the v118 subject UI module and its script reference.
 - GitHub commits confirm the source changes; production deployment and live-browser behavior still need to be checked on the hosting URL.
+
+## v124 — New compact interface
+- index.html rebuilt from scratch: Home, Practice, Review, Me tabs; compact quiz with instant green/red feedback, per-option notes and explanation; Sync button in the header.
+- Same data: question packs, saved progress (sscq_v2) and Firestore document users/<uid> are unchanged.
+- Previous interface kept as classic.html (reading mode, flashcards, current-affairs reader, math formulas, leaderboard, planner, bulk upload).
+
+## v125
+- Mock test mode: 1 minute per question, countdown timer, 0.25 negative marking, answers shown only after submit.
+- Resume an unfinished quiz or mock test from Home.
+- Weakest topics list on the Review tab; text size setting (small, medium, large).
