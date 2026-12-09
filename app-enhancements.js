@@ -129,6 +129,14 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
  const css=document.createElement('style');
  css.textContent=`
  #catalyst-live{margin:12px 0;border:1px solid var(--bd,#dce3f2);border-radius:13px;background:var(--card,#fff);overflow:hidden;color:var(--tx,#172033)}
+ #catalyst-live .cl-subject-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:9px 10px 5px}
+ #catalyst-live .cl-subject{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:43px;border:1px solid #354166;border-radius:13px;background:linear-gradient(145deg,#17213f,#121a32);color:#dce3ff;font:800 13px system-ui;letter-spacing:.02em;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+ #catalyst-live .cl-subject.active{border-color:#9b7bff;background:linear-gradient(135deg,#30235f,#1a2445);box-shadow:inset 0 0 0 1px rgba(167,139,250,.18)}
+ #catalyst-live .cl-subject.math{border-color:#9c7bff;color:#fff;background:linear-gradient(110deg,#32206b,#202a58,#32206b);background-size:200% 100%;animation:cl-math-glow 2.4s ease-in-out infinite;box-shadow:0 0 9px rgba(167,139,250,.38),0 0 20px rgba(139,92,246,.24),inset 0 0 12px rgba(167,139,250,.12)}
+ #catalyst-live .cl-subject.math.active{box-shadow:0 0 12px rgba(167,139,250,.65),0 0 26px rgba(139,92,246,.4),inset 0 0 14px rgba(167,139,250,.18)}
+ #catalyst-live .cl-subject:active{transform:scale(.97)}
+ @keyframes cl-math-glow{0%,100%{background-position:0% 50%;box-shadow:0 0 7px rgba(167,139,250,.32),0 0 16px rgba(139,92,246,.18)}50%{background-position:100% 50%;box-shadow:0 0 13px rgba(167,139,250,.7),0 0 25px rgba(139,92,246,.42)}}
+ @media(prefers-reduced-motion:reduce){#catalyst-live .cl-subject.math{animation:none}}
  #catalyst-live .cl-head{display:flex;justify-content:space-between;align-items:center;padding:8px 11px 5px;font-size:11px;font-weight:800;letter-spacing:.08em}
  #catalyst-live .cl-live{color:#16a36a;display:inline-flex;align-items:center;gap:5px}
  #catalyst-live .cl-dot{width:7px;height:7px;border-radius:50%;background:#16a36a;box-shadow:0 0 0 3px #dcfce7}
@@ -177,11 +185,21 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
   }catch(err){}
   return topics;
  }
+ let activeSubject='eng';
  function draw(){
   if(!host||!host.isConnected)return;
-  const list=liveTopics(),repeated=list.concat(list);
-  host.innerHTML='<div class="cl-head"><span>ENGLISH PRACTICE TOPICS</span><span class="cl-live"><i class="cl-dot"></i> READY</span></div><div class="cl-window"><div class="cl-track">'+repeated.map((x,i)=>'<button class="cl-item" data-topic="'+x.id+'">'+esc(x.title)+'</button>').join('')+'</div></div><div class="cl-foot">Tap a topic to start practice · '+list.slice(0,3).map(x=>esc(x.title)).join(' · ')+'</div>';
+  const english=liveTopics();
+  const maths=(()=>{try{return (typeof catsOf==='function'?catsOf('sp-math'):CATS.filter(c=>c.g==='sp-math')).filter(c=>!c.ng).map(c=>({id:c.id,title:String(c.name).replace(/\\s*\\(\\d+\\)\\s*$/,'')}))}catch(e){return []}})();
+  const list=activeSubject==='math'?maths:english;
+  const repeated=list.concat(list);
+  const heading=activeSubject==='math'?'MATHS PRACTICE TOPICS':'ENGLISH PRACTICE TOPICS';
+  const content=list.length
+   ?'<div class="cl-window"><div class="cl-track">'+repeated.map(x=>'<button class="cl-item" data-topic="'+x.id+'">'+esc(x.title)+'</button>').join('')+'</div></div><div class="cl-foot">Tap a topic to start practice · '+list.slice(0,3).map(x=>esc(x.title)).join(' · ')+'</div>'
+   :'<div class="cl-foot">'+(activeSubject==='math'?'Open the complete Maths question bank and choose a topic.':'English topics are loading…')+'</div>';
+  host.innerHTML='<div class="cl-subject-switch"><button type="button" class="cl-subject '+(activeSubject==='eng'?'active':'')+'" data-subject="eng"><span>📘</span> ENGLISH</button><button type="button" class="cl-subject math '+(activeSubject==='math'?'active':'')+'" data-subject="math"><span>🧮</span> MATHS <span aria-hidden="true">✦</span></button></div><div class="cl-head"><span>'+heading+'</span><span class="cl-live"><i class="cl-dot"></i> READY</span></div>'+content;
+  host.querySelectorAll('.cl-subject').forEach(button=>button.addEventListener('click',()=>{activeSubject=button.dataset.subject;draw()}));
   host.querySelectorAll('.cl-item').forEach(button=>button.addEventListener('click',()=>openTopic(button.dataset.topic)));
+  if(activeSubject==='math'&&!maths.length){const foot=host.querySelector('.cl-foot');if(foot){foot.style.cursor='pointer';foot.addEventListener('click',()=>chooseTopicGroup('sp-math'))}}
  }
  function watch(){
   const root=document.getElementById('app');
