@@ -17,6 +17,8 @@ jobs:
         run: |
           node --check bulk-tools.js
           node --check study-planner.js
+          node --check catalyst-backend.js
+          node --check netlify/functions/catalyst-api.js
           python - <<'PY'
           import re, pathlib, subprocess, tempfile
           html = pathlib.Path("index.html").read_text(encoding="utf-8")
