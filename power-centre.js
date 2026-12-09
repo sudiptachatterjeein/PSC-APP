@@ -40,7 +40,7 @@ function drawPower(){
  card('Smart Learning Library','Open your existing subject banks, reading mode, study guide and calculation practice.','powerLibrary()','Explore learning')+
  card('Live Competition','Open your account and leaderboard area. Live rankings require an internet connection.','powerCompetition()','Open competition')+
  card('Offline Study','Question-bank practice remains available offline after the app has been cached. Cloud login and live rankings need internet.','', '', '<div class="pc-status">'+(navigator.onLine?'● Online':'● Offline')+' · '+(navigator.serviceWorker&&navigator.serviceWorker.controller?'App shell cached':'Cache status unavailable')+'</div>')+
- card('Ask the Study Tutor','Get an explanation for a question by searching the existing bank. This is an in-app explanation helper, not a connected generative-AI service.','powerTutor()','Find a question')+
+ card('AI Study Tutor','Ask for a step-by-step, exam-focused explanation from the secure AI Tutor. Sign in and connect the backend to use it.','powerTutor()','Ask the AI Tutor')+
  '</div>'+
  '<section class="card"><div class="row sp"><div><h3>Spaced revision queue</h3><p class="mu">Rate recall to schedule the next review.</p></div><span class="tag">'+due.length+' due</span></div>'+reviewHtml+'</section>'+
  '<section class="card"><h3>Topic intelligence</h3><p class="mu">Only topics with at least five recorded attempts are classified.</p>'+weakHtml+'</section>'+
