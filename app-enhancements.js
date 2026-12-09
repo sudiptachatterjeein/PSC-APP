@@ -177,3 +177,21 @@ function wire(){
  root.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>topicPractice(b.dataset.topic)));
 }
 })();
+/* Dashboard entry cards for the dedicated subject workspaces. */
+(function(){
+ const prior=render;
+ function mount(){
+  if(v!=='home')return;
+  const root=document.getElementById('app');
+  if(!root||root.querySelector('#catalyst-subject-launcher'))return;
+  const hero=root.querySelector('.hero');if(!hero)return;
+  const box=document.createElement('section');
+  box.id='catalyst-subject-launcher';
+  box.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0';
+  box.innerHTML='<button type="button" class="btn" data-subject-open="eng" style="min-height:58px;text-align:left;background:linear-gradient(120deg,#183c4b,#172a40);border:1px solid #39717b">📘 ENGLISH<small style="display:block;font-size:10px">Grammar · vocabulary · analysis</small></button><button type="button" class="btn" data-subject-open="math" style="min-height:58px;text-align:left;background:linear-gradient(120deg,#30205d,#1c2850);border:1px solid #9275df;box-shadow:0 0 15px #8b5cf644">🧮 MATHS<small style="display:block;font-size:10px">Arithmetic · speed · analysis</small></button>';
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-subject-open]');if(b)window.catalystOpenSubject(b.dataset.subjectOpen)});
+  hero.insertAdjacentElement('afterend',box);
+ }
+ render=function(){const out=prior.apply(this,arguments);if(v==='home')requestAnimationFrame(mount);return out};
+ if(v==='home')requestAnimationFrame(mount);
+})();
