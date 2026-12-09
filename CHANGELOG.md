@@ -1,0 +1,85 @@
+# PSC-APP — Consolidated Change Log
+
+**Release series:** Catalyst / PSC-APP v107–v118  
+**Consolidated on:** 9 December 2026  
+**Branch:** `main`
+
+This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
+
+## v118 — Subject dashboard and interface refresh
+- Added a dedicated UI module for Mathematics and English.
+- Reworked the subject entry experience into a chapter/topic dashboard rather than a plain HTML topic bar.
+- Added subject overview metrics for available questions, attempted questions and recorded accuracy.
+- Added separate entry actions for full-subject practice and mock practice.
+- Refreshed compact home styling, subject cards, icon treatment and responsive spacing.
+- Removed the Power Centre script from the main page loading path.
+- Updated app build metadata and service-worker cache to v118.
+
+## v117 — Dark Intelligence home dashboard
+- Redesigned the home dashboard with the Dark Intelligence visual direction.
+- Kept direct Mathematics and English access on the home screen.
+- Published v117 build metadata and refreshed the service-worker cache for the dashboard.
+
+## v116 — PWA cache and offline asset reliability
+- Fixed the offline precache flow so one unavailable optional asset does not abort the entire update.
+- Refreshed the service-worker cache and release metadata for v116.
+
+## v115 — PWA update activation
+- Improved service-worker update activation so a newly deployed version can take control without relying on a manual browser refresh.
+- Versioned the service-worker registration URL to encourage update checks.
+- Preserved the app's existing question and study data paths.
+
+## v114 — Compact home dashboard
+- Reorganized the home screen into compact grouped action buttons to reduce vertical scrolling.
+- Polished the topic-list typography.
+- Updated the service-worker cache for the compact dashboard.
+
+## v113 — Compact mock-test topic selection
+- Changed the mock-test topic picker to show topic names in a compact list rather than oversized topic descriptions/cards.
+- Refreshed the service-worker cache for the updated topic picker.
+
+## v112 — Update delivery and cache behavior
+- Disabled stale HTTP caching during service-worker update checks so deployed assets can be fetched more reliably.
+- Published the v112 build metadata.
+
+## v111 — Test-result chart and PWA reliability
+- Replaced the test-result score ring with a centered, full-width line chart.
+- Improved the service worker with a resilient network-first strategy to reduce intermittent update failures.
+- Refreshed the service-worker cache and release metadata.
+
+## v110 — Responsive layout
+- Improved the main app layout to fit mobile screen sizes.
+- Improved the desktop page's responsiveness on mobile screens.
+- Refreshed the service-worker cache for the responsive layout.
+
+## v109 — Authentication click handling
+- Fixed PSC app authentication click handling.
+- Refreshed the service-worker cache for the authentication fix.
+
+## v108 — Google sign-in fallback
+- Fixed the Google login fallback in the core app.
+- Added a desktop Google sign-in popup fallback.
+- Refreshed the service-worker cache and release metadata.
+
+## v107 — Desktop Google sign-in fallback
+- Added a more robust Google sign-in fallback for desktop browsers.
+- Refreshed the service-worker cache for the release.
+
+---
+
+## Cross-version work retained in the app
+
+The following are ongoing app capabilities, not newly introduced in every version above:
+- Direct Mathematics and English access.
+- Existing question banks and topic-based practice.
+- Mock tests, revision, performance history and study progress.
+- Google authentication and account/profile flows.
+- Coins, sync and leaderboard features.
+- PWA installation and update handling.
+
+## Release verification notes
+
+- Latest repository build metadata at the time this log was written: **v118**.
+- Latest service-worker cache namespace: **psc-quiz-arena-v118**.
+- Main branch contains the v118 subject UI module and its script reference.
+- GitHub commits confirm the source changes; production deployment and live-browser behavior still need to be checked on the hosting URL.
