@@ -764,6 +764,7 @@ async function manualSync(){
   }
   await push();
   if(!user||user.uid!==uid)return;
+  if(cloudSyncState!=='synced')throw new Error('Cloud write did not confirm success');
   await syncLeaderboard();
   cloudSyncState='synced';paintSyncStatus();
   toast('Cloud sync completed');
