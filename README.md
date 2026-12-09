@@ -268,14 +268,14 @@ The Power Centre is additive: existing question IDs, packs, test engine, account
 **Important scope/security note:** browser-only features cannot provide authoritative exam timing, anti-cheat, fraud-proof coin awards or secure administrator publishing. Those require trusted backend functions and Firestore security rules. The in-app Study Tutor currently searches stored questions and displays their saved explanation; it does not call an external AI model.
 
 
-## v92 — Authenticated backend foundation
+## v93 — Authenticated backend foundation and AI Tutor connection
 
 Catalyst now includes a Netlify Functions API foundation for secure platform services.
 
 - **Authenticated AI Tutor endpoint:** verifies Firebase ID tokens, applies a per-user request limit, and calls the AI provider only from the server. The provider key is never shipped to the browser.
 - **Server-authoritative mock API:** starts attempts from published Firestore `examPacks`, withholds answer keys from the client, records server start/expiry times, and calculates results on the server at submission.
 - **Cloud revision API:** stores each signed-in learner's spaced-revision records in a private user subcollection.
-- **Client helper:** `catalyst-backend.js` exposes authenticated calls after Firebase has initialized.
+- **AI Tutor UI:** the Power Centre Tutor now sends the learner's prompt to the authenticated server endpoint and displays the generated explanation. It requires Firebase sign-in and the Netlify environment secrets below.\n- **Client helper:** `catalyst-backend.js` exposes authenticated calls after Firebase has initialized.
 - **Netlify Functions:** configured under `netlify/functions`; runtime dependency is `firebase-admin`.
 
 ### Required deployment configuration
