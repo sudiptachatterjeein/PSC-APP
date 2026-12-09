@@ -122,93 +122,63 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
  #app .coach-card{padding:14px}
 }`;document.head.appendChild(compactStyle);})();
 
-/* Catalyst Smart Live Updates ticker */
+/* Catalyst English topic ticker: replaces the external current-affairs feed. */
 (function(){
  'use strict';
  const css=document.createElement('style');
  css.textContent=`
  #catalyst-live{margin:12px 0;border:1px solid var(--bd,#dce3f2);border-radius:13px;background:var(--card,#fff);overflow:hidden;color:var(--tx,#172033)}
- #catalyst-live .cl-head{display:flex;align-items:center;justify-content:space-between;padding:8px 11px 5px;font-size:11px;font-weight:800;letter-spacing:.08em}
- #catalyst-live .cl-live{color:#dc2626;display:inline-flex;align-items:center;gap:5px}
- #catalyst-live .cl-dot{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 3px #fee2e2}
+ #catalyst-live .cl-head{display:flex;justify-content:space-between;align-items:center;padding:8px 11px 5px;font-size:11px;font-weight:800;letter-spacing:.08em}
+ #catalyst-live .cl-live{color:#16a36a;display:inline-flex;align-items:center;gap:5px}
+ #catalyst-live .cl-dot{width:7px;height:7px;border-radius:50%;background:#16a36a;box-shadow:0 0 0 3px #dcfce7}
  #catalyst-live .cl-window{overflow:hidden;white-space:nowrap;padding:5px 0 9px}
- #catalyst-live .cl-track{display:inline-flex;align-items:center;gap:30px;min-width:max-content;animation:cl-marquee 42s linear infinite}
+ #catalyst-live .cl-track{display:inline-flex;align-items:center;gap:22px;min-width:max-content;animation:cl-marquee 34s linear infinite}
  #catalyst-live .cl-track:hover{animation-play-state:paused}
- #catalyst-live .cl-item{border:0;background:transparent;color:var(--tx,#263451);font:600 12px system-ui;cursor:pointer;padding:3px 0}
- #catalyst-live .cl-item:before{content:'•';color:#6d5ce7;margin-right:8px}
- #catalyst-live .cl-foot{display:flex;justify-content:space-between;padding:0 11px 7px;color:var(--mu,#73809a);font:10px system-ui}
- @keyframes cl-marquee{from{transform:translateX(-45%)}to{transform:translateX(0)}}
+ #catalyst-live .cl-item{border:1px solid var(--bd,#dce3f2);background:var(--bg,#f7f8fc);color:var(--tx,#263451);font:700 12px system-ui;cursor:pointer;padding:7px 11px;border-radius:20px}
+ #catalyst-live .cl-item:before{content:'•';color:#16a36a;margin-right:7px}
+ #catalyst-live .cl-foot{padding:0 11px 7px;color:var(--mu,#73809a);font:10px system-ui}
+ @keyframes cl-marquee{from{transform:translateX(-15%)}to{transform:translateX(-65%)}}
  @media(prefers-reduced-motion:reduce){#catalyst-live .cl-track{animation:none;white-space:normal;flex-wrap:wrap;padding:4px 10px}}
  `;
  css.id='catalyst-live-style';
  if(!document.getElementById(css.id))document.head.appendChild(css);
- const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const appItems=[
-  {title:'Catalyst practice coach: adaptive weak-topic practice',url:''},
-  {title:'New practice challenges and question-bank improvements',url:''}
+ const topics=[
+  {id:'prepositions',title:'Appropriate Prepositions'},
+  {id:'phrasal',title:'Phrasal Verbs'},
+  {id:'synonyms',title:'Synonyms'},
+  {id:'antonyms',title:'Antonyms'}
  ];
- let headlines=[],lastRefresh=0,host=null,observer=null,refreshing=false,feedError=false;
+ let host=null,observer=null;
+ function openTopic(id){
+  const cat=Array.isArray(CATS)&&CATS.find(c=>c.id===id);
+  if(!cat){if(typeof toast==='function')toast('This topic is still loading. Please try again.');return}
+  cfg.g=cat.g;chooseTopic(cat.id);
+ }
+ window.catalystOpenEnglishTickerTopic=openTopic;
  function ensure(){
   const root=document.getElementById('app');
   if(!root)return;
   const hero=root.querySelector('.hero');
-  if(!hero){
-   const stale=root.querySelector('#catalyst-live');
-   if(stale)stale.remove();
-   host=null;
-   return;
-  }
+  if(!hero){const stale=root.querySelector('#catalyst-live');if(stale)stale.remove();host=null;return}
   host=root.querySelector('#catalyst-live');
-  if(!host){host=document.createElement('section');host.id='catalyst-live';}
+  if(!host){host=document.createElement('section');host.id='catalyst-live'}
   if(hero.nextElementSibling!==host)hero.insertAdjacentElement('afterend',host);
   draw();
  }
  function draw(){
   if(!host||!host.isConnected)return;
-  const all=[...headlines.slice(0,12).map(x=>({...x,kind:'CURRENT AFFAIRS'})),...appItems];
-  const repeated=all.concat(all);
-  host.innerHTML='<div class="cl-head"><span>CATALYST LIVE UPDATES</span><span class="cl-live"><i class="cl-dot"></i> LIVE</span></div><div class="cl-window"><div class="cl-track">'+repeated.map((x,i)=>'<button class="cl-item" data-i="'+(i%all.length)+'">'+esc(x.title)+'</button>').join('')+'</div></div><div class="cl-foot"><span>Current Affairs · App Updates</span><span>'+(lastRefresh?'Updated '+new Date(lastRefresh).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):(feedError?'Feed reconnecting…':'Loading current affairs…'))+'</span></div>';
-  host.querySelectorAll('.cl-item').forEach(b=>b.addEventListener('click',()=>{const x=all[+b.dataset.i];if(x&&x.url)window.open(x.url,'_blank','noopener');else if(x)alert(x.title)}));
- }
- async function refresh(){
-  if(refreshing)return;
-  refreshing=true;
-  const rss='https://news.google.com/rss/search?q=India+current+affairs+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen';
-  const sources=[
-   'https://proxy.cors.dev/'+rss,
-   'https://api.allorigins.win/raw?url='+encodeURIComponent(rss)
-  ];
-  try{
-   let parsed=[];
-   for(const url of sources){
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
-    try{
-     const response=await fetch(url,{signal:controller.signal,cache:'no-store'});
-     if(!response.ok)throw Error('Feed unavailable: '+response.status);
-     const xml=new DOMParser().parseFromString(await response.text(),'text/xml');
-     if(xml.querySelector('parsererror'))throw Error('Invalid news feed');
-     parsed=[...xml.querySelectorAll('item')].slice(0,12).map(n=>({title:n.querySelector('title')?.textContent?.trim(),url:n.querySelector('link')?.textContent?.trim()})).filter(x=>x.title&&x.url);
-     if(!parsed.length)throw Error('No current-affairs headlines returned');
-     break;
-    }catch(sourceError){console.warn('Catalyst feed source failed; trying backup.',sourceError)}
-    finally{clearTimeout(timer)}
-   }
-   if(!parsed.length)throw Error('All current-affairs feed sources failed');
-   headlines=parsed;lastRefresh=Date.now();feedError=false;
-  }catch(e){feedError=true;console.warn('Catalyst current-affairs feed unavailable; retaining last successful headlines.',e)}
-  finally{refreshing=false;ensure();}
+  const repeated=topics.concat(topics);
+  host.innerHTML='<div class="cl-head"><span>ENGLISH PRACTICE TOPICS</span><span class="cl-live"><i class="cl-dot"></i> READY</span></div><div class="cl-window"><div class="cl-track">'+repeated.map((x,i)=>'<button class="cl-item" data-topic="'+x.id+'">'+x.title+'</button>').join('')+'</div></div><div class="cl-foot">Tap a topic to start practice · Prepositions · Phrasal Verbs · Synonyms · Antonyms</div>';
+  host.querySelectorAll('.cl-item').forEach(button=>button.addEventListener('click',()=>openTopic(button.dataset.topic)));
  }
  function watch(){
   const root=document.getElementById('app');
-  if(root&&!observer){observer=new MutationObserver(()=>requestAnimationFrame(ensure));observer.observe(root,{childList:true});}
+  if(root&&!observer){observer=new MutationObserver(()=>requestAnimationFrame(ensure));observer.observe(root,{childList:true})}
   ensure();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
- refresh();
- setInterval(refresh,5000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastRefresh>5000)refresh()});
 })();
-
+ 
 /* English grammar topic progression: record completed topics and offer the next one. */
 (function(){
  'use strict';
