@@ -83,9 +83,9 @@ nav button.on{color:var(--ac)}nav svg{width:22px;height:22px}
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='sscq_v2',L='ABCD',DAY=864e5,dk=t=>new Date(t).toISOString().slice(0,10);
-const blank=()=>({name:'',dailyGoal:50,history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],upd:0,seen:[],seqpos:{},saved:{},completedTopics:[],badges:[],flags:{},best:0,cleared:0});
+const blank=()=>({name:'',dailyGoal:50,history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],rewardIds:[],upd:0,seen:[],seqpos:{},saved:{},completedTopics:[],badges:[],flags:{},best:0,cleared:0});
 let S;try{S=Object.assign(blank(),JSON.parse(localStorage[KEY]))}catch{S=blank()}
-['history','coinLog','answerLog','seen','completedTopics'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['wrong','saved','flags','seqpos'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});
+['history','coinLog','answerLog','rewardIds','seen','completedTopics'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['wrong','saved','flags','seqpos'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});
 ['coins','quizzes','correct','answered','streak','best','cleared','dailyGoal'].forEach(k=>S[k]=+S[k]||0);
 let DB=[],CATS=[],GR=[],DUP=new Set(),CNT={},CG={},view='home',P={g:null,q:''},Q=null,R=null,tabBusy=0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -125,23 +125,24 @@ const todayN=()=>{const d=dk(Date.now());return S.answerLog.filter(a=>dk(a.t)===
 
 /* ---------- quiz engine ---------- */
 let tk=0,autoAdvanceTimer=0;
-function persistQ(){try{Q?localStorage.pscQ=JSON.stringify(Q):localStorage.removeItem('pscQ')}catch{}}
-function resumable(){try{const r=JSON.parse(localStorage.pscQ);if(r&&r.ids&&r.ids.every(i=>DB[i])&&(!r.mock||r.rem>0||r.end>Date.now())&&r.ch.some(x=>x<0))return r}catch{}return null}
+function persistQ(){try{Q?localStorage.pscQ=JSON.stringify(Q):localStorage.removeItem('pscQ')}catch(e){console.warn('Could not save active quiz locally',e)}}
+function resumable(){try{const r=JSON.parse(localStorage.pscQ);if(r&&Array.isArray(r.ids)&&r.ids.length&&Array.isArray(r.ch)&&r.ch.length===r.ids.length&&r.ids.every(i=>DB[i])&&r.ch.some(x=>x>=0||x<0))return r}catch(e){console.warn('Could not recover active quiz',e)}return null}
+function scheduleAutoAdvance(delay){clearTimeout(autoAdvanceTimer);if(!Q||Q.ch[Q.i]<0)return;const answeredAt=Q.i;autoAdvanceTimer=setTimeout(()=>{if(!Q||view!=='quiz'||Q.i!==answeredAt||Q.ch[answeredAt]<0)return;if(answeredAt<Q.ids.length-1)go(answeredAt+1);else finish()},Math.max(0,delay))}
 function tick(){clearInterval(tk);if(!Q||!Q.mock)return;tk=setInterval(()=>{if(!Q||view!=='quiz')return clearInterval(tk);const left=Math.round((Q.end-Date.now())/1000);if(left<=0){toast('Time is up. Submitting your test.');return finish()}$('#coin').textContent=fmt(left)},1000)}
-function launch(ids,cat,label,o){if(!ids.length)return toast('No questions available here yet');const mock=o&&o.mock?1:0;Q={ids,ch:ids.map(()=>-1),i:0,cat,label,t0:Date.now(),mock,end:mock?Date.now()+ids.length*60000:0};persistQ();view='quiz';render();scrollTo(0,0);tick()}
+function launch(ids,cat,label,o){if(!ids.length)return toast('No questions available here yet');const mock=o&&o.mock?1:0;Q={ids,ch:ids.map(()=>-1),i:0,cat,label,t0:Date.now(),mock,end:mock?Date.now()+ids.length*60000:0,sid:'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)};persistQ();view='quiz';render();scrollTo(0,0);tick()}
 function startPractice(g,t,n,mock,r){localStorage.pscLast2=JSON.stringify({g,t,n,mock:mock?1:0,r:r||null});const p=pool(g,t),ids=r?p.slice(r[0]-1,r[1]):pickFresh(p,n).ids;
  const lab=(t!=='all'?nm((CATS.find(c=>c.id===t)||{}).name||''):g==='all'?'Full mix':(GR.find(x=>x.id===g)||{}).name||'')+(r?' · Q'+r[0]+'–'+r[1]:'');
  launch(ids,t!=='all'?t:g==='all'?'all':'g:'+g,lab,{mock})}
-function record(id,ok,mode){const ts=Date.now(),d=ok?10:0;S.answered++;S.coins+=d;
+function record(id,ok,mode,rewardId){if(rewardId){if(!Array.isArray(S.rewardIds))S.rewardIds=[];if(S.rewardIds.includes(rewardId))return false;S.rewardIds.push(rewardId);S.rewardIds=S.rewardIds.slice(-10000)}const ts=Date.now(),d=ok?10:0;S.answered++;S.coins+=d;
  S.coinLog=S.coinLog.concat({t:ts,delta:d,kind:'earn'}).slice(-2000);S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:DB[id].id||id}).slice(-2000);
  if(ok)S.correct++;const today=dk(ts),y=dk(ts-DAY);if(S.lastPractice!==today){S.streak=S.lastPractice===y?S.streak+1:1;S.lastPractice=today}S.best=Math.max(S.best,S.streak);markSeen(id);
  const w=S.wrong[id]||{n:0};
  if(!ok)S.wrong[id]={n:w.n+1,ts,stage:0,dueAt:ts+DAY};
  else if(mode==='mist'&&w.n){const st=Math.min(3,(w.stage||0)+1);if(st>=3){S.wrong[id]={n:0,ts,stage:3,dueAt:0};S.cleared++}else S.wrong[id]={...w,ts,stage:st,dueAt:ts+(st===1?3:7)*DAY}}
- save()}
-function pick(k){if(!Q||Q.ch[Q.i]>=0)return;const id=Q.ids[Q.i];Q.ch[Q.i]=k;if(!Q.mock)record(id,k===DB[id].a,Q.cat);persistQ();render();clearTimeout(autoAdvanceTimer);const answeredAt=Q.i;autoAdvanceTimer=setTimeout(()=>{if(!Q||view!=='quiz'||Q.i!==answeredAt||Q.ch[answeredAt]<0)return;if(answeredAt<Q.ids.length-1)go(answeredAt+1);else finish()},1500)}
-function go(i){if(!Q||i<0||i>=Q.ids.length)return;clearTimeout(autoAdvanceTimer);Q.i=i;persistQ();render();scrollTo(0,0)}
-function finish(){if(!Q)return;clearInterval(tk);const mk=Q.mock;if(mk)Q.ids.forEach((id,k)=>{if(Q.ch[k]>=0)record(id,Q.ch[k]===DB[id].a,'exam')});const a={t:Date.now(),seq:null,cf:null,cat:Q.cat,ids:Q.ids,ch:Q.ch,neg:mk?.25:0,mode:mk?'exam':'practice',sec:Math.floor((Date.now()-Q.t0)/1000),qt:{}};
+ save();return true}
+function pick(k){if(!Q||Q.ch[Q.i]>=0)return;const index=Q.i,id=Q.ids[index];Q.ch[index]=k;Q.answeredAt=Date.now();if(!Q.mock)record(id,k===DB[id].a,Q.cat,Q.sid+':'+index);persistQ();render();scheduleAutoAdvance(1500)}
+function go(i){if(!Q||i<0||i>=Q.ids.length)return;clearTimeout(autoAdvanceTimer);Q.i=i;delete Q.answeredAt;persistQ();render();scrollTo(0,0)}
+function finish(){if(!Q)return;clearTimeout(autoAdvanceTimer);clearInterval(tk);const mk=Q.mock;if(mk)Q.ids.forEach((id,k)=>{if(Q.ch[k]>=0)record(id,Q.ch[k]===DB[id].a,'exam',Q.sid+':'+k)});const a={t:Date.now(),seq:null,cf:null,cat:Q.cat,ids:Q.ids,ch:Q.ch,neg:mk?.25:0,mode:mk?'exam':'practice',sec:Math.floor((Date.now()-Q.t0)/1000),qt:{}};
  const c=calc(a);if(c.r+c.w===0){Q=null;persistQ();view='practice';return render()}
  if(c.n>0&&c.r===c.n){const b=c.r*10;S.coins+=b;S.coinLog.push({t:Date.now(),delta:b,kind:'perfect-double'});toast('Perfect quiz · +'+b+' bonus coins')}
  S.history.unshift(a);S.history=S.history.slice(0,150);S.quizzes++;save();syncBoard();R={a,label:Q.label};Q=null;persistQ();view='result';render();scrollTo(0,0)}
@@ -238,7 +239,7 @@ const ACT={
  cnt(d){document.querySelectorAll('.sheet .chips button').forEach(b=>b.classList.toggle('on',b===d.el));sheet.n=+d.n},
  begin(d){const f=$('#rf').value,e=$('#rt').value;let r=null;if(f||e){const n=pool(d.g,d.t).length,a=+f,b=+e;if(!(a>=1&&b>=a&&b<=n))return $('#mh').textContent='Enter a valid range between 1 and '+n+'.';if(b-a+1>200)return $('#mh').textContent='A range can cover at most 200 questions.';r=[a,b]}
   closeSheet();sheet.m===2?startStudy(d.g,d.t,sheet.n||20,r):startPractice(d.g,d.t,sheet.n||20,sheet.m,r)},
- resume(){const r=resumable();if(!r)return;Q=r;if(Q.mock&&Q.rem!=null){Q.end=Date.now()+Q.rem;delete Q.rem}persistQ();view='quiz';render();tick()},
+ resume(){const r=resumable();if(!r)return;Q=r;persistQ();view='quiz';render();if(Q.mock&&Q.end<=Date.now()){toast('Mock-test time expired. Submitting your saved answers.');finish();return}tick();if(Q.ch[Q.i]>=0)scheduleAutoAdvance(Math.max(0,1500-(Date.now()-(Q.answeredAt||Date.now()))))},
  mode(d){document.querySelectorAll('.sheet .seg button').forEach(b=>b.classList.toggle('on',b===d.el));sheet.m=+d.m;$('#mh').textContent=['New questions first, with instant answers.','1 minute per question. Each wrong answer costs 0.25. Answers show after you submit.','Go through questions in order as flashcards or read them with answers shown. Not scored.'][sheet.m]},
  fs(d){localStorage.pscFs=d.k;document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[d.k]);render()},
  close(){closeSheet()}
@@ -271,13 +272,13 @@ function merge(o){o=o||{};const h=new Map();[...S.history,...(o.history||[])].fo
  for(const[k,w]of Object.entries(o.wrong||{}))if(!S.wrong[k]||S.wrong[k].ts<w.ts)S.wrong[k]=w;
  for(const k of['coinLog','answerLog']){const m=new Map();[...S[k],...(o[k]||[])].forEach(a=>m.set(k==='coinLog'?a.t+':'+a.delta+':'+(a.kind||''):a.t+':'+(a.questionId??'')+':'+a.correct,a));S[k]=[...m.values()].sort((a,b)=>a.t-b.t).slice(-2000)}
  const sn=new Set(S.seen);(o.seen||[]).forEach(x=>{x=+x;if(Number.isInteger(x)&&x>=0&&!sn.has(x)){sn.add(x);S.seen.push(x)}});
- S.saved=Object.assign({},o.saved||{},S.saved);S.completedTopics=[...new Set([...(o.completedTopics||[]),...S.completedTopics])];
+ S.rewardIds=[...new Set([...(o.rewardIds||[]),...(S.rewardIds||[])])].slice(-10000);S.saved=Object.assign({},o.saved||{},S.saved);S.completedTopics=[...new Set([...(o.completedTopics||[]),...S.completedTopics])];
  if(!S.name)S.name=o.name||'';for(const k of['coins','quizzes','correct','answered','streak','best','cleared'])S[k]=Math.max(S[k]||0,o[k]||0);
  if(!S.lastPractice||(o.lastPractice||'')>S.lastPractice)S.lastPractice=o.lastPractice||'';
  for(const k of Object.keys(o))if(S[k]===undefined)S[k]=o[k]; /* keep fields from other screens (planner, custom questions) */
  localStorage[KEY]=JSON.stringify(S)}
 function pushCloud(){if(!user||!fb)return Promise.resolve();const uid=user.uid,p={json:JSON.stringify(S),upd:S.upd||Date.now()};setSync('busy');
- pushing=(pushing||Promise.resolve()).then(()=>user&&user.uid===uid?fb.db.doc('users/'+uid).set(p):0).then(()=>setSync('ok',Date.now())).catch(e=>{console.warn(e);setSync(navigator.onLine?'err':'off')});return pushing}
+ pushing=(pushing||Promise.resolve()).catch(()=>{}).then(()=>{if(!user||user.uid!==uid)return 0;const latest={json:JSON.stringify(S),upd:Math.max(S.upd||0,Date.now())};return fb.db.doc('users/'+uid).set(latest)}).then(()=>{if(user&&user.uid===uid)setSync('ok',Date.now())}).catch(e=>{console.warn(e);setSync(navigator.onLine?'err':'off')});return pushing}
 async function syncBoard(){if(!user||!fb)return;try{await fb.db.doc('leaderboard/'+user.uid).set({name:(S.name||user.displayName||(user.email||'Student').split('@')[0]).slice(0,40),coins:Math.max(0,S.coins),quizzes:Math.max(0,S.quizzes),accuracy:S.answered?Math.round(S.correct/S.answered*100):0,activeAt:Date.now()})}catch(e){console.warn('Leaderboard sync failed',e)}}
 async function syncNow(manual){if(!navigator.onLine){setSync('off');manual&&toast('You are offline');return}
  try{await loadFb()}catch(e){manual&&toast(e.message);return}
@@ -290,12 +291,15 @@ async function checkUpdate(){if(!('serviceWorker'in navigator))return'x';const r
  if(reg.installing)await new Promise(r=>{reg.installing.addEventListener('statechange',function(){if(this.state!=='installing')r()});setTimeout(r,15000)});
  if(reg.waiting){reg.waiting.postMessage({type:'SKIP_WAITING'});await new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});setTimeout(r,8000)});location.reload();return'reloading'}return'current'}
 function watch(uid){unsub&&unsub();unsub=fb.db.doc('users/'+uid).onSnapshot(s=>{if(!user||user.uid!==uid||!s.exists||s.metadata.hasPendingWrites)return;try{const r=s.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0);localStorage[KEY]=JSON.stringify(S);if(JSON.stringify(S)!==r.json)pushCloud();else setSync('ok',Date.now());if(view==='home'||view==='review')render()}catch(e){console.warn(e)}},()=>setSync('off'))}
-async function initAuth(){try{await loadFb()}catch{return}fb.auth.onAuthStateChanged(async u=>{unsub&&unsub();unsub=null;user=u;if(!u){setSync('local');return render()}
+async function initAuth(){try{await loadFb();await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);try{await fb.auth.getRedirectResult()}catch(e){authErr(e)}}catch(e){console.warn('Firebase auth initialization failed',e);setSync('err');return}fb.auth.onAuthStateChanged(async u=>{unsub&&unsub();unsub=null;user=u;if(!u){setSync('local');return render()}
   closeSheet();if(S.ownerUid&&S.ownerUid!==u.uid)S=Object.assign(blank(),{ownerUid:u.uid});S.ownerUid=u.uid;await syncNow(false);watch(u.uid)})}
-const authErr=e=>{$('#se')&&($('#se').textContent=(e.code||'').includes('password')||(e.code||'').includes('credential')?'Email or password is incorrect.':e.message||'Sign-in failed.')};
+const authErr=e=>{const msg=(e.code||'').includes('password')||(e.code||'').includes('credential')?'Email or password is incorrect.':(e.code==='auth/unauthorized-domain'?'This website domain is not authorised in Firebase Authentication.':e.message||'Sign-in failed.');const el=$('#se');if(el)el.textContent=msg;else toast(msg)};
 async function emailIn(){try{await loadFb();await fb.auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value)}catch(e){authErr(e)}}
 async function emailUp(){try{await loadFb();await fb.auth.createUserWithEmailAndPassword($('#em').value.trim(),$('#pw').value)}catch(e){authErr(e)}}
-async function googleIn(){try{await loadFb();const p=new firebase.auth.GoogleAuthProvider();try{await fb.auth.signInWithPopup(p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')await fb.auth.signInWithRedirect(p);else throw e}}catch(e){authErr(e)}}
+async function googleIn(){try{await loadFb();await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await fb.auth.signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code)){await fb.auth.signInWithRedirect(p);return}throw e}}catch(e){authErr(e)}}
+function persistBeforeExit(){try{if(Q)persistQ();localStorage[KEY]=JSON.stringify(S)}catch(e){console.warn('Local progress flush failed',e)}}
+addEventListener('pagehide',()=>{persistBeforeExit();if(user&&navigator.onLine)pushCloud()});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){persistBeforeExit();if(user&&navigator.onLine)pushCloud()}});
 addEventListener('online',()=>user&&pushCloud());addEventListener('offline',()=>setSync('off'));
 
 /* ---------- boot ---------- */
