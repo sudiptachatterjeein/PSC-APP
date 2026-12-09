@@ -1315,8 +1315,9 @@ function vHome() {
  const logs=(S.answerLog||[]).slice(-1000);
  const total=logs.length, correct=logs.filter(x=>x.correct).length, wrong=total-correct;
  const topicMap=new Map();
+ const questionById=new Map(DB.map((item,i)=>[String(item.id??i),item]));
  logs.forEach(a=>{
-  const q=DB.find((item,i)=>String(item.id??i)===String(a.questionId));
+  const q=questionById.get(String(a.questionId));
   if(!q)return;
   const key=String(q.c),name=cname(q.c);
   const z=topicMap.get(key)||{name,n:0,correct:0};
