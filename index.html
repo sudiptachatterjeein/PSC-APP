@@ -30,7 +30,7 @@
 html{color-scheme:light dark}
 :root[data-t=dark]{color-scheme:dark}:root[data-t=light]{color-scheme:light}
 body{font:var(--fs,15px)/1.45 'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);min-height:100dvh}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #app{max-width:640px;margin:0 auto;min-height:100dvh;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom))}
 #app.q{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -341,7 +341,7 @@ function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGo
  <div class="grid"><button class="btn" data-a="quick">Quick 10</button>${last?`<button class="btn o" data-a="again">Repeat last</button>`:`<button class="btn o" data-a="go" data-v="practice">Pick a topic</button>`}</div>
  ${d?`<button class="card row sp" style="width:100%;margin-top:10px;text-align:left" data-a="mist" data-due="1"><span><b>${d} mistake${d>1?'s':''} due for review</b><br><span class="mu">Clear them to earn them back</span></span><span style="color:var(--ac);font-weight:700">Start</span></button>`:''}
  <div class="stats card" style="margin-top:10px"><div><b>${S.answered}</b><span>Answered</span></div><div><b>${acc}%</b><span>Accuracy</span></div><div><b>${S.quizzes}</b><span>Quizzes</span></div><div><b>${S.best}</b><span>Best streak</span></div></div>
- ${intelligenceV()} ${homeExtras()} ${hr.length?`<h2>Recent</h2><div class="list">${hr.map(a=>{const c=calc(a);return`<button data-a="noop"><span>${esc(catName(a.cat))}</span><small>${c.r}/${c.n} · ${new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`:''}`}
+ <div id="home-intelligence-slot"></div> ${homeExtras()} ${hr.length?`<h2>Recent</h2><div class="list">${hr.map(a=>{const c=calc(a);return`<button data-a="noop"><span>${esc(catName(a.cat))}</span><small>${c.r}/${c.n} · ${new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`:''}`}
 function catName(c){if(c==='all')return'Full mix';if(c==='mist')return'Mistakes';if(c==='saved')return'Saved';if(c==='retry')return'Retry';if(c==='daily')return'Daily challenge';if(c.startsWith('g:'))return(GR.find(g=>g.id===c.slice(2))||{}).name||c;const x=CATS.find(x=>x.id===c);return x?nm(x.name):c}
 
 /* ---------- generated mental-maths and spelling practice ---------- */
@@ -443,7 +443,7 @@ function resultV(){const c=calc(R.a),pct=c.n?Math.round(c.r/c.n*100):0,wr=R.a.id
 const VIEWS={home:homeV,practice:practiceV,skill:skillV,review:reviewV,me:meV,quiz:quizV,study:studyV,result:resultV},TT={study:'Study',home:'Catalyst',practice:'Practice',skill:'Skill Practice',review:'Review',me:'Me',quiz:'Quiz',result:'Result'};
 function render(){const inQ=view==='quiz',inS=view==='study'&&ST;$('#app').classList.toggle('q',inQ||!!inS);$('#v').innerHTML=DB.length?VIEWS[view]():'<p class="empty">Loading questions…</p>';
  $('#ex').hidden=!(inQ||inS);$('#sb').hidden=!inQ;$('#sl').hidden=inQ||!!inS;if(inS)persistST();$('#ttl').textContent=inS?'Study · '+ST.label:inQ&&Q?Q.label+(Q.mock?' · Mock test':''):TT[view];$('#coin').textContent=inQ&&Q&&Q.mock?fmt(Math.max(0,Math.round((Q.end-Date.now())/1000))):'🪙 '+S.coins;$('#tabs').style.display=inQ||inS?'none':'';
- $('#tabs div').innerHTML=TABS.map(([k,l])=>`<button class="${view===k||(view==='result'&&k==='home')?'on':''}" data-a="go" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${l}</button>`).join('');paintSync();if(view==='home'&&user&&fb)loadHomeLeaderboard()}
+ $('#tabs div').innerHTML=TABS.map(([k,l])=>`<button class="${view===k||(view==='result'&&k==='home')?'on':''}" data-a="go" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${l}</button>`).join('');paintSync();if(view==='home'){const slot=$('#home-intelligence-slot');if(slot){const fill=()=>{if(view==='home'&&slot.isConnected)slot.innerHTML=intelligenceV()};if('requestIdleCallback'in window)requestIdleCallback(fill,{timeout:700});else setTimeout(fill,80)}if(user&&fb)loadHomeLeaderboard()}}
 
 /* ---------- actions ---------- */
 const ACT={
@@ -465,7 +465,7 @@ const ACT={
  saved(){launch(shuffle(saved()).slice(0,30),'saved','Saved questions')},
  pick(d){pick(+d.k)},star(){const id=Q.ids[Q.i];S.saved[id]?delete S.saved[id]:S.saved[id]=1;save();render()},
  fin(){finish()},noop(){}, 
- exit(){if(view==='study'){ST=null;toast('Paused. Resume from Home.')}else{clearInterval(tk);const none=Q&&Q.ch.every(x=>x<0);if(Q&&!none){if(Q.mock)Q.rem=Math.max(0,Q.end-Date.now());persistQ();toast('Paused. Resume from Home.')}Q=null;if(none)persistQ()}view='home';render();scrollTo(0,0)},
+ exit(){if(view==='study'){ST=null;persistST();toast('Paused. Resume from Home.')}else{clearInterval(tk);clearTimeout(autoAdvanceTimer);const saved=Q&&!Q.ch.every(x=>x<0);if(saved){if(Q.mock)Q.rem=Math.max(0,Q.end-Date.now());try{localStorage.pscQ=JSON.stringify(Q);S.activeQuiz=Q}catch(e){console.warn('Pause save failed',e)}toast('Paused. Resume from Home.')}else{Q=null;try{localStorage.removeItem('pscQ');S.activeQuiz=null}catch(e){}}Q=null;if(saved){const persist=()=>save();if('requestIdleCallback'in window)requestIdleCallback(persist,{timeout:1000});else setTimeout(persist,0)}}view='home';render();scrollTo(0,0)},
  ask(){sheet('submit')},subok(){closeSheet();finish()},
  rstudy(){const r=resumableStudy();if(!r)return;ST=r;view='study';render()},
  sflip(){ST.show=1;render()},sknew(){ST.ids.splice(ST.i,1);ST.show=0;if(!ST.ids.length)return studyDone();if(ST.i>=ST.ids.length)ST.i=0;render();scrollTo(0,0)},
