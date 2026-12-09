@@ -79,6 +79,37 @@ nav button.on{color:var(--ac)}nav svg{width:22px;height:22px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:7px 14px;border-radius:99px;border:1px solid var(--ln);background:var(--s);font-weight:600}.chips .on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
 .toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:14px;z-index:30;max-width:90%}
 .empty{text-align:center;color:var(--mu);padding:28px 12px}
+
+/* One-handed mobile ergonomics: right-thumb navigation and generous touch targets */
+:root{--tab:72px}
+button{touch-action:manipulation}
+.btn,.tile,.list button,.seg button,.chips button{min-height:44px}
+.tile{min-height:76px;padding:12px}
+.opt{min-height:54px;padding:14px 13px;align-items:center}
+.seg button{min-height:42px}
+.chips button{min-height:40px;padding:8px 15px}
+nav div{height:var(--tab);padding:4px 7px}
+nav button{min-height:62px;border-radius:12px;gap:3px}
+nav button[data-v="home"]{order:1}
+nav button[data-v="review"]{order:2}
+nav button[data-v="me"]{order:3}
+nav button[data-v="practice"]{order:4}
+nav button[data-v="practice"].on{background:var(--ac);color:var(--acx)}
+nav button svg{width:23px;height:23px}
+.qbar{padding:9px 12px calc(10px + env(safe-area-inset-bottom))}
+.qbar div{gap:10px;align-items:center}
+.qbar .btn{min-height:50px;padding:12px 14px}
+.qbar .btn.o{width:88px;flex:0 0 88px}
+.qbar .btn:not(.o){flex:1}
+#app{scroll-padding-bottom:calc(var(--tab) + 16px)}
+@media(max-width:420px){
+ main{padding:10px}
+ .card{padding:11px}
+ .qbar{padding-left:10px;padding-right:10px}
+ nav div{padding-left:5px;padding-right:5px}
+ nav button{font-size:11px}
+}
+
 @media(prefers-reduced-motion:reduce){#sync.busy svg{animation:none}}
 </style>
 </head>
