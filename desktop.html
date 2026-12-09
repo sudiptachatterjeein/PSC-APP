@@ -170,6 +170,11 @@ async function initDesktopAuth(){
   desktopAuth=firebase.auth();desktopDb=firebase.firestore();
   try{await desktopAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(e){}
   desktopAuth.onAuthStateChanged(u=>{if(u)startDesktopAccount(u);else{desktopUser=null;showDesktopAuth()}});
+  desktopAuth.getRedirectResult().catch(e=>{
+   console.error('Desktop Google redirect sign-in failed',e);
+   const messages={'auth/unauthorized-domain':'This website domain is not authorised in Firebase Authentication.','auth/operation-not-allowed':'Enable Google sign-in in Firebase Authentication.','auth/network-request-failed':'Network error. Check your connection and retry.'};
+   showDesktopAuth(messages[e.code]||e.message||'Google sign-in failed. Please retry.');
+  });
  }catch(e){console.error(e);showDesktopAuth(e.message||'Unable to initialise sign-in. Check your connection.')}
 }
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
