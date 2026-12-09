@@ -102,3 +102,10 @@ The following are ongoing app capabilities, not newly introduced in every versio
 
 ## v127
 - New minimal app icon (white C with an amber dot on teal) and matching manifest colours.
+
+## v128
+- Days now follow your local time (the daily count, chart and streak no longer reset at 5:30 AM IST).
+- Android Back button: closes a sheet, steps out of a topic list, pauses a quiz or study session, or returns Home instead of closing the app.
+- Un-starring a saved question now syncs across devices and stays removed.
+- Search box on Practice finds any topic across all subjects.
+- Starting a new quiz asks before replacing a paused one.
