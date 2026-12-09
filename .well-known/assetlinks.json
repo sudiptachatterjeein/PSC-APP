@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pscquizarena.app",
+      "sha256_cert_fingerprints": [
+        "14:63:37:0A:DE:57:58:DE:8B:0E:EC:BE:FE:33:2E:19:E0:D0:00:69:24:F2:2C:34:9F:BF:E3:85:17:43:68:30"
+      ]
+    }
+  }
+]
