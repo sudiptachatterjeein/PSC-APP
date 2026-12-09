@@ -816,63 +816,6 @@ input,select,textarea,button{max-width:100%;font-size:16px}
 .home-more .week-bars{display:flex;justify-content:space-around;gap:8px;min-height:90px}
 @media(min-width:620px){.home-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.home-action{min-height:82px}.home-top h1{font-size:29px}}
 @media(max-width:360px){.home-action{padding:9px;column-gap:6px;grid-template-columns:25px minmax(0,1fr)}.home-action b{font-size:12px}.home-stats{font-size:10px}}
-
-/* v117 — Dark Intelligence home dashboard */
-.home-intel{--intel-bg:#0a1112;--intel-panel:#111c1e;--intel-panel2:#152326;--intel-border:#263a3c;--intel-text:#edf7f4;--intel-muted:#91a7a4;max-width:980px;margin:0 auto;padding:14px 14px 30px;border:1px solid #1d3031;border-radius:24px;background:radial-gradient(ellipse at 92% 0%,rgba(24,115,91,.18),transparent 38%),linear-gradient(155deg,#0b1516,#0a1012 72%);color:var(--intel-text);box-shadow:0 18px 55px rgba(0,0,0,.18)}
-.home-intel .intel-kicker{display:block;color:#79cbb0;font-size:9px;font-weight:850;letter-spacing:1.5px}
-.intel-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:5px 3px 17px}
-.intel-brand h1{font-size:clamp(22px,4vw,30px);letter-spacing:-.8px;margin:5px 0 3px;color:#f3faf7;font-weight:850}
-.intel-brand h1 span{font-size:.7em}.intel-brand p{font-size:11px;color:#91a7a4;margin:0}
-.intel-account{display:flex;align-items:center;gap:8px}
-.home-intel .sync-action{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 11px;border:1px solid #2b5b4c;border-radius:11px;background:#10251f;color:#83d6b6;font-size:10px;font-weight:850;white-space:nowrap}
-.home-intel .sync-action.is-unsynced{border-color:#745a31;background:#2a2113;color:#f1c779}
-.intel-sync-dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
-.intel-coins{display:grid;gap:2px;padding:7px 11px;border:1px solid #4d4328;border-radius:11px;background:linear-gradient(140deg,#2d291b,#1d2019)}
-.intel-coins small{font-size:8px;letter-spacing:1.1px;color:#c7b77c;font-weight:800}
-.intel-coins strong{font-size:16px;color:#ffe09a}
-.intel-progress{padding:13px 15px;border:1px solid var(--intel-border);border-radius:15px;background:linear-gradient(120deg,#142326,#10191b)}
-.intel-progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.intel-progress-head b{display:block;margin-top:4px;font-size:13px;color:#edf7f4}
-.intel-progress-head>strong{font-size:19px;color:#8fe0bf;font-variant-numeric:tabular-nums}
-.intel-progress-head>strong small{font-size:11px;color:#91a7a4}
-.home-intel .mission-track{height:7px;margin:11px 0 9px;background:#26383a;border-radius:20px;overflow:hidden}
-.home-intel .mission-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#1f9b76,#a1e7b9);box-shadow:0 0 12px rgba(72,206,151,.28)}
-.intel-metrics{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#9eb4af;font-size:10px}
-.intel-section-heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:22px 2px 10px}
-.intel-section-heading h2{font-size:17px;letter-spacing:-.3px;margin:4px 0 0;color:#f1f8f5}
-.intel-status{font-size:9px;letter-spacing:1px;color:#76d5aa;font-weight:850}
-.intel-primary-actions{display:grid;gap:9px}
-.home-intel .intel-action{width:100%;display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;text-align:left;border:1px solid #2b4141;border-radius:15px;background:linear-gradient(110deg,#142326,#111b1d);color:#eff8f4;font:inherit;cursor:pointer;transition:transform .16s,border-color .16s}
-.home-intel .intel-action:active,.home-intel .intel-subject:active{transform:scale(.99)}
-.home-intel .intel-smart{border-color:#28644f;background:linear-gradient(105deg,rgba(22,92,68,.42),#12201f 72%)}
-.home-intel .intel-revision{border-color:#55462b;background:linear-gradient(105deg,rgba(108,77,28,.22),#171d1c 72%)}
-.home-intel .intel-affairs{border-color:#304e66;background:linear-gradient(105deg,rgba(34,83,119,.26),#131d22 72%)}
-.intel-action-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#1d3932;color:#9ce5c4;font-size:22px}
-.intel-revision .intel-action-icon{background:#342d1e;color:#f2cb82}
-.intel-affairs .intel-action-icon{background:#203342;color:#9bcdf0}
-.intel-action-text{display:grid;gap:4px;min-width:0;flex:1}
-.intel-action-text b{font-size:14px}.intel-action-text small{font-size:10px;line-height:1.4;color:#9bb0ac}
-.intel-arrow{font-size:19px;color:#8bbca9}
-.intel-coach{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid #2a5146;border-radius:13px;background:#101f1d}
-.intel-coach h3{margin:4px 0;font-size:13px;color:#f1f8f5}.intel-coach p{margin:0;color:#9bb0ac;font-size:10px}
-.intel-coach button{flex:0 0 auto;border:1px solid #39785e;border-radius:9px;padding:8px 10px;background:#17392c;color:#a8e7c9;font-weight:750;font-size:10px}
-.intel-core-heading{margin-top:23px}.intel-muted,.intel-subtitle{font-size:10px;color:#8ea49f}
-.intel-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.home-intel .intel-subject{display:grid;justify-items:start;gap:5px;min-width:0;padding:13px;border:1px solid #2d4244;border-radius:14px;background:linear-gradient(145deg,#172629,#111b1d);color:#eff8f4;text-align:left;font:inherit;cursor:pointer}
-.intel-subject>span{font-size:22px}.intel-subject b{font-size:13px}.intel-subject small{font-size:9px;color:#9aafaa}
-.intel-subject i{margin-top:5px;font-size:8px;font-style:normal;letter-spacing:1px;color:#83d6b5;font-weight:850}
-.home-intel .intel-math{border-color:#285d4b}.home-intel .intel-english{border-color:#3b4c70}
-.intel-quick-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:13px 0}
-.home-intel .intel-quick-tools button{display:grid;justify-items:center;gap:5px;min-width:0;padding:10px 4px;border:1px solid #263a3c;border-radius:11px;background:#111c1e;color:#dcebe6;font:inherit;cursor:pointer}
-.intel-quick-tools span{font-size:17px}.intel-quick-tools b{font-size:9px;text-align:center}
-.home-intel .intel-more{border-color:#293c3e;background:#101a1c;color:#e8f2ee}
-.home-intel .intel-more>summary{font-size:11px;padding:13px;color:#b5c9c2}
-.home-intel .intel-more .card{background:#142022;border-color:#2a3d3f;color:#e8f2ee}
-.home-intel .intel-more .mu{color:#9bb0ac}
-.intel-footer-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.home-intel .chip{border-color:#304345;background:#142022;color:#b9cec6}
-@media(max-width:480px){.home-intel{padding:11px 10px 22px;border-radius:18px}.intel-header{align-items:flex-start;gap:8px}.intel-account{flex-direction:column;align-items:stretch}.intel-account>*{justify-content:center}.intel-coins{min-width:90px}.intel-metrics{font-size:9px}.home-intel .intel-action{min-height:70px;padding:10px}.intel-action-icon{flex-basis:38px;width:38px;height:38px}.intel-action-text b{font-size:13px}.intel-action-text small{font-size:9px}.intel-quick-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.intel-quick-tools button{min-height:58px}}
-@media(min-width:760px){.home-intel{padding:22px 24px 30px}.intel-primary-actions{grid-template-columns:1fr 1fr}.intel-primary-actions>.intel-action:first-child{grid-column:1/-1}.intel-coach{grid-column:1/-1}.intel-subjects{max-width:650px}.intel-quick-tools{max-width:650px}}
 </style></head><body><div id="app"></div><nav id="nav"></nav>
 <script src="app-version.js"></script>
 <script src="config.js"></script>
@@ -960,7 +903,7 @@ function paintSyncStatus(){
 }
 async function checkAppUpdate(){
  if(!('serviceWorker' in navigator)||!navigator.onLine)return 'unavailable';
- const reg=await navigator.serviceWorker.getRegistration('/')||await navigator.serviceWorker.register('/sw.js?build='+encodeURIComponent(window.CATALYST_BUILD?.version||'v115'),{updateViaCache:'none'});
+ const reg=await navigator.serviceWorker.getRegistration('/')||await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});
  await reg.update();
  const waitForInstall=async worker=>{
   if(!worker)return;
@@ -1173,7 +1116,7 @@ function pick(i){
 const go=i=>{if(T&&i!==T.i)trackQuestionTime();T.i=i;T.qStart=Date.now();T.pal=0;render();scrollTo(0,0)};
 /* ===== v13 — topic-first navigation and protected admin shell ===== */
 var TS='subj';
-function openDirectSubject(groupId){cfg.g=groupId;cfg.t='all';cfg.ty='';cfg.mist=false;cfg.sav=false;resetRange();TS='topic';v='topics';render();window.scrollTo(0,0)} function openTopicSelection(){cfg.mist=false;cfg.sav=false;TS='subj';v='topics';render();window.scrollTo(0,0)}
+function openTopicSelection(){cfg.mist=false;cfg.sav=false;TS='subj';v='topics';render();window.scrollTo(0,0)}
 function tBack(){if(TS==='setup')TS=cfg.g==='all'?'subj':'topic';else if(TS==='topic')TS='subj';else v='home';render();scrollTo(0,0)}
 function nextBatch(){if(!R||!R.cf)return;Object.assign(cfg,R.cf);cfg.seq=1;cfg.mist=false;cfg.sav=false;cfg.rangeMode=false;start();scrollTo(0,0)}
 function toTopics(){if(R&&R.cf)Object.assign(cfg,R.cf);cfg.t='all';TS=cfg.g==='all'?'subj':'topic';v='topics';render();scrollTo(0,0)}
@@ -1352,40 +1295,25 @@ function vHome() {
  const m=nWrong(),ds=todayStats(),goal=[50,100,200].includes(Number(S.dailyGoal))?Number(S.dailyGoal):50;
  const pct=Math.min(100,Math.round(ds.attempted/goal*100));
  const recommendation=aiPracticeRecommendation();
- const coach=recommendation?'<div class="intel-coach"><div><span class="intel-kicker">✦ SMART COACH PICK</span><h3>'+esc(recommendation.topic.name)+'</h3><p>'+esc(recommendation.reason)+'</p></div><button onclick="startCoachPractice()">Practise →</button></div>':'';
+ const coach=recommendation?'<div class="card"><div class="row sp"><div><span class="eyebrow">✦ AI PRACTICE COACH</span><h3 style="margin:5px 0">'+esc(recommendation.topic.name)+'</h3><p class="mu" style="margin:0">'+esc(recommendation.reason)+'</p></div><span>🎯</span></div><div class="home-actions"><button class="home-action" onclick="startCoachPractice()">Practise topic</button><button class="home-action" onclick="startCoachChallenge()">30-min challenge</button></div></div>':'';
  return `
- <section class="home-compact home-intel">
-  <header class="intel-header">
-   <div class="intel-brand"><span class="intel-kicker">YOUR STUDY COMMAND CENTRE</span><h1>${S.name?esc(S.name):'Student'} <span>👋</span></h1><p>Every question takes you closer to your goal.</p></div>
-   <div class="intel-account">
-    <button type="button" class="sync-indicator sync-action ${user&&cloudSyncState==="synced"?"is-synced":"is-unsynced"}" onclick="manualSync()" aria-label="Sync progress"><i class="intel-sync-dot"></i>${user?(cloudSyncState==="synced"?"SYNCED":"SYNC NOW"):"LOCAL MODE"}</button>
-    <div class="intel-coins"><small>TOTAL COINS</small><strong>🪙 ${Number(S.coins)||0}</strong></div>
-   </div>
-  </header>
-  <div class="intel-progress">
-   <div class="intel-progress-head"><div><span class="intel-kicker">DAILY MOMENTUM</span><b>Today's target</b></div><strong>${ds.attempted}<small> / ${goal}</small></strong></div>
-   <div class="mission-track"><i style="width:${pct}%"></i></div>
-   <div class="intel-metrics"><span>🎯 ${pct}% complete</span><span>✓ ${ds.accuracy}% accuracy</span><span>🔥 ${S.streak||0} day streak</span></div>
+ <section class="home-compact">
+  <header class="home-top"><div><span class="eyebrow">YOUR STUDY SPACE</span><h1 class="brand-mark">Catalyst</h1><p class="mu">Hi, ${S.name?esc(S.name):'there'} 👋</p></div><div class="home-top-right"><span class="coin">🪙 ${S.coins||0}</span><button type="button" class="sync-indicator sync-action ${user&&cloudSyncState==="synced"?"is-synced":"is-unsynced"}" onclick="manualSync()" aria-label="Sync progress">${user?(cloudSyncState==="synced"?"Synced":"Sync"):"Local"}</button></div></header>
+  <div class="home-progress"><div class="row sp"><b>Today's target</b><strong>${ds.attempted}/${goal}</strong></div><div class="mission-track"><i style="width:${pct}%"></i></div><div class="home-stats"><span>🎯 ${pct}% complete</span><span>✓ ${ds.accuracy}% accuracy</span><span>🔥 ${S.streak||0} day streak</span></div></div>
+  <h3 class="home-section-title">Start learning</h3>
+  <div class="home-actions">
+   <button class="home-action primary" onclick="openTopicSelection()"><span>✍️</span><b>MCQ Practice</b><small>Choose subject & topic</small></button>
+   <button class="home-action" onclick="readStart()"><span>📖</span><b>Reading Mode</b><small>Learn with explanations</small></button>
+   <button class="home-action" onclick="startDaily()"><span>⚡</span><b>Daily Challenge</b><small>10 mixed questions</small></button>
+   <button class="home-action" onclick="v='currentaffairs';render();scrollTo(0,0)"><span>📰</span><b>Current Affairs</b><small>Topic-wise MCQs</small></button>
+   <button class="home-action" onclick="quickEnglish()"><span>📘</span><b>English Practice</b><small>Grammar & vocabulary</small></button>
+   <button class="home-action" onclick="quickMixed()"><span>🎯</span><b>Mixed Practice</b><small>All subjects · 25 Qs</small></button>
+   <button class="home-action" onclick="cfg.mist=true;cfg.dueOnly=false;cfg.sav=false;cfg.n=25;start()" ${m?"":"disabled"}><span>🔁</span><b>Weak Questions</b><small>${m} to revise</small></button>
+   <button class="home-action" onclick="v='hist';render();scrollTo(0,0)"><span>📊</span><b>Performance</b><small>Accuracy & progress</small></button>
   </div>
-  <div class="intel-section-heading"><div><span class="intel-kicker">FOCUS. PRACTISE. IMPROVE.</span><h2>Your next move</h2></div><span class="intel-status">● READY</span></div>
-  <div class="intel-primary-actions">
-   <button class="intel-action intel-smart" onclick="openTopicSelection()"><span class="intel-action-icon">✦</span><span class="intel-action-text"><b>Smart Practice</b><small>Adaptive topic practice · choose your next challenge</small></span><span class="intel-arrow">↗</span></button>
+  <div class="home-shortcuts"><button class="chip" onclick="v='me';render()">👤 Profile & Settings</button><button class="chip" onclick="v='hist';render()">📈 My Progress</button><button class="chip" onclick="loadLeaderboard();document.getElementById('home-more').open=true;document.getElementById('home-leader').scrollIntoView({behavior:'smooth',block:'start'})">🏆 Leaderboard</button></div>
+  <details class="home-more" id="home-more"><summary>More tools, updates & study insights <span>＋</span></summary>
    ${coach}
-   <button class="intel-action intel-revision" onclick="v='mist';render();scrollTo(0,0)"><span class="intel-action-icon">↻</span><span class="intel-action-text"><b>Revision</b><small>${m?m+' questions waiting for revision':'Revisit incorrect and saved questions'}</small></span><span class="intel-arrow">↗</span></button>
-   <button class="intel-action intel-affairs" onclick="v='currentaffairs';render();scrollTo(0,0)"><span class="intel-action-icon">▤</span><span class="intel-action-text"><b>Current Affairs</b><small>News, important facts and topic-wise MCQs</small></span><span class="intel-arrow">↗</span></button>
-  </div>
-  <div class="intel-section-heading intel-core-heading"><div><span class="intel-kicker">DIRECT ACCESS</span><h2>Core subjects</h2></div><span class="intel-muted">Jump straight in</span></div>
-  <div class="intel-subjects">
-   <button class="intel-subject intel-math" onclick="openDirectSubject('sp-math')"><span>🧮</span><b>Mathematics</b><small>Chapters · Formula · MCQs</small><i>OPEN SUBJECT ↗</i></button>
-   <button class="intel-subject intel-english" onclick="openDirectSubject('gold')"><span>📘</span><b>English</b><small>Grammar · Vocabulary · MCQs</small><i>OPEN SUBJECT ↗</i></button>
-  </div>
-  <div class="intel-quick-tools">
-   <button onclick="startDaily()"><span>⚡</span><b>Daily Challenge</b></button>
-   <button onclick="readStart()"><span>📖</span><b>Reading Mode</b></button>
-   <button onclick="quickMixed()"><span>🎯</span><b>Mixed Practice</b></button>
-   <button onclick="v='hist';render();scrollTo(0,0)"><span>📊</span><b>Performance</b></button>
-  </div>
-  <details class="home-more intel-more" id="home-more"><summary>More tools, study insights & leaderboard <span>＋</span></summary>
    ${extraCards()}
    <div class="card"><div class="row sp"><div><b>Weekly activity</b><p class="mu">Questions attempted this week</p></div><b>${ds.week.reduce((n,x)=>n+x.n,0)}</b></div><div class="week-bars">${ds.week.map(d=>'<div class="week-col"><span>'+d.n+'</span><div class="week-track"><div class="week-fill" style="height:'+(d.n?Math.max(8,d.n/Math.max(1,...ds.week.map(x=>x.n))*100):3)+'%"></div></div><small>'+d.label+'</small></div>').join('')}</div></div>
    ${mobileLiveDashboard(ds)}
@@ -1393,7 +1321,6 @@ function vHome() {
    <div class="card" id="home-leader"><div class="row sp"><div><b>🏆 Student leaderboard</b><p class="mu">Active students · last 7 days</p></div><button class="btn s g" onclick="loadLeaderboard()">Refresh</button></div><div id="leaderboard">${leaderHtml()}</div></div>
    ${!user?'<div class="card guest-sync"><b>☁️ Save progress across devices</b><p class="mu">Sign in to enable cloud backup and leaderboard participation.</p><button class="btn s" onclick="v=\'me\';render()">Sign in / Sync</button></div>':''}
   </details>
-  <div class="intel-footer-links"><button class="chip" onclick="v='me';render()">👤 Profile & Settings</button><button class="chip" onclick="loadLeaderboard();document.getElementById('home-more').open=true;document.getElementById('home-leader').scrollIntoView({behavior:'smooth',block:'start'})">🏆 Leaderboard</button></div>
  </section>`;
 }
 
@@ -1757,7 +1684,7 @@ function showCatalystUpdate(){
  bar.style.display='flex';
 }
 if('serviceWorker' in navigator){
- navigator.serviceWorker.register('/sw.js?build='+encodeURIComponent(window.CATALYST_BUILD?.version||'v115'),{updateViaCache:'none'}).then(reg=>{
+ navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(reg=>{
   reg.update().catch(()=>{});
   if(reg.waiting){catalystWaitingWorker=reg.waiting;showCatalystUpdate()}
   reg.addEventListener('updatefound',()=>{
@@ -1828,10 +1755,8 @@ setInterval(()=>{if(!edit)draw()},1000);draw();
 })();
 </script>
 <script src="app-enhancements.js"></script>
-
 <script src="catalyst-backend.js?v=92"></script>
 <script src="catalyst-suite.js?v=1"></script>
 <script src="catalyst-2.js?v=1"></script>
 <script src="intelligence-center.js?v=1"></script>
-<script src="psc-ui-revamp.js?v=1"></script>
 </body></html>
