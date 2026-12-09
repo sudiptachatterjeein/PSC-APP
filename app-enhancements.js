@@ -147,7 +147,7 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
   {title:'Catalyst practice coach: adaptive weak-topic practice',url:''},
   {title:'New practice challenges and question-bank improvements',url:''}
  ];
- let headlines=[],lastRefresh=0,host=null,observer=null;
+ let headlines=[],lastRefresh=0,host=null,observer=null,refreshing=false;
  function ensure(){
   const root=document.getElementById('app');
   if(!root)return;
@@ -171,18 +171,20 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
   host.querySelectorAll('.cl-item').forEach(b=>b.addEventListener('click',()=>{const x=all[+b.dataset.i];if(x&&x.url)window.open(x.url,'_blank','noopener');else if(x)alert(x.title)}));
  }
  async function refresh(){
+  if(refreshing)return;
+  refreshing=true;
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4500);
   try{
    const rss='https://news.google.com/rss/search?q=India+current+affairs+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen';
    const proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(rss);
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
    const response=await fetch(proxy,{signal:controller.signal,cache:'no-store'});
-   clearTimeout(timer);
-   if(!response.ok)throw Error('Feed unavailable');
+   if(!response.ok)throw Error('Feed unavailable: '+response.status);
    const xml=new DOMParser().parseFromString(await response.text(),'text/xml');
+   if(xml.querySelector('parsererror'))throw Error('Invalid news feed');
    const parsed=[...xml.querySelectorAll('item')].slice(0,12).map(n=>({title:n.querySelector('title')?.textContent?.trim(),url:n.querySelector('link')?.textContent?.trim()})).filter(x=>x.title&&x.url);
-   if(parsed.length)headlines=parsed;
-  }catch(e){console.warn('Catalyst current-affairs feed unavailable; retaining available updates.',e)}
-  lastRefresh=Date.now();ensure();
+   if(parsed.length){headlines=parsed;lastRefresh=Date.now();}
+  }catch(e){console.warn('Catalyst current-affairs feed unavailable; retaining last successful headlines.',e)}
+  finally{clearTimeout(timer);refreshing=false;ensure();}
  }
  function watch(){
   const root=document.getElementById('app');
@@ -191,8 +193,8 @@ const staticGkScript=document.createElement('script');staticGkScript.src='/india
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
  refresh();
- setInterval(refresh,30*60*1000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastRefresh>30*60*1000)refresh()});
+ setInterval(refresh,5000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastRefresh>5000)refresh()});
 })();
 
 /* English grammar topic progression: record completed topics and offer the next one. */
