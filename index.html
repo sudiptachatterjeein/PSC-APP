@@ -329,7 +329,7 @@ const ACT={
  skillmode(d){if(!SK)return;SK.mode=d.k;newSkillQuestion()},
  skillpick(d){if(!SK||SK.answered)return;SK.answered=true;SK.choice=+d.i;SK.total++;if(SK.choice===SK.cur.a)SK.right++;render()},
  skillnext(){newSkillQuestion()},
- skillback(){SK=null;view='practice';P.g=null;render()},
+ skillback(){const g=SK&&SK.kind==='math'?'sp-math':'eng';SK=null;P.g=g;P.q='';view='practice';render()},
  goal(d){S.dailyGoal=+d.n;save();render()},
  go(d){if(d.i!==undefined)return go(+d.i);view=d.v;if(d.v==='practice')P.g=null;render();scrollTo(0,0)},
  grp(d){P.g=d.g||null;P.q='';render();scrollTo(0,0)},
