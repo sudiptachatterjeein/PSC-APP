@@ -1,15 +1,21 @@
 {
   "id": "/",
-  "name": "Catalyst — PSC Quiz Arena",
-  "short_name": "Catalyst",
+  "name": "PSC Quiz Arena",
+  "short_name": "PSC Arena",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#12111a",
-  "theme_color": "#12111a",
-  "description": "Catalyst — full-screen competitive exam preparation with smart practice, revision, mock tests and offline question banks.",
+  "background_color": "#07134e",
+  "theme_color": "#0737b8",
+  "description": "PSC Quiz Arena — smart practice, revision, mock tests and exam preparation.",
   "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
@@ -21,21 +27,8 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    },
-    {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
     }
   ],
-  "display_override": [
-    "standalone",
-    "fullscreen",
-    "minimal-ui"
-  ],
-  "categories": [
-    "education",
-    "utilities"
-  ]
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "categories": ["education", "utilities"]
 }
