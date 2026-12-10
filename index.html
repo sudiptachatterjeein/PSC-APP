@@ -122,6 +122,42 @@ nav button svg{width:23px;height:23px}
 @media(prefers-reduced-motion:reduce){#sync.busy svg{animation:none}}
 
 
+
+/* Quiz UI v190 — one-thumb layout, accessible controls and theme-aware night mode */
+body.quiz-screen #app>header{display:none}
+#app.q{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.qh{position:sticky;top:env(safe-area-inset-top);z-index:5;display:flex;align-items:center;gap:8px;margin:-2px -2px 10px;padding:8px 2px 10px;background:var(--bg)}
+.qh .pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 11px;border:1px solid var(--ln);border-radius:12px;background:var(--s);color:var(--ink);font-size:14px;font-weight:750;white-space:nowrap}
+.qh .qback{font-size:25px;line-height:1}
+.qhead-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.qhead-copy>b{font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qhead-copy .k{font-size:12px;color:var(--mu)}
+.qhead-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.qh .qfont{width:48px;padding:0;font-size:15px;font-weight:850}
+.qh .star{min-width:68px;max-width:84px;gap:4px;font-size:13px;font-variant-numeric:tabular-nums}
+.qh .t{font-variant-numeric:tabular-nums}
+.qs{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0 9px;color:var(--mu);font-size:12px;line-height:1.3}
+.qs span{min-width:0;white-space:nowrap}
+.qs span:nth-child(2){text-align:center}
+.qs span:last-child{text-align:right}
+.qt{display:flex;align-items:center;min-height:104px;padding:18px 16px!important;margin:8px 0 14px!important;font-size:clamp(20px,5.4vw,22px);line-height:1.45;letter-spacing:-.15px}
+.opt{min-height:56px;align-items:center;padding:14px 15px;font-size:17px;line-height:1.4}
+.opt b{width:28px;height:28px;flex:0 0 28px}
+.opt div{min-width:0;overflow-wrap:anywhere}
+.ex{padding:12px 14px;line-height:1.5;margin-top:6px}
+.qbar .qbar-count{align-self:center;min-width:42px;text-align:center;color:var(--mu);font-size:12px;font-variant-numeric:tabular-nums}
+.qbar .qnext{min-height:52px;font-size:15px;white-space:nowrap}
+.qbar .qpause{min-height:52px;flex:0 0 52px;width:52px}
+body.quiz-large-text .qt{font-size:26px;line-height:1.45}
+body.quiz-large-text .opt{font-size:20px;min-height:60px}
+body.quiz-large-text .opt small{font-size:15px}
+@media(max-width:360px){
+ .qh{gap:6px}.qh .pill{min-width:44px;padding:0 8px}.qh .qfont{width:44px}
+ .qh .star{min-width:62px;font-size:12px}.qs{font-size:11px;gap:4px}
+ .qbar div{gap:6px}.qbar .btn.o{width:68px;flex:0 0 68px}.qbar .qbar-count{min-width:30px;font-size:11px}
+ .qbar .qpause{width:46px;flex-basis:46px}.qbar .qnext{padding-inline:9px;font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){.opt,.qbar .btn,.qh .pill{transition:background .15s ease,border-color .15s ease,transform .12s ease}.opt:active,.qbar .btn:active,.qh .pill:active{transform:scale(.985)}}
 </style>
 </head>
 <body>
@@ -311,7 +347,7 @@ function record(id,ok,mode,rewardId){if(rewardId){if(!Array.isArray(S.rewardIds)
  if(!ok)S.wrong[id]={n:w.n+1,ts,stage:0,dueAt:ts+DAY};
  else if(mode==='mist'&&w.n){const st=Math.min(3,(w.stage||0)+1);if(st>=3){S.wrong[id]={n:0,ts,stage:3,dueAt:0};S.cleared++}else S.wrong[id]={...w,ts,stage:st,dueAt:ts+(st===1?3:7)*DAY}}
  save();return true}
-function pick(k){if(Q&&Q.mock){const i=Q.i;Q.ch[i]=Q.ch[i]===k?-1:k;persistQ();render();return}if(!Q||Q.ch[Q.i]>=0)return;flushQuestionTime();const index=Q.i,id=Q.ids[index],ok=k===DB[id].a;Q.ch[index]=k;Q.qStartedAt=0;Q.answeredAt=Date.now();scheduleRevision(id,ok,'medium');if(!Q.mock)record(id,ok,Q.cat,Q.sid+':'+index);persistQ();render();scheduleAutoAdvance(1500)}
+function pick(k){if(Q&&Q.mock){const i=Q.i;Q.ch[i]=Q.ch[i]===k?-1:k;persistQ();render();return}if(!Q||Q.ch[Q.i]>=0)return;flushQuestionTime();const index=Q.i,id=Q.ids[index],ok=k===DB[id].a;Q.ch[index]=k;Q.qStartedAt=0;Q.answeredAt=Date.now();scheduleRevision(id,ok,'medium');if(!Q.mock)record(id,ok,Q.cat,Q.sid+':'+index);persistQ();render()}
 function go(i){if(!Q||i<0||i>=Q.ids.length)return;clearTimeout(autoAdvanceTimer);flushQuestionTime();Q.i=i;Q.qStartedAt=Q.ch[i]>=0?0:Date.now();delete Q.answeredAt;persistQ();render();scrollTo(0,0)}
 function finish(){if(!Q)return;clearTimeout(autoAdvanceTimer);clearInterval(tk);if(Q.seq){S.seqpos[Q.seq.key]=Q.seq.next;save()}const mk=Q.mock;if(mk)Q.ids.forEach((id,k)=>{if(Q.ch[k]>=0)record(id,Q.ch[k]===DB[id].a,'exam',Q.sid+':'+k)});flushQuestionTime();const a={t:Date.now(),seq:null,cf:null,cat:Q.cat,ids:Q.ids,ch:Q.ch,conf:Q.conf||{},neg:mk?.25:0,mode:mk?'exam':'practice',sec:Math.floor((Date.now()-Q.t0)/1000),qt:Object.fromEntries(Object.entries(Q.qt||{}).map(([k,v])=>[k,Math.round(v/1000)]))};
  const c=calc(a);if(c.r+c.w===0){Q=null;persistQ();view='practice';return render()}
@@ -487,13 +523,13 @@ function meV(){const qt=S.history.flatMap(h=>Object.entries(h.qt||{}).map(([i,v]
  <p class="mu" style="margin:12px 2px">Catalyst ${window.CATALYST_BUILD?CATALYST_BUILD.version:''} · <a href="classic.html" style="color:var(--ac)">Open classic app</a> for reading mode, flashcards and leaderboard.</p>
  
 `}
-function quizV(){const id=Q.ids[Q.i],q=DB[id],ch=Q.ch[Q.i],done=ch>=0,last=Q.i===Q.ids.length-1,n=Q.ids.length,ans=Q.ch.filter(x=>x>=0).length,ok=Q.ids.filter((x,i)=>Q.ch[i]>=0&&Q.ch[i]===DB[x].a).length,acc=ans?Math.round(ok/ans*100):0,el=Math.round(((Q.qt&&Q.qt[Q.i])||0)/1000+(done?0:(Date.now()-(Q.qStartedAt||Date.now()))/1000));
- return`<div class="qh"><button class="pill" data-a="exit" aria-label="Pause and save progress">Back</button><div><b>${esc(Q.label)}</b><span class="k">Question ${Q.i+1} of ${n}</span></div>${Q.mock?`<button class="pill t" id="qtm" data-a="ask" aria-label="Submit test">${fmt(Math.max(0,Math.round((Q.end-Date.now())/1000)))}</button>`:`<button class="pill t star" data-a="star" aria-label="Save question" style="font-size:15px">${S.saved[id]?'★':'☆'} ${fmt(el)}</button>`}</div>
- <div class="qs"><span>${Q.mock?'Answered '+ans:'Correct '+ok}</span><span>${Q.mock?'Mock test':'Accuracy '+acc+'%'}</span><span>${n-ans} left</span></div><div class="bar" style="margin-bottom:14px"><b style="width:${Math.round(ans/n*100)}%"></b></div>
+function quizV(){const id=Q.ids[Q.i],q=DB[id],ch=Q.ch[Q.i],done=ch>=0,last=Q.i===Q.ids.length-1,n=Q.ids.length,ans=Q.ch.filter(x=>x>=0).length,ok=Q.ids.filter((x,i)=>Q.ch[i]>=0&&Q.ch[i]===DB[x].a).length,acc=ans?Math.round(ok/ans*100):0,el=Math.round(((Q.qt&&Q.qt[Q.i])||0)/1000+(done?0:(Date.now()-(Q.qStartedAt||Date.now()))/1000)),remaining=Q.paused?Math.max(0,Q.rem||0):Math.max(0,Math.ceil((Q.end-Date.now())/1000));
+ return`<div class="qh"><button class="pill qback" data-a="exit" aria-label="Pause and save progress">‹</button><div class="qhead-copy"><b>${esc(Q.label)}</b><span class="k">Question ${Q.i+1} of ${n}</span></div>${Q.mock?`<button class="pill t" id="qtm" data-a="ask" aria-label="Submit test">${fmt(remaining)}</button>`:`<div class="qhead-actions"><button class="pill qfont" data-a="font" aria-pressed="${!!Q.largeText}" aria-label="Toggle larger question text">${Q.largeText?'A−':'A+'}</button><button class="pill t star" data-a="star" aria-label="Save question">${S.saved[id]?'★':'☆'} <span>${fmt(el)}</span></button></div>`}</div>
+ <div class="qs"><span>${Q.mock?'Answered '+ans:'Correct '+ok}</span><span>${Q.mock?'Mock test':'Accuracy '+acc+'%'}</span><span>${n-ans} left</span></div><div class="bar" style="margin-bottom:14px"><b style="width:${Math.round((Q.i+1)/n*100)}%"></b></div>
  <div class="card qt">${esc(q.q)}</div>
  ${q.o.map((o,k)=>{const c=done?(Q.mock?(k===ch?'sel':''):(k===q.a?'ok':k===ch?'no':'dim')):'';return`<button class="opt ${c}" data-a="pick" data-k="${k}" ${done&&!Q.mock?'aria-disabled="true"':''}><b>${L[k]}</b><div>${esc(o)}${done&&!Q.mock&&q.ex&&q.ex[k]?`<small>${esc(q.ex[k])}</small>`:''}</div>${c==='ok'?'<i>✓</i>':c==='no'?'<i style="color:var(--no)">✕</i>':''}</button>`}).join('')}
  ${done&&!Q.mock?`<div class="ex"><b style="color:${ch===q.a?'var(--ok)':'var(--no)'}">${ch===q.a?'Correct.':'Correct answer: '+L[q.a]+'.'}</b>${q.explanation?' '+esc(q.explanation):''}</div>`:''}
- <div class="qbar"><div><button class="btn o" data-a="go" data-i="${Q.i-1}" ${Q.i?'':'disabled'}>Prev</button>${Q.mock?'<button class="qpause" data-a="pause" aria-label="Pause mock test" title="Pause mock test">Ⅱ</button>':''}<span>${Q.i+1} / ${n}</span><button class="btn qnext" data-a="${last?'fin':'go'}" data-i="${Q.i+1}">${last?(Q.mock?'Submit':'Finish'):done?'Next':'Skip'}</button></div></div>${Q.mock&&Q.paused?`<div class="pause-layer" role="dialog" aria-modal="true" aria-label="Mock test paused"><div class="pause-card"><div style="font-size:38px;margin-bottom:8px">Ⅱ</div><h2>Test Paused</h2><p>Your answers are saved. The countdown is stopped.</p><p style="font-size:14px">Time remaining: <b>${fmt(Math.max(0,Q.rem||0))}</b></p><button class="btn" data-a="unpause">Resume Test</button><button class="btn o" data-a="ask">Submit Test</button></div></div>`:''}` }
+ <div class="qbar"><div><button class="btn o" data-a="go" data-i="${Q.i-1}" ${Q.i?'':'disabled'}>Prev</button>${Q.mock?'<button class="qpause" data-a="pause" aria-label="Pause mock test" title="Pause mock test">Ⅱ</button>':''}<span class="qbar-count">${Q.i+1} / ${n}</span><button class="btn qnext" data-a="${last?'fin':'go'}" data-i="${Q.i+1}">${last?(Q.mock?'Submit':'Finish'):done?'Next question':'Skip'}</button></div></div>${Q.mock&&Q.paused?`<div class="pause-layer" role="dialog" aria-modal="true" aria-label="Mock test paused"><div class="pause-card"><div style="font-size:38px;margin-bottom:8px">Ⅱ</div><h2>Test Paused</h2><p>Your answers are saved. The countdown is stopped.</p><p style="font-size:14px">Time remaining: <b>${fmt(Math.max(0,Q.rem||0))}</b></p><button class="btn" data-a="unpause">Resume Test</button><button class="btn o" data-a="ask">Submit Test</button></div></div>`:''}` }
 function resultAnalysisV(a,c){
  const groups=new Map();
  a.ids.forEach((id,k)=>{const q=DB[id];if(!q)return;const cat=CATS.find(x=>x.id===q.c);const name=cat?cat.name:'Other';const z=groups.get(name)||{n:0,r:0,w:0,s:0};const ans=a.ch[k];z.n++;if(ans<0)z.s++;else if(ans===q.a)z.r++;else z.w++;groups.set(name,z)});
@@ -510,7 +546,7 @@ function resultV(){const c=calc(R.a),pct=c.n?Math.round(c.r/c.n*100):0,wr=R.a.id
  <div class="grid">${topic&&!passed?`<button class="btn" data-a="topicretry" data-t="${esc(topic)}">Retake full test</button>`:`<button class="btn" data-a="again">Practise again</button>`}<button class="btn o" data-a="go" data-v="home">Done</button></div>
  ${wr.length?`<h2>Review ${wr.length} wrong</h2>${wr.map(id=>{const q=DB[id];return`<div class="card"><div class="qt" style="font-size:15px;margin:0 0 6px">${esc(q.q)}</div><div style="color:var(--ok);font-weight:600">✓ ${esc(q.o[q.a])}</div>${q.explanation?`<div class="ex" style="margin-top:8px">${esc(q.explanation)}</div>`:''}</div>`}).join('')}`:''}`}
 const VIEWS={home:homeV,practice:practiceV,skill:skillV,review:reviewV,me:meV,quiz:quizV,study:studyV,result:resultV},TT={study:'Study',home:'Catalyst',practice:'Practice',skill:'Skill Practice',review:'Review',me:'Me',quiz:'Quiz',result:'Result'};
-function render(){document.body.classList.toggle('mock-exam',view==='quiz'&&!!Q&&!!Q.mock);const inQ=view==='quiz',inS=view==='study'&&ST;$('#app').classList.toggle('q',inQ||!!inS);$('#v').innerHTML=DB.length?VIEWS[view]():(view==='home'?VIEWS.home():'<p class="empty">Choose a subject to download its question bank.</p>');
+function render(){const inQ=view==='quiz',inS=view==='study'&&ST;document.body.classList.toggle('mock-exam',inQ&&!!Q&&!!Q.mock);document.body.classList.toggle('quiz-screen',inQ);document.body.classList.toggle('quiz-large-text',inQ&&!!Q&&!!Q.largeText);$('#app').classList.toggle('q',inQ||!!inS);$('#v').innerHTML=DB.length?VIEWS[view]():(view==='home'?VIEWS.home():'<p class="empty">Choose a subject to download its question bank.</p>');
  $('#ex').hidden=!inS;$('#sb').hidden=!inQ;$('#sl').hidden=inQ||!!inS;if(inS)persistST();$('#ttl').textContent=inS?'Study · '+ST.label:inQ&&Q?Q.label+(Q.mock?' · Mock test':''):TT[view];$('#coin').textContent=inQ&&Q&&Q.mock?fmt(Math.max(0,Math.round((Q.end-Date.now())/1000))):'🪙 '+S.coins;$('#tabs').style.display=inQ||inS?'none':'';
  $('#tabs div').innerHTML=TABS.map(([k,l])=>`<button class="${view===k||(view==='result'&&k==='home')?'on':''}" data-a="go" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${l}</button>`).join('');paintSync();if(view==='home'){const slot=$('#home-intelligence-slot');if(slot){const fill=()=>{if(view==='home'&&slot.isConnected)slot.innerHTML=intelligenceV()};if('requestIdleCallback'in window)requestIdleCallback(fill,{timeout:700});else setTimeout(fill,80)}if(user&&fb)loadHomeLeaderboard()}}
 
@@ -542,7 +578,7 @@ const ACT={
  again(){try{const l=JSON.parse(localStorage.pscLast2);startPractice(l.g,l.t,l.n,l.mock,l.r)}catch{startPractice('all','all',10)}},
  mist(d){const ids=(d.due?due():open()).sort((a,b)=>(S.wrong[a].dueAt||0)-(S.wrong[b].dueAt||0)).slice(0,20);launch(ids,'mist','Mistakes')},
  saved(){launch(shuffle(saved()).slice(0,30),'saved','Saved questions')},
- pick(d){pick(+d.k)},star(){const id=Q.ids[Q.i];S.saved[id]=!(S.saved[id]===true||S.saved[id]===1);S.savedAt[id]=Date.now();save();render()},
+ pick(d){pick(+d.k)},font(){if(!Q)return;Q.largeText=!Q.largeText;persistQ();render()},star(){const id=Q.ids[Q.i];S.saved[id]=!(S.saved[id]===true||S.saved[id]===1);S.savedAt[id]=Date.now();save();render()},
  fin(){finish()},noop(){}, 
  exit(){if(view==='study'){ST=null;toast('Paused. Resume from Home.')}else{clearInterval(tk);clearTimeout(autoAdvanceTimer);flushQuestionTime();const saved=Q&&!Q.ch.every(x=>x<0);if(saved){if(Q.mock)Q.rem=Q.paused?Math.max(0,Q.rem||0):Math.max(0,Math.ceil((Q.end-Date.now())/1000));try{localStorage.pscQ=JSON.stringify(Q);S.activeQuiz=Q}catch(e){console.warn('Pause save failed',e)}toast('Paused. Resume from Home.')}else{Q=null;try{localStorage.removeItem('pscQ');S.activeQuiz=null}catch(e){}}Q=null;if(saved){const persist=()=>save();if('requestIdleCallback'in window)requestIdleCallback(persist,{timeout:1000});else setTimeout(persist,0)}}view='home';render();scrollTo(0,0)},
  
@@ -561,7 +597,7 @@ const ACT={
  cnt(d){document.querySelectorAll('.sheet .chips button').forEach(b=>b.classList.toggle('on',b===d.el));sheet.n=+d.n},
  begin(d){const f=$('#rf').value,e=$('#rt').value;let r=null;if(f||e){const n=pool(d.g,d.t).length,a=+f,b=+e;if(!(a>=1&&b>=a&&b<=n))return $('#mh').textContent='Enter a valid range between 1 and '+n+'.';if(b-a+1>200)return $('#mh').textContent='A range can cover at most 200 questions.';r=[a,b]}
   closeSheet();sheet.m===2?startStudy(d.g,d.t,sheet.n||20,r):startPractice(d.g,d.t,sheet.n||20,sheet.m,r)},
- resume(){const r=resumable();if(!r)return;Q=r;if(Q.mock&&!Q.paused&&Q.rem!=null&&Q.end<=Date.now())Q.end=Date.now()+Math.max(0,Q.rem)*1000;Q.qStartedAt=Q.paused||Q.ch[Q.i]>=0?0:Date.now();persistQ();view='quiz';render();if(Q.mock&&Q.end<=Date.now()&&!Q.paused){toast('Mock-test time expired. Submitting your saved answers.');finish();return}if(!Q.paused)tick();if(Q.ch[Q.i]>=0&&!Q.paused)scheduleAutoAdvance(Math.max(0,1500-(Date.now()-(Q.answeredAt||Date.now()))))},
+ resume(){const r=resumable();if(!r)return;Q=r;if(Q.mock&&!Q.paused&&Q.rem!=null&&Q.end<=Date.now())Q.end=Date.now()+Math.max(0,Q.rem)*1000;Q.qStartedAt=Q.paused||Q.ch[Q.i]>=0?0:Date.now();persistQ();view='quiz';render();if(Q.mock&&Q.end<=Date.now()&&!Q.paused){toast('Mock-test time expired. Submitting your saved answers.');finish();return}if(!Q.paused)tick();},
  mode(d){document.querySelectorAll('.sheet .seg button').forEach(b=>b.classList.toggle('on',b===d.el));sheet.m=+d.m;$('#mh').textContent=['New questions first, with instant answers.','1 minute per question. Each wrong answer costs 0.25. Answers show after you submit.','Go through questions in order as flashcards or read them with answers shown. Not scored.'][sheet.m]},
  fs(d){localStorage.pscFs=d.k;document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[d.k]);render()},
  close(){closeSheet()}
