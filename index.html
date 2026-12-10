@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Catalyst</title>
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#12111a">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -200,6 +200,36 @@ nav{background:var(--s)}nav button[data-v]{order:0!important;background:none!imp
  nav#tabs button{height:58px;min-height:58px;border-radius:30px;font-size:13px;display:flex;flex-direction:row;justify-content:center;gap:0}
  nav#tabs button svg{display:none}
  nav#tabs button.on{background:var(--ac);color:#171323}
+}
+
+
+/* Catalyst home visual correction: isolate the reference palette from saved app themes */
+@media(max-width:600px){
+ body{background:#12111a!important}
+ #app:has(.catalyst-home){background:#12111a;color:#eeeaf7}
+ #app:has(.catalyst-home) main{background:#12111a;padding-left:20px;padding-right:20px}
+ #app:has(.catalyst-home) #sync{width:58px;min-width:58px;max-width:58px;height:58px;padding:0;display:flex;justify-content:center;align-items:center;overflow:hidden;white-space:nowrap;flex:0 0 58px}
+ #app:has(.catalyst-home) #sync i,#app:has(.catalyst-home) #sync #sl{display:none!important}
+ #app:has(.catalyst-home) #sync svg{width:26px;height:26px;flex:none}
+ .catalyst-home{--s:#201d2e;--s2:#302b45;--ink:#eeeaf7;--mu:#aaa4bf;--ln:#332d4b;--ac:#a78bfa;--acx:#171323;color:var(--ink)}
+ .catalyst-continue{min-height:146px;padding:18px 16px;gap:16px;border-color:#332d4b;background:#201d2e}
+ .catalyst-ring{width:100px;height:100px;flex-basis:100px}
+ .catalyst-ring:before{inset:9px;background:#201d2e}
+ .catalyst-resume-copy{gap:8px}
+ .catalyst-resume-copy b{font-size:18px;line-height:1.2}
+ .catalyst-resume-copy strong{font-size:16px;padding:10px 22px}
+ .catalyst-stats>div{min-height:86px;padding:11px 10px;border-color:#332d4b;background:#201d2e}
+ .catalyst-stats b{font-size:22px}
+ .catalyst-stats small{font-size:12px}
+ .catalyst-subject{min-height:88px;padding:12px 14px;gap:13px;border-color:#332d4b;background:#201d2e}
+ .catalyst-subject-icon{width:52px;height:52px;flex-basis:52px;border-radius:17px;background:#302b45;font-size:22px}
+ .catalyst-subject-copy b{font-size:17px}
+ .catalyst-subject-copy small{font-size:13px}
+ .catalyst-chevron{font-size:29px}
+ nav#tabs{height:calc(68px + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);background:#201d2e;border-top:1px solid #332d4b}
+ nav#tabs>div{height:68px;padding:7px 10px;gap:4px}
+ nav#tabs button{height:52px;min-height:52px;font-size:13px}
+ nav#tabs button.on{background:#a78bfa;color:#171323}
 }
 
 </style>
