@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Catalyst</title>
-<meta name="theme-color" content="#12111a">
+<meta name="theme-color" content="#f8fafc">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>(function(){var t=localStorage.pscTheme2||'catalyst',p=t==='dark'?'catalyst':t,d=['catalyst','midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(p)||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=p;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[localStorage.pscFs||'m'])})()</script>
+<script>(function(){if(!localStorage.pscLightDefaultV1){localStorage.pscTheme2='light';localStorage.pscLightDefaultV1='1'}var t=localStorage.pscTheme2||'light',p=t==='dark'?'catalyst':t,d=['catalyst','midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(p)||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=p;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[localStorage.pscFs||'m'])})()</script>
 <style>
 :root{--bg:#f1f5f3;--s:#fff;--s2:#e7eeea;--ink:#13231f;--mu:#5d716b;--ln:#d5dfda;--ac:#0f766e;--acx:#fff;--ok:#15803d;--okb:#dcf3e3;--no:#c2410c;--nob:#fde4d8;--gold:#b45309;--tab:64px}
 :root[data-t=dark]{--bg:#0e1614;--s:#16211e;--s2:#1e2d29;--ink:#e6efec;--mu:#8fa39d;--ln:#294039;--ac:#2dd4bf;--acx:#06201c;--ok:#4ade80;--okb:#12341f;--no:#fb923c;--nob:#3a1f12;--gold:#fbbf24}
