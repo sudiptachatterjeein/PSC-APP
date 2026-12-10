@@ -8,8 +8,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>(function(){var t=localStorage.pscTheme2||'auto',p=t==='dark'?'midnight':t,d=['midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(p)||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=p;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[localStorage.pscFs||'m'])})()</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var t=localStorage.pscTheme2||'catalyst',p=t==='dark'?'catalyst':t,d=['catalyst','midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(p)||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=p;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[localStorage.pscFs||'m'])})()</script>
 <style>
 :root{--bg:#f1f5f3;--s:#fff;--s2:#e7eeea;--ink:#13231f;--mu:#5d716b;--ln:#d5dfda;--ac:#0f766e;--acx:#fff;--ok:#15803d;--okb:#dcf3e3;--no:#c2410c;--nob:#fde4d8;--gold:#b45309;--tab:64px}
 :root[data-t=dark]{--bg:#0e1614;--s:#16211e;--s2:#1e2d29;--ink:#e6efec;--mu:#8fa39d;--ln:#294039;--ac:#2dd4bf;--acx:#06201c;--ok:#4ade80;--okb:#12341f;--no:#fb923c;--nob:#3a1f12;--gold:#fbbf24}
@@ -124,6 +124,39 @@ nav button svg{width:23px;height:23px}
 /* Basic copy deterrence: keep app content non-selectable, but preserve form editing. */
 #app,#tabs,.sheet{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #app input,#app select,#app textarea,.sheet input,.sheet select,.sheet textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* ===== Catalyst redesign (mockups) ===== */
+:root[data-theme=catalyst]{--bg:#0b1312;--s:#121e1d;--s2:#1b2a28;--ink:#eef5f3;--mu:#93a6a1;--ln:#1f2f2c;--ac:#2dd4a7;--acx:#062019;--ok:#2dd4a7;--okb:#0f302a;--no:#f07a7a;--nob:#341a1c;--gold:#f5c45e;color-scheme:dark}
+body{font-family:Inter,'Hind Siliguri',system-ui,sans-serif}
+header{height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 18px 0;border:0}
+header h1{font-size:28px;font-weight:700;letter-spacing:-.5px}
+.coin{font-size:14px;padding:8px 14px;background:color-mix(in srgb,var(--gold) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+main{padding:6px 18px 18px}
+.card,.tile,.opt,.btn.o,input,select{border-radius:16px}
+.card{padding:16px;margin-bottom:12px}
+.btn{border-radius:14px;padding:14px;font-weight:700}
+.bar{height:7px;background:var(--s2)}
+.grid{gap:12px}
+.tile{min-height:96px;padding:16px;justify-content:center;gap:4px}.tile b{font-size:16px;font-weight:700}.tile span{font-size:14px}.tile em{display:none}
+.hub{display:block;width:100%;text-align:left;border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--s));padding:18px 16px;margin-bottom:12px}
+.hub small{color:var(--ac);font-weight:600;font-size:14px}.hub b{display:block;font-size:22px;margin:2px 0 4px}
+.k{font-size:14px;color:var(--mu)}.kv{font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+.fa{margin-top:12px}.fa .row{margin-bottom:6px;font-size:16px}
+nav{background:var(--s)}nav button[data-v]{order:0!important;background:none!important;color:var(--mu)}nav button.on{color:var(--ac)!important}nav button{font-size:13px}
+/* quiz */
+#app.q header{display:none}
+.qh{display:flex;align-items:center;gap:10px;padding:10px 0 12px}.qh>div{flex:1;text-align:center;min-width:0}.qh b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{padding:9px 16px;border-radius:12px;background:var(--s);border:1px solid var(--ln);font-size:15px}.pill.t{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--bg));border-color:color-mix(in srgb,var(--gold) 30%,transparent);font-weight:600}
+.qs{display:flex;justify-content:space-between;font-size:14px;color:var(--mu);margin-bottom:10px}
+.qt{font-size:1.25em;font-weight:700;margin:12px 0}
+.opt{padding:16px;margin-bottom:12px;min-height:64px;border-width:1px}.opt b{width:32px;height:32px;border-radius:9px;font-size:15px}.opt i{margin-left:auto;color:var(--ok);font-style:normal;font-size:20px;font-weight:700}
+.opt.ok b{color:var(--acx)}.opt.dim{opacity:.55}
+.ex{border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:0}
+.qbar{background:var(--bg)}.qbar div{max-width:640px}.qbar .btn{min-height:56px}.qbar .btn.o{width:auto;flex:0 0 34%;text-align:left;padding-left:20px}.qbar span{flex:1;text-align:center;color:var(--mu)}.qbar .qnext{flex:0 0 40%}
+/* English Hub */
+.eh-seg{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:6px}.seg .on,.eh-seg .on{background:var(--ac)!important;color:var(--acx);box-shadow:none}.seg button{color:var(--mu)}.seg .on{color:var(--acx)}
+.eh-pr{background:var(--ac)!important;color:var(--acx)!important;border:0!important;margin-top:12px}
+.eh-x{color:var(--no)}.eh-ok{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -258,7 +291,7 @@ let tk=0,autoAdvanceTimer=0;
 function persistQ(){try{Q?localStorage.pscQ=JSON.stringify(Q):localStorage.removeItem('pscQ');S.activeQuiz=Q?JSON.parse(JSON.stringify(Q)):null;save()}catch(e){console.warn('Could not save active quiz locally',e)}}
 function resumable(){try{const r=JSON.parse(localStorage.pscQ||JSON.stringify(S.activeQuiz||null));if(r&&Array.isArray(r.ids)&&r.ids.length&&Array.isArray(r.ch)&&r.ch.length===r.ids.length&&r.ids.every(i=>DB[i])&&r.ch.some(x=>x>=0||x<0))return r}catch(e){console.warn('Could not recover active quiz',e)}return null}
 function scheduleAutoAdvance(delay){clearTimeout(autoAdvanceTimer);if(!Q||Q.ch[Q.i]<0)return;const answeredAt=Q.i;autoAdvanceTimer=setTimeout(()=>{if(!Q||view!=='quiz'||Q.i!==answeredAt||Q.ch[answeredAt]<0)return;if(answeredAt<Q.ids.length-1)go(answeredAt+1);else finish()},Math.max(0,delay))}
-function tick(){clearInterval(tk);if(!Q||!Q.mock)return;tk=setInterval(()=>{if(!Q||view!=='quiz')return clearInterval(tk);const left=Math.round((Q.end-Date.now())/1000);if(left<=0){toast('Time is up. Submitting your test.');return finish()}$('#coin').textContent=fmt(left)},1000)}
+function tick(){clearInterval(tk);if(!Q||!Q.mock)return;tk=setInterval(()=>{if(!Q||view!=='quiz')return clearInterval(tk);const left=Math.round((Q.end-Date.now())/1000);if(left<=0){toast('Time is up. Submitting your test.');return finish()}document.querySelectorAll("#coin,#qtm").forEach(e=>e.textContent=fmt(left))},1000)}
 function flushQuestionTime(){if(!Q)return;const now=Date.now(),i=Q.i;Q.qt=Q.qt||{};Q.qt[i]=Math.max(0,(Q.qt[i]||0)+now-(Q.qStartedAt||now));Q.qStartedAt=now}
 function scheduleRevision(id,correct,confidence){S.revision=S.revision||{};const old=S.revision[id]||{stage:0};let days;if(!correct||confidence==='low'){days=1;old.stage=0}else{old.stage=Math.min(4,(old.stage||0)+1);days=[1,3,7,15,30][old.stage]||30}S.revision[id]={stage:old.stage,dueAt:Date.now()+days*DAY,lastAt:Date.now(),confidence:confidence||'medium'};save()}
 function launch(ids,cat,label,o){if(!ids.length)return toast('No questions available here yet');const mock=o&&o.mock?1:0;Q={ids,ch:ids.map(()=>-1),conf:{},qt:{},qStartedAt:Date.now(),i:0,cat,label,t0:Date.now(),mock,end:mock?Date.now()+(o&&o.duration?o.duration:ids.length*60000):0,sid:'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)};persistQ();view='quiz';render();scrollTo(0,0);tick()}
@@ -340,16 +373,15 @@ function intelligenceV(){
  ${mission?'':'<button class="btn o" data-a="mission" style="margin-top:7px">Start 30-day exam mission</button>'}<div class="grid" style="margin-top:7px"><button class="btn o" data-a="uncertain">Confidence practice</button><button class="btn o" data-a="simulation">Exam simulation · 100 Q</button></div>
  </section>`;
 }
-function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGoal||50,pct=Math.min(100,Math.round(n/g*100)),d=due().length,last=(()=>{try{return JSON.parse(localStorage.pscLast2)}catch{return null}})();
- const acc=S.answered?Math.round(S.correct/S.answered*100):0,hr=S.history.slice(0,4);
- return`<div class="card"><div class="row sp"><b>${S.name?'Hi, '+esc(S.name):'Today'}</b><span class="mu">${S.streak?'🔥 '+S.streak+'-day streak':'Start a streak today'}</span></div>
- <div class="row sp" style="margin:10px 0 6px"><span class="big">${n}</span><span class="mu">of ${g} questions</span></div><div class="bar"><b style="width:${pct}%"></b></div></div>
- ${rq?`<button class="card row sp" style="width:100%;text-align:left;border-color:var(--ac)" data-a="resume"><span><b>Resume ${rq.mock?'mock test':'quiz'}</b><br><span class="mu">${esc(rq.label)} · ${rq.ch.filter(x=>x>=0).length} of ${rq.ids.length} answered</span></span><span style="color:var(--ac);font-weight:700">Continue</span></button>`:''}
- ${rs?`<button class="card row sp" style="width:100%;text-align:left;border-color:var(--ac)" data-a="rstudy"><span><b>Resume study</b><br><span class="mu">${esc(rs.label)} · ${rs.ids.length} cards left</span></span><span style="color:var(--ac);font-weight:700">Continue</span></button>`:''}
- <div class="grid"><button class="btn" data-a="quick">Quick 10</button>${last?`<button class="btn o" data-a="again">Repeat last</button>`:`<button class="btn o" data-a="go" data-v="practice">Pick a topic</button>`}</div>
- ${d?`<button class="card row sp" style="width:100%;margin-top:10px;text-align:left" data-a="mist" data-due="1"><span><b>${d} mistake${d>1?'s':''} due for review</b><br><span class="mu">Clear them to earn them back</span></span><span style="color:var(--ac);font-weight:700">Start</span></button>`:''}
- <div class="stats card" style="margin-top:10px"><div><b>${S.answered}</b><span>Answered</span></div><div><b>${acc}%</b><span>Accuracy</span></div><div><b>${S.quizzes}</b><span>Quizzes</span></div><div><b>${S.best}</b><span>Best streak</span></div></div>
- <div id="home-intelligence-slot"></div> ${homeExtras()} ${hr.length?`<h2>Recent</h2><div class="list">${hr.map(a=>{const c=calc(a);return`<button data-a="noop"><span>${esc(catName(a.cat))}</span><small>${c.r}/${c.n} · ${new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></button>`}).join('')}</div>`:''}`}
+function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGoal||50,pct=Math.min(100,Math.round(n/g*100)),d=due().length,acc=S.answered?Math.round(S.correct/S.answered*100):0,fa=weak().filter(w=>w.p<70).slice(0,3);
+ const rqi=rq?rq.ch.findIndex(x=>x<0):0;
+ return`<div class="card"><div class="row sp" style="align-items:flex-start"><div><div class="k">Today</div><div class="kv">${n} / ${g}</div></div><div class="k" style="text-align:right">${S.streak||0} day streak<br>${acc}% accuracy</div></div><div class="bar" style="margin-top:14px"><b style="width:${pct}%"></b></div></div>
+ ${rq?`<button class="card" style="width:100%;text-align:left;border-color:var(--ac)" data-a="resume"><div class="k">Resume</div><b style="font-size:17px">${esc(rq.label)}</b><div class="k">Question ${(rqi<0?rq.ids.length:rqi+1)} of ${rq.ids.length}</div></button>`:''}
+ ${rs?`<button class="card" style="width:100%;text-align:left;border-color:var(--ac)" data-a="rstudy"><div class="k">Resume study</div><b style="font-size:17px">${esc(rs.label)}</b><div class="k">${rs.ids.length} cards left</div></button>`:''}
+ <div class="grid"><button class="btn" data-a="daily">Daily challenge</button><button class="btn o" style="text-align:left;font-weight:500;padding-left:18px" data-a="mock100">Mock test</button></div>
+ ${fa.length?`<div class="card" style="margin-top:12px"><b style="font-size:17px">Focus areas</b><div class="k">Topics below 70% accuracy</div>${fa.map(w=>{const c=w.p<60?'var(--no)':'var(--gold)',x=CATS.find(z=>z.id===w.c);return`<div class="fa"><div class="row sp"><span>${esc(x?nm(x.name):w.c)}</span><b style="color:${c}">${w.p}%</b></div><div class="bar"><b style="width:${w.p}%;background:${c}"></b></div></div>`}).join('')}</div>`:''}
+ ${d?`<button class="card row sp" style="width:100%;text-align:left" data-a="mist" data-due="1"><span><b>${d} mistake${d>1?'s':''} due for review</b><br><span class="mu">Clear them to earn them back</span></span><span style="color:var(--ac);font-weight:700">Start</span></button>`:''}
+ <div id="home-intelligence-slot"></div> ${homeExtras()}`}
 function catName(c){if(c==='all')return'Full mix';if(c==='mist')return'Mistakes';if(c==='saved')return'Saved';if(c==='retry')return'Retry';if(c==='daily')return'Daily challenge';if(c.startsWith('g:'))return(GR.find(g=>g.id===c.slice(2))||{}).name||c;const x=CATS.find(x=>x.id===c);return x?nm(x.name):c}
 
 /* ---------- generated mental-maths and spelling practice ---------- */
@@ -400,7 +432,7 @@ function skillV(){
 }
 
 function practiceV(){
- if(!P.g){const gs=GR.filter(g=>gCount(g.id)>0);return`<div class="grid" style="margin-bottom:10px"><button class="tile" data-a="open" data-t="all" data-g="all"><em>🎯</em><b>Full mix</b><span>${DB.length-DUP.size} questions</span></button><button class="tile" data-a="ehub"><em>📘</em><b>English Hub</b><span>Rules · Phrasal verbs · Prepositions</span></button>${gs.map(g=>`<button class="tile" data-a="grp" data-g="${esc(g.id)}"><em>${g.icon||'📚'}</em><b>${esc(nm(g.name))}</b><span>${gCount(g.id)} questions</span></button>`).join('')}</div>`}
+ if(!P.g){const gs=GR.filter(g=>gCount(g.id)>0);const f=x=>(+x).toLocaleString('en-IN');return`<button class="card hub" data-a="ehub"><small>New</small><b>English Hub</b><span class="k">Rules with examples, phrasal verbs, prepositions and topic-wise practice</span></button><div class="grid" style="margin-bottom:10px"><button class="tile" data-a="open" data-t="all" data-g="all"><b>Full mix</b><span>${f(DB.length-DUP.size)} questions</span></button>${gs.map(g=>`<button class="tile" data-a="grp" data-g="${esc(g.id)}"><b>${esc(nm(g.name))}</b><span>${f(gCount(g.id))} questions</span></button>`).join('')}</div>`}
  const g=GR.find(x=>x.id===P.g)||{},q=nz(P.q),cs=CATS.filter(c=>c.g===P.g&&CNT[c.id]&&(!q||nz(c.name).includes(q)));
  return`<div class="row" style="margin-bottom:10px"><button class="btn o" style="width:auto;padding:9px 14px" data-a="grp" data-g="">‹ Back</button><b style="flex:1">${esc(nm(g.name||''))}</b></div>
  ${g.id==='sp-math'?'<button class="tile" style="width:100%;margin-bottom:10px" data-a="skillstart" data-k="math"><em>🧠</em><b>Mind Calculation Practice</b><span>BODMAS · Number Series · Squares · Cubes · Percentage · Multiplication · Addition</span></button>':''}
@@ -423,13 +455,13 @@ function meV(){const qt=S.history.flatMap(h=>Object.entries(h.qt||{}).map(([i,v]
  <div class="card"><div class="row sp"><span><b>${user?esc(user.displayName||user.email||'Signed in'):'Not signed in'}</b><br><span class="mu" id="st">${syncText()}</span></span>${user?'<button class="btn o" style="width:auto" data-a="out">Sign out</button>':'<button class="btn" style="width:auto" data-a="sheet" data-s="in">Sign in</button>'}</div></div>
  <div class="grid"><button class="btn o" data-a="bk">Download backup</button><button class="btn o" data-a="rs">Restore backup</button></div><input id="fi" type="file" accept=".json" hidden>
  <p class="mu" style="margin:12px 2px">Catalyst ${window.CATALYST_BUILD?CATALYST_BUILD.version:''} · <a href="classic.html" style="color:var(--ac)">Open classic app</a> for reading mode, flashcards and leaderboard.</p>`}
-function quizV(){const id=Q.ids[Q.i],q=DB[id],ch=Q.ch[Q.i],done=ch>=0,last=Q.i===Q.ids.length-1,ans=Q.ch.filter(x=>x>=0).length,pct=Math.round(ans/Q.ids.length*100),elapsed=Math.round(((Q.qt&&Q.qt[Q.i])||0)/1000+(done?0:(Date.now()-(Q.qStartedAt||Date.now()))/1000));
- return`<div class="qprogress"><div class="qprogress-top"><span>Questions completed · ${elapsed}s on this question</span><b>${ans} / ${Q.ids.length} · ${pct}%</b></div><div class="qprogress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.ids.length}" aria-valuenow="${ans}"><div class="qprogress-fill" style="width:${pct}%"></div></div></div><div class="strip">${Q.ids.map((x,i)=>`<button data-a="go" data-i="${i}" aria-label="Question ${i+1}" class="${Q.ch[i]<0?'':Q.mock?'s':Q.ch[i]===DB[x].a?'r':'w'} ${i===Q.i?'c':''}"></button>`).join('')}</div>
- <div><div class="row sp"><span class="tag">${esc(catName(q.c))}</span><span class="row"><span class="tag">${Q.i+1} / ${Q.ids.length}</span><button class="star ${S.saved[id]?'on':''}" data-a="star" aria-label="Save question">${S.saved[id]?'★':'☆'}</button></span></div>
- <div class="qt">${esc(q.q)}</div>
- ${q.o.map((o,k)=>`<button class="opt ${done?(Q.mock?(k===ch?'sel':''):(k===q.a?'ok':k===ch?'no':'dim')):''}" data-a="pick" data-k="${k}" ${done&&!Q.mock?'aria-disabled="true"':''}><b>${L[k]}</b><div>${esc(o)}${done&&!Q.mock&&q.ex&&q.ex[k]?`<small>${esc(q.ex[k])}</small>`:''}</div></button>`).join('')}
- ${done&&!Q.mock?`<div class="ex" style="border-left-color:${ch===q.a?'var(--ok)':'var(--no)'}"><b style="color:${ch===q.a?'var(--ok)':'var(--no)'}">${ch===q.a?'Correct answer!':'Incorrect. Correct answer: '+L[q.a]}</b>${q.explanation?`<div style="margin-top:5px">${esc(q.explanation)}</div>`:''}</div><div class="card" style="padding:8px;margin-top:8px"><div class="row sp"><span class="mu">Confidence</span><span class="mu">${elapsed}s</span></div><div class="chips" style="margin-top:7px"><button data-a="confidence" data-c="low" class="${Q.conf&&Q.conf[Q.i]==='low'?'on':''}">Low</button><button data-a="confidence" data-c="medium" class="${!Q.conf||!Q.conf[Q.i]||Q.conf[Q.i]==='medium'?'on':''}">Medium</button><button data-a="confidence" data-c="high" class="${Q.conf&&Q.conf[Q.i]==='high'?'on':''}">High</button></div></div>`:''}</div>
- <div class="qbar"><div><button class="btn o qback" data-a="go" data-i="${Q.i-1}" ${Q.i?'':'disabled'}>Back</button><button class="btn qnext" data-a="${last?'fin':'go'}" data-i="${Q.i+1}">${last?(Q.mock?'Submit test':'Finish')+' ('+ans+'/'+Q.ids.length+')':done?'Next':'Skip'}</button><button class="btn o qpause" data-a="exit" aria-label="Pause and save progress">Ⅱ</button></div></div>`}
+function quizV(){const id=Q.ids[Q.i],q=DB[id],ch=Q.ch[Q.i],done=ch>=0,last=Q.i===Q.ids.length-1,n=Q.ids.length,ans=Q.ch.filter(x=>x>=0).length,ok=Q.ids.filter((x,i)=>Q.ch[i]>=0&&Q.ch[i]===DB[x].a).length,acc=ans?Math.round(ok/ans*100):0,el=Math.round(((Q.qt&&Q.qt[Q.i])||0)/1000+(done?0:(Date.now()-(Q.qStartedAt||Date.now()))/1000));
+ return`<div class="qh"><button class="pill" data-a="exit" aria-label="Pause and save progress">Back</button><div><b>${esc(Q.label)}</b><span class="k">Question ${Q.i+1} of ${n}</span></div>${Q.mock?`<button class="pill t" id="qtm" data-a="ask" aria-label="Submit test">${fmt(Math.max(0,Math.round((Q.end-Date.now())/1000)))}</button>`:`<button class="pill t star" data-a="star" aria-label="Save question" style="font-size:15px">${S.saved[id]?'★':'☆'} ${fmt(el)}</button>`}</div>
+ <div class="qs"><span>${Q.mock?'Answered '+ans:'Correct '+ok}</span><span>${Q.mock?'Mock test':'Accuracy '+acc+'%'}</span><span>${n-ans} left</span></div><div class="bar" style="margin-bottom:14px"><b style="width:${Math.round(ans/n*100)}%"></b></div>
+ <div class="card qt">${esc(q.q)}</div>
+ ${q.o.map((o,k)=>{const c=done?(Q.mock?(k===ch?'sel':''):(k===q.a?'ok':k===ch?'no':'dim')):'';return`<button class="opt ${c}" data-a="pick" data-k="${k}" ${done&&!Q.mock?'aria-disabled="true"':''}><b>${L[k]}</b><div>${esc(o)}${done&&!Q.mock&&q.ex&&q.ex[k]?`<small>${esc(q.ex[k])}</small>`:''}</div>${c==='ok'?'<i>✓</i>':c==='no'?'<i style="color:var(--no)">✕</i>':''}</button>`}).join('')}
+ ${done&&!Q.mock?`<div class="ex"><b style="color:${ch===q.a?'var(--ok)':'var(--no)'}">${ch===q.a?'Correct.':'Correct answer: '+L[q.a]+'.'}</b>${q.explanation?' '+esc(q.explanation):''}</div>`:''}
+ <div class="qbar"><div><button class="btn o" data-a="go" data-i="${Q.i-1}" ${Q.i?'':'disabled'}>Prev</button><span>${Q.i+1} / ${n}</span><button class="btn qnext" data-a="${last?'fin':'go'}" data-i="${Q.i+1}">${last?(Q.mock?'Submit':'Finish'):done?'Next':'Skip'}</button></div></div>`}
 function resultAnalysisV(a,c){
  const groups=new Map();
  a.ids.forEach((id,k)=>{const q=DB[id];if(!q)return;const cat=CATS.find(x=>x.id===q.c);const name=cat?cat.name:'Other';const z=groups.get(name)||{n:0,r:0,w:0,s:0};const ans=a.ch[k];z.n++;if(ans<0)z.s++;else if(ans===q.a)z.r++;else z.w++;groups.set(name,z)});
@@ -469,6 +501,7 @@ const ACT={
  grp(d){P.g=d.g||null;P.q='';render();scrollTo(0,0)},
  open(d){sheet('count',d)},
  quick(){startPractice('all','all',10)},
+ daily(){startPractice('all','all',20)},
  again(){try{const l=JSON.parse(localStorage.pscLast2);startPractice(l.g,l.t,l.n,l.mock,l.r)}catch{startPractice('all','all',10)}},
  mist(d){const ids=(d.due?due():open()).sort((a,b)=>(S.wrong[a].dueAt||0)-(S.wrong[b].dueAt||0)).slice(0,20);launch(ids,'mist','Mistakes')},
  saved(){launch(shuffle(saved()).slice(0,30),'saved','Saved questions')},
