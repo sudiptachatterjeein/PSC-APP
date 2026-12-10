@@ -400,7 +400,7 @@ function topicTargetV(){const opts=[{id:'prep-all',name:'English · Prepositions
 function homeV(){const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGoal||50,pct=Math.min(100,Math.round(n/g*100)),d=due().length,acc=S.answered?Math.round(S.correct/S.answered*100):0,fa=weak().filter(w=>w.p<70).slice(0,3);
  const rqi=rq?rq.ch.findIndex(x=>x<0):0;
  return`<div class="card"><div class="row sp" style="align-items:flex-start"><div><div class="k">Today</div><div class="kv">${n} / ${g}</div></div><div class="k" style="text-align:right">${S.streak||0} day streak<br>${acc}% accuracy</div></div><div class="bar" style="margin-top:14px"><b style="width:${pct}%"></b></div></div>
- ${learningPanel()}
+ ${scheduleFeature()}
  ${topicTargetV()}
  ${rq?`<button class="card" style="width:100%;text-align:left;border-color:var(--ac)" data-a="resume"><div class="k">Resume</div><b style="font-size:17px">${esc(rq.label)}</b><div class="k">Question ${(rqi<0?rq.ids.length:rqi+1)} of ${rq.ids.length}</div></button>`:''}
  ${rs?`<button class="card" style="width:100%;text-align:left;border-color:var(--ac)" data-a="rstudy"><div class="k">Resume study</div><b style="font-size:17px">${esc(rs.label)}</b><div class="k">${rs.ids.length} cards left</div></button>`:''}
