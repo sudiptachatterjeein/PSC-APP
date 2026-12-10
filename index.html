@@ -203,20 +203,17 @@ function finalizeQuestionData(cleanProgress){
  }
 }
 async function fetchQuestionAsset(file){
- // The Worker hostname may serve the app shell without exposing repository
- // JSON files. Fetch the published question bank directly first, then try
- // same-origin copies as offline/deployment fallbacks.
+ // Race the public CDN, GitHub raw and same-origin copies. A slow or
+ // unavailable source must not hold the learner for several 18-second waits.
  const encoded=encodeURIComponent(file);
- const raw='https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encoded;
- const cdn='https://cdn.jsdelivr.net/gh/sudiptachatterjeein/PSC-APP@main/'+encoded;
+ const cdn='https://cdn.jsdelivr.net/gh/sudiptachatterjeein/PSC-APP@main/'+encoded+'?v=20261211';
+ const raw='https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encoded+'?v=20261211';
  const local=[new URL('/'+file,location.origin).href,new URL(file,document.baseURI).href];
- // Prefer public static-file CDNs: some Cloudflare Worker routes return the app
- // shell for unknown paths, which is HTTP 200 but is not a question-bank JSON.
- const urls=[...new Set([cdn+'?v=20261210',raw+'?v=20261210',...local,cdn,raw])];
- let last;
- for(const url of urls){
-  try{
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+ const urls=[...new Set([cdn,raw,...local])],controllers=[];
+ const attempts=urls.map(url=>{
+  const controller=new AbortController();controllers.push(controller);
+  return (async()=>{
+   const timer=setTimeout(()=>controller.abort(),8000);
    try{
     const response=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});
     if(!response.ok)throw Error(file+' returned HTTP '+response.status);
@@ -226,17 +223,21 @@ async function fetchQuestionAsset(file){
     if(!data||typeof data!=='object'||!Array.isArray(data.qs))throw Error(file+' has an invalid question-bank format (expected qs array)');
     return data;
    }finally{clearTimeout(timer)}
-  }catch(e){last=e;console.warn('Question asset source failed:',url,e)}
- }
- throw last||Error('Unable to load '+file);
+  })().catch(e=>{console.warn('Question asset source failed:',url,e);throw e});
+ });
+ try{return await Promise.any(attempts)}
+ catch(e){throw Error('Could not load '+file+' from any source within 8 seconds. Check your connection and retry.')}
+ finally{controllers.forEach(x=>x.abort())}
 }
-let optionalPackLoad=null,questionDataPromise=null,questionDataReady=false,fallbackPacksLoaded=false;
+let optionalPackLoad=null,questionDataPromise=null,questionDataReady=false,fallbackPacksLoaded=false;const LOADED_PACKS=new Set();
 const yieldQuestionBatch=()=>new Promise(resolve=>{
  if(document.visibilityState==='hidden'){setTimeout(resolve,350);return}
  if('requestIdleCallback'in window)requestIdleCallback(()=>resolve(),{timeout:900});
  else setTimeout(resolve,250);
 });
 function appendQuestionPack(file,p){
+ if(LOADED_PACKS.has(file))return;
+ LOADED_PACKS.add(file);
  DB=DB.concat(p.qs);
  if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
  if(Array.isArray(p.groups))GR=GR.concat(p.groups);
@@ -248,7 +249,7 @@ async function loadOptionalQuestionPacks(){
   let added=0;
   // Load all eight English PYP sets together so Sets 4-6 are not delayed behind unrelated packs.
   // Append them in the original manifest order to preserve saved question indexes.
-  const pyp=PACKS.filter(file=>/^ssc_pyp_set_[1-8]_pack$/.test(file));
+  const pyp=PACKS.filter(file=>/^ssc_pyp_set_[1-8]_pack$/.test(file)&&!LOADED_PACKS.has(file));
   const pypResults=await Promise.allSettled(pyp.map(async file=>{
    try{return await fetchQuestionAsset(file+'.json')}
    catch(firstError){await new Promise(resolve=>setTimeout(resolve,700));return await fetchQuestionAsset(file+'.json')}
@@ -261,7 +262,7 @@ async function loadOptionalQuestionPacks(){
   });
   if(pypAdded){finalizeQuestionData(false);if(view==='home'||view==='practice')render()}
   // Load every remaining pack in manifest order; do not append PYP packs twice.
-  const remaining=PACKS.filter(file=>!pyp.includes(file));
+  const remaining=PACKS.filter(file=>!LOADED_PACKS.has(file));
   for(let start=0;start<remaining.length;start+=3){
    const batch=remaining.slice(start,start+3);
    const results=await Promise.allSettled(batch.map(file=>fetchQuestionAsset(file+'.json')));
@@ -287,24 +288,19 @@ async function loadData(){
   DB=core.qs;CATS=core.cats;GR=core.groups;
   finalizeQuestionData(false);
   render();
-  console.info('Core question bank loaded on demand:',DB.length,'questions');
+  console.info('Core question bank loaded:',DB.length,'questions');
   return;
- }catch(e){coreError=e;console.warn('Primary question bank unavailable; trying backup packs:',e)}
- for(let start=0;start<PACKS.length;start+=3){
-  const batch=PACKS.slice(start,start+3);
-  const results=await Promise.allSettled(batch.map(file=>fetchQuestionAsset(file+'.json')));
-  results.forEach((result,i)=>{
-   const file=batch[i];
-   if(result.status==='fulfilled')appendQuestionPack(file,result.value);
-   else console.warn('Question pack skipped:',file,result.reason);
-  });
-  if(start+3<PACKS.length)await yieldQuestionBatch();
- }
+ }catch(e){coreError=e;console.warn('Primary question bank unavailable; loading a fast starter bank:',e)}
+ // Never make the first practice screen wait for every optional pack.
+ // Load the eight English PYP sets concurrently, then stream the remaining
+ // subjects in the background through loadOptionalQuestionPacks().
+ const starter=PACKS.filter(file=>/^ssc_pyp_set_[1-8]_pack$/.test(file));
+ const results=await Promise.allSettled(starter.map(file=>fetchQuestionAsset(file+'.json')));
+ results.forEach((result,i)=>{if(result.status==='fulfilled')appendQuestionPack(starter[i],result.value);else console.warn('Starter pack skipped:',starter[i],result.reason)});
  finalizeQuestionData(false);
- if(!DB.length)throw Error('Unable to load the core question bank ('+(coreError&&coreError.message||'network error')+') and no backup question packs were available. Check your internet connection and tap Retry.');
- fallbackPacksLoaded=true;
+ if(!DB.length)throw Error('Core question bank unavailable ('+(coreError&&coreError.message||'network error')+') and no starter packs could be loaded. Check your connection and tap Retry.');
  render();
- console.info('Backup question banks loaded:',DB.length,'questions');
+ console.info('Fast starter question banks loaded:',DB.length,'questions');
 }
 async function ensureQuestionData(){
  if(questionDataReady&&DB.length)return;
@@ -683,8 +679,10 @@ const setSync=(st,at)=>{SY.st=st;if(at)SY.at=at;if(st==='ok'||st==='local')lastS
  function syncErrorDetail(e){const c=e&&e.code||'unknown',m=e&&e.message||String(e||'Unknown error');return c+': '+m}
  function setSyncError(e){lastSyncError=syncErrorDetail(e);console.error('Catalyst sync diagnostic:',lastSyncError);setSync('err')}
 async function loadFb(){if(fb)return fb;if(fbLoading)return fbLoading;fbLoading=(async()=>{if(!window.FIREBASE_CONFIG)throw Error('Cloud sync is not configured');const b='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
- const ld=f=>new Promise((r,j)=>{const s=document.createElement('script');s.src=b+f+'-compat.js';s.onload=r;s.onerror=()=>{s.remove();j(Error('Could not load Firebase '+f+' SDK. Check network access to www.gstatic.com.'))};document.head.append(s)});
- if(!window.firebase)await ld('app');if(!firebase.auth)await ld('auth');if(!firebase.firestore)await ld('firestore');
+ const ld=f=>new Promise((r,j)=>{const s=document.createElement('script'),timer=setTimeout(()=>{s.remove();j(Error('Timed out loading Firebase '+f+' SDK. Check your connection.'))},10000);s.src=b+f+'-compat.js';s.onload=()=>{clearTimeout(timer);r()};s.onerror=()=>{clearTimeout(timer);s.remove();j(Error('Could not load Firebase '+f+' SDK. Check network access to www.gstatic.com.'))};document.head.append(s)});
+ if(!window.firebase)await ld('app');
+ const needed=[];if(!firebase.auth)needed.push(ld('auth'));if(!firebase.firestore)needed.push(ld('firestore'));
+ await Promise.all(needed);
  const app=firebase.apps&&firebase.apps.length?firebase.app():firebase.initializeApp(FIREBASE_CONFIG);fb={auth:app.auth(),db:app.firestore()};return fb
  })().catch(e=>{fbLoading=null;throw e});return fbLoading}
 function merge(o){o=o||{};const h=new Map();[...S.history,...(o.history||[])].forEach(a=>a&&a.t&&h.set(a.t,a));S.history=[...h.values()].filter(a=>Array.isArray(a.ids)&&Array.isArray(a.ch)).sort((a,b)=>b.t-a.t).slice(0,150);
