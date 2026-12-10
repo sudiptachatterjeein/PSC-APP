@@ -6,6 +6,11 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v172 — Capsule Part 1 and Static GK (40 chapters)
+- Added **WBPSC GS MCQ Capsule Part 1** (500 MCQs) to the existing 📚 capsule subject, which now covers Parts 1–3 (1,500 MCQs).
+- Added new subject **🧭 Static GK · Focus WBCS** (`static_gk_pack.json`): the 50 practice MCQs from each of the 40 chapters (2,000 MCQs), with the PDF answer key. Chapters 9–16 are in English, the rest in Bengali.
+- Both packs are appended last in every loader, so saved progress stays valid. Cache bumped to v172.
+
 ## v171 — WBPSC GS MCQ Capsule Parts 2 & 3
 - Added 1,000 General Studies MCQs from *WBPSC Clerkship Prelims GS MCQ Capsule* Part 2 (Q501–1000) and Part 3 (Q1001–1500), stored in `wbpsc_gs_capsule_pack.json` as a new subject card **WBPSC Clerkship · GS MCQ Capsule**.
 - Each question keeps the PDF answer key and its Bengali explanation (with the WBCS/Misc source year where given).
