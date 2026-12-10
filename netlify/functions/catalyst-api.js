@@ -38,6 +38,15 @@ exports.handler = async event => {
     const s = services(); db = s.db;
     const decoded = await requireUser(event, s.auth); uid = decoded.uid;
     const b = bodyOf(event), action = String(b.action || '');
+    if (action === 'admin-overview') {
+      if (String(decoded.email || '').toLowerCase() !== 'sudiptachatterjee.work@gmail.com') throw Object.assign(new Error('Administrator access only.'), { status: 403 });
+      await rateLimit(db, uid, 'admin-overview', 30, 60 * 60 * 1000);
+      const [userSnap, attemptSnap] = await Promise.all([db.collection('users').get(), db.collection('examAttempts').where('status', '==', 'submitted').get()]);
+      const attemptsByUid = new Map(); attemptSnap.docs.forEach(doc => { const d=doc.data(); attemptsByUid.set(d.uid,(attemptsByUid.get(d.uid)||0)+1); });
+      let totalCoins=0,totalQuestionAttempts=0,totalMockTests=0;
+      const users=userSnap.docs.map(doc=>{const d=doc.data()||{};let p={};try{p=JSON.parse(d.json||'{}')}catch{};const coins=Math.max(0,Number(p.coins)||0),history=Array.isArray(p.history)?p.history:[],mocks=history.filter(x=>x&&x.mode==='exam').length,questions=Array.isArray(p.answerLog)?p.answerLog.length:0,serverMocks=attemptsByUid.get(doc.id)||0;const mockTests=Math.max(mocks,serverMocks);totalCoins+=coins;totalQuestionAttempts+=questions;totalMockTests+=mockTests;return{uid:doc.id,email:String(d.email||p.email||''),name:String(p.name||d.displayName||''),coins,mockTests,questionAttempts:questions};}).sort((x,y)=>y.coins-x.coins).slice(0,500);
+      return json(200,{totalUsers:userSnap.size,totalMockTests,totalQuestionAttempts,totalCoins,users,generatedAt:Date.now(),bandwidth:{status:'not_configured',uploadBytes:null,downloadBytes:null}});
+    }
     if (action === 'tutor') {
       await rateLimit(db, uid, 'tutor', 20, 60 * 60 * 1000);
       const apiKey = process.env.OPENAI_API_KEY;
