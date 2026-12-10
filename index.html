@@ -535,7 +535,7 @@ function meV(){const qt=S.history.flatMap(h=>Object.entries(h.qt||{}).map(([i,v]
   return`${mockTrend}<div class="card"><div class="row sp"><b>Exam readiness</b><b style="color:var(--ac)">${readiness===null?'Build your data':readiness+'/100'}</b></div><div class="bar" style="margin:8px 0"><b style="width:${readiness||0}%"></b></div><div class="mu">Based on accuracy, speed, mock experience and topic coverage. Not an exam prediction.</div></div><div class="card"><b>Question time tracker</b><div class="stats" style="margin-top:8px"><div><b>${avgSec||'—'}</b><span>Avg sec / Q</span></div><div><b>${qt.length}</b><span>Timed Qs</span></div><div><b>${lowConf}</b><span>Low confidence</span></div><div><b>${slowCats.length?slowCats[0].s+'s':'—'}</b><span>Slowest topic avg</span></div></div>${slowCats.length?'<div class="mu" style="margin-top:8px">Slow topics: '+slowCats.map(x=>esc(catName(x.k))+' · '+x.s+'s').join(' | ')+'</div>':''}</div><div class="card"><div class="chart">${days.map(d=>`<div><span>${d.n||''}</span><i style="height:${d.n/mx*44}px"></i>${d.l}</div>`).join('')}</div></div>
  <div class="card" style="display:grid;gap:10px"><label class="mu">Name<input id="nm" value="${esc(S.name)}" placeholder="Your name"></label><label class="mu">Daily goal (questions)<input id="gl" type="number" min="5" max="500" value="${S.dailyGoal||50}"></label>
  <div><div class="mu" style="margin-bottom:6px">Appearance · Theme</div><div class="grid theme-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:7px"><button class="btn o theme-choice ${th==='auto'?'active':''}" data-a="theme" data-theme="auto"><span class="theme-dot" style="background:#94a3b8"></span><span>System Default</span><span class="theme-check">${th==='auto'?'✓':''}</span></button><button class="btn o theme-choice ${th==='midnight'?'active':''}" data-a="theme" data-theme="midnight"><span class="theme-dot" style="background:#38bdf8"></span><span>Midnight Dark</span><span class="theme-check">${th==='midnight'?'✓':''}</span></button><button class="btn o theme-choice ${th==='amoled'?'active':''}" data-a="theme" data-theme="amoled"><span class="theme-dot" style="background:#000;border:1px solid #555"></span><span>AMOLED Black</span><span class="theme-check">${th==='amoled'?'✓':''}</span></button><button class="btn o theme-choice ${th==='light'?'active':''}" data-a="theme" data-theme="light"><span class="theme-dot" style="background:#64748b"></span><span>Clean Light</span><span class="theme-check">${th==='light'?'✓':''}</span></button><button class="btn o theme-choice ${th==='emerald'?'active':''}" data-a="theme" data-theme="emerald"><span class="theme-dot" style="background:#34d399"></span><span>Emerald</span><span class="theme-check">${th==='emerald'?'✓':''}</span></button><button class="btn o theme-choice ${th==='purple'?'active':''}" data-a="theme" data-theme="purple"><span class="theme-dot" style="background:#a78bfa"></span><span>Royal Purple</span><span class="theme-check">${th==='purple'?'✓':''}</span></button><button class="btn o theme-choice ${th==='copper'?'active':''}" data-a="theme" data-theme="copper"><span class="theme-dot" style="background:#d6a75d"></span><span>Graphite Copper</span><span class="theme-check">${th==='copper'?'✓':''}</span></button><button class="btn o theme-choice ${th==='ocean'?'active':''}" data-a="theme" data-theme="ocean"><span class="theme-dot" style="background:#38bdf8"></span><span>Ocean Blue</span><span class="theme-check">${th==='ocean'?'✓':''}</span></button><button class="btn o theme-choice ${th==='rose'?'active':''}" data-a="theme" data-theme="rose"><span class="theme-dot" style="background:#fb7185"></span><span>Rose Night</span><span class="theme-check">${th==='rose'?'✓':''}</span></button><button class="btn o theme-choice ${th==='forest'?'active':''}" data-a="theme" data-theme="forest"><span class="theme-dot" style="background:#86efac"></span><span>Forest Night</span><span class="theme-check">${th==='forest'?'✓':''}</span></button><button class="btn o theme-choice ${th==='sunset'?'active':''}" data-a="theme" data-theme="sunset"><span class="theme-dot" style="background:#fb923c"></span><span>Sunset Glow</span><span class="theme-check">${th==='sunset'?'✓':''}</span></button></div><div class="mu" style="font-size:11px;margin-top:7px">Selected: <b style="color:var(--ink)">${({auto:'System Default',midnight:'Midnight Dark',amoled:'AMOLED Black',light:'Clean Light',emerald:'Emerald',purple:'Royal Purple',copper:'Graphite Copper',ocean:'Ocean Blue',rose:'Rose Night',forest:'Forest Night',sunset:'Sunset Glow'})[th]||'System Default'}</b></div></div></div><div><div class="mu" style="margin-bottom:4px">Text size</div><div class="seg">${[['s','Small'],['m','Medium'],['l','Large']].map(([k,l])=>`<button class="${fs===k?'on':''}" data-a="fs" data-k="${k}">${l}</button>`).join('')}</div></div></div>
- <div class="card"><div class="row sp"><span><b>${user?esc(user.displayName||user.email||'Signed in'):'Not signed in'}</b><br><span class="mu" id="st">${syncText()}</span></span>${user?'<button class="btn o" style="width:auto" data-a="out">Sign out</button>':'<button class="btn" style="width:auto" data-a="sheet" data-s="in">Sign in</button>'}</div></div>
+ <div class="card"><div class="row sp"><span><b>${user?esc(user.displayName||user.email||'Signed in'):(authReady?'Not signed in':'Checking sign-in…')}</b><br><span class="mu" id="st">${syncText()}</span></span>${user?'<button class="btn o" style="width:auto" data-a="out">Sign out</button>':authReady?'<button class="btn" style="width:auto" data-a="sheet" data-s="in">Sign in</button>':''}</div></div>
  <div class="grid"><button class="btn o" data-a="bk">Download backup</button><button class="btn o" data-a="rs">Restore backup</button></div><input id="fi" type="file" accept=".json" hidden>
  <p class="mu" style="margin:12px 2px">Catalyst ${window.CATALYST_BUILD?CATALYST_BUILD.version:''} · <a href="classic.html" style="color:var(--ac)">Open classic app</a> for reading mode, flashcards and leaderboard.</p>
  
@@ -685,10 +685,10 @@ function sheet(kind,d){closeSheet();const s=document.createElement('div');s.clas
 function closeSheet(){document.querySelectorAll('.sheet').forEach(s=>s.remove())}
 
 /* ---------- cloud sync (same Firestore document as before: users/<uid> {json, upd}) ---------- */
-const SYNC_INTERVAL=6*60*60*1000,SYNC_KEY='psc_cloud_sync_at',PENDING_KEY='psc_cloud_pending';let syncTimer=null,syncDirty=localStorage.getItem(PENDING_KEY)==='1'||(+localStorage.getItem(SYNC_KEY)||0)<(S.upd||0);let fb=null,fbLoading=null,user=null,SY={st:'local',at:+localStorage.getItem(SYNC_KEY)||0},unsub=null,pushing=null,lastSyncError='';
+const SYNC_INTERVAL=6*60*60*1000,SYNC_KEY='psc_cloud_sync_at',PENDING_KEY='psc_cloud_pending';let syncTimer=null,syncDirty=localStorage.getItem(PENDING_KEY)==='1'||(+localStorage.getItem(SYNC_KEY)||0)<(S.upd||0);let fb=null,fbLoading=null,user=null,SY={st:'local',at:+localStorage.getItem(SYNC_KEY)||0},unsub=null,pushing=null,lastSyncError='',authReady=false,authInit=null,lastPushedUpd=0,lastRemoteUpd=0;
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
-const syncText=()=>!user?'Progress is saved on this device only':SY.st==='busy'?'Syncing…':SY.st==='err'?'Server error. Tap Sync to retry':SY.st==='off'?'Offline. Will sync when you reconnect':SY.st==='paused'?'Sync paused while app is in background':SY.at?'Synced '+ago(SY.at):'Signed in';
-function paintSync(){const b=$('#sync');if(!b)return;const st=!user?'local':SY.st;b.className=['ok','busy','err','off','paused'].includes(st)?st:'';$('#sl').textContent=!user?'Sign in':st==='busy'?'Syncing':st==='ok'?'Synced':st==='off'?'Offline':st==='paused'?'Paused':st==='err'?'Server issue':'Force Sync'}
+const syncText=()=>!user?(authReady?'Progress is saved on this device only':'Checking sign-in…'):SY.st==='busy'?'Syncing…':SY.st==='err'?'Server error. Tap Sync to retry':SY.st==='off'?'Offline. Will sync when you reconnect':SY.st==='paused'?'Sync paused while app is in background':SY.at?'Synced '+ago(SY.at):'Signed in';
+function paintSync(){const b=$('#sync');if(!b)return;const st=!user?'local':SY.st;b.className=['ok','busy','err','off','paused'].includes(st)?st:'';$('#sl').textContent=!user?(authReady?'Sign in':'Checking'):st==='busy'?'Syncing':st==='ok'?'Synced':st==='off'?'Offline':st==='paused'?'Paused':st==='err'?'Server issue':'Force Sync'}
 const setSync=(st,at)=>{SY.st=st;if(at)SY.at=at;if(st==='ok'||st==='local')lastSyncError='';paintSync();const b=$('#sync');if(b)b.title=lastSyncError||syncText();const e=$('#st');if(e)e.textContent=lastSyncError&&st==='err'?'Sync error: '+lastSyncError:syncText()};
  function syncErrorDetail(e){const c=e&&e.code||'unknown',m=e&&e.message||String(e||'Unknown error');return c+': '+m}
  function setSyncError(e){lastSyncError=syncErrorDetail(e);console.error('Catalyst sync diagnostic:',lastSyncError);setSync('err')}
@@ -710,17 +710,17 @@ function merge(o){o=o||{};const h=new Map();[...S.history,...(o.history||[])].fo
  localStorage[KEY]=JSON.stringify(S)}
 function retryCloud(fn){return fn().catch(e=>{const c=e&&e.code||'';if(!['unavailable','deadline-exceeded','aborted','internal'].includes(c))throw e;return new Promise(r=>setTimeout(r,900)).then(fn).catch(e2=>{const c2=e2&&e2.code||'';if(!['unavailable','deadline-exceeded','aborted','internal'].includes(c2))throw e2;return new Promise(r=>setTimeout(r,1800)).then(fn)})})}
 function pushCloud(){if(!user||!fb||!navigator.onLine)return Promise.resolve();const uid=user.uid;setSync('busy');
- const task=(pushing||Promise.resolve()).catch(()=>{}).then(()=>{if(!user||user.uid!==uid)return 0;const latest={json:cloudJson(),upd:Math.max(S.upd||0,Date.now())};return retryCloud(()=>fb.db.doc('users/'+uid).set(latest))});pushing=task;
+ const task=(pushing||Promise.resolve()).catch(()=>{}).then(()=>{if(!user||user.uid!==uid)return 0;const latest={json:cloudJson(),upd:Math.max(S.upd||0,Date.now())};lastPushedUpd=latest.upd;return retryCloud(()=>fb.db.doc('users/'+uid).set(latest))});pushing=task;
  task.then(()=>{if(pushing===task&&user&&user.uid===uid)setSync('ok',Date.now())},e=>{if(pushing===task)setSyncError(e)});return task}
 function scheduleCloudSync(){clearTimeout(syncTimer);if(!user||!fb||document.visibilityState==='hidden'||(+localStorage.getItem('psc_cloud_change_count')||0)<6)return;syncTimer=setTimeout(()=>{syncTimer=null;if(document.visibilityState==='visible'&&navigator.onLine&&(+localStorage.getItem('psc_cloud_change_count')||0)>=6)syncNow(false)},1400)}
 async function syncBoard(){if(!user||!fb)return;await loadFirestore();if(!fb.db)return;const uid=user.uid;try{await fb.db.doc('leaderboard/'+uid).set({name:(S.name||user.displayName||(user.email||'Student').split('@')[0]).slice(0,40),coins:Math.max(0,S.coins),quizzes:Math.max(0,S.quizzes),accuracy:S.answered?Math.round(S.correct/S.answered*100):0,activeAt:Date.now()});if(user&&user.uid===uid){leaderboardAt=0;if(view==='home')loadHomeLeaderboard(true)}}catch(e){console.warn('Leaderboard sync failed',e)}}
 function syncFailureMessage(e){const c=e&&e.code||'',m=e&&e.message||'';if(c==='permission-denied')return'Firebase permission denied. Check Firestore rules for users/{uid}.';if(c==='unauthenticated')return'Sign-in expired. Sign in again and retry.';if(c==='unavailable'||c==='deadline-exceeded')return'Firebase temporarily unavailable. Check connection.';return'Cloud sync failed'+(c?' ('+c+')':'')+(m?': '+m:'')+'. Local progress is safe.'}
 async function syncNow(manual,force){if(!navigator.onLine){setSync('off');manual&&toast('Offline. Your progress is saved locally and will sync when connected.');return}
- try{await loadFb()}catch(e){setSyncError(e);manual&&toast('Cloud sync unavailable: '+(e.message||'check your connection')+' · Local progress is safe.');return}
+ try{await initAuth()}catch(e){setSyncError(e);manual&&toast('Cloud sync unavailable: '+(e.message||'check your connection')+' · Local progress is safe.');return}
  if(!user){manual&&sheet('in');return}
  setSync('busy');try{await loadFirestore()}catch(e){setSyncError(e);manual&&toast('Cloud sync unavailable: '+(e.message||'check your connection')+' · Local progress is safe.');return}
  const last=+localStorage.getItem(SYNC_KEY)||0,pending=syncDirty||localStorage.getItem(PENDING_KEY)==='1';if(!manual&&!force&&!pending&&last&&Date.now()-last<SYNC_INTERVAL){SY.at=last;setSync('ok',last);scheduleCloudSync();return}
- const uid=user.uid;setSync('busy');try{const snap=await retryCloud(()=>fb.db.doc('users/'+uid).get());if(!user||user.uid!==uid)return;if(snap.exists){const r=snap.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0)}
+ const uid=user.uid;setSync('busy');try{const snap=await retryCloud(()=>fb.db.doc('users/'+uid).get());if(!user||user.uid!==uid)return;if(snap.exists){const r=snap.data();lastRemoteUpd=Math.max(lastRemoteUpd,+r.upd||0);merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0)}
   S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);const buffered=+localStorage.getItem('psc_cloud_change_count')||0;const cloudNeedsMerge=snap.exists?needsPush(snap.data()):true;if(manual||buffered>=6||cloudNeedsMerge){await pushCloud();if(!user||user.uid!==uid)return;await syncBoard()}else{const confirmedAt=last||Date.now();localStorage.setItem(SYNC_KEY,String(confirmedAt));localStorage.removeItem(PENDING_KEY);localStorage.removeItem('psc_cloud_change_count');SY.at=confirmedAt;syncDirty=false;setSync('ok',confirmedAt);render();return}const syncedAt=Date.now();localStorage.setItem(SYNC_KEY,String(syncedAt));localStorage.removeItem(PENDING_KEY);localStorage.removeItem('psc_cloud_change_count');SY.at=syncedAt;syncDirty=false;scheduleCloudSync();render();
   if(manual){const u=await checkUpdate().catch(e=>{console.warn('App update check failed',e);return'failed'});toast(u==='reloading'?'Progress synced. Installing the latest app…':u==='current'?'Progress synced · '+(window.CATALYST_BUILD?.version||'App')+' is current.':u==='pending'?'Progress synced. App update is still activating; tap Sync again shortly.':'Progress synced, but the app update check failed. Retry when online.')}} 
  catch(e){setSyncError(e);manual&&toast(syncFailureMessage(e)+' · Local progress is safe.')}}
@@ -749,66 +749,71 @@ function watch(uid){
  loadFirestore().then(()=>{
   if(!user||user.uid!==uid||!fb.db)return;
   unsub&&unsub();
-  unsub=fb.db.doc('users/'+uid).onSnapshot(snap=>{
+  unsub=fb.db.doc('users/'+uid).onSnapshot({includeMetadataChanges:false},snap=>{
    if(!user||user.uid!==uid||!snap.exists)return;
+   // Ignore our own pending/echoed writes; they caused the "Syncing" flicker loop.
+   if(snap.metadata&&snap.metadata.hasPendingWrites)return;
    try{
-    const remote=snap.data()||{},remoteUpd=+remote.upd||0,localUpd=+S.upd||0;
-    if(remoteUpd<=localUpd)return;
+    const remote=snap.data()||{},remoteUpd=+remote.upd||0;
+    if(remoteUpd===lastPushedUpd||remoteUpd<=lastRemoteUpd)return;
+    lastRemoteUpd=remoteUpd;
+    // Old code skipped the update when this device's upd was newer, so progress
+    // from the other device never arrived. merge() is a safe union, so always merge.
     const hadLocalChanges=syncDirty||localStorage.getItem(PENDING_KEY)==='1'||(+localStorage.getItem('psc_cloud_change_count')||0)>0;
-    const data=JSON.parse(remote.json||'{}');
-    merge(data);
+    merge(JSON.parse(remote.json||'{}'));
     S.upd=Math.max(+S.upd||0,remoteUpd);
     localStorage[KEY]=JSON.stringify(S);
-    SY.at=remoteUpd;
-    if(hadLocalChanges){
+    if(hadLocalChanges||needsPush(remote)){
      syncDirty=true;
      localStorage.setItem(PENDING_KEY,'1');
      syncNow(false,true);
     }else{
-     localStorage.setItem(SYNC_KEY,String(remoteUpd));
-     setSync('ok',remoteUpd);
+     localStorage.setItem(SYNC_KEY,String(Date.now()));
+     setSync('ok',Date.now());
      render();
     }
    }catch(e){console.warn('Catalyst realtime sync merge failed:',e);setSyncError(e)}
   },e=>{console.warn('Catalyst realtime sync listener failed:',e);setSyncError(e)});
  }).catch(e=>{console.warn('Catalyst realtime sync setup failed:',e);setSyncError(e)});
 }
-async function initAuth(){
- try{
-  await loadFb();
-  await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-  try{await fb.auth.getRedirectResult()}catch(e){authErr(e)}
- }catch(e){
-  console.warn('Firebase auth initialization failed',e);
-  setSyncError(e);
-  render();
-  return;
+function restoreSyncState(){if(!user){setSync('local');return}if(!navigator.onLine){setSync('off');return}if(lastSyncError){setSync('err');return}setSync('ok',SY.at||+localStorage.getItem(SYNC_KEY)||0)}
+/* Progress on this device belongs to one account. If a different account signs in,
+   back up the old progress and start clean so it is never merged into the wrong cloud document. */
+function adoptAccount(uid){
+ if(S.ownerUid&&S.ownerUid!==uid){
+  try{localStorage.setItem(KEY+'_backup_'+S.ownerUid,JSON.stringify(S))}catch(e){console.warn('Could not back up previous account progress',e)}
+  Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,blank());
+  try{localStorage.removeItem('pscQ')}catch{}Q=null;
+  [SYNC_KEY,PENDING_KEY,'psc_cloud_change_count'].forEach(k=>localStorage.removeItem(k));
+  SY.at=0;lastRemoteUpd=0;lastPushedUpd=0;
+  toast('Switched account. Loading this account’s progress…');
  }
- fb.auth.onAuthStateChanged(async u=>{
-  unsub&&unsub();unsub=null;
-  user=u;
-  if(!u){
-   leaderboardUid='';
-   setSync('local');
-   render();
-   return;
-  }
-  closeSheet();
-  // Update the account UI immediately. A Firestore failure must never leave
-  // the screen claiming that the student is signed out after Firebase login.
-  S.ownerUid=u.uid;
-  setSync('busy');
-  render();
-  try{
-   await syncNow(false,true);
-   if(user&&user.uid===u.uid)watch(u.uid);
-  }catch(e){
-   console.warn('Post-login sync failed:',e);
-   setSyncError(e);
-  }finally{
-   if(user&&user.uid===u.uid)render();
-  }
- });
+ S.ownerUid=uid;syncDirty=true;localStorage.setItem(PENDING_KEY,'1');localStorage[KEY]=JSON.stringify(S);
+}
+function initAuth(){
+ if(authInit)return authInit;
+ authInit=(async()=>{
+  await loadFb();
+  try{await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(e){console.warn('Auth persistence fallback',e)}
+  fb.auth.getRedirectResult().catch(authErr);
+  await new Promise(resolve=>{let first=true;
+   fb.auth.onAuthStateChanged(async u=>{
+    const wasFirst=first;first=false;authReady=true;
+    if(wasFirst)resolve();
+    unsub&&unsub();unsub=null;clearTimeout(syncTimer);
+    if(user&&u&&user.uid===u.uid){user=u;return} /* token refresh, not a new login */
+    user=u;
+    if(!u){leaderboardUid='';lastRemoteUpd=0;lastPushedUpd=0;setSync('local');render();return}
+    closeSheet();
+    adoptAccount(u.uid);
+    setSync('busy');render();
+    try{await syncNow(false,true);if(user&&user.uid===u.uid)watch(u.uid)}
+    catch(e){console.warn('Post-login sync failed:',e);setSyncError(e)}
+    finally{if(user&&user.uid===u.uid)render()}
+   });
+  });
+ })().catch(e=>{authInit=null;authReady=true;console.warn('Firebase auth initialization failed',e);setSyncError(e);render();throw e});
+ return authInit;
 }
 const authErr=e=>{const code=e&&e.code||'',messages={
  'auth/unauthorized-domain':'This website address is not enabled for Firebase sign-in. Add psc-app.skilltest.workers.dev under Firebase Console → Authentication → Settings → Authorized domains.',
@@ -826,15 +831,17 @@ const authErr=e=>{const code=e&&e.code||'',messages={
  'auth/weak-password':'Choose a password with at least 6 characters.',
  'auth/too-many-requests':'Too many attempts. Wait a little before trying again.'
 };const msg=messages[code]||e&&e.message||'Sign-in failed. Please try again.';const el=$('#se');if(el)el.textContent=msg;else toast(msg);console.error('Catalyst sign-in diagnostic:',code,msg)};
-async function emailIn(){try{const email=$('#em')?.value.trim()||'',password=$('#pw')?.value||'';if(!email||!password)throw Object.assign(new Error('Enter your email address and password.'),{code:'auth/missing-email-or-password'});await loadFb();await fb.auth.signInWithEmailAndPassword(email,password)}catch(e){authErr(e)}}
-async function emailUp(){try{const email=$('#em')?.value.trim()||'',password=$('#pw')?.value||'';if(!email||!password)throw Object.assign(new Error('Enter your email address and password.'),{code:'auth/missing-email-or-password'});if(password.length<6)throw Object.assign(new Error('Choose a password with at least 6 characters.'),{code:'auth/weak-password'});await loadFb();await fb.auth.createUserWithEmailAndPassword(email,password)}catch(e){authErr(e)}}
-async function googleIn(){try{await loadFb();await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await fb.auth.signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e&&e.code)){const msg='Google sign-in is blocked in this browser because it cannot keep the sign-in session. Open Catalyst directly in Chrome (not an in-app browser), allow pop-ups, and try again. Your local progress is safe.';const el=$('#se');if(el)el.textContent=msg;else toast(msg);console.warn('Catalyst Google sign-in requires a full browser:',e)}else authErr(e)}}
+function authBusy(on,label){document.querySelectorAll('.sheet button').forEach(b=>{b.disabled=on});const el=$('#se');if(el)el.textContent=on?(label||'Signing in…'):el.textContent}
+async function emailAuth(create){if(authBusy._on)return;try{const email=$('#em')?.value.trim()||'',password=$('#pw')?.value||'';if(!email||!password)throw Object.assign(new Error('Enter your email address and password.'),{code:'auth/missing-email-or-password'});if(create&&password.length<6)throw Object.assign(new Error('Choose a password with at least 6 characters.'),{code:'auth/weak-password'});if(!navigator.onLine)throw Object.assign(new Error('offline'),{code:'auth/network-request-failed'});authBusy._on=true;authBusy(true,create?'Creating account…':'Signing in…');await initAuth();if(create)await fb.auth.createUserWithEmailAndPassword(email,password);else await fb.auth.signInWithEmailAndPassword(email,password)}catch(e){authBusy(false);authErr(e)}finally{authBusy._on=false;if($('.sheet'))authBusy(false)}}
+const emailIn=()=>emailAuth(false),emailUp=()=>emailAuth(true);
+async function googleIn(){if(authBusy._on)return;authBusy._on=true;let p;try{authBusy(true,'Opening Google…');await initAuth();p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await fb.auth.signInWithPopup(p)}catch(e){const c=e&&e.code;if(p&&['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(c)){try{await fb.auth.signInWithRedirect(p);return}catch(e2){authErr(e2)}}else if(c==='auth/web-storage-unsupported'){const msg='Google sign-in is blocked in this browser because it cannot keep the sign-in session. Open Catalyst directly in Chrome (not an in-app browser), or use email sign-in. Your local progress is safe.';const el=$('#se');if(el)el.textContent=msg;else toast(msg)}else authErr(e)}finally{authBusy._on=false;if($('.sheet'))authBusy(false)}}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&(e.target.id==='pw'||e.target.id==='em')&&$('.sheet #pw'))emailIn()});
 function persistBeforeExit(){try{if(Q){flushQuestionTime();persistQ()}localStorage[KEY]=JSON.stringify(S)}catch(e){console.warn('Local progress flush failed',e)}}
 let lastExitFlush=0;
 function flushOnBackground(){const now=Date.now();if(now-lastExitFlush<5000)return;lastExitFlush=now;persistBeforeExit()}
 addEventListener('pagehide',()=>{clearTimeout(syncTimer);flushOnBackground()});
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(syncTimer);clearInterval(tk);flushOnBackground();setSync('paused')}else{if(Q&&Q.mock)tick();if(user){if(navigator.onLine){if(syncDirty||localStorage.getItem(PENDING_KEY)==='1')syncNow(false);else scheduleCloudSync()}else setSync('off')}}});
-addEventListener('online',()=>user&&(syncDirty||localStorage.getItem(PENDING_KEY)==='1'?syncNow(false):scheduleCloudSync()));addEventListener('offline',()=>setSync('off'));addEventListener('storage',e=>{if(e.key==='pscTheme2'){const t=e.newValue||'auto';document.documentElement.dataset.theme=t;document.documentElement.dataset.t=(['midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'dark':'light'}});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(syncTimer);clearInterval(tk);flushOnBackground();setSync('paused')}else{if(Q&&Q.mock)tick();if(user){if(navigator.onLine){if(syncDirty||localStorage.getItem(PENDING_KEY)==='1')syncNow(false);else{restoreSyncState();scheduleCloudSync()}}else setSync('off')}else if(!authReady||!fb)initAuth().catch(()=>{})}});
+addEventListener('online',()=>{if(!user){if(!authInit)initAuth().catch(()=>{});return}if(syncDirty||localStorage.getItem(PENDING_KEY)==='1')syncNow(false);else{restoreSyncState();scheduleCloudSync()}});addEventListener('offline',()=>setSync('off'));addEventListener('storage',e=>{if(e.key==='pscTheme2'){const t=e.newValue||'auto';document.documentElement.dataset.theme=t;document.documentElement.dataset.t=(['midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'dark':'light'}});
 
 
 /* ---------- boot ---------- */
@@ -846,7 +853,7 @@ ensureQuestionData().catch(e=>{
  const v=$('#v');
  if(v&&!DB.length)v.innerHTML='<div class="empty card"><b>Question bank could not load</b><p>Check your internet connection. Your saved progress is safe.</p><button class="btn" data-a="retryquestions">Retry question download</button></div>';
 });
-initAuth();
+initAuth().catch(()=>{});
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(e=>console.warn('Service worker registration failed:',e)));
 </script>
 <script src="english-hub.js"></script>

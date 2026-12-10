@@ -131,7 +131,19 @@ let desktopAuth=null,desktopDb=null,desktopUser=null,desktopCloudBusy=false,desk
 const KEY='sscq_v2';let DB=[],CATS=[],GR=[],S={},view='home',selectedGroup='all',selectedCat='all',pool=[],qi=0,answers=[],current=[],revealed=false,goal=50;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function state(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{S={}}S.answerLog=Array.isArray(S.answerLog)?S.answerLog:[];S.coinLog=Array.isArray(S.coinLog)?S.coinLog:[];S.history=Array.isArray(S.history)?S.history:[];S.wrong=S.wrong||{};S.seen=S.seen||[];S.coins=+S.coins||0;S.answered=+S.answered||0;S.correct=+S.correct||0}
-function save(){S.upd=Date.now();localStorage.setItem(KEY,JSON.stringify(S));if(desktopDb&&desktopUser){clearTimeout(desktopSaveTimer);const uid=desktopUser.uid,body={json:JSON.stringify(S),upd:S.upd};desktopSaveTimer=setTimeout(()=>{if(desktopUser&&desktopUser.uid===uid)desktopDb.doc('users/'+uid).set(body).catch(e=>console.warn('Desktop cloud save pending',e))},450)}}
+/* Union merge shared with the mobile app: never lose progress from either device. */
+function mergeRemote(remote){remote=remote||{};const byKey=(a,b,k)=>[...new Map([...(a||[]),...(b||[])].filter(Boolean).map(x=>[k(x),x])).values()];
+ S.answerLog=byKey(remote.answerLog,S.answerLog,x=>String(x.t)+':'+String(x.questionId??'')+':'+x.correct).sort((a,b)=>a.t-b.t).slice(-2000);
+ S.coinLog=byKey(remote.coinLog,S.coinLog,x=>String(x.t)+':'+String(x.delta)+':'+String(x.kind||'')).sort((a,b)=>a.t-b.t).slice(-2000);
+ S.history=byKey(remote.history,S.history,x=>x.t).sort((a,b)=>b.t-a.t).slice(0,150);
+ S.seen=[...new Set([...(remote.seen||[]),...(S.seen||[])])];
+ const w={...(remote.wrong||{})};for(const[k,v]of Object.entries(S.wrong||{}))if(!w[k]||(w[k].ts||0)<(v&&v.ts||0))w[k]=v;S.wrong=w;
+ for(const k of['coins','quizzes','correct','answered','streak','best','cleared'])S[k]=Math.max(+S[k]||0,+remote[k]||0);
+ for(const k of Object.keys(remote))if(S[k]===undefined)S[k]=remote[k];
+ S.upd=Math.max(+S.upd||0,+remote.upd||0);
+}
+let desktopReady=false;
+function save(){S.upd=Date.now();localStorage.setItem(KEY,JSON.stringify(S));if(desktopDb&&desktopUser&&desktopReady){clearTimeout(desktopSaveTimer);const uid=desktopUser.uid;desktopSaveTimer=setTimeout(async()=>{if(!desktopUser||desktopUser.uid!==uid)return;try{const ref=desktopDb.doc('users/'+uid),snap=await ref.get();if(!desktopUser||desktopUser.uid!==uid)return;if(snap.exists)mergeRemote(JSON.parse(snap.data().json||'{}'));S.ownerUid=uid;S.upd=Date.now();localStorage.setItem(KEY,JSON.stringify(S));await ref.set({json:JSON.stringify(S),upd:S.upd})}catch(e){console.warn('Desktop cloud save pending',e)}},800)}}
 const uniq=a=>[...new Set(a)];
 function groupCats(g){return CATS.filter(c=>g==='all'||c.g===g)}
 function questionsFor(g='all',c='all'){return DB.map((q,i)=>({q,i})).filter(x=>(g==='all'||(CATS.find(c=>c.id===x.q.c)||{}).g===g)&&(c==='all'||x.q.c===c))}
@@ -190,18 +202,15 @@ async function desktopLogin(mode){
 async function desktopSignOut(){if(desktopAuth)await desktopAuth.signOut()}
 function showDesktopAuth(message=''){ $('#desktopShell').hidden=true;$('#authGate').hidden=false;$('#authError').textContent=message; }
 async function startDesktopAccount(u){
- desktopUser=u;$('#authGate').hidden=true;$('#desktopShell').hidden=false;
+ if(desktopUser&&desktopUser.uid===u.uid)return; /* token refresh */
+ desktopUser=u;desktopReady=false;$('#authGate').hidden=true;$('#desktopShell').hidden=false;
  state();
+ if(S.ownerUid&&S.ownerUid!==u.uid){try{localStorage.setItem(KEY+'_backup_'+S.ownerUid,JSON.stringify(S))}catch(e){}localStorage.removeItem(KEY);state()}
  try{
   const snap=await desktopDb.doc('users/'+u.uid).get();
-  if(desktopUser&&desktopUser.uid===u.uid&&snap.exists){
-   const remote=JSON.parse(snap.data().json||'{}');
-   S={...remote,...S};
-   S.answerLog=[...new Map([...(remote.answerLog||[]),...(S.answerLog||[])].map(x=>[String(x.t)+':'+String(x.questionId),x])).values()].slice(-2000);
-   S.coinLog=[...new Map([...(remote.coinLog||[]),...(S.coinLog||[])].map(x=>[String(x.t)+':'+String(x.delta)+':'+String(x.kind),x])).values()].slice(-2000);
-   S.answered=Math.max(+remote.answered||0,+S.answered||0);S.correct=Math.max(+remote.correct||0,+S.correct||0);S.coins=Math.max(+remote.coins||0,+S.coins||0);
-   S.upd=Math.max(+remote.upd||0,+S.upd||0);localStorage.setItem(KEY,JSON.stringify(S));
-  }
+  if(desktopUser&&desktopUser.uid===u.uid&&snap.exists)mergeRemote(JSON.parse(snap.data().json||'{}'));
+  S.ownerUid=u.uid;localStorage.setItem(KEY,JSON.stringify(S));
+  desktopReady=true;
  }catch(e){console.warn('Could not restore cloud progress on desktop',e)}
  if(!desktopUser||desktopUser.uid!==u.uid)return;
  $('#accountEmail').textContent=u.email||u.displayName||'Signed in';
@@ -216,7 +225,7 @@ async function initDesktopAuth(){
   if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
   desktopAuth=firebase.auth();desktopDb=firebase.firestore();
   try{await desktopAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(e){}
-  desktopAuth.onAuthStateChanged(u=>{if(u)startDesktopAccount(u);else{desktopUser=null;showDesktopAuth()}});
+  desktopAuth.onAuthStateChanged(u=>{if(u)startDesktopAccount(u);else{desktopUser=null;desktopReady=false;showDesktopAuth()}});
   desktopAuth.getRedirectResult().catch(e=>{
    console.error('Desktop Google redirect sign-in failed',e);
    const messages={'auth/unauthorized-domain':'This website domain is not authorised in Firebase Authentication.','auth/operation-not-allowed':'Enable Google sign-in in Firebase Authentication.','auth/network-request-failed':'Network error. Check your connection and retry.'};

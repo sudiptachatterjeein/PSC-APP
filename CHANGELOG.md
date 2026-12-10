@@ -6,6 +6,17 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v201 — 2026-12-11 · Login & sync fixes
+
+- **Cross-device sync:** progress from another device is now always merged. Previously it was silently dropped whenever this device had saved more recently (or its clock was ahead).
+- **Account switching:** signing into a different account on the same device no longer merges the previous person's coins/history into the new account. The old progress is backed up locally (`sscq_v2_backup_<uid>`) and the new account starts from its own cloud copy.
+- **Sync flicker loop:** the app no longer reacts to its own Firestore writes (pending writes / echo), which caused repeated "Syncing" flashes and extra writes.
+- **Stuck status:** the sync badge no longer stays on "Paused" or "Offline" after returning to the app or reconnecting.
+- **Login at startup:** if Firebase failed to load (slow/offline start), sign-in now retries automatically on reconnect and when the user taps Sign in. Before, signing in after a failed start left the app showing "Not signed in".
+- **No "Sign in" flash:** while Firebase restores the saved session, the UI shows "Checking sign-in…" instead of briefly asking a logged-in user to sign in.
+- **Sign-in sheet:** buttons are disabled while a request is in flight (no double submits), Enter submits, and Google sign-in falls back to redirect when the popup is blocked.
+- **Desktop:** desktop.html now merges the cloud copy before every save instead of overwriting it, so it can no longer wipe progress made on the phone.
+
 ## v177 — English Grammar 20 Sets (4,000 questions)
 - Added all 4,000 questions from *English Grammar – 20 Practice Sets* (`english_grammar_20_sets.json`) under the **📘 English** subject: error spotting, fill in the blanks and choose-the-correct-answer.
 - Sorted into 13 topic chapters (Tenses, Articles, Pronouns, Conjunctions, Subject–Verb Agreement, Voice, Narration, Spelling, Nouns, Adjectives, Adverbs, Verbs, Determiners), each named "· Grammar Sets". Every question keeps the PDF answer key, the rule explanation and its set/question source.
