@@ -41,13 +41,24 @@ exports.handler = async event => {
     if (action === 'admin-overview') {
       if (String(decoded.email || '').toLowerCase() !== 'sudiptachatterjee.work@gmail.com' || decoded.email_verified !== true) throw Object.assign(new Error('Verified administrator account required.'), { status: 403 });
       await rateLimit(db, uid, 'admin-overview', 30, 60 * 60 * 1000);
-      const [userSnap, attemptSnap] = await Promise.all([db.collection('users').get(), db.collection('examAttempts').where('status', '==', 'submitted').get()]);
-      // Avoid paging through the entire Firebase Auth directory on every dashboard refresh.
-      // User identity is taken from the synced Firestore profile, with UID as a safe fallback.
-      const attemptsByUid = new Map(); attemptSnap.docs.forEach(doc => { const d=doc.data(); attemptsByUid.set(d.uid,(attemptsByUid.get(d.uid)||0)+1); });
+      // Keep the dashboard request bounded: count aggregations plus a capped profile sample.
+      // Never scan every exam attempt document during a page load.
+      const usersRef=db.collection('users');
+      const [countSnap,userSnap]=await Promise.all([
+        usersRef.count().get(),
+        usersRef.orderBy('updatedAt','desc').limit(300).get().catch(()=>usersRef.limit(300).get())
+      ]);
       let totalCoins=0,totalQuestionAttempts=0,totalMockTests=0;
-      const users=userSnap.docs.map(doc=>{const d=doc.data()||{};let p={};try{p=JSON.parse(d.json||'{}')}catch{};const coins=Math.max(0,Number(p.coins)||0),history=Array.isArray(p.history)?p.history:[],mocks=history.filter(x=>x&&x.mode==='exam').length,questions=Array.isArray(p.answerLog)?p.answerLog.length:0,serverMocks=attemptsByUid.get(doc.id)||0;const mockTests=Math.max(mocks,serverMocks);totalCoins+=coins;totalQuestionAttempts+=questions;totalMockTests+=mockTests;return{uid:doc.id,email:String(d.email||p.email||''),name:String(p.name||d.displayName||''),coins,mockTests,questionAttempts:questions};}).sort((x,y)=>y.coins-x.coins).slice(0,500);
-      return json(200,{totalUsers:userSnap.size,totalMockTests,totalQuestionAttempts,totalCoins,users,generatedAt:Date.now(),bandwidth:{status:'not_configured',uploadBytes:null,downloadBytes:null}});
+      const users=userSnap.docs.map(doc=>{
+        const d=doc.data()||{};let p={};try{p=JSON.parse(d.json||'{}')}catch{}
+        const coins=Math.max(0,Number(p.coins)||0);
+        const history=Array.isArray(p.history)?p.history:[];
+        const mockTests=history.filter(x=>x&&x.mode==='exam').length;
+        const questions=Array.isArray(p.answerLog)?p.answerLog.length:0;
+        totalCoins+=coins;totalQuestionAttempts+=questions;totalMockTests+=mockTests;
+        return{uid:doc.id,email:String(d.email||p.email||''),name:String(p.name||d.displayName||''),coins,mockTests,questionAttempts:questions};
+      }).sort((x,y)=>y.coins-x.coins);
+      return json(200,{totalUsers:countSnap.data().count,totalMockTests,totalQuestionAttempts,totalCoins,users,profileSampleSize:userSnap.size,generatedAt:Date.now(),bandwidth:{status:'not_configured',uploadBytes:null,downloadBytes:null}});
     }
     if (action === 'tutor') {
       await rateLimit(db, uid, 'tutor', 20, 60 * 60 * 1000);
