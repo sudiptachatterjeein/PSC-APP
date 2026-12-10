@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/catalyst-redesign.css?v=196">
+<link rel="stylesheet" href="/catalyst-redesign.css?v=197">
 <script>(function(){try{if(!localStorage.pscClassicLayoutV1){localStorage.pscTheme2='light';localStorage.pscClassicLayoutV1='1'}var t=localStorage.pscTheme2||'light',p=t==='dark'?'catalyst':t,d=['catalyst','midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(p)||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=p;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[localStorage.pscFs||'m'])}catch(e){document.documentElement.dataset.theme='light';document.documentElement.dataset.t='light'}})()</script>
 <style>
 :root{--bg:#f1f5f3;--s:#fff;--s2:#e7eeea;--ink:#13231f;--mu:#5d716b;--ln:#d5dfda;--ac:#0f766e;--acx:#fff;--ok:#15803d;--okb:#dcf3e3;--no:#c2410c;--nob:#fde4d8;--gold:#b45309;--tab:64px}
@@ -707,7 +707,7 @@ async function syncNow(manual){if(!navigator.onLine){setSync('off');manual&&toas
  try{await loadFirestore()}catch(e){setSyncError(e);manual&&toast('Cloud sync unavailable: '+(e.message||'check your connection')+' · Local progress is safe.');return}
  const last=+localStorage.getItem(SYNC_KEY)||0,pending=syncDirty||localStorage.getItem(PENDING_KEY)==='1';if(!manual&&!pending&&last&&Date.now()-last<SYNC_INTERVAL){SY.at=last;setSync('ok',last);scheduleCloudSync();return}
  const uid=user.uid;setSync('busy');try{const snap=await retryCloud(()=>fb.db.doc('users/'+uid).get());if(!user||user.uid!==uid)return;if(snap.exists){const r=snap.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0)}
-  S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);const buffered=+localStorage.getItem('psc_cloud_change_count')||0;if(manual||buffered>=6){await pushCloud();if(!user||user.uid!==uid)return;await syncBoard()}else{SY.at=last;setSync(last?'ok':'local',last);render();return}const syncedAt=Date.now();localStorage.setItem(SYNC_KEY,String(syncedAt));localStorage.removeItem(PENDING_KEY);localStorage.removeItem('psc_cloud_change_count');SY.at=syncedAt;syncDirty=false;scheduleCloudSync();render();
+  S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);const buffered=+localStorage.getItem('psc_cloud_change_count')||0;const cloudNeedsMerge=snap.exists?needsPush(snap.data()):true;if(manual||buffered>=6||cloudNeedsMerge){await pushCloud();if(!user||user.uid!==uid)return;await syncBoard()}else{SY.at=last;setSync(last?'ok':'local',last);render();return}const syncedAt=Date.now();localStorage.setItem(SYNC_KEY,String(syncedAt));localStorage.removeItem(PENDING_KEY);localStorage.removeItem('psc_cloud_change_count');SY.at=syncedAt;syncDirty=false;scheduleCloudSync();render();
   if(manual){const u=await checkUpdate().catch(e=>{console.warn('App update check failed',e);return'failed'});toast(u==='reloading'?'Progress synced. Installing the latest app…':u==='current'?'Progress synced · '+(window.CATALYST_BUILD?.version||'App')+' is current.':u==='pending'?'Progress synced. App update is still activating; tap Sync again shortly.':'Progress synced, but the app update check failed. Retry when online.')}} 
  catch(e){setSyncError(e);manual&&toast(syncFailureMessage(e)+' · Local progress is safe.')}}
 async function checkUpdate(){if(!('serviceWorker'in navigator))return'unsupported';
@@ -729,7 +729,7 @@ function cloudJson(){let j=JSON.stringify(S);const sz=x=>new Blob([x]).size;if(s
  if(sz(j)>1000000){delete c.history;j=JSON.stringify(c)}return j}
 function watch(uid){loadHomeLeaderboard(true);scheduleCloudSync()}
 async function initAuth(){try{await loadFb();await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);try{await fb.auth.getRedirectResult()}catch(e){authErr(e)}}catch(e){console.warn('Firebase auth initialization failed',e);setSyncError(e);return}fb.auth.onAuthStateChanged(async u=>{unsub&&unsub();unsub=null;user=u;if(!u){leaderboardUid='';setSync('local');return render()}
-  closeSheet();if(S.ownerUid&&S.ownerUid!==u.uid)S=Object.assign(blank(),{ownerUid:u.uid});S.ownerUid=u.uid;await syncNow(false);watch(u.uid)})}
+  closeSheet();/* Preserve this device's existing progress when the signed-in account changes; syncNow merges it with the cloud copy before uploading. */S.ownerUid=u.uid;await syncNow(false);watch(u.uid)})}
 const authErr=e=>{const code=e&&e.code||'',messages={
  'auth/unauthorized-domain':'This website address is not enabled for Firebase sign-in. Add psc-app.skilltest.workers.dev under Firebase Console → Authentication → Settings → Authorized domains.',
  'auth/operation-not-allowed':'This sign-in method is disabled in Firebase. Enable Email/Password or Google under Authentication → Sign-in method.',
@@ -770,6 +770,6 @@ initAuth();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(e=>console.warn('Service worker registration failed:',e)));
 </script>
 <script src="english-hub.js"></script>
-<script src="/catalyst-redesign.js?v=196"></script>
+<script src="/catalyst-redesign.js?v=197"></script>
 </body>
 </html>
