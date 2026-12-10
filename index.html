@@ -445,7 +445,7 @@ function practiceV(){
  const g=GR.find(x=>x.id===P.g)||{},q=nz(P.q),cs=CATS.filter(c=>c.g===P.g&&CNT[c.id]&&(!q||nz(c.name).includes(q)));
  return`<div class="row" style="margin-bottom:10px"><button class="btn o" style="width:auto;padding:9px 14px" data-a="grp" data-g="">‹ Back</button><b style="flex:1">${esc(nm(g.name||''))}</b></div>
  ${g.id==='sp-math'?'<button class="tile" style="width:100%;margin-bottom:10px" data-a="skillstart" data-k="math"><em>🧠</em><b>Mind Calculation Practice</b><span>BODMAS · Number Series · Squares · Cubes · Percentage · Multiplication · Addition</span></button>':''}
- ${g.id==='eng'?'<button class="tile" style="width:100%;margin-bottom:10px;border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--s))" data-a="engsuper"><em>🏆</em><b>Super Test</b><span>100 mixed English questions · 100-minute timed mock · exam-style score</span></button>':''}
+ ${g.id==='eng'?'<button class="tile" style="width:100%;margin-bottom:10px;border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--s))" data-a="engsuper"><em>🏆</em><b>Super 100 · Fill in the Blanks</b><span>100 English fill-in-the-blank questions · 100-minute timed mock</span></button>':''}
  ${g.id==='eng'?'<button class="tile" style="width:100%;margin-bottom:10px" data-a="ehub"><em>📘</em><b>English Hub</b><span>Chapter-wise rules with examples · Phrasal verbs · Appropriate prepositions · Topic-wise practice</span></button>':''}
  ${g.id==='eng'?'<button class="tile" style="width:100%;margin-bottom:10px" data-a="skillstart" data-k="spelling"><em>🔤</em><b>Spelling Correction Practice</b><span>Choose the correct spelling · unlimited generated questions</span></button>':''}
  <input id="sq" placeholder="Search topics" value="${esc(P.q)}" autocomplete="off" style="margin-bottom:10px">
@@ -505,7 +505,7 @@ const ACT={
   revision(){const ids=Object.keys(S.revision||{}).filter(k=>DB[+k]&&(S.revision[k].dueAt||0)<=Date.now()).map(Number).sort((a,b)=>(S.revision[a].dueAt||0)-(S.revision[b].dueAt||0)).slice(0,50);if(ids.length)launch(ids,'revision','Smart Revision')},
   uncertain(){const m=new Map();S.history.forEach(h=>Object.entries(h.conf||{}).forEach(([i,v])=>{if(v==='low')m.set(h.ids[+i],1)}));const ids=[...m.keys()].filter(i=>DB[i]);if(ids.length)launch(shuffle(ids).slice(0,50),'uncertain','Confidence Practice');else toast('Answer questions and mark confidence to build this set.')},
   confidence(d){if(!Q)return;Q.conf=Q.conf||{};Q.conf[Q.i]=d.c;scheduleRevision(Q.ids[Q.i],Q.ch[Q.i]===DB[Q.ids[Q.i]].a,d.c);persistQ();render()},
- engsuper(){const ids=shuffle(pool('eng','all')).slice(0,100);if(!ids.length)return toast('English questions are not loaded yet');launch(ids,'g:eng','English Super Test',{mock:true,duration:100*60000})},
+ engsuper(){const blanks=pool('eng','all').filter(i=>/_{2,}|…{2,}|\.{3,}/.test(DB[i].q||''));const ids=shuffle(blanks).slice(0,100);if(!ids.length)return toast('English fill-in-the-blank questions are not loaded yet');launch(ids,'g:eng','English Super 100 · Fill in the Blanks',{mock:true,duration:100*60000})},
  mock100(){startPractice('all','all',100,true)},
  mission(){S.flags=S.flags||{};S.flags.aiMission={startedAt:Date.now(),version:1};save();render();toast('30-day exam mission started')},
  go(d){if(d.i!==undefined)return go(+d.i);view=d.v;if(d.v==='practice')P.g=null;render();scrollTo(0,0)},
