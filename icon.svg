@@ -12,6 +12,6 @@
 <path d="M256 215V326" stroke="#40bfff" stroke-width="10" stroke-linecap="round"/>
 <path d="M107 202Q171 181 226 225M405 202Q341 181 286 225" fill="none" stroke="#66cfff" stroke-width="8" stroke-linecap="round"/>
 <path d="M256 205c-17-29-42-39-58-28 8 17 23 29 58 46 35-17 50-29 58-46-16-11-41-1-58 28" fill="url(#gold)"/>
-<text x="256" y="385" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="100" font-weight="900" letter-spacing="-5" fill="#fff">PSC</text>
-<text x="256" y="438" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="39" font-weight="800" letter-spacing="1" fill="url(#gold)">QUIZ ARENA</text>
+<text x="256" y="385" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="108" font-weight="900" letter-spacing="2" fill="#fff">C</text>
+<text x="256" y="438" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="49" font-weight="900" letter-spacing="1" fill="url(#gold)">CATALYST</text>
 </svg>
