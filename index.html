@@ -160,12 +160,18 @@ nav{background:var(--s)}nav button[data-v]{order:0!important;background:none!imp
 @media(max-width:600px){
  body{background:#12111a}
  header{height:calc(72px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 20px 0;align-items:center}
- header h1{display:none!important}
+ #app:has(.catalyst-home) header h1{display:none!important}
  #coin{display:none}
  #sync{width:58px;height:58px;border-radius:22px;background:#201d2e;border:1px solid #383052;color:#a78bfa}
  #sync svg{width:27px;height:27px}
  main{padding:0 20px 28px}
  .catalyst-home{padding:0 0 24px}
+ #app:has(.catalyst-home) header{position:absolute;top:0;left:0;right:0;height:0;padding:0;border:0;background:transparent;overflow:visible}
+ #app:has(.catalyst-home) #sync{position:absolute;top:calc(env(safe-area-inset-top) + 18px);right:20px}
+ #app:has(.catalyst-home) main{padding-top:calc(env(safe-area-inset-top) + 20px)}
+ .catalyst-greeting{padding-right:76px}
+ .catalyst-wordmark{font-size:28px;line-height:1.15;margin-bottom:24px}
+
  .catalyst-greeting{font-size:16px;color:var(--mu);margin:0 0 2px}
  .catalyst-wordmark{font-size:28px;font-weight:800;letter-spacing:-.8px;margin-bottom:24px}
  .catalyst-continue{width:100%;min-height:170px;border:1px solid var(--ln);border-radius:28px;background:var(--s);color:var(--ink);padding:22px 18px;display:flex;align-items:center;gap:20px;text-align:left;margin:0 0 18px}
@@ -455,9 +461,9 @@ function topicTargetV(){const opts=[{id:'prep-all',name:'English · Prepositions
 function homeV(){
  const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGoal||50,d=due().length,fa=weak().filter(w=>w.p<70).slice(0,3),acc=S.answered?Math.round(S.correct/S.answered*100):0;
  const rqi=rq?rq.ch.findIndex(x=>x<0):0,hr=new Date().getHours(),greeting=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
- const groups=GR.filter(x=>!x.special).slice(0,3),specialGroup=GR.find(x=>x.special);
+ const pick=(id,pattern)=>GR.find(x=>x.id===id)||GR.find(x=>pattern.test(x.name)&&!x.special);const groups=[pick('eng',/^English$/i),pick('hist',/^History$/i),pick('gs',/^General Science$/i)].filter(Boolean);
  const icons=['A','H','S','★'],descs=['Grammar · Errors · OWS','Ancient to Modern','Physics · Chem · Bio','PDF question banks'];
- const groupCards=groups.map((x,i)=>'<button class="catalyst-subject" data-a="subject" data-g="'+esc(x.id)+'"><span class="catalyst-subject-icon">'+icons[i%4]+'</span><span class="catalyst-subject-copy"><b>'+esc(nm(x.name))+'</b><small>'+descs[i%4]+'</small></span><span class="catalyst-chevron">›</span></button>').join('')+'<button class="catalyst-subject" data-a="subject" data-g="'+esc(specialGroup?specialGroup.id:'all')+'"><span class="catalyst-subject-icon">★</span><span class="catalyst-subject-copy"><b>Special Section</b><small>PDF question banks</small></span><span class="catalyst-chevron">›</span></button>';
+ const groupCards=groups.map((x,i)=>'<button class="catalyst-subject" data-a="subject" data-g="'+esc(x.id)+'"><span class="catalyst-subject-icon">'+icons[i]+'</span><span class="catalyst-subject-copy"><b>'+esc(nm(x.name))+'</b><small>'+descs[i]+'</small></span><span class="catalyst-chevron">›</span></button>').join('')+'<button class="catalyst-subject" data-a="subject" data-g="special"><span class="catalyst-subject-icon">★</span><span class="catalyst-subject-copy"><b>Special Section</b><small>PDF question banks</small></span><span class="catalyst-chevron">›</span></button>';
  return '<section class="catalyst-home"><div class="catalyst-greeting">'+greeting+'</div><div class="catalyst-wordmark">Catalyst</div>'+
  (rq?'<button class="catalyst-continue" data-a="resume"><span class="catalyst-ring" style="--progress:'+Math.round((rq.ch.filter(x=>x>=0).length/Math.max(1,rq.ids.length))*100)+'%"><b>'+Math.round((rq.ch.filter(x=>x>=0).length/Math.max(1,rq.ids.length))*100)+'%</b></span><span class="catalyst-resume-copy"><small>CONTINUE</small><b>'+esc(rq.label)+'</b><strong>Resume</strong></span></button>':rs?'<button class="catalyst-continue" data-a="rstudy"><span class="catalyst-ring"><b>↗</b></span><span class="catalyst-resume-copy"><small>CONTINUE STUDY</small><b>'+esc(rs.label)+'</b><strong>Resume</strong></span></button>':'<button class="catalyst-continue" data-a="daily"><span class="catalyst-ring"><b>★</b></span><span class="catalyst-resume-copy"><small>YOUR NEXT STEP</small><b>Daily challenge</b><strong>Start practice</strong></span></button>')+
  '<div class="catalyst-stats"><div><b>['+(S.streak||0)+']</b><small>Day streak</small></div><div><b>['+acc+'%]</b><small>Accuracy</small></div><div><b>['+(S.quizzes||0)+']</b><small>Tests done</small></div></div>'+
@@ -520,6 +526,7 @@ function skillV(){
 }
 
 function practiceV(){
+ if(P.g==='special'){const sg=GR.filter(g=>g.special&&gCount(g.id)>0);return '<div class="row" style="margin-bottom:10px"><button class="btn o" style="width:auto;padding:9px 14px" data-a="grp" data-g="">‹ Back</button><b style="flex:1">Special Section</b></div><div class="list">'+sg.map(g=>'<button data-a="grp" data-g="'+esc(g.id)+'"><span>'+esc(nm(g.name))+'</span><small>'+gCount(g.id)+'</small></button>').join('')+'</div>'}
  if(!P.g){const gs=GR.filter(g=>gCount(g.id)>0);const f=x=>(+x).toLocaleString('en-IN');return`${scheduleFeature()}<button class="card hub" data-a="ehub"><small>New</small><b>English Hub</b><span class="k">Rules with examples, phrasal verbs, prepositions and topic-wise practice</span></button><div class="grid" style="margin-bottom:10px"><button class="tile" data-a="open" data-t="all" data-g="all"><b>Full mix</b><span>${f(DB.length-DUP.size)} questions</span></button>${gs.map(g=>`<button class="tile" data-a="grp" data-g="${esc(g.id)}"><b>${esc(nm(g.name))}</b><span>${f(gCount(g.id))} questions</span></button>`).join('')}</div>`}
  const g=GR.find(x=>x.id===P.g)||{},q=nz(P.q),cs=CATS.filter(c=>c.g===P.g&&CNT[c.id]&&(!q||nz(c.name).includes(q)));
  return`<div class="row" style="margin-bottom:10px"><button class="btn o" style="width:auto;padding:9px 14px" data-a="grp" data-g="">‹ Back</button><b style="flex:1">${esc(nm(g.name||''))}</b></div>
