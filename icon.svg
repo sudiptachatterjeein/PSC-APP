@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" fill="#0f766e"/>
-<path d="M346.4 180.2A118 118 0 1 0 346.4 331.8" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/>
-<circle cx="374" cy="256" r="25" fill="#fbbf24"/>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0878ff"/><stop offset=".55" stop-color="#0737b8"/><stop offset="1" stop-color="#07134e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff06a"/><stop offset="1" stop-color="#ffad00"/></linearGradient>
+ <linearGradient id="book" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bcecff"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<path d="M35 110Q145 5 256 65Q367 5 477 110V390Q367 475 256 445Q145 475 35 390Z" fill="#fff" opacity=".045"/>
+<path d="M256 65l13 39 41 1-33 25 12 40-33-24-34 24 13-40-33-25 41-1z" fill="url(#gold)"/>
+<path d="M85 190Q165 143 250 215V316Q166 257 85 290Z" fill="url(#book)"/>
+<path d="M427 190Q347 143 262 215V316Q346 257 427 290Z" fill="url(#book)"/>
+<path d="M256 215V326" stroke="#40bfff" stroke-width="10" stroke-linecap="round"/>
+<path d="M107 202Q171 181 226 225M405 202Q341 181 286 225" fill="none" stroke="#66cfff" stroke-width="8" stroke-linecap="round"/>
+<path d="M256 205c-17-29-42-39-58-28 8 17 23 29 58 46 35-17 50-29 58-46-16-11-41-1-58 28" fill="url(#gold)"/>
+<text x="256" y="385" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="100" font-weight="900" letter-spacing="-5" fill="#fff">PSC</text>
+<text x="256" y="438" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="39" font-weight="800" letter-spacing="1" fill="url(#gold)">QUIZ ARENA</text>
 </svg>
