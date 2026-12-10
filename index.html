@@ -233,6 +233,27 @@ nav{background:var(--s)}nav button[data-v]{order:0!important;background:none!imp
 }
 
 @media(max-width:600px){nav#tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;transition:none!important}nav#tabs button:active{transform:scale(.97);opacity:.88}}
+
+/* One consistent Sync control across every Catalyst tab */
+@media(max-width:600px){
+ #app header #sync{
+  width:52px!important;min-width:52px!important;max-width:52px!important;
+  height:52px!important;min-height:52px!important;flex:0 0 52px!important;
+  padding:0!important;gap:0!important;border-radius:19px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;white-space:nowrap!important;
+  background:#201d2e!important;border:1px solid #383052!important;
+  color:#a78bfa!important;box-sizing:border-box!important;
+ }
+ #app header #sync svg{display:block!important;width:25px!important;height:25px!important;flex:none!important}
+ #app header #sync i,#app header #sync #sl{display:none!important}
+ #app header #sync.ok{border-color:#315b49!important;color:#54d6a5!important}
+ #app header #sync.busy{border-color:#80652c!important;color:#f2bf58!important}
+ #app header #sync.off,#app header #sync.paused{border-color:#74404a!important;color:#f18b98!important}
+ #app header #sync.err{border-color:#74404a!important;color:#f18b98!important}
+ #app header #sync:active{transform:scale(.96)}
+}
+
 </style>
 </head>
 <body>
