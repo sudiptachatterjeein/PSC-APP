@@ -29,18 +29,22 @@ self.addEventListener('fetch',event=>{
     return response;
    }catch(error){return cached||await cache.match('/index.html')||Response.error()}
   }
-  // Question banks are network-first so a successful deployment cannot leave
-  // the app stuck on an obsolete cached JSON payload.
+  // Question banks use stale-while-revalidate: show the cached copy instantly,
+  // then refresh it quietly so the next launch has the latest questions.
   if(url.pathname.endsWith('.json')){
-   try{
-    const response=await fetch(request,{cache:'no-store'});
+   const refresh=fetch(request,{cache:'no-store'}).then(response=>{
     if(response&&response.ok){
      const clone=response.clone();
      if(clone.headers.get('content-type')?.includes('json'))cache.put(url.pathname,clone).catch(()=>{});
-     return response;
     }
+    return response;
+   });
+   if(cached){refresh.catch(error=>console.warn('Question bank refresh skipped:',error));return cached}
+   try{
+    const response=await refresh;
+    if(response&&response.ok)return response;
     throw new Error('Question asset request failed: '+response.status);
-   }catch(error){return cached||Response.error()}
+   }catch(error){return Response.error()}
   }
   if(cached)return cached;
   try{
