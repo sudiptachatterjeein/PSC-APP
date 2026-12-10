@@ -744,11 +744,15 @@ addEventListener('online',()=>user&&(syncDirty||localStorage.getItem(PENDING_KEY
 
 /* ---------- boot ---------- */
 render();
-// Question banks are intentionally not downloaded at startup. The first
-// subject/practice action calls ensureQuestionData() and downloads them then.
-// Cloud sign-in and progress sync must not wait for optional question packs.
+// Restore full question-bank loading on startup. The core bank becomes available
+// first; additional packs continue loading in the background without blocking UI.
+ensureQuestionData().catch(e=>{
+ console.error('Catalyst startup question-bank load failed:',e);
+ const v=$('#v');
+ if(v&&!DB.length)v.innerHTML='<div class="empty card"><b>Question bank could not load</b><p>Check your internet connection. Your saved progress is safe.</p><button class="btn" data-a="retryquestions">Retry question download</button></div>';
+});
 initAuth();
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{}));
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(e=>console.warn('Service worker registration failed:',e)));
 </script>
 <script src="english-hub.js"></script>
 </body>
