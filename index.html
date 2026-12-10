@@ -527,16 +527,34 @@ const ACT={
  close(){closeSheet()}
 };
 /* ---------- Android / browser back navigation ---------- */
-// Keep two in-app history entries so device Back is handled here rather than
-// closing the installed PWA or leaving the app.
+// Return to the app home from inner screens. On home, require a second
+// Back press within 2 seconds before allowing Android/browser to exit.
 const seedBackHistory=()=>history.pushState({pscAppBackGuard:true},'',location.href);
+let lastHomeBackAt=0;
 seedBackHistory();
 window.addEventListener('popstate',()=>{
- if(document.querySelector('.sheet'))closeSheet();
- else if(view==='quiz'||view==='study')ACT.exit();
- else if(view!=='home'){view='home';render();scrollTo(0,0)}
- // Re-arm only inside the app; allow Android Back to exit from Home.
- if(view!=='home'||document.querySelector('.sheet'))seedBackHistory();
+ if(document.querySelector('.sheet')){
+  closeSheet();
+  seedBackHistory();
+  return;
+ }
+ if(view==='quiz'||view==='study'){
+  ACT.exit();
+  seedBackHistory();
+  return;
+ }
+ if(view!=='home'){
+  view='home';
+  render();
+  scrollTo(0,0);
+  seedBackHistory();
+  return;
+ }
+ const now=Date.now();
+ if(now-lastHomeBackAt<=2000)return;
+ lastHomeBackAt=now;
+ toast('Press back again to exit');
+ seedBackHistory();
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=Object.assign({},b.dataset,{el:b});ACT[b.dataset.a]&&ACT[b.dataset.a](d)});
 document.addEventListener('input',e=>{if(e.target.id==='sq'){P.q=e.target.value;const p=e.target.selectionStart;render();const i=$('#sq');i.focus();i.setSelectionRange(p,p)}
