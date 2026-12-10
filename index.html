@@ -319,7 +319,7 @@ async function fetchQuestionAsset(file){
  }
  throw last||Error('Unable to load '+file);
 }
-let optionalPackLoad=null;
+let optionalPackLoad=null,questionDataPromise=null,questionDataReady=false,fallbackPacksLoaded=false;
 const yieldQuestionBatch=()=>new Promise(resolve=>{
  if(document.visibilityState==='hidden'){setTimeout(resolve,350);return}
  if('requestIdleCallback'in window)requestIdleCallback(()=>resolve(),{timeout:900});
@@ -376,10 +376,7 @@ async function loadData(){
   DB=core.qs;CATS=core.cats;GR=core.groups;
   finalizeQuestionData(false);
   render();
-  const startOptionalPacks=()=>loadOptionalQuestionPacks();
-  if('requestIdleCallback'in window)requestIdleCallback(startOptionalPacks,{timeout:1800});
-  else setTimeout(startOptionalPacks,900);
-  console.info('Core question bank loaded:',DB.length,'questions');
+  console.info('Core question bank loaded on demand:',DB.length,'questions');
   return;
  }catch(e){coreError=e;console.warn('Primary question bank unavailable; trying backup packs:',e)}
  for(let start=0;start<PACKS.length;start+=3){
@@ -394,8 +391,22 @@ async function loadData(){
  }
  finalizeQuestionData(false);
  if(!DB.length)throw Error('Unable to load the core question bank ('+(coreError&&coreError.message||'network error')+') and no backup question packs were available. Check your internet connection and tap Retry.');
+ fallbackPacksLoaded=true;
  render();
  console.info('Backup question banks loaded:',DB.length,'questions');
+}
+async function ensureQuestionData(){
+ if(questionDataReady&&DB.length)return;
+ if(questionDataPromise)return questionDataPromise;
+ const target=$('#v');
+ if(target)target.innerHTML='<div class="empty"><b>Preparing your question bank…</b><p>Downloading questions for practice. This happens only when you open a subject.</p></div>';
+ questionDataPromise=(async()=>{
+  await loadData();
+  if(!DB.length)throw Error('Question bank is empty.');
+  if(!fallbackPacksLoaded)await loadOptionalQuestionPacks();
+  questionDataReady=DB.length>0;
+ })().catch(e=>{questionDataPromise=null;throw e}).finally(()=>{if(view==='home'||view==='practice')render()});
+ return questionDataPromise;
 }
 const gCount=g=>CATS.reduce((n,c)=>n+(c.g===g?CNT[c.id]||0:0),0);
 const pool=(g,t)=>DB.map((_,i)=>i).filter(i=>!DUP.has(i)&&(t==='all'||DB[i].c===t)&&(g==='all'||CG[DB[i].c]===g));
@@ -515,7 +526,9 @@ function homeV(){
  const rqi=rq?rq.ch.findIndex(x=>x<0):0,hr=new Date().getHours(),greeting=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(S.name&&String(S.name).trim()?', '+esc(String(S.name).trim()):'');
  const pick=(id,pattern)=>GR.find(x=>x.id===id)||GR.find(x=>pattern.test(x.name)&&!x.special);const groups=[pick('eng',/^English$/i),pick('hist',/^History$/i),pick('gs',/^General Science$/i)].filter(Boolean);
  const icons=['A','H','S','★'],descs=['Grammar · Errors · OWS','Ancient to Modern','Physics · Chem · Bio','PDF question banks'];
- const groupCards=groups.map((x,i)=>'<button class="catalyst-subject" data-a="subject" data-g="'+esc(x.id)+'"><span class="catalyst-subject-icon">'+icons[i]+'</span><span class="catalyst-subject-copy"><b>'+esc(nm(x.name))+'</b><small>'+descs[i]+'</small></span><span class="catalyst-chevron">›</span></button>').join('')+'<button class="catalyst-subject" data-a="subject" data-g="special"><span class="catalyst-subject-icon">★</span><span class="catalyst-subject-copy"><b>Special Section</b><small>PDF question banks</small></span><span class="catalyst-chevron">›</span></button>';
+ const fallbackGroups=[{id:'eng',name:'English'},{id:'hist',name:'History'},{id:'gs',name:'General Science'}];
+ const visibleGroups=groups.length?groups:fallbackGroups;
+ const groupCards=visibleGroups.map((x,i)=>'<button class="catalyst-subject" data-a="subject" data-g="'+esc(x.id)+'"><span class="catalyst-subject-icon">'+icons[i]+'</span><span class="catalyst-subject-copy"><b>'+esc(nm(x.name))+'</b><small>'+descs[i]+'</small></span><span class="catalyst-chevron">›</span></button>').join('')+'<button class="catalyst-subject" data-a="subject" data-g="special"><span class="catalyst-subject-icon">★</span><span class="catalyst-subject-copy"><b>Special Section</b><small>PDF question banks</small></span><span class="catalyst-chevron">›</span></button>';
  return '<section class="catalyst-home"><div class="catalyst-greeting">'+greeting+'</div><div class="catalyst-wordmark">Catalyst</div>'+
  (rq?'<button class="catalyst-continue" data-a="resume"><span class="catalyst-ring" style="--progress:'+Math.round((rq.ch.filter(x=>x>=0).length/Math.max(1,rq.ids.length))*100)+'%"><b>'+Math.round((rq.ch.filter(x=>x>=0).length/Math.max(1,rq.ids.length))*100)+'%</b></span><span class="catalyst-resume-copy"><small>CONTINUE</small><b>'+esc(rq.label)+'</b><strong>Resume</strong></span></button>':rs?'<button class="catalyst-continue" data-a="rstudy"><span class="catalyst-ring"><b>↗</b></span><span class="catalyst-resume-copy"><small>CONTINUE STUDY</small><b>'+esc(rs.label)+'</b><strong>Resume</strong></span></button>':'<button class="catalyst-continue" data-a="daily"><span class="catalyst-ring"><b>★</b></span><span class="catalyst-resume-copy"><small>YOUR NEXT STEP</small><b>Daily challenge</b><strong>Start practice</strong></span></button>')+
  '<div class="catalyst-stats"><div><b>['+(S.streak||0)+']</b><small>Day streak</small></div><div><b>['+acc+'%]</b><small>Accuracy</small></div><div><b>['+(S.quizzes||0)+']</b><small>Tests done</small></div></div>'+
@@ -628,7 +641,7 @@ function resultV(){const c=calc(R.a),pct=c.n?Math.round(c.r/c.n*100):0,wr=R.a.id
  <div class="grid">${topic&&!passed?`<button class="btn" data-a="topicretry" data-t="${esc(topic)}">Retake full test</button>`:`<button class="btn" data-a="again">Practise again</button>`}<button class="btn o" data-a="go" data-v="home">Done</button></div>
  ${wr.length?`<h2>Review ${wr.length} wrong</h2>${wr.map(id=>{const q=DB[id];return`<div class="card"><div class="qt" style="font-size:15px;margin:0 0 6px">${esc(q.q)}</div><div style="color:var(--ok);font-weight:600">✓ ${esc(q.o[q.a])}</div>${q.explanation?`<div class="ex" style="margin-top:8px">${esc(q.explanation)}</div>`:''}</div>`}).join('')}`:''}`}
 const VIEWS={home:homeV,practice:practiceV,skill:skillV,review:reviewV,me:meV,quiz:quizV,study:studyV,result:resultV},TT={study:'Study',home:'Catalyst',practice:'Practice',skill:'Skill Practice',review:'Review',me:'Me',quiz:'Quiz',result:'Result'};
-function render(){document.body.classList.toggle('mock-exam',view==='quiz'&&!!Q&&!!Q.mock);const inQ=view==='quiz',inS=view==='study'&&ST;$('#app').classList.toggle('q',inQ||!!inS);$('#v').innerHTML=DB.length?VIEWS[view]():'<p class="empty">Loading questions…</p>';
+function render(){document.body.classList.toggle('mock-exam',view==='quiz'&&!!Q&&!!Q.mock);const inQ=view==='quiz',inS=view==='study'&&ST;$('#app').classList.toggle('q',inQ||!!inS);$('#v').innerHTML=DB.length?VIEWS[view]():(view==='home'?VIEWS.home():'<p class="empty">Choose a subject to download its question bank.</p>');
  $('#ex').hidden=!inS;$('#sb').hidden=!inQ;$('#sl').hidden=inQ||!!inS;if(inS)persistST();$('#ttl').textContent=inS?'Study · '+ST.label:inQ&&Q?Q.label+(Q.mock?' · Mock test':''):TT[view];$('#coin').textContent=inQ&&Q&&Q.mock?fmt(Math.max(0,Math.round((Q.end-Date.now())/1000))):'🪙 '+S.coins;$('#tabs').style.display=inQ||inS?'none':'';
  $('#tabs div').innerHTML=TABS.map(([k,l])=>`<button class="${view===k||(view==='result'&&k==='home')?'on':''}" data-a="go" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${l}</button>`).join('');paintSync();if(view==='home'){const slot=$('#home-intelligence-slot');if(slot){const fill=()=>{if(view==='home'&&slot.isConnected)slot.innerHTML=intelligenceV()};if('requestIdleCallback'in window)requestIdleCallback(fill,{timeout:700});else setTimeout(fill,80)}if(user&&fb)loadHomeLeaderboard()}}
 
@@ -712,8 +725,21 @@ window.addEventListener('popstate',()=>{
  toast('Press back again to exit');
  seedBackHistory();
 });
-document.querySelector('#tabs').addEventListener('touchstart',e=>{const b=e.target.closest('button[data-a="go"]');if(!b)return;e.preventDefault();e.stopPropagation();ACT.go({v:b.dataset.v})},{passive:false});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=Object.assign({},b.dataset,{el:b});ACT[b.dataset.a]&&ACT[b.dataset.a](d)});\n document.addEventListener('copy',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});document.addEventListener('cut',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});document.addEventListener('contextmenu',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});document.addEventListener('selectstart',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});document.addEventListener('touchmove',e=>{if(document.body.classList.contains('mock-exam')&&e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('gesturestart',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});document.addEventListener('dblclick',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});
+const QUESTION_ACTIONS=new Set(['subject','daily','quick','focus','mock100','simulation','resume','rstudy','mist','saved','revision','uncertain','scheduledtopic','open','begin','engsuper','topictarget','topicretry','again','skillstart']);
+async function dispatchAction(b){
+ const action=b.dataset.a,d=Object.assign({},b.dataset,{el:b});
+ const needsData=QUESTION_ACTIONS.has(action)||(action==='go'&&d.v==='practice');
+ if(needsData&&!DB.length){
+  b.disabled=true;
+  try{await ensureQuestionData()}
+  catch(e){toast('Question download failed. Check internet and try again.');console.error('On-demand question download failed:',e);b.disabled=false;return}
+  b.disabled=false;
+ }
+ if(ACT[action])return ACT[action](d);
+}
+document.querySelector('#tabs').addEventListener('touchstart',e=>{const b=e.target.closest('button[data-a="go"]');if(!b)return;e.preventDefault();e.stopPropagation();dispatchAction(b)},{passive:false});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;dispatchAction(b)});
+document.addEventListener('copy',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});document.addEventListener('cut',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});document.addEventListener('contextmenu',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});document.addEventListener('selectstart',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});document.addEventListener('touchmove',e=>{if(document.body.classList.contains('mock-exam')&&e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('gesturestart',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});document.addEventListener('dblclick',e=>{if(document.body.classList.contains('mock-exam'))e.preventDefault()});
 document.addEventListener('input',e=>{if(e.target.id==='sq'){P.q=e.target.value;const p=e.target.selectionStart;render();const i=$('#sq');i.focus();i.setSelectionRange(p,p)}
  if(e.target.id==='nm'){S.name=e.target.value.slice(0,40);save()}if(e.target.id==='gl'){S.dailyGoal=Math.max(5,Math.min(500,+e.target.value||50));save()}});
 document.addEventListener('change',e=>{if(e.target.id==='topicTargetSelect'){localStorage.pscTopicSelected=e.target.value;render();return}if(e.target.id!=='fi'||!e.target.files[0])return;e.target.files[0].text().then(t=>{try{merge(JSON.parse(t));save();toast('Backup restored');render()}catch{toast('That file is not a Catalyst backup')}})});
@@ -799,7 +825,8 @@ addEventListener('online',()=>user&&(syncDirty||localStorage.getItem(PENDING_KEY
 
 /* ---------- boot ---------- */
 render();
-loadData().then(()=>render()).catch(e=>{$('#v').innerHTML='<div class="empty"><b>Questions could not be loaded.</b><p>'+esc(e&&e.message?e.message:'Please check your connection.')+'</p><button class="btn" onclick="location.reload()">Retry loading</button></div>';console.error('Question bank startup failed:',e)});
+// Question banks are intentionally not downloaded at startup. The first
+// subject/practice action calls ensureQuestionData() and downloads them then.
 // Cloud sign-in and progress sync must not wait for optional question packs.
 initAuth();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{}));
