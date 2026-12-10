@@ -208,12 +208,14 @@ async function fetchQuestionAsset(file){
  let last;
  for(const url of urls){
   try{
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
    try{
-    const response=await fetch(url,{cache:'default',signal:controller.signal});
+    // Ask the service worker for a fresh network copy; it may use its last
+    // validated cache only when the network is unavailable.
+    const response=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});
     if(!response.ok)throw Error(file+' returned HTTP '+response.status);
     const data=await response.json();
-    if(!data||typeof data!=='object')throw Error(file+' has an invalid data format');
+    if(!data||typeof data!=='object'||!Array.isArray(data.qs))throw Error(file+' has an invalid question-bank format (expected qs array)');
     return data;
    }finally{clearTimeout(timer)}
   }catch(e){last=e;console.warn('Question asset source failed:',url,e)}
@@ -226,28 +228,30 @@ const yieldQuestionBatch=()=>new Promise(resolve=>{
  if('requestIdleCallback'in window)requestIdleCallback(()=>resolve(),{timeout:900});
  else setTimeout(resolve,250);
 });
+function appendQuestionPack(file,p){
+ DB=DB.concat(p.qs);
+ if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
+ if(Array.isArray(p.groups))GR=GR.concat(p.groups);
+ if(file==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
+}
 async function loadOptionalQuestionPacks(){
  if(optionalPackLoad)return optionalPackLoad;
  optionalPackLoad=(async()=>{
   let added=0;
-  // Append in the exact legacy order: saved numeric question IDs must never shift.
-  // Three-pack batches keep fetch/JSON parsing work small and yield between batches.
+  // Fetch three packs concurrently, then append in manifest order so saved IDs never shift.
   for(let start=0;start<PACKS.length;start+=3){
+   const batch=PACKS.slice(start,start+3);
+   const results=await Promise.allSettled(batch.map(file=>fetchQuestionAsset(file+'.json')));
    let batchAdded=0;
-   for(const file of PACKS.slice(start,start+3)){
-    try{
-     const p=await fetchQuestionAsset(file+'.json');
-     if(Array.isArray(p.qs))DB=DB.concat(p.qs);
-     if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
-     if(Array.isArray(p.groups))GR=GR.concat(p.groups);
-     if(file==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
-     added++;batchAdded++;
-    }catch(e){console.warn('Question pack skipped:',file,e)}
-   }
+   results.forEach((result,i)=>{
+    const file=batch[i];
+    if(result.status==='fulfilled'){appendQuestionPack(file,result.value);added++;batchAdded++}
+    else console.warn('Question pack skipped:',file,result.reason);
+   });
    if(batchAdded){finalizeQuestionData(false);render()}
    if(start+3<PACKS.length)await yieldQuestionBatch();
   }
-  console.info('Optional question packs:',added+'/'+PACKS.length,'loaded in batches; total questions:',DB.length);
+  console.info('Optional question packs:',added+'/'+PACKS.length,'loaded in parallel batches; total questions:',DB.length);
   return added;
  })().catch(e=>{optionalPackLoad=null;console.warn('Optional question packs could not be loaded:',e);return 0});
  return optionalPackLoad;
@@ -266,14 +270,15 @@ async function loadData(){
   console.info('Core question bank loaded:',DB.length,'questions');
   return;
  }catch(e){coreError=e;console.warn('Primary question bank unavailable; trying backup packs:',e)}
- for(const file of PACKS){
-  try{
-   const p=await fetchQuestionAsset(file+'.json');
-   if(Array.isArray(p.qs))DB=DB.concat(p.qs);
-   if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
-   if(Array.isArray(p.groups))GR=GR.concat(p.groups);
-   if(file==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
-  }catch(e){console.warn('Question pack skipped:',file,e)}
+ for(let start=0;start<PACKS.length;start+=3){
+  const batch=PACKS.slice(start,start+3);
+  const results=await Promise.allSettled(batch.map(file=>fetchQuestionAsset(file+'.json')));
+  results.forEach((result,i)=>{
+   const file=batch[i];
+   if(result.status==='fulfilled')appendQuestionPack(file,result.value);
+   else console.warn('Question pack skipped:',file,result.reason);
+  });
+  if(start+3<PACKS.length)await yieldQuestionBatch();
  }
  finalizeQuestionData(false);
  if(!DB.length)throw Error('Unable to load the core question bank ('+(coreError&&coreError.message||'network error')+') and no backup question packs were available. Check your internet connection and tap Retry.');
