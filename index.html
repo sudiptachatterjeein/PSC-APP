@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Catalyst</title>
 <meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.json">
@@ -121,9 +121,6 @@ nav button svg{width:23px;height:23px}
 
 @media(prefers-reduced-motion:reduce){#sync.busy svg{animation:none}}
 
-/* Basic copy deterrence: keep app content non-selectable, but preserve form editing. */
-#app,#tabs,.sheet{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#app input,#app select,#app textarea,.sheet input,.sheet select,.sheet textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 
 /* ===== Catalyst redesign (mockups) ===== */
 :root[data-theme=catalyst]{--bg:#0b1312;--s:#121e1d;--s2:#1b2a28;--ink:#eef5f3;--mu:#93a6a1;--ln:#1f2f2c;--ac:#2dd4a7;--acx:#062019;--ok:#2dd4a7;--okb:#0f302a;--no:#f07a7a;--nob:#341a1c;--gold:#f5c45e;color-scheme:dark}
@@ -696,13 +693,6 @@ addEventListener('pagehide',()=>{clearTimeout(syncTimer);flushOnBackground()});
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(syncTimer);clearInterval(tk);flushOnBackground();setSync('paused')}else{if(Q&&Q.mock)tick();if(user){if(navigator.onLine){if(syncDirty||localStorage.getItem(PENDING_KEY)==='1')syncNow(false);else scheduleCloudSync()}else setSync('off')}}});
 addEventListener('online',()=>user&&(syncDirty||localStorage.getItem(PENDING_KEY)==='1'?syncNow(false):scheduleCloudSync()));addEventListener('offline',()=>setSync('off'));addEventListener('storage',e=>{if(e.key==='pscTheme2'){const t=e.newValue||'auto';document.documentElement.dataset.theme=t;document.documentElement.dataset.t=(['midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'dark':'light'}});
 
-
-/* Discourage casual copying of displayed app content. This is not DRM/security. */
-document.addEventListener('copy',e=>{if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;if(window.getSelection&&String(window.getSelection())){const a=document.getElementById('app'),t=e.target;if(a&&(a.contains(t)||document.querySelector('.sheet')?.contains(t))){e.preventDefault();toast('Copying is disabled for app content')}}});
-document.addEventListener('cut',e=>{if(!e.target.closest('input,textarea,select,[contenteditable="true"]')&&(document.getElementById('app')?.contains(e.target)||document.querySelector('.sheet')?.contains(e.target)))e.preventDefault()});
-document.addEventListener('contextmenu',e=>{if(document.getElementById('app')?.contains(e.target)||document.querySelector('.sheet')?.contains(e.target))e.preventDefault()});
-document.addEventListener('dragstart',e=>{if(document.getElementById('app')?.contains(e.target))e.preventDefault()});
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','x','u','s','a'].includes(e.key.toLowerCase())&&!e.target.closest('input,textarea,select,[contenteditable="true"]')&&(document.getElementById('app')?.contains(e.target)||document.querySelector('.sheet')?.contains(e.target))){e.preventDefault();if(['c','x'].includes(e.key.toLowerCase()))toast('Copying is disabled for app content')} });
 
 /* ---------- boot ---------- */
 render();
