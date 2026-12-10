@@ -1,0 +1,41 @@
+/* Catalyst "OMR Sheet" theme — inspired by the answer sheets students fill in the exam hall:
+   ballpoint-navy ink, OMR magenta print, bubbles you fill for each answer. */
+:root[data-theme=omr]{--bg:#f2f3f8;--s:#fff;--s2:#eceef6;--ink:#1a2250;--mu:#5b6386;--ln:#d8dbea;--ac:#b0185a;--acx:#fff;--ok:#1e7a46;--okb:#e1f3e8;--no:#b3261e;--nob:#fbe4e2;--gold:#8f6400;--omr-rule:#f3c9da;color-scheme:light}
+:root[data-theme=omrnight]{--bg:#11132a;--s:#191c38;--s2:#22264a;--ink:#e8eaff;--mu:#9ea3cc;--ln:#2e335c;--ac:#ff5c9a;--acx:#2a0717;--ok:#5ee08f;--okb:#12321f;--no:#ff7a70;--nob:#3a1513;--gold:#f2c14e;--omr-rule:#3a2445;color-scheme:dark}
+:root:is([data-theme=omr],[data-theme=omrnight]){--cat-ink:var(--ink);--cat-muted:var(--mu);--cat-line:var(--ln);--cat-paper:var(--bg);--cat-green:var(--ac);--cat-lime:var(--ac)}
+:is([data-theme=omr],[data-theme=omrnight]) body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg)}
+:is([data-theme=omr],[data-theme=omrnight]) :is(h1,h2,#ttl){font-family:'Archivo','Hind Siliguri',system-ui,sans-serif;font-stretch:112%;letter-spacing:-.01em}
+:is([data-theme=omr],[data-theme=omrnight]) h2{font-size:1.12rem;font-weight:800;margin:20px 2px 10px}
+
+/* Header: the sheet's timing-mark strip along the top edge */
+:is([data-theme=omr],[data-theme=omrnight]) #app>header{background:var(--bg);border-bottom:0;box-shadow:inset 0 -3px 0 var(--bg),inset 0 -5px 0 var(--omr-rule)}
+:is([data-theme=omr],[data-theme=omrnight]) #app>header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--ac) 0 10px,transparent 10px 22px);opacity:.85}
+:is([data-theme=omr],[data-theme=omrnight]) #ttl{font-weight:900;color:var(--ink)}
+:is([data-theme=omr],[data-theme=omrnight]) #sync{border-radius:999px;background:var(--s);border-color:var(--ln)}
+
+/* Cards: plain paper with one ruled margin line, no floating shadows */
+:is([data-theme=omr],[data-theme=omrnight]) .card{border-radius:14px;border:1px solid var(--ln);background:var(--s);box-shadow:none;border-left:3px solid var(--omr-rule)}
+:is([data-theme=omr],[data-theme=omrnight]) .btn{border-radius:12px;font-weight:700;letter-spacing:.01em}
+:is([data-theme=omr],[data-theme=omrnight]) .btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+/* The signature: every answer option is an OMR bubble */
+:is([data-theme=omr],[data-theme=omrnight]) .opt{border-radius:14px;border:1.5px solid var(--ln);background:var(--s);gap:14px;transition:border-color .15s}
+:is([data-theme=omr],[data-theme=omrnight]) .opt b{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:transparent;border:2px solid var(--ac);color:var(--ac);font-family:'Archivo',sans-serif;font-weight:800;font-size:14px;transition:background .18s,color .18s,transform .18s}
+:is([data-theme=omr],[data-theme=omrnight]) .opt.sel{border-color:var(--ink);background:var(--s)}
+:is([data-theme=omr],[data-theme=omrnight]) .opt.sel b{background:var(--ink);border-color:var(--ink);color:var(--s);transform:scale(1.06)}
+:is([data-theme=omr],[data-theme=omrnight]) .opt.ok{background:var(--okb);border-color:var(--ok)}
+:is([data-theme=omr],[data-theme=omrnight]) .opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+:is([data-theme=omr],[data-theme=omrnight]) .opt.no{background:var(--nob);border-color:var(--no)}
+:is([data-theme=omr],[data-theme=omrnight]) .opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+
+/* Home hero: answer-sheet panel instead of a green gradient */
+:is([data-theme=omr],[data-theme=omrnight]) .cat-welcome{background:var(--ink);color:var(--bg);box-shadow:none;border-radius:20px;background-image:radial-gradient(circle at 18px 18px,transparent 7px,color-mix(in srgb,var(--ac) 55%,transparent) 7.5px 9px,transparent 9.5px);background-size:30px 30px;background-position:right -4px top -4px;background-repeat:repeat-y}
+:is([data-theme=omr],[data-theme=omrnight]) .cat-mark{background:var(--ac);color:#fff;border-radius:50%}
+
+/* Bottom tabs */
+:is([data-theme=omr],[data-theme=omrnight]) #tabs div{background:var(--s);border-top:1px solid var(--ln)}
+:is([data-theme=omr],[data-theme=omrnight]) #tabs button.on{color:var(--ac)}
+:is([data-theme=omr],[data-theme=omrnight]) #tabs button.on svg{stroke-width:2.6}
+
+:is([data-theme=omr],[data-theme=omrnight]) .toast{border-radius:999px;background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){:is([data-theme=omr],[data-theme=omrnight]) .opt b{transition:none;transform:none!important}}

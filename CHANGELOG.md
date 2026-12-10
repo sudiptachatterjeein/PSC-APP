@@ -6,6 +6,12 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v202 — 2026-12-11 · New "OMR Sheet" design
+
+- New default theme **OMR Sheet** (light) and **OMR Night** (dark), styled after exam-hall answer sheets: ballpoint-navy text, OMR-magenta accents, answer options drawn as bubbles that fill when picked, timing-mark strip under the header.
+- Existing users are moved to OMR once (dark-mode users get OMR Night); all old themes stay in Settings → Theme.
+- New file `omr-theme.css`; Archivo added for headings.
+
 ## v201 — 2026-12-11 · Login & sync fixes
 
 - **Cross-device sync:** progress from another device is now always merged. Previously it was silently dropped whenever this device had saved more recently (or its clock was ahead).
