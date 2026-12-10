@@ -9,5 +9,5 @@
     if(!response.ok) throw new Error(data.error||'Secure service request failed.');
     return data;
   }
-  window.CatalystBackend={tutor:(question,context='')=>call('tutor',{question,context}),startExam:packId=>call('exam-start',{packId}),submitExam:(attemptId,answers)=>call('exam-submit',{attemptId,answers}),getRevision:()=>call('revision-get',{}),saveRevision:items=>call('revision-save',{items})};
+  window.CatalystBackend={tutor:(question,context='')=>call('tutor',{question,context}),startExam:packId=>call('exam-start',{packId}),submitExam:(attemptId,answers)=>call('exam-submit',{attemptId,answers}),getRevision:()=>call('revision-get',{}),saveRevision:items=>call('revision-save',{items}),adminOverview:()=>call('admin-overview',{})};
 })();
