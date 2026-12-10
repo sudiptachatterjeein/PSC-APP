@@ -741,7 +741,38 @@ function needsPush(r){let same=false;try{same=JSON.stringify(canon(S))===JSON.st
 function cloudJson(){let j=JSON.stringify(S);const sz=x=>new Blob([x]).size;if(sz(j)<=900000)return j;
  const c=JSON.parse(j);c.answerLog=(c.answerLog||[]).slice(-500);c.coinLog=(c.coinLog||[]).slice(-300);c.history=(c.history||[]).slice(0,40);j=JSON.stringify(c);
  if(sz(j)>1000000){delete c.history;j=JSON.stringify(c)}return j}
-function watch(uid){loadHomeLeaderboard(true);scheduleCloudSync()}
+function watch(uid){
+ loadHomeLeaderboard(true);
+ scheduleCloudSync();
+ // Keep this device subscribed to the signed-in learner's progress document.
+ // Realtime updates are merged locally; never replace the learner's local state.
+ loadFirestore().then(()=>{
+  if(!user||user.uid!==uid||!fb.db)return;
+  unsub&&unsub();
+  unsub=fb.db.doc('users/'+uid).onSnapshot(snap=>{
+   if(!user||user.uid!==uid||!snap.exists)return;
+   try{
+    const remote=snap.data()||{},remoteUpd=+remote.upd||0,localUpd=+S.upd||0;
+    if(remoteUpd<=localUpd)return;
+    const hadLocalChanges=syncDirty||localStorage.getItem(PENDING_KEY)==='1'||(+localStorage.getItem('psc_cloud_change_count')||0)>0;
+    const data=JSON.parse(remote.json||'{}');
+    merge(data);
+    S.upd=Math.max(+S.upd||0,remoteUpd);
+    localStorage[KEY]=JSON.stringify(S);
+    SY.at=remoteUpd;
+    if(hadLocalChanges){
+     syncDirty=true;
+     localStorage.setItem(PENDING_KEY,'1');
+     syncNow(false,true);
+    }else{
+     localStorage.setItem(SYNC_KEY,String(remoteUpd));
+     setSync('ok',remoteUpd);
+     render();
+    }
+   }catch(e){console.warn('Catalyst realtime sync merge failed:',e);setSyncError(e)}
+  },e=>{console.warn('Catalyst realtime sync listener failed:',e);setSyncError(e)});
+ }).catch(e=>{console.warn('Catalyst realtime sync setup failed:',e);setSyncError(e)});
+}
 async function initAuth(){
  try{
   await loadFb();
