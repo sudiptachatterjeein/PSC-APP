@@ -131,3 +131,8 @@ The following are ongoing app capabilities, not newly introduced in every versio
 - Un-starring a saved question now syncs across devices and stays removed.
 - Search box on Practice finds any topic across all subjects.
 - Starting a new quiz asks before replacing a paused one.
+
+## v174 — English Hub
+
+- Practice → English Hub: 20 chapters of rules with right/wrong examples, 77 phrasal verbs, 145 appropriate-preposition entries, irregular verbs and plurals, and topic-wise English practice.
+- New files: `english-hub.js`, `english_ref.json`. Service-worker cache: `psc-quiz-arena-v174`.
