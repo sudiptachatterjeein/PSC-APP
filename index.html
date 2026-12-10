@@ -160,8 +160,7 @@ nav{background:var(--s)}nav button[data-v]{order:0!important;background:none!imp
 @media(max-width:600px){
  body{background:#12111a}
  header{height:calc(72px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 20px 0;align-items:center}
- header h1{font-size:0!important;line-height:0}
- header h1:after{content:'Catalyst';display:block;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.8px}
+ header h1{display:none!important}
  #coin{display:none}
  #sync{width:58px;height:58px;border-radius:22px;background:#201d2e;border:1px solid #383052;color:#a78bfa}
  #sync svg{width:27px;height:27px}
@@ -454,7 +453,7 @@ function scheduleFeature(){const items=scheduledTopics();let h='<h2>Chapter-wise
 function topicRoundNotice(id){const p=learn().topics[id]||{rounds:0};return Math.min(LEARN_ROUNDS,p.rounds||0)}
 function topicTargetV(){const opts=[{id:'prep-all',name:'English · Prepositions (All sets)',count:pool('eng','all').filter(i=>/^prep-set-/.test(DB[i].c)).length},...CATS.filter(c=>c.g==='eng'&&!/^prep-set-/.test(c.id)&&CNT[c.id]).map(c=>({id:c.id,name:nm(c.name),count:CNT[c.id]||0}))].filter(x=>x.count>0);const selected=localStorage.pscTopicSelected||'prep-all',target=S.topicTargets||{},done=target[selected]||{attempts:0,best:0,completed:false};return '<h2>Topic Target</h2><div class="card"><div class="k">Choose a chapter and master it</div><select id="topicTargetSelect" style="margin:9px 0">'+opts.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===selected?'selected':'')+'>'+esc(x.name)+' · '+x.count+' Q</option>').join('')+'</select><div class="row sp"><span class="mu">Required accuracy</span><b>95%</b></div><div class="row sp" style="margin:6px 0 10px"><span class="mu">Attempts: '+(done.attempts||0)+' · Best: '+(done.best||0)+'%</span><b style="color:'+(done.completed?'var(--ok)':'var(--gold)')+'">'+(done.completed?'Completed':'Not completed')+'</b></div><button class="btn" data-a="topictarget" data-t="'+esc(selected)+'" '+(done.completed?'disabled':'')+'>'+(done.attempts?'Continue / Retake':'Start Topic Test')+'</button><p class="mu" style="margin-top:8px">You must score 95% or more. Any score below 95% requires another full test.</p></div>'}
 function homeV(){
- const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGoal||50,acc=S.answered?Math.round(S.correct/S.answered*100):0;
+ const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGoal||50,d=due().length,fa=weak().filter(w=>w.p<70).slice(0,3),acc=S.answered?Math.round(S.correct/S.answered*100):0;
  const rqi=rq?rq.ch.findIndex(x=>x<0):0,hr=new Date().getHours(),greeting=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
  const groups=GR.filter(x=>!x.special).slice(0,4);
  const icons=['A','H','S','★'],descs=['Grammar · Errors · OWS','Ancient to Modern','Physics · Chem · Bio','PDF question banks'];
