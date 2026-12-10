@@ -216,7 +216,7 @@ async function loadOptionalQuestionPacks(){
    if(result.status==='fulfilled'){appendQuestionPack(file,result.value);added++;pypAdded++}
    else console.warn('English PYP pack skipped:',file,result.reason);
   });
-  if(pypAdded){finalizeQuestionData(false);render()}
+  if(pypAdded){finalizeQuestionData(false);if(view==='home'||view==='practice')render()}
   // Load every remaining pack in manifest order; do not append PYP packs twice.
   const remaining=PACKS.filter(file=>!pyp.includes(file));
   for(let start=0;start<remaining.length;start+=3){
@@ -228,7 +228,7 @@ async function loadOptionalQuestionPacks(){
     if(result.status==='fulfilled'){appendQuestionPack(file,result.value);added++;batchAdded++}
     else console.warn('Question pack skipped:',file,result.reason);
    });
-   if(batchAdded){finalizeQuestionData(false);render()}
+   if(batchAdded){finalizeQuestionData(false);if(view==='home'||view==='practice')render()}
    if(start+3<remaining.length)await yieldQuestionBatch();
   }
   console.info('Optional question packs:',added+'/'+PACKS.length,'loaded; total questions:',DB.length);
@@ -271,8 +271,9 @@ async function ensureQuestionData(){
  questionDataPromise=(async()=>{
   await loadData();
   if(!DB.length)throw Error('Question bank is empty.');
-  if(!fallbackPacksLoaded)await loadOptionalQuestionPacks();
   questionDataReady=DB.length>0;
+  // Start optional packs in the background; do not block opening the selected subject.
+  if(!fallbackPacksLoaded)loadOptionalQuestionPacks().then(()=>{if(view==='home'||view==='practice')render()});
  })().catch(e=>{questionDataPromise=null;throw e}).finally(()=>{if(view==='home'||view==='practice')render()});
  return questionDataPromise;
 }
