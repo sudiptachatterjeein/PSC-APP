@@ -203,9 +203,11 @@ function finalizeQuestionData(cleanProgress){
  }
 }
 async function fetchQuestionAsset(file){
- // Race the public CDN, GitHub raw and same-origin copies. A slow or
- // unavailable source must not hold the learner for several 18-second waits.
+ // Keep a durable same-origin copy after the first successful download. This
+ // lets the app reopen question banks when the CDN is slow or temporarily down.
  const encoded=encodeURIComponent(file);
+ const cacheName='catalyst-question-bank-v198';
+ const cacheKey=new Request(new URL('/__catalyst_question_cache__/'+encoded,location.origin).href);
  const cdn='https://cdn.jsdelivr.net/gh/sudiptachatterjeein/PSC-APP@main/'+encoded+'?v=20261211';
  const raw='https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encoded+'?v=20261211';
  const local=[new URL('/'+file,location.origin).href,new URL(file,document.baseURI).href];
@@ -213,7 +215,7 @@ async function fetchQuestionAsset(file){
  const attempts=urls.map(url=>{
   const controller=new AbortController();controllers.push(controller);
   return (async()=>{
-   const timer=setTimeout(()=>controller.abort(),8000);
+   const timer=setTimeout(()=>controller.abort(),12000);
    try{
     const response=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});
     if(!response.ok)throw Error(file+' returned HTTP '+response.status);
@@ -221,12 +223,21 @@ async function fetchQuestionAsset(file){
     if(type.includes('text/html'))throw Error(file+' returned HTML instead of JSON');
     const data=await response.json();
     if(!data||typeof data!=='object'||!Array.isArray(data.qs))throw Error(file+' has an invalid question-bank format (expected qs array)');
+    // Cache only validated JSON, never an HTML error page.
+    try{const cache=await caches.open(cacheName);await cache.put(cacheKey,new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}}))}catch(cacheError){console.warn('Question bank cache write skipped:',cacheError)}
     return data;
    }finally{clearTimeout(timer)}
   })().catch(e=>{console.warn('Question asset source failed:',url,e);throw e});
  });
  try{return await Promise.any(attempts)}
- catch(e){throw Error('Could not load '+file+' from any source within 8 seconds. Check your connection and retry.')}
+ catch(e){
+  // A previously downloaded bank is still usable if all network sources fail.
+  try{
+   const cache=await caches.open(cacheName),cached=await cache.match(cacheKey);
+   if(cached){const data=await cached.json();if(data&&Array.isArray(data.qs)){console.warn('Using saved question bank cache:',file);return data}}
+  }catch(cacheError){console.warn('Saved question bank cache unavailable:',cacheError)}
+  throw Error('Could not load '+file+' from the CDN, GitHub or app host, and no saved copy exists. Check your connection and retry.');
+ }
  finally{controllers.forEach(x=>x.abort())}
 }
 let optionalPackLoad=null,questionDataPromise=null,questionDataReady=false,fallbackPacksLoaded=false;const LOADED_PACKS=new Set();
