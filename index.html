@@ -108,7 +108,7 @@ nav button svg{width:23px;height:23px}
 .qbar{padding:9px 12px calc(10px + env(safe-area-inset-bottom))}
 .qbar div{gap:10px;align-items:center}
 .qbar .btn{min-height:50px;padding:12px 14px}
-.qbar .btn.o{width:88px;flex:0 0 88px}
+.qbar .btn.o{width:88px;flex:0 0 88px}.qbar .qback{width:64px;flex:0 0 64px}.qbar .qpause{width:54px;flex:0 0 54px;min-height:50px;font-size:20px;font-weight:800;border:1px solid var(--ac);color:var(--ac);background:var(--s2);border-radius:12px}.qbar .qnext{flex:1;min-width:0}
 .qbar .btn:not(.o){flex:1}
 #app{scroll-padding-bottom:calc(var(--tab) + 16px)}
 @media(max-width:420px){
@@ -424,7 +424,7 @@ function quizV(){const id=Q.ids[Q.i],q=DB[id],ch=Q.ch[Q.i],done=ch>=0,last=Q.i==
  <div class="qt">${esc(q.q)}</div>
  ${q.o.map((o,k)=>`<button class="opt ${done?(Q.mock?(k===ch?'sel':''):(k===q.a?'ok':k===ch?'no':'dim')):''}" data-a="pick" data-k="${k}" ${done&&!Q.mock?'aria-disabled="true"':''}><b>${L[k]}</b><div>${esc(o)}${done&&!Q.mock&&q.ex&&q.ex[k]?`<small>${esc(q.ex[k])}</small>`:''}</div></button>`).join('')}
  ${done&&!Q.mock?`<div class="ex" style="border-left-color:${ch===q.a?'var(--ok)':'var(--no)'}"><b style="color:${ch===q.a?'var(--ok)':'var(--no)'}">${ch===q.a?'Correct answer!':'Incorrect. Correct answer: '+L[q.a]}</b>${q.explanation?`<div style="margin-top:5px">${esc(q.explanation)}</div>`:''}</div><div class="card" style="padding:8px;margin-top:8px"><div class="row sp"><span class="mu">Confidence</span><span class="mu">${elapsed}s</span></div><div class="chips" style="margin-top:7px"><button data-a="confidence" data-c="low" class="${Q.conf&&Q.conf[Q.i]==='low'?'on':''}">Low</button><button data-a="confidence" data-c="medium" class="${!Q.conf||!Q.conf[Q.i]||Q.conf[Q.i]==='medium'?'on':''}">Medium</button><button data-a="confidence" data-c="high" class="${Q.conf&&Q.conf[Q.i]==='high'?'on':''}">High</button></div></div>`:''}</div>
- <div class="qbar"><div><button class="btn o" data-a="go" data-i="${Q.i-1}" ${Q.i?'':'disabled'}>Back</button><button class="btn" data-a="${last?'fin':'go'}" data-i="${Q.i+1}">${last?(Q.mock?'Submit test':'Finish')+' ('+ans+'/'+Q.ids.length+')':done?'Next':'Skip'}</button></div></div>`}
+ <div class="qbar"><div><button class="btn o qback" data-a="go" data-i="${Q.i-1}" ${Q.i?'':'disabled'}>Back</button><button class="btn qnext" data-a="${last?'fin':'go'}" data-i="${Q.i+1}">${last?(Q.mock?'Submit test':'Finish')+' ('+ans+'/'+Q.ids.length+')':done?'Next':'Skip'}</button><button class="btn o qpause" data-a="exit" aria-label="Pause and save progress">Ⅱ</button></div></div>`}
 function resultAnalysisV(a,c){
  const groups=new Map();
  a.ids.forEach((id,k)=>{const q=DB[id];if(!q)return;const cat=CATS.find(x=>x.id===q.c);const name=cat?cat.name:'Other';const z=groups.get(name)||{n:0,r:0,w:0,s:0};const ans=a.ch[k];z.n++;if(ans<0)z.s++;else if(ans===q.a)z.r++;else z.w++;groups.set(name,z)});
@@ -442,7 +442,7 @@ function resultV(){const c=calc(R.a),pct=c.n?Math.round(c.r/c.n*100):0,wr=R.a.id
  ${wr.length?`<h2>Review ${wr.length} wrong</h2>${wr.map(id=>{const q=DB[id];return`<div class="card"><div class="qt" style="font-size:15px;margin:0 0 6px">${esc(q.q)}</div><div style="color:var(--ok);font-weight:600">✓ ${esc(q.o[q.a])}</div>${q.explanation?`<div class="ex" style="margin-top:8px">${esc(q.explanation)}</div>`:''}</div>`}).join('')}`:''}`}
 const VIEWS={home:homeV,practice:practiceV,skill:skillV,review:reviewV,me:meV,quiz:quizV,study:studyV,result:resultV},TT={study:'Study',home:'Catalyst',practice:'Practice',skill:'Skill Practice',review:'Review',me:'Me',quiz:'Quiz',result:'Result'};
 function render(){const inQ=view==='quiz',inS=view==='study'&&ST;$('#app').classList.toggle('q',inQ||!!inS);$('#v').innerHTML=DB.length?VIEWS[view]():'<p class="empty">Loading questions…</p>';
- $('#ex').hidden=!(inQ||inS);$('#sb').hidden=!inQ;$('#sl').hidden=inQ||!!inS;if(inS)persistST();$('#ttl').textContent=inS?'Study · '+ST.label:inQ&&Q?Q.label+(Q.mock?' · Mock test':''):TT[view];$('#coin').textContent=inQ&&Q&&Q.mock?fmt(Math.max(0,Math.round((Q.end-Date.now())/1000))):'🪙 '+S.coins;$('#tabs').style.display=inQ||inS?'none':'';
+ $('#ex').hidden=!inS;$('#sb').hidden=!inQ;$('#sl').hidden=inQ||!!inS;if(inS)persistST();$('#ttl').textContent=inS?'Study · '+ST.label:inQ&&Q?Q.label+(Q.mock?' · Mock test':''):TT[view];$('#coin').textContent=inQ&&Q&&Q.mock?fmt(Math.max(0,Math.round((Q.end-Date.now())/1000))):'🪙 '+S.coins;$('#tabs').style.display=inQ||inS?'none':'';
  $('#tabs div').innerHTML=TABS.map(([k,l])=>`<button class="${view===k||(view==='result'&&k==='home')?'on':''}" data-a="go" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${l}</button>`).join('');paintSync();if(view==='home'){const slot=$('#home-intelligence-slot');if(slot){const fill=()=>{if(view==='home'&&slot.isConnected)slot.innerHTML=intelligenceV()};if('requestIdleCallback'in window)requestIdleCallback(fill,{timeout:700});else setTimeout(fill,80)}if(user&&fb)loadHomeLeaderboard()}}
 
 /* ---------- actions ---------- */
