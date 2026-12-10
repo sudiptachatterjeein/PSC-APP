@@ -200,18 +200,17 @@ function finalizeQuestionData(cleanProgress){
  }
 }
 async function fetchQuestionAsset(file){
- const urls=[...new Set([
-  new URL('/'+file,location.origin).href,
-  new URL(file,document.baseURI).href,
-  'https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encodeURIComponent(file)
- ])];
+ // The Worker hostname may serve the app shell without exposing repository
+ // JSON files. Fetch the published question bank directly first, then try
+ // same-origin copies as offline/deployment fallbacks.
+ const raw='https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encodeURIComponent(file);
+ const local=[new URL('/'+file,location.origin).href,new URL(file,document.baseURI).href];
+ const urls=[...new Set([raw+'?v=20261210',raw,...local])];
  let last;
  for(const url of urls){
   try{
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
    try{
-    // Ask the service worker for a fresh network copy; it may use its last
-    // validated cache only when the network is unavailable.
     const response=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});
     if(!response.ok)throw Error(file+' returned HTTP '+response.status);
     const data=await response.json();
