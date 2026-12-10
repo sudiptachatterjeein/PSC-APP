@@ -218,7 +218,9 @@ async function loadData(){
   DB=core.qs;CATS=core.cats;GR=core.groups;
   finalizeQuestionData(false);
   render();
-  loadOptionalQuestionPacks();
+  const startOptionalPacks=()=>loadOptionalQuestionPacks();
+  if('requestIdleCallback'in window)requestIdleCallback(startOptionalPacks,{timeout:1800});
+  else setTimeout(startOptionalPacks,900);
   console.info('Core question bank loaded:',DB.length,'questions');
   return;
  }catch(e){coreError=e;console.warn('Primary question bank unavailable; trying backup packs:',e)}
