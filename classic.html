@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Catalyst"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PSC Quiz Arena"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="theme-color" content="#f6f7fb"><script>var PREF=localStorage.getItem('pscTheme')||'dark',QS=localStorage.getItem('pscQS')||'m',SKIN=localStorage.getItem('pscSkin')||'indigo',SKINMODE={midnight:'dark',graphite:'dark',indigo:'dark',amoled:'dark',daylight:'light',cream:'light',emerald:'dark',gaming:'dark'},SKINBG={midnight:'#0e1318',graphite:'#121212',indigo:'#0b1020',amoled:'#000000',daylight:'#f3f5f9',cream:'#f7f2e9',emerald:'#071b16',gaming:'#15100c'};
 if(!SKINMODE[SKIN]&&SKIN!=='classic'){SKIN='midnight';try{localStorage.setItem('pscSkin',SKIN)}catch(e){}}
 function applyTheme(){var d=SKINMODE[SKIN]?SKINMODE[SKIN]==='dark':(PREF==='dark'||(PREF==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)),r=document.documentElement;r.dataset.theme=d?'dark':'light';r.dataset.skin=SKINMODE[SKIN]?SKIN:'classic';r.dataset.qs=QS;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=SKINBG[SKIN]||(d?'#0f1318':'#f6f7fb')}
 applyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}</script><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<title>Catalyst</title>
+<title>PSC Quiz Arena</title>
 <style>
 :root{--bg:#f5f2ea;--card:#fffdf8;--tx:#15171c;--mu:#6f6c62;--pr:#15171c;--pr2:#c8f03c;--ok:#16a34a;--bad:#e5484d;--wn:#f59e0b;--bd:#e8e3d6;--sh:0 1px 2px rgba(30,25,10,.04),0 14px 34px -10px rgba(40,35,15,.16);--glass:rgba(255,253,248,.8);--oksoft:#ecf8ef;--okbd:#b5e3c3;--okt:#14532d;--coin:#fff3cf;--coint:#7a5200;--soft:#efeadb;--lime:#c8f03c;--on:#c8f03c;--grad:linear-gradient(135deg,#15171c,#2b2e38)}
 @media(prefers-color-scheme:dark){:root{--bg:#0c0d10;--card:#16181d;--tx:#f1f1ea;--mu:#9a9a90;--bd:#262830;--pr:#c8f03c;--sh:0 14px 34px -12px rgba(0,0,0,.7);--glass:rgba(22,24,29,.82);--oksoft:#0f2a1a;--okbd:#1d5a35;--okt:#b7f0c8;--coin:#2b2410;--coint:#fcd34d;--soft:#1f2128;--on:#15171c;--grad:linear-gradient(135deg,#c8f03c,#8fe05a)}}
