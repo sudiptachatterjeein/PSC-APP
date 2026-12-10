@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>(function(){if(!localStorage.pscLightDefaultV1){localStorage.pscTheme2='light';localStorage.pscLightDefaultV1='1'}var t=localStorage.pscTheme2||'light',p=t==='dark'?'catalyst':t,d=['catalyst','midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(p)||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=p;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[localStorage.pscFs||'m'])})()</script>
+<script>(function(){if(!localStorage.pscClassicLayoutV1){localStorage.pscTheme2='light';localStorage.pscClassicLayoutV1='1'}var t=localStorage.pscTheme2||'light',p=t==='dark'?'catalyst':t,d=['catalyst','midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(p)||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=p;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[localStorage.pscFs||'m'])})()</script>
 <style>
 :root{--bg:#f1f5f3;--s:#fff;--s2:#e7eeea;--ink:#13231f;--mu:#5d716b;--ln:#d5dfda;--ac:#0f766e;--acx:#fff;--ok:#15803d;--okb:#dcf3e3;--no:#c2410c;--nob:#fde4d8;--gold:#b45309;--tab:64px}
 :root[data-t=dark]{--bg:#0e1614;--s:#16211e;--s2:#1e2d29;--ink:#e6efec;--mu:#8fa39d;--ln:#294039;--ac:#2dd4bf;--acx:#06201c;--ok:#4ade80;--okb:#12341f;--no:#fb923c;--nob:#3a1f12;--gold:#fbbf24}
@@ -121,138 +121,6 @@ nav button svg{width:23px;height:23px}
 
 @media(prefers-reduced-motion:reduce){#sync.busy svg{animation:none}}
 
-
-/* ===== Catalyst redesign (mockups) ===== */
-:root[data-theme=catalyst]{--bg:#0b1312;--s:#121e1d;--s2:#1b2a28;--ink:#eef5f3;--mu:#93a6a1;--ln:#1f2f2c;--ac:#2dd4a7;--acx:#062019;--ok:#2dd4a7;--okb:#0f302a;--no:#f07a7a;--nob:#341a1c;--gold:#f5c45e;color-scheme:dark}
-body{font-family:Inter,'Hind Siliguri',system-ui,sans-serif}
-header{height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 18px 0;border:0}
-header h1{font-size:28px;font-weight:700;letter-spacing:-.5px}
-.coin{font-size:14px;padding:8px 14px;background:color-mix(in srgb,var(--gold) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
-main{padding:6px 18px 18px}
-.card,.tile,.opt,.btn.o,input,select{border-radius:16px}
-.card{padding:16px;margin-bottom:12px}
-.btn{border-radius:14px;padding:14px;font-weight:700}
-.bar{height:7px;background:var(--s2)}
-.grid{gap:12px}
-.tile{min-height:96px;padding:16px;justify-content:center;gap:4px}.tile b{font-size:16px;font-weight:700}.tile span{font-size:14px}.tile em{display:none}
-.hub{display:block;width:100%;text-align:left;border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--s));padding:18px 16px;margin-bottom:12px}
-.hub small{color:var(--ac);font-weight:600;font-size:14px}.hub b{display:block;font-size:22px;margin:2px 0 4px}
-.k{font-size:14px;color:var(--mu)}.kv{font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1.1}
-.fa{margin-top:12px}.fa .row{margin-bottom:6px;font-size:16px}
-nav{background:var(--s)}nav button[data-v]{order:0!important;background:none!important;color:var(--mu)}nav button.on{color:var(--ac)!important}nav button{font-size:13px}
-/* quiz */
-#app.q header{display:none}
-.qh{display:flex;align-items:center;gap:10px;padding:10px 0 12px}.qh>div{flex:1;text-align:center;min-width:0}.qh b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{padding:9px 16px;border-radius:12px;background:var(--s);border:1px solid var(--ln);font-size:15px}.pill.t{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--bg));border-color:color-mix(in srgb,var(--gold) 30%,transparent);font-weight:600}
-.qs{display:flex;justify-content:space-between;font-size:14px;color:var(--mu);margin-bottom:10px}
-.qt{font-size:1.25em;font-weight:700;margin:12px 0}
-.opt{padding:16px;margin-bottom:12px;min-height:64px;border-width:1px}.opt b{width:32px;height:32px;border-radius:9px;font-size:15px}.opt i{margin-left:auto;color:var(--ok);font-style:normal;font-size:20px;font-weight:700}
-.opt.ok b{color:var(--acx)}.opt.dim{opacity:.55}
-.ex{border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:0}
-.qbar{background:var(--bg)}.qbar div{max-width:640px}.qbar .btn{min-height:56px}.qbar .btn.o{width:auto;flex:0 0 34%;text-align:left;padding-left:20px}.qbar span{flex:1;text-align:center;color:var(--mu)}.qbar .qnext{flex:0 0 40%}
-/* English Hub */
-.eh-seg{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:6px}.seg .on,.eh-seg .on{background:var(--ac)!important;color:var(--acx);box-shadow:none}.seg button{color:var(--mu)}.seg .on{color:var(--acx)}
-.eh-pr{background:var(--ac)!important;color:var(--acx)!important;border:0!important;margin-top:12px}
-.eh-x{color:var(--no)}.eh-ok{color:var(--ok)}
-
-/* Catalyst mobile home — reference layout */
-:root[data-theme=catalyst]{--bg:#12111a;--s:#201d2e;--s2:#302b45;--ink:#eeeaf7;--mu:#aaa4bf;--ln:#332d4b;--ac:#a78bfa;--acx:#171323}
-@media(max-width:600px){
- body{background:#12111a}
- header{height:calc(72px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 20px 0;align-items:center}
- #app:has(.catalyst-home) header h1{display:none!important}
- #coin{display:none}
- #sync{width:58px;height:58px;border-radius:22px;background:#201d2e;border:1px solid #383052;color:#a78bfa}
- #sync svg{width:27px;height:27px}
- main{padding:0 20px 28px}
- .catalyst-home{padding:0 0 24px}
- #app:has(.catalyst-home) header{position:absolute;top:0;left:0;right:0;height:0;padding:0;border:0;background:transparent;overflow:visible}
- #app:has(.catalyst-home) #sync{position:absolute;top:calc(env(safe-area-inset-top) + 18px);right:20px}
- #app:has(.catalyst-home) main{padding-top:calc(env(safe-area-inset-top) + 20px)}
- .catalyst-greeting{padding-right:76px}
- .catalyst-wordmark{font-size:28px;line-height:1.15;margin-bottom:24px}
-
- .catalyst-greeting{font-size:16px;color:var(--mu);margin:0 0 2px}
- .catalyst-wordmark{font-size:28px;font-weight:800;letter-spacing:-.8px;margin-bottom:24px}
- .catalyst-continue{width:100%;min-height:170px;border:1px solid var(--ln);border-radius:28px;background:var(--s);color:var(--ink);padding:22px 18px;display:flex;align-items:center;gap:20px;text-align:left;margin:0 0 18px}
- .catalyst-ring{width:112px;height:112px;flex:0 0 112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) var(--progress,70%),#332d4b 0);position:relative}
- .catalyst-ring:before{content:'';position:absolute;inset:10px;border-radius:50%;background:var(--s)}
- .catalyst-ring b{position:relative;font-size:24px}
- .catalyst-resume-copy{display:flex;flex-direction:column;gap:10px;min-width:0}
- .catalyst-resume-copy small{font-size:14px;letter-spacing:1.2px;color:var(--mu);font-weight:700}
- .catalyst-resume-copy b{font-size:19px;line-height:1.25}
- .catalyst-resume-copy strong{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;background:var(--ac);color:#171323;border-radius:19px;padding:12px 25px;font-size:18px;margin-top:2px}
- .catalyst-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 26px}
- .catalyst-stats>div{min-width:0;min-height:98px;background:var(--s);border:1px solid var(--ln);border-radius:22px;padding:14px 12px;display:flex;flex-direction:column;justify-content:center;gap:4px}
- .catalyst-stats b{font-size:25px;line-height:1.1;white-space:nowrap}
- .catalyst-stats small{font-size:13px;color:var(--mu);white-space:nowrap}
- .catalyst-section-title{font-size:21px;margin:0 0 18px;font-weight:800}
- .catalyst-subject-list{display:flex;flex-direction:column;gap:10px}
- .catalyst-subject{width:100%;min-height:112px;border:1px solid var(--ln);border-radius:27px;background:var(--s);color:var(--ink);padding:16px 17px;display:flex;align-items:center;gap:14px;text-align:left}
- .catalyst-subject-icon{width:64px;height:64px;flex:0 0 64px;border-radius:22px;background:#302b45;display:grid;place-items:center;font-size:25px;font-weight:800}
- .catalyst-subject-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
- .catalyst-subject-copy b{font-size:19px;line-height:1.2}
- .catalyst-subject-copy small{font-size:14px;color:var(--mu);white-space:normal}
- .catalyst-chevron{font-size:34px;color:var(--mu);line-height:1}
- .catalyst-focus{margin-top:16px}
- nav#tabs{height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#201d2e;border-top:1px solid #332d4b}
- nav#tabs>div{height:76px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 10px;gap:4px}
- nav#tabs button{height:58px;min-height:58px;border-radius:30px;font-size:13px;display:flex;flex-direction:row;justify-content:center;gap:0}
- nav#tabs button svg{display:none}
- nav#tabs button.on{background:var(--ac);color:#171323}
-}
-
-
-/* Catalyst home visual correction: isolate the reference palette from saved app themes */
-@media(max-width:600px){
- body{background:#12111a!important}
- #app:has(.catalyst-home){background:#12111a;color:#eeeaf7}
- #app:has(.catalyst-home) main{background:#12111a;padding-left:20px;padding-right:20px}
- #app:has(.catalyst-home) #sync{width:58px;min-width:58px;max-width:58px;height:58px;padding:0;display:flex;justify-content:center;align-items:center;overflow:hidden;white-space:nowrap;flex:0 0 58px}
- #app:has(.catalyst-home) #sync i,#app:has(.catalyst-home) #sync #sl{display:none!important}
- #app:has(.catalyst-home) #sync svg{width:26px;height:26px;flex:none}
- .catalyst-home{--s:#201d2e;--s2:#302b45;--ink:#eeeaf7;--mu:#aaa4bf;--ln:#332d4b;--ac:#a78bfa;--acx:#171323;color:var(--ink)}
- .catalyst-continue{min-height:146px;padding:18px 16px;gap:16px;border-color:#332d4b;background:#201d2e}
- .catalyst-ring{width:100px;height:100px;flex-basis:100px}
- .catalyst-ring:before{inset:9px;background:#201d2e}
- .catalyst-resume-copy{gap:8px}
- .catalyst-resume-copy b{font-size:18px;line-height:1.2}
- .catalyst-resume-copy strong{font-size:16px;padding:10px 22px}
- .catalyst-stats>div{min-height:86px;padding:11px 10px;border-color:#332d4b;background:#201d2e}
- .catalyst-stats b{font-size:22px}
- .catalyst-stats small{font-size:12px}
- .catalyst-subject{min-height:88px;padding:12px 14px;gap:13px;border-color:#332d4b;background:#201d2e}
- .catalyst-subject-icon{width:52px;height:52px;flex-basis:52px;border-radius:17px;background:#302b45;font-size:22px}
- .catalyst-subject-copy b{font-size:17px}
- .catalyst-subject-copy small{font-size:13px}
- .catalyst-chevron{font-size:29px}
- nav#tabs{height:calc(68px + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);background:#201d2e;border-top:1px solid #332d4b}
- nav#tabs>div{height:68px;padding:7px 10px;gap:4px}
- nav#tabs button{height:52px;min-height:52px;font-size:13px}
- nav#tabs button.on{background:#a78bfa;color:#171323}
-}
-
-@media(max-width:600px){nav#tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;transition:none!important}nav#tabs button:active{transform:scale(.97);opacity:.88}}
-
-/* One consistent Sync control across every Catalyst tab */
-@media(max-width:600px){
- #app header #sync{
-  width:52px!important;min-width:52px!important;max-width:52px!important;
-  height:52px!important;min-height:52px!important;flex:0 0 52px!important;
-  padding:0!important;gap:0!important;border-radius:19px!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  overflow:hidden!important;white-space:nowrap!important;
-  background:#201d2e!important;border:1px solid #383052!important;
-  color:#a78bfa!important;box-sizing:border-box!important;
- }
- #app header #sync svg{display:block!important;width:25px!important;height:25px!important;flex:none!important}
- #app header #sync i,#app header #sync #sl{display:none!important}
- #app header #sync.ok{border-color:#315b49!important;color:#54d6a5!important}
- #app header #sync.busy{border-color:#80652c!important;color:#f2bf58!important}
- #app header #sync.off,#app header #sync.paused{border-color:#74404a!important;color:#f18b98!important}
- #app header #sync.err{border-color:#74404a!important;color:#f18b98!important}
- #app header #sync:active{transform:scale(.96)}
-}
 
 </style>
 </head>
@@ -522,18 +390,18 @@ function scheduleFeature(){const items=scheduledTopics();let h='<h2>Chapter-wise
 function topicRoundNotice(id){const p=learn().topics[id]||{rounds:0};return Math.min(LEARN_ROUNDS,p.rounds||0)}
 function topicTargetV(){const opts=[{id:'prep-all',name:'English · Prepositions (All sets)',count:pool('eng','all').filter(i=>/^prep-set-/.test(DB[i].c)).length},...CATS.filter(c=>c.g==='eng'&&!/^prep-set-/.test(c.id)&&CNT[c.id]).map(c=>({id:c.id,name:nm(c.name),count:CNT[c.id]||0}))].filter(x=>x.count>0);const selected=localStorage.pscTopicSelected||'prep-all',target=S.topicTargets||{},done=target[selected]||{attempts:0,best:0,completed:false};return '<h2>Topic Target</h2><div class="card"><div class="k">Choose a chapter and master it</div><select id="topicTargetSelect" style="margin:9px 0">'+opts.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===selected?'selected':'')+'>'+esc(x.name)+' · '+x.count+' Q</option>').join('')+'</select><div class="row sp"><span class="mu">Required accuracy</span><b>95%</b></div><div class="row sp" style="margin:6px 0 10px"><span class="mu">Attempts: '+(done.attempts||0)+' · Best: '+(done.best||0)+'%</span><b style="color:'+(done.completed?'var(--ok)':'var(--gold)')+'">'+(done.completed?'Completed':'Not completed')+'</b></div><button class="btn" data-a="topictarget" data-t="'+esc(selected)+'" '+(done.completed?'disabled':'')+'>'+(done.attempts?'Continue / Retake':'Start Topic Test')+'</button><p class="mu" style="margin-top:8px">You must score 95% or more. Any score below 95% requires another full test.</p></div>'}
 function homeV(){
- const rs=resumableStudy(),rq=resumable(),n=todayN(),g=S.dailyGoal||50,d=due().length,fa=weak().filter(w=>w.p<70).slice(0,3),acc=S.answered?Math.round(S.correct/S.answered*100):0;
- const rqi=rq?rq.ch.findIndex(x=>x<0):0,hr=new Date().getHours(),greeting=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(S.name&&String(S.name).trim()?', '+esc(String(S.name).trim()):'');
- const pick=(id,pattern)=>GR.find(x=>x.id===id)||GR.find(x=>pattern.test(x.name)&&!x.special);const groups=[pick('eng',/^English$/i),pick('hist',/^History$/i),pick('gs',/^General Science$/i)].filter(Boolean);
- const icons=['A','H','S','★'],descs=['Grammar · Errors · OWS','Ancient to Modern','Physics · Chem · Bio','PDF question banks'];
- const fallbackGroups=[{id:'eng',name:'English'},{id:'hist',name:'History'},{id:'gs',name:'General Science'}];
- const visibleGroups=groups.length?groups:fallbackGroups;
- const groupCards=visibleGroups.map((x,i)=>'<button class="catalyst-subject" data-a="subject" data-g="'+esc(x.id)+'"><span class="catalyst-subject-icon">'+icons[i]+'</span><span class="catalyst-subject-copy"><b>'+esc(nm(x.name))+'</b><small>'+descs[i]+'</small></span><span class="catalyst-chevron">›</span></button>').join('')+'<button class="catalyst-subject" data-a="subject" data-g="special"><span class="catalyst-subject-icon">★</span><span class="catalyst-subject-copy"><b>Special Section</b><small>PDF question banks</small></span><span class="catalyst-chevron">›</span></button>';
- return '<section class="catalyst-home"><div class="catalyst-greeting">'+greeting+'</div><div class="catalyst-wordmark">Catalyst</div>'+
- (rq?'<button class="catalyst-continue" data-a="resume"><span class="catalyst-ring" style="--progress:'+Math.round((rq.ch.filter(x=>x>=0).length/Math.max(1,rq.ids.length))*100)+'%"><b>'+Math.round((rq.ch.filter(x=>x>=0).length/Math.max(1,rq.ids.length))*100)+'%</b></span><span class="catalyst-resume-copy"><small>CONTINUE</small><b>'+esc(rq.label)+'</b><strong>Resume</strong></span></button>':rs?'<button class="catalyst-continue" data-a="rstudy"><span class="catalyst-ring"><b>↗</b></span><span class="catalyst-resume-copy"><small>CONTINUE STUDY</small><b>'+esc(rs.label)+'</b><strong>Resume</strong></span></button>':'<button class="catalyst-continue" data-a="daily"><span class="catalyst-ring"><b>★</b></span><span class="catalyst-resume-copy"><small>YOUR NEXT STEP</small><b>Daily challenge</b><strong>Start practice</strong></span></button>')+
- '<div class="catalyst-stats"><div><b>['+(S.streak||0)+']</b><small>Day streak</small></div><div><b>['+acc+'%]</b><small>Accuracy</small></div><div><b>['+(S.quizzes||0)+']</b><small>Tests done</small></div></div>'+
- '<h2 class="catalyst-section-title">Subjects</h2><div class="catalyst-subject-list">'+groupCards+'</div>'+
- (fa.length?'<div class="card catalyst-focus"><b>Focus areas</b><div class="k">Topics below 70% accuracy</div>'+fa.map(w=>{const x=CATS.find(z=>z.id===w.c);return '<div class="fa"><div class="row sp"><span>'+esc(x?nm(x.name):w.c)+'</span><b>'+w.p+'%</b></div><div class="bar"><b style="width:'+w.p+'%"></b></div></div>'}).join('')+'</div>':'')+
+ const rs=resumableStudy(),rq=resumable(),n=todayN(),d=due().length,fa=weak().filter(w=>w.p<70).slice(0,3),acc=S.answered?Math.round(S.correct/S.answered*100):0;
+ const hr=new Date().getHours(),greeting=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(S.name&&String(S.name).trim()?', '+esc(String(S.name).trim()):'');
+ const pick=(id,pattern)=>GR.find(x=>x.id===id)||GR.find(x=>pattern.test(x.name)&&!x.special);
+ const groups=[pick('eng',/^English$/i),pick('hist',/^History$/i),pick('gs',/^General Science$/i)].filter(Boolean);
+ const visibleGroups=groups.length?groups:[{id:'eng',name:'English'},{id:'hist',name:'History'},{id:'gs',name:'General Science'}];
+ const icons=['📘','🏛️','🔬'],descs=['Grammar · Vocabulary · Usage','Ancient · Medieval · Modern','Physics · Chemistry · Biology'];
+ const groupCards=visibleGroups.map((x,i)=>'<button class="tile" data-a="subject" data-g="'+esc(x.id)+'"><em>'+icons[i]+'</em><b>'+esc(nm(x.name))+'</b><span>'+descs[i]+'</span></button>').join('')+'<button class="tile" data-a="subject" data-g="special"><em>★</em><b>Special Section</b><span>Additional question banks</span></button>';
+ const continueCard=rq?'<button class="card row sp" style="width:100%;text-align:left" data-a="resume"><span><b>Continue practice</b><span class="mu" style="display:block">'+esc(rq.label)+'</span></span><b>Resume ›</b></button>':rs?'<button class="card row sp" style="width:100%;text-align:left" data-a="rstudy"><span><b>Continue study</b><span class="mu" style="display:block">'+esc(rs.label)+'</span></span><b>Resume ›</b></button>':'<button class="btn" data-a="daily">Start daily challenge</button>';
+ return '<section class="classic-home"><div class="mu">'+greeting+'</div><h2 style="font-size:22px;margin:2px 0 12px">Catalyst</h2>'+continueCard+
+ '<div class="stats card"><div><b>'+(S.streak||0)+'</b><span>Day streak</span></div><div><b>'+acc+'%</b><span>Accuracy</span></div><div><b>'+(S.quizzes||0)+'</b><span>Tests done</span></div><div><b>'+n+'</b><span>Today</span></div></div>'+
+ '<h2>Subjects</h2><div class="grid">'+groupCards+'</div>'+
+ (fa.length?'<div class="card"><b>Focus areas</b><div class="mu">Topics below 70% accuracy</div>'+fa.map(w=>{const x=CATS.find(z=>z.id===w.c);return '<div style="margin-top:10px"><div class="row sp"><span>'+esc(x?nm(x.name):w.c)+'</span><b>'+w.p+'%</b></div><div class="bar"><b style="width:'+w.p+'%"></b></div></div>'}).join('')+'</div>':'')+
  (d?'<button class="card row sp" style="width:100%;text-align:left" data-a="mist" data-due="1"><b>'+d+' mistakes due for review</b><span>Start ›</span></button>':'')+
  '<div id="home-intelligence-slot"></div>'+homeExtras()+'</section>';
 }
