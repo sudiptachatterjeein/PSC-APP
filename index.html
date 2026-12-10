@@ -516,11 +516,13 @@ function sheet(kind,d){closeSheet();const s=document.createElement('div');s.clas
 function closeSheet(){document.querySelectorAll('.sheet').forEach(s=>s.remove())}
 
 /* ---------- cloud sync (same Firestore document as before: users/<uid> {json, upd}) ---------- */
-let fb=null,user=null,SY={st:'local',at:0},unsub=null,pushing=null;
+let fb=null,user=null,SY={st:'local',at:0},unsub=null,pushing=null,lastSyncError='';
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
 const syncText=()=>!user?'Progress is saved on this device only':SY.st==='busy'?'Syncing…':SY.st==='err'?'Server error. Tap Sync to retry':SY.st==='off'?'Offline. Will sync when you reconnect':SY.st==='paused'?'Sync paused while app is in background':SY.at?'Synced '+ago(SY.at):'Signed in';
 function paintSync(){const b=$('#sync');if(!b)return;const st=!user?'local':SY.st;b.className=['ok','busy','err','off','paused'].includes(st)?st:'';$('#sl').textContent=!user?'Sign in':st==='busy'?'Syncing':st==='ok'?'Synced':st==='off'?'Offline':st==='paused'?'Paused':st==='err'?'Server issue':'Sync'}
-const setSync=(st,at)=>{SY.st=st;if(at)SY.at=at;paintSync();const e=$('#st');if(e)e.textContent=syncText()};
+const setSync=(st,at)=>{SY.st=st;if(at)SY.at=at;if(st==='ok'||st==='local')lastSyncError='';paintSync();const b=$('#sync');if(b)b.title=lastSyncError||syncText();const e=$('#st');if(e)e.textContent=lastSyncError&&st==='err'?'Sync error: '+lastSyncError:syncText()};
+ function syncErrorDetail(e){const c=e&&e.code||'unknown',m=e&&e.message||String(e||'Unknown error');return c+': '+m}
+ function setSyncError(e){lastSyncError=syncErrorDetail(e);console.error('Catalyst sync diagnostic:',lastSyncError);setSync('err')}
 async function loadFb(){if(fb)return fb;if(!window.FIREBASE_CONFIG)throw Error('Cloud sync is not configured');const b='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
  const ld=f=>new Promise((r,j)=>{const s=document.createElement('script');s.src=b+f+'-compat.js';s.onload=r;s.onerror=()=>j(Error('Could not load Firebase'));document.head.append(s)});
  await ld('app');await Promise.all([ld('auth'),ld('firestore')]);firebase.initializeApp(FIREBASE_CONFIG);fb={auth:firebase.auth(),db:firebase.firestore()};return fb}
@@ -533,18 +535,19 @@ function merge(o){o=o||{};const h=new Map();[...S.history,...(o.history||[])].fo
  if(!S.lastPractice||(o.lastPractice||'')>S.lastPractice)S.lastPractice=o.lastPractice||'';
  for(const k of Object.keys(o))if(S[k]===undefined)S[k]=o[k]; /* keep fields from other screens (planner, custom questions) */
  localStorage[KEY]=JSON.stringify(S)}
+function retryCloud(fn){return fn().catch(e=>{const c=e&&e.code||'';if(!['unavailable','deadline-exceeded','aborted','internal'].includes(c))throw e;return new Promise(r=>setTimeout(r,900)).then(fn).catch(e2=>{const c2=e2&&e2.code||'';if(!['unavailable','deadline-exceeded','aborted','internal'].includes(c2))throw e2;return new Promise(r=>setTimeout(r,1800)).then(fn)})})}
 function pushCloud(){if(!user||!fb||!navigator.onLine)return Promise.resolve();const uid=user.uid;setSync('busy');
- const task=(pushing||Promise.resolve()).catch(()=>{}).then(()=>{if(!user||user.uid!==uid)return 0;const latest={json:JSON.stringify(S),upd:Math.max(S.upd||0,Date.now())};return fb.db.doc('users/'+uid).set(latest)});pushing=task;
- task.then(()=>{if(pushing===task&&user&&user.uid===uid)setSync('ok',Date.now())},e=>{console.warn(e);if(pushing===task)setSync(navigator.onLine?'err':'off')});return task}
+ const task=(pushing||Promise.resolve()).catch(()=>{}).then(()=>{if(!user||user.uid!==uid)return 0;const latest={json:JSON.stringify(S),upd:Math.max(S.upd||0,Date.now())};return retryCloud(()=>fb.db.doc('users/'+uid).set(latest))});pushing=task;
+ task.then(()=>{if(pushing===task&&user&&user.uid===uid)setSync('ok',Date.now())},e=>{if(pushing===task)setSyncError(e)});return task}
 async function syncBoard(){if(!user||!fb)return;const uid=user.uid;try{await fb.db.doc('leaderboard/'+uid).set({name:(S.name||user.displayName||(user.email||'Student').split('@')[0]).slice(0,40),coins:Math.max(0,S.coins),quizzes:Math.max(0,S.quizzes),accuracy:S.answered?Math.round(S.correct/S.answered*100):0,activeAt:Date.now()});if(user&&user.uid===uid){leaderboardAt=0;if(view==='home')loadHomeLeaderboard(true)}}catch(e){console.warn('Leaderboard sync failed',e)}}
 function syncFailureMessage(e){const c=e&&e.code||'',m=e&&e.message||'';if(c==='permission-denied')return'Firebase permission denied. Check Firestore rules for users/{uid}.';if(c==='unauthenticated')return'Sign-in expired. Sign in again and retry.';if(c==='unavailable'||c==='deadline-exceeded')return'Firebase temporarily unavailable. Check connection.';return'Cloud sync failed'+(c?' ('+c+')':'')+(m?': '+m:'')+'. Local progress is safe.'}
 async function syncNow(manual){if(!navigator.onLine){setSync('off');manual&&toast('Offline. Your progress is saved locally and will sync when connected.');return}
  try{await loadFb()}catch(e){setSync('err');manual&&toast('Cloud sync unavailable: '+(e.message||'check your connection'));return}
  if(!user){manual&&sheet('in');return}
- const uid=user.uid;setSync('busy');try{const snap=await fb.db.doc('users/'+uid).get();if(!user||user.uid!==uid)return;if(snap.exists){const r=snap.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0)}
+ const uid=user.uid;setSync('busy');try{const snap=await retryCloud(()=>fb.db.doc('users/'+uid).get());if(!user||user.uid!==uid)return;if(snap.exists){const r=snap.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0)}
   S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);await pushCloud();if(!user||user.uid!==uid)return;await syncBoard();render();
   if(manual){const u=await checkUpdate().catch(e=>{console.warn('App update check failed',e);return'failed'});toast(u==='reloading'?'Progress synced. Installing the latest app…':u==='current'?'Progress synced · '+(window.CATALYST_BUILD?.version||'App')+' is current.':u==='pending'?'Progress synced. App update is still activating; tap Sync again shortly.':'Progress synced, but the app update check failed. Retry when online.')}} 
- catch(e){console.error('Catalyst cloud sync failed',e);setSync('err');manual&&toast(syncFailureMessage(e))}}
+ catch(e){setSyncError(e);manual&&toast(syncFailureMessage(e)+' · Local progress is safe.')}}
 async function checkUpdate(){if(!('serviceWorker'in navigator))return'unsupported';
  const reg=await navigator.serviceWorker.getRegistration('/')||await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});
  await reg.update();
@@ -553,7 +556,7 @@ async function checkUpdate(){if(!('serviceWorker'in navigator))return'unsupporte
  const waiting=reg.waiting;
  if(waiting){const changed=await new Promise(resolve=>{let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(timer);navigator.serviceWorker.removeEventListener('controllerchange',onChange);resolve(v)};const onChange=()=>finish(true);const timer=setTimeout(()=>finish(false),20000);navigator.serviceWorker.addEventListener('controllerchange',onChange);waiting.postMessage({type:'SKIP_WAITING'})});if(changed){location.reload();return'reloading'}if(reg.active&&reg.active.state==='activated'&&navigator.serviceWorker.controller===reg.active){location.reload();return'reloading'}return'pending'}
  return reg.active&&reg.active.state==='activated'?'current':'pending'}
-function watch(uid){loadHomeLeaderboard(true);unsub&&unsub();unsub=fb.db.doc('users/'+uid).onSnapshot(s=>{if(!user||user.uid!==uid||!s.exists||s.metadata.hasPendingWrites)return;try{const r=s.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0);localStorage[KEY]=JSON.stringify(S);if(JSON.stringify(S)!==r.json)pushCloud();else setSync('ok',Date.now());if(view==='home'||view==='review')render()}catch(e){console.warn(e)}},()=>setSync('off'))}
+function watch(uid){loadHomeLeaderboard(true);unsub&&unsub();unsub=fb.db.doc('users/'+uid).onSnapshot(s=>{if(!user||user.uid!==uid||!s.exists||s.metadata.hasPendingWrites)return;try{const r=s.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0);localStorage[KEY]=JSON.stringify(S);if(JSON.stringify(S)!==r.json)pushCloud();else setSync('ok',Date.now());if(view==='home'||view==='review')render()}catch(e){console.warn(e)}},e=>setSyncError(e))}
 async function initAuth(){try{await loadFb();await fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);try{await fb.auth.getRedirectResult()}catch(e){authErr(e)}}catch(e){console.warn('Firebase auth initialization failed',e);setSync('err');return}fb.auth.onAuthStateChanged(async u=>{unsub&&unsub();unsub=null;user=u;if(!u){leaderboardUid='';setSync('local');return render()}
   closeSheet();if(S.ownerUid&&S.ownerUid!==u.uid)S=Object.assign(blank(),{ownerUid:u.uid});S.ownerUid=u.uid;await syncNow(false);watch(u.uid)})}
 const authErr=e=>{const msg=(e.code||'').includes('password')||(e.code||'').includes('credential')?'Email or password is incorrect.':(e.code==='auth/unauthorized-domain'?'This website domain is not authorised in Firebase Authentication.':e.message||'Sign-in failed.');const el=$('#se');if(el)el.textContent=msg;else toast(msg)};
