@@ -546,7 +546,9 @@ const ACT={
  fin(){finish()},noop(){}, 
  exit(){if(view==='study'){ST=null;toast('Paused. Resume from Home.')}else{clearInterval(tk);clearTimeout(autoAdvanceTimer);flushQuestionTime();const saved=Q&&!Q.ch.every(x=>x<0);if(saved){if(Q.mock)Q.rem=Q.paused?Math.max(0,Q.rem||0):Math.max(0,Math.ceil((Q.end-Date.now())/1000));try{localStorage.pscQ=JSON.stringify(Q);S.activeQuiz=Q}catch(e){console.warn('Pause save failed',e)}toast('Paused. Resume from Home.')}else{Q=null;try{localStorage.removeItem('pscQ');S.activeQuiz=null}catch(e){}}Q=null;if(saved){const persist=()=>save();if('requestIdleCallback'in window)requestIdleCallback(persist,{timeout:1000});else setTimeout(persist,0)}}view='home';render();scrollTo(0,0)},
  
- pause(){if(!Q||!Q.mock||Q.paused)return;clearInterval(tk);clearTimeout(autoAdvanceTimer);flushQuestionTime();Q.qStartedAt=0;Q.rem=Math.max(0,Math.ceil((Q.end-Date.now())/1000));Q.paused=true;persistQ();render()},\n unpause(){if(!Q||!Q.mock||!Q.paused)return;Q.end=Date.now()+Math.max(0,Q.rem||0)*1000;Q.paused=false;Q.qStartedAt=Q.ch[Q.i]>=0?0:Date.now();persistQ();render();if(Q.end<=Date.now()){finish();return}tick()},\n ask(){sheet('submit')},subok(){closeSheet();finish()},
+ pause(){if(!Q||!Q.mock||Q.paused)return;clearInterval(tk);clearTimeout(autoAdvanceTimer);flushQuestionTime();Q.qStartedAt=0;Q.rem=Math.max(0,Math.ceil((Q.end-Date.now())/1000));Q.paused=true;persistQ();render()},
+ unpause(){if(!Q||!Q.mock||!Q.paused)return;Q.end=Date.now()+Math.max(0,Q.rem||0)*1000;Q.paused=false;Q.qStartedAt=Q.ch[Q.i]>=0?0:Date.now();persistQ();render();if(Q.end<=Date.now()){finish();return}tick()},
+ ask(){sheet('submit')},subok(){closeSheet();finish()},
  rstudy(){const r=resumableStudy();if(!r)return;ST=r;view='study';render()},
  sflip(){ST.show=1;render()},sknew(){ST.ids.splice(ST.i,1);ST.show=0;if(!ST.ids.length)return studyDone();if(ST.i>=ST.ids.length)ST.i=0;render();scrollTo(0,0)},
  sagain(){const c=ST.ids.splice(ST.i,1)[0];ST.ids.push(c);ST.show=0;if(ST.i>=ST.ids.length)ST.i=0;render();scrollTo(0,0)},
