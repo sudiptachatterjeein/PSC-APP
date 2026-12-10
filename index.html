@@ -205,7 +205,7 @@ async function fetchQuestionAsset(file){
  // same-origin copies as offline/deployment fallbacks.
  const raw='https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encodeURIComponent(file);
  const local=[new URL('/'+file,location.origin).href,new URL(file,document.baseURI).href];
- const urls=[...new Set([raw+'?v=20261210',raw,...local])];
+ const urls=[...new Set([raw+'?v=20261211',raw,...local])];
  let last;
  for(const url of urls){
   try{
@@ -237,9 +237,24 @@ async function loadOptionalQuestionPacks(){
  if(optionalPackLoad)return optionalPackLoad;
  optionalPackLoad=(async()=>{
   let added=0;
-  // Fetch three packs concurrently, then append in manifest order so saved IDs never shift.
-  for(let start=0;start<PACKS.length;start+=3){
-   const batch=PACKS.slice(start,start+3);
+  // Load the six English PYP sets together so Sets 4-6 are not delayed behind unrelated packs.
+  // Append them in the original manifest order to preserve saved question indexes.
+  const pyp=PACKS.filter(file=>/^ssc_pyp_set_[1-6]_pack$/.test(file));
+  const pypResults=await Promise.allSettled(pyp.map(async file=>{
+   try{return await fetchQuestionAsset(file+'.json')}
+   catch(firstError){await new Promise(resolve=>setTimeout(resolve,700));return await fetchQuestionAsset(file+'.json')}
+  }));
+  let pypAdded=0;
+  pypResults.forEach((result,i)=>{
+   const file=pyp[i];
+   if(result.status==='fulfilled'){appendQuestionPack(file,result.value);added++;pypAdded++}
+   else console.warn('English PYP pack skipped:',file,result.reason);
+  });
+  if(pypAdded){finalizeQuestionData(false);render()}
+  // Load every remaining pack in manifest order; do not append PYP packs twice.
+  const remaining=PACKS.filter(file=>!pyp.includes(file));
+  for(let start=0;start<remaining.length;start+=3){
+   const batch=remaining.slice(start,start+3);
    const results=await Promise.allSettled(batch.map(file=>fetchQuestionAsset(file+'.json')));
    let batchAdded=0;
    results.forEach((result,i)=>{
@@ -248,9 +263,9 @@ async function loadOptionalQuestionPacks(){
     else console.warn('Question pack skipped:',file,result.reason);
    });
    if(batchAdded){finalizeQuestionData(false);render()}
-   if(start+3<PACKS.length)await yieldQuestionBatch();
+   if(start+3<remaining.length)await yieldQuestionBatch();
   }
-  console.info('Optional question packs:',added+'/'+PACKS.length,'loaded in parallel batches; total questions:',DB.length);
+  console.info('Optional question packs:',added+'/'+PACKS.length,'loaded; total questions:',DB.length);
   return added;
  })().catch(e=>{optionalPackLoad=null;console.warn('Optional question packs could not be loaded:',e);return 0});
  return optionalPackLoad;
