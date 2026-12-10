@@ -6,6 +6,11 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v177 — English Grammar 20 Sets (4,000 questions)
+- Added all 4,000 questions from *English Grammar – 20 Practice Sets* (`english_grammar_20_sets.json`) under the **📘 English** subject: error spotting, fill in the blanks and choose-the-correct-answer.
+- Sorted into 13 topic chapters (Tenses, Articles, Pronouns, Conjunctions, Subject–Verb Agreement, Voice, Narration, Spelling, Nouns, Adjectives, Adverbs, Verbs, Determiners), each named "· Grammar Sets". Every question keeps the PDF answer key, the rule explanation and its set/question source.
+- Pack is appended last in every loader, so saved progress stays valid. Cache bumped to v177.
+
 ## v173 — Static GK Book
 - Added the complete *Static GK (Ch 1–40)* PDF as `static_gk_book.pdf`, with a new **📖 Static GK Book** tile in Learning Intelligence that lists all 40 chapters and opens the PDF at each chapter's first page. PDFs are streamed from the server and are not cached by the service worker. Cache bumped to v173.
 
