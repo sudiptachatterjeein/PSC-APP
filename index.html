@@ -232,6 +232,7 @@ nav{background:var(--s)}nav button[data-v]{order:0!important;background:none!imp
  nav#tabs button.on{background:#a78bfa;color:#171323}
 }
 
+@media(max-width:600px){nav#tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;transition:none!important}nav#tabs button:active{transform:scale(.97);opacity:.88}}
 </style>
 </head>
 <body>
@@ -690,6 +691,7 @@ window.addEventListener('popstate',()=>{
  toast('Press back again to exit');
  seedBackHistory();
 });
+document.querySelector('#tabs').addEventListener('touchstart',e=>{const b=e.target.closest('button[data-a="go"]');if(!b)return;e.preventDefault();e.stopPropagation();ACT.go({v:b.dataset.v})},{passive:false});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=Object.assign({},b.dataset,{el:b});ACT[b.dataset.a]&&ACT[b.dataset.a](d)});
 document.addEventListener('input',e=>{if(e.target.id==='sq'){P.q=e.target.value;const p=e.target.selectionStart;render();const i=$('#sq');i.focus();i.setSelectionRange(p,p)}
  if(e.target.id==='nm'){S.name=e.target.value.slice(0,40);save()}if(e.target.id==='gl'){S.dailyGoal=Math.max(5,Math.min(500,+e.target.value||50));save()}});
