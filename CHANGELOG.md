@@ -6,6 +6,11 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v168 — Sync write-loop fix
+- Fixed a loop where two signed-in devices kept re-saving each other's progress many times per second. This used up Firebase's free daily write quota and made sync fail with server errors.
+- A change arriving from another device now triggers a save only when this device really has data the cloud copy lacks, and such saves are capped at 3 per 2 minutes.
+- Progress is trimmed automatically before upload if it ever approaches Firestore's 1 MiB document limit (local data is untouched).
+
 ## v118 — Subject dashboard and interface refresh
 - Added a dedicated UI module for Mathematics and English.
 - Reworked the subject entry experience into a chapter/topic dashboard rather than a plain HTML topic bar.
