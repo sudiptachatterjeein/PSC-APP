@@ -39,12 +39,14 @@ exports.handler = async event => {
     const decoded = await requireUser(event, s.auth); uid = decoded.uid;
     const b = bodyOf(event), action = String(b.action || '');
     if (action === 'admin-overview') {
-      if (String(decoded.email || '').toLowerCase() !== 'sudiptachatterjee.work@gmail.com') throw Object.assign(new Error('Administrator access only.'), { status: 403 });
+      if (String(decoded.email || '').toLowerCase() !== 'sudiptachatterjee.work@gmail.com' || decoded.email_verified !== true) throw Object.assign(new Error('Verified administrator account required.'), { status: 403 });
       await rateLimit(db, uid, 'admin-overview', 30, 60 * 60 * 1000);
       const [userSnap, attemptSnap] = await Promise.all([db.collection('users').get(), db.collection('examAttempts').where('status', '==', 'submitted').get()]);
+      const authUsers = new Map(); let pageToken;
+      do { const page = await s.auth.listUsers(1000, pageToken); page.users.forEach(u => authUsers.set(u.uid, u)); pageToken = page.pageToken; } while (pageToken);
       const attemptsByUid = new Map(); attemptSnap.docs.forEach(doc => { const d=doc.data(); attemptsByUid.set(d.uid,(attemptsByUid.get(d.uid)||0)+1); });
       let totalCoins=0,totalQuestionAttempts=0,totalMockTests=0;
-      const users=userSnap.docs.map(doc=>{const d=doc.data()||{};let p={};try{p=JSON.parse(d.json||'{}')}catch{};const coins=Math.max(0,Number(p.coins)||0),history=Array.isArray(p.history)?p.history:[],mocks=history.filter(x=>x&&x.mode==='exam').length,questions=Array.isArray(p.answerLog)?p.answerLog.length:0,serverMocks=attemptsByUid.get(doc.id)||0;const mockTests=Math.max(mocks,serverMocks);totalCoins+=coins;totalQuestionAttempts+=questions;totalMockTests+=mockTests;return{uid:doc.id,email:String(d.email||p.email||''),name:String(p.name||d.displayName||''),coins,mockTests,questionAttempts:questions};}).sort((x,y)=>y.coins-x.coins).slice(0,500);
+      const users=userSnap.docs.map(doc=>{const d=doc.data()||{};let p={};try{p=JSON.parse(d.json||'{}')}catch{};const coins=Math.max(0,Number(p.coins)||0),history=Array.isArray(p.history)?p.history:[],mocks=history.filter(x=>x&&x.mode==='exam').length,questions=Array.isArray(p.answerLog)?p.answerLog.length:0,serverMocks=attemptsByUid.get(doc.id)||0;const mockTests=Math.max(mocks,serverMocks);totalCoins+=coins;totalQuestionAttempts+=questions;totalMockTests+=mockTests;const authUser=authUsers.get(doc.id);return{uid:doc.id,email:String(authUser&&authUser.email||d.email||p.email||''),name:String(authUser&&authUser.displayName||p.name||d.displayName||''),coins,mockTests,questionAttempts:questions};}).sort((x,y)=>y.coins-x.coins).slice(0,500);
       return json(200,{totalUsers:userSnap.size,totalMockTests,totalQuestionAttempts,totalCoins,users,generatedAt:Date.now(),bandwidth:{status:'not_configured',uploadBytes:null,downloadBytes:null}});
     }
     if (action === 'tutor') {
