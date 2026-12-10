@@ -1,0 +1,2823 @@
+{
+  "version": 1,
+  "description": "SSC PYP English Grammar Practice Set 8 — 200 questions with answers and explanations.",
+  "cats": [
+    {
+      "id": "ssc-pyp-set-8",
+      "name": "SSC PYP SET 8 · Full Practice Set",
+      "g": "eng"
+    }
+  ],
+  "qs": [
+    {
+      "id": "ssc-pyp-s8-001",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Mohan / (b) hurried to the station / (c) lest he might not miss the train.",
+      "o": [
+        "Mohan",
+        "hurried to the station",
+        "lest he might not miss the train.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Mohan hurried to the station so that he might not miss the train. 'So that ... might not' expresses purpose.",
+      "source": "SSC PYP Set 8 · Set 8 Q1 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-002",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Pooja / (b) was working in this office / (c) since morning.",
+      "o": [
+        "Pooja",
+        "was working in this office",
+        "since morning.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Pooja has been working in this office since morning. Present perfect continuous is used with 'since' (point of time).",
+      "source": "SSC PYP Set 8 · Set 8 Q2 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-003",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Ravi / (b) hurt him / (c) while playing football.",
+      "o": [
+        "Ravi",
+        "hurt him",
+        "while playing football.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Ravi hurt himself while playing football. A reflexive pronoun is used when subject and object are the same.",
+      "source": "SSC PYP Set 8 · Set 8 Q3 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-004",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Dinesh / (b) will be working in this office / (c) since Monday.",
+      "o": [
+        "Dinesh",
+        "will be working in this office",
+        "since Monday.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Dinesh has been working in this office since Monday. Present perfect continuous is used with 'since' (point of time).",
+      "source": "SSC PYP Set 8 · Set 8 Q4 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-005",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Ravi / (b) looked at him / (c) in the mirror.",
+      "o": [
+        "Ravi",
+        "looked at him",
+        "in the mirror.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Ravi looked at himself in the mirror. A reflexive pronoun is used when subject and object are the same.",
+      "source": "SSC PYP Set 8 · Set 8 Q5 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-006",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Kishore / (b) walks / (c) easy / (d) in the class.",
+      "o": [
+        "Kishore",
+        "walks",
+        "easy",
+        "in the class.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Kishore walks easily in the class. A verb is modified by an adverb (easily), not by the adjective 'easy'.",
+      "source": "SSC PYP Set 8 · Set 8 Q6 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-007",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Tara is / (b) the unknown / (c) person to us.",
+      "o": [
+        "Tara is",
+        "the unknown",
+        "person to us.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Tara is an unknown person to us. 'Unknown' begins with a vowel sound.",
+      "source": "SSC PYP Set 8 · Set 8 Q7 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-008",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Imran is / (b) the European / (c) student.",
+      "o": [
+        "Imran is",
+        "the European",
+        "student.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Imran is a European student. 'European' begins with a consonant sound /yu/.",
+      "source": "SSC PYP Set 8 · Set 8 Q8 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-009",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Imran is / (b) cheapest / (c) than his classmates.",
+      "o": [
+        "Imran is",
+        "cheapest",
+        "than his classmates.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Imran is cheaper than his classmates. Comparative: cheap -> cheaper; never use a double comparative.",
+      "source": "SSC PYP Set 8 · Set 8 Q9 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-010",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Suresh decides / (b) travels abroad / (c) regularly.",
+      "o": [
+        "Suresh decides",
+        "travels abroad",
+        "regularly.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Suresh decides to travel abroad regularly. The verb 'decides' is followed by a to-infinitive, not a gerund.",
+      "source": "SSC PYP Set 8 · Set 8 Q10 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-011",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Arjun promises / (b) to visit the temple / (c) regularly.",
+      "o": [
+        "Arjun promises",
+        "to visit the temple",
+        "regularly.",
+        "No error"
+      ],
+      "a": 3,
+      "explanation": "No error. Arjun promises to visit the temple regularly.",
+      "source": "SSC PYP Set 8 · Set 8 Q11 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-012",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Neha / (b) plays / (c) most good / (d) in the class.",
+      "o": [
+        "Neha",
+        "plays",
+        "most good",
+        "in the class.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Neha plays well in the class. A verb is modified by an adverb (well), not by the adjective 'good'.",
+      "source": "SSC PYP Set 8 · Set 8 Q12 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-013",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Rahul / (b) told I / (c) the whole truth.",
+      "o": [
+        "Rahul",
+        "told I",
+        "the whole truth.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Rahul told me the whole truth. The objective case follows the verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q13 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-014",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Amit practises / (b) travel abroad / (c) regularly.",
+      "o": [
+        "Amit practises",
+        "travel abroad",
+        "regularly.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Amit practises travelling abroad regularly. The verb 'practises' is followed by a gerund (V-ing), not an infinitive.",
+      "source": "SSC PYP Set 8 · Set 8 Q14 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-015",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Pooja has / (b) nearby finished / (c) the book.",
+      "o": [
+        "Pooja has",
+        "nearby finished",
+        "the book.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Pooja has nearly finished the book. 'Nearly' means almost.",
+      "source": "SSC PYP Set 8 · Set 8 Q15 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-016",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Imran / (b) was writing a novel / (c) for six months.",
+      "o": [
+        "Imran",
+        "was writing a novel",
+        "for six months.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Imran has been writing a novel for six months. Present perfect continuous is used with 'for' (period of time).",
+      "source": "SSC PYP Set 8 · Set 8 Q16 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-017",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) The staff of the school / (b) have / (c) been informed about the holiday.",
+      "o": [
+        "The staff of the school",
+        "have",
+        "been informed about the holiday.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: The staff of the school has been informed about the holiday. A collective noun acting as one unit takes a singular verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q17 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-018",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Mohan / (b) is neither / (c) clever but / (d) hardworking.",
+      "o": [
+        "Mohan",
+        "is neither",
+        "clever but",
+        "hardworking.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Mohan is neither clever nor hardworking. 'Neither' is followed by 'nor'.",
+      "source": "SSC PYP Set 8 · Set 8 Q18 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-019",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Either of the two roads / (b) were / (c) damaged in the storm.",
+      "o": [
+        "Either of the two roads",
+        "were",
+        "damaged in the storm.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Either of the two roads was damaged in the storm. Each, every, either and neither take a singular verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q19 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-020",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Sameer / (b) is as clever / (c) as me / (d) am.",
+      "o": [
+        "Sameer",
+        "is as clever",
+        "as me",
+        "am.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Sameer is as clever as I am. After 'as ... as' the subjective case is used when the verb is expressed (as I am).",
+      "source": "SSC PYP Set 8 · Set 8 Q20 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-021",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Neha / (b) will not go out / (c) though it stops raining.",
+      "o": [
+        "Neha",
+        "will not go out",
+        "though it stops raining.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Neha will not go out until it stops raining. 'Until' means up to the time that.",
+      "source": "SSC PYP Set 8 · Set 8 Q21 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-022",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) By 2030, / (b) Lata will have read the novel / (c) without any delay.",
+      "o": [
+        "By 2030,",
+        "Lata will have read the novel",
+        "without any delay.",
+        "No error"
+      ],
+      "a": 3,
+      "explanation": "No error. By 2030, Lata will have read the novel without any delay.",
+      "source": "SSC PYP Set 8 · Set 8 Q22 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-023",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Sameer denies / (b) sing songs / (c) regularly.",
+      "o": [
+        "Sameer denies",
+        "sing songs",
+        "regularly.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Sameer denies singing songs regularly. The verb 'denies' is followed by a gerund (V-ing), not an infinitive.",
+      "source": "SSC PYP Set 8 · Set 8 Q23 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-024",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Lata wanted / (b) to know / (c) what if the train had left.",
+      "o": [
+        "Lata wanted",
+        "to know",
+        "what if the train had left.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Lata wanted to know if the train had left. A reported yes/no question takes 'if/whether'.",
+      "source": "SSC PYP Set 8 · Set 8 Q24 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-025",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Arjun did not buy / (b) a books / (c) from the market.",
+      "o": [
+        "Arjun did not buy",
+        "a books",
+        "from the market.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Arjun did not buy any books from the market. 'Any' is used in negative sentences.",
+      "source": "SSC PYP Set 8 · Set 8 Q25 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-026",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Deepa / (b) has few / (c) patience.",
+      "o": [
+        "Deepa",
+        "has few",
+        "patience.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Deepa has little patience. 'Little' is used with uncountable nouns.",
+      "source": "SSC PYP Set 8 · Set 8 Q26 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-027",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Rina / (b) hates her / (c) for making that mistake.",
+      "o": [
+        "Rina",
+        "hates her",
+        "for making that mistake.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Rina hates herself for making that mistake. A reflexive pronoun is used when subject and object are the same.",
+      "source": "SSC PYP Set 8 · Set 8 Q27 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-028",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Rahul has read about these / (b) thesisies / (c) in a book.",
+      "o": [
+        "Rahul has read about these",
+        "thesisies",
+        "in a book.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Rahul has read about these theses in a book. The plural of 'thesis' is 'theses'.",
+      "source": "SSC PYP Set 8 · Set 8 Q28 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-029",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Amit is / (b) richer / (c) than his sister.",
+      "o": [
+        "Amit is",
+        "richer",
+        "than his sister.",
+        "No error"
+      ],
+      "a": 3,
+      "explanation": "No error. Amit is richer than his sister.",
+      "source": "SSC PYP Set 8 · Set 8 Q29 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-030",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Tara / (b) went home / (c) after the meeting was over.",
+      "o": [
+        "Tara",
+        "went home",
+        "after the meeting was over.",
+        "No error"
+      ],
+      "a": 3,
+      "explanation": "No error. Tara went home after the meeting was over.",
+      "source": "SSC PYP Set 8 · Set 8 Q30 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-031",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Sameer is / (b) the cleverer / (c) in the family.",
+      "o": [
+        "Sameer is",
+        "the cleverer",
+        "in the family.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Sameer is the cleverest in the family. Superlative: clever -> cleverest; use 'the' before the superlative.",
+      "source": "SSC PYP Set 8 · Set 8 Q31 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-032",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Ravi did not buy / (b) some sugar / (c) from the market.",
+      "o": [
+        "Ravi did not buy",
+        "some sugar",
+        "from the market.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Ravi did not buy any sugar from the market. 'Any' is used in negative sentences.",
+      "source": "SSC PYP Set 8 · Set 8 Q32 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-033",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) No sooner / (b) had Imran entered / (c) the room / (d) that the lights went out.",
+      "o": [
+        "No sooner",
+        "had Imran entered",
+        "the room",
+        "that the lights went out.",
+        "No error"
+      ],
+      "a": 3,
+      "explanation": "Correct: No sooner had Imran entered the room than the lights went out. 'No sooner' is followed by 'than'.",
+      "source": "SSC PYP Set 8 · Set 8 Q33 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-034",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) The panel / (b) have / (c) announced its final decision today.",
+      "o": [
+        "The panel",
+        "have",
+        "announced its final decision today.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: The panel has announced its final decision today. A collective noun acting as one unit takes a singular verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q34 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-035",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Of the two options, / (b) the latest / (c) is better.",
+      "o": [
+        "Of the two options,",
+        "the latest",
+        "is better.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Of the two options, the latter is better. 'Latter' refers to the second of two things.",
+      "source": "SSC PYP Set 8 · Set 8 Q35 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-036",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Kishore / (b) has bought a new phone / (c) two days ago.",
+      "o": [
+        "Kishore",
+        "has bought a new phone",
+        "two days ago.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Kishore bought a new phone two days ago. Simple past is used with a definite past time marker (two days ago).",
+      "source": "SSC PYP Set 8 · Set 8 Q36 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-037",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Sunita / (b) could not help / (c) laugh at the joke.",
+      "o": [
+        "Sunita",
+        "could not help",
+        "laugh at the joke.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Sunita could not help laughing at the joke. 'Cannot help' is followed by V-ing.",
+      "source": "SSC PYP Set 8 · Set 8 Q37 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-038",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Lata / (b) has no money, / (c) so she can buy the book.",
+      "o": [
+        "Lata",
+        "has no money,",
+        "so she can buy the book.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Lata has no money, so she cannot buy the book. 'So' shows result; negative meaning follows.",
+      "source": "SSC PYP Set 8 · Set 8 Q38 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-039",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Rahul / (b) walks / (c) calm / (d) on the stage.",
+      "o": [
+        "Rahul",
+        "walks",
+        "calm",
+        "on the stage.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Rahul walks calmly on the stage. A verb is modified by an adverb (calmly), not by the adjective 'calm'.",
+      "source": "SSC PYP Set 8 · Set 8 Q39 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-040",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Rina / (b) walks / (c) correctly / (d) in the office.",
+      "o": [
+        "Rina",
+        "walks",
+        "correctly",
+        "in the office.",
+        "No error"
+      ],
+      "a": 4,
+      "explanation": "No error. Rina walks correctly in the office.",
+      "source": "SSC PYP Set 8 · Set 8 Q40 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-041",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) The teacher spoke about the / (b) gooseies / (c) in the class.",
+      "o": [
+        "The teacher spoke about the",
+        "gooseies",
+        "in the class.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: The teacher spoke about the geese in the class. The plural of 'goose' is 'geese'.",
+      "source": "SSC PYP Set 8 · Set 8 Q41 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-042",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Kishore is / (b) the most wise / (c) in the class.",
+      "o": [
+        "Kishore is",
+        "the most wise",
+        "in the class.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Kishore is the wisest in the class. Superlative: wise -> wisest; use 'the' before the superlative.",
+      "source": "SSC PYP Set 8 · Set 8 Q42 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-043",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Sameer bought / (b) a orange / (c) from the market.",
+      "o": [
+        "Sameer bought",
+        "a orange",
+        "from the market.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Sameer bought an orange from the market. Use 'an' before a vowel sound.",
+      "source": "SSC PYP Set 8 · Set 8 Q43 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-044",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Deepa / (b) is needing some rest, / (c) at present.",
+      "o": [
+        "Deepa",
+        "is needing some rest,",
+        "at present.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Deepa needs some rest, at present. Stative verbs (know, own, want, believe...) are not used in continuous tenses.",
+      "source": "SSC PYP Set 8 · Set 8 Q44 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-045",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Neha / (b) had won the prize / (c) last month.",
+      "o": [
+        "Neha",
+        "had won the prize",
+        "last month.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Neha won the prize last month. Simple past is used with a definite past time marker (last month).",
+      "source": "SSC PYP Set 8 · Set 8 Q45 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-046",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) No one / (b) except her and myself / (c) knows the secret.",
+      "o": [
+        "No one",
+        "except her and myself",
+        "knows the secret.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: No one except her and me knows the secret. After 'except' use the objective case.",
+      "source": "SSC PYP Set 8 · Set 8 Q46 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-047",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Lata asked / (b) how many oil / (c) was needed.",
+      "o": [
+        "Lata asked",
+        "how many oil",
+        "was needed.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Lata asked how much oil was needed. 'Much' is used with uncountable nouns.",
+      "source": "SSC PYP Set 8 · Set 8 Q47 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-048",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Pooja / (b) has taken the medicine / (c) last year.",
+      "o": [
+        "Pooja",
+        "has taken the medicine",
+        "last year.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Pooja took the medicine last year. Simple past is used with a definite past time marker (last year).",
+      "source": "SSC PYP Set 8 · Set 8 Q48 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-049",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Anita is / (b) one of the boys who / (c) has / (d) won medals.",
+      "o": [
+        "Anita is",
+        "one of the boys who",
+        "has",
+        "won medals.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Anita is one of the boys who have won medals. After 'one of the + plural noun + who', the verb is plural.",
+      "source": "SSC PYP Set 8 · Set 8 Q49 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-050",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Dinesh / (b) works / (c) most patient / (d) at every function.",
+      "o": [
+        "Dinesh",
+        "works",
+        "most patient",
+        "at every function.",
+        "No error"
+      ],
+      "a": 2,
+      "explanation": "Correct: Dinesh works patiently at every function. A verb is modified by an adverb (patiently), not by the adjective 'patient'.",
+      "source": "SSC PYP Set 8 · Set 8 Q50 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-051",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Mohan / (b) has an ear / (c) for music.",
+      "o": [
+        "Mohan",
+        "has an ear",
+        "for music.",
+        "No error"
+      ],
+      "a": 3,
+      "explanation": "No error. Mohan has an ear for music.",
+      "source": "SSC PYP Set 8 · Set 8 Q51 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-052",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Vikas hopes / (b) paint pictures / (c) regularly.",
+      "o": [
+        "Vikas hopes",
+        "paint pictures",
+        "regularly.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Vikas hopes to paint pictures regularly. The verb 'hopes' is followed by a to-infinitive, not a gerund.",
+      "source": "SSC PYP Set 8 · Set 8 Q52 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-053",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Rina asked / (b) how few time / (c) was needed.",
+      "o": [
+        "Rina asked",
+        "how few time",
+        "was needed.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Rina asked how much time was needed. 'Much' is used with uncountable nouns.",
+      "source": "SSC PYP Set 8 · Set 8 Q53 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-054",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Meena / (b) is the / (c) Indian by birth.",
+      "o": [
+        "Meena",
+        "is the",
+        "Indian by birth.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Meena is an Indian by birth. 'Indian' begins with a vowel sound.",
+      "source": "SSC PYP Set 8 · Set 8 Q54 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-055",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Suresh plays / (b) hockey / (c) with his friends.",
+      "o": [
+        "Suresh plays",
+        "hockey",
+        "with his friends.",
+        "No error"
+      ],
+      "a": 3,
+      "explanation": "No error. Suresh plays hockey with his friends.",
+      "source": "SSC PYP Set 8 · Set 8 Q55 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-056",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Vikas and / (b) myself / (c) were present at the party.",
+      "o": [
+        "Vikas and",
+        "myself",
+        "were present at the party.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Vikas and I were present at the party. Subjective case in the compound subject.",
+      "source": "SSC PYP Set 8 · Set 8 Q56 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-057",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Pooja asked / (b) how little apples / (c) were needed.",
+      "o": [
+        "Pooja asked",
+        "how little apples",
+        "were needed.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Pooja asked how many apples were needed. 'Many' is used with countable nouns.",
+      "source": "SSC PYP Set 8 · Set 8 Q57 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-058",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Ramesh / (b) read much / (c) newspapers this morning.",
+      "o": [
+        "Ramesh",
+        "read much",
+        "newspapers this morning.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Ramesh read several newspapers this morning. 'Several' is used with plural countable nouns.",
+      "source": "SSC PYP Set 8 · Set 8 Q58 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-059",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Amit had / (b) brokened / (c) the glass / (d) before I arrived.",
+      "o": [
+        "Amit had",
+        "brokened",
+        "the glass",
+        "before I arrived.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Amit had broken the glass before I arrived. After 'had' use the past participle of 'break' (broken).",
+      "source": "SSC PYP Set 8 · Set 8 Q59 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-060",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Neha is / (b) the most tall / (c) in the family.",
+      "o": [
+        "Neha is",
+        "the most tall",
+        "in the family.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Neha is the tallest in the family. Superlative: tall -> tallest; use 'the' before the superlative.",
+      "source": "SSC PYP Set 8 · Set 8 Q60 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-061",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Sameer is / (b) the most worse / (c) in the family.",
+      "o": [
+        "Sameer is",
+        "the most worse",
+        "in the family.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Sameer is the worst in the family. Superlative: bad -> worst; use 'the' before the superlative.",
+      "source": "SSC PYP Set 8 · Set 8 Q61 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-062",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Seema / (b) will be preparing for the exam / (c) since 2010.",
+      "o": [
+        "Seema",
+        "will be preparing for the exam",
+        "since 2010.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Seema has been preparing for the exam since 2010. Present perfect continuous is used with 'since' (point of time).",
+      "source": "SSC PYP Set 8 · Set 8 Q62 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-063",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) The minister, accompanied by his aides, / (b) has / (c) reached the venue.",
+      "o": [
+        "The minister, accompanied by his aides,",
+        "has",
+        "reached the venue.",
+        "No error"
+      ],
+      "a": 3,
+      "explanation": "No error. The minister, accompanied by his aides, has reached the venue.",
+      "source": "SSC PYP Set 8 · Set 8 Q63 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-064",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Each of the books / (b) is / (c) in good condition.",
+      "o": [
+        "Each of the books",
+        "is",
+        "in good condition.",
+        "No error"
+      ],
+      "a": 3,
+      "explanation": "No error. Each of the books is in good condition.",
+      "source": "SSC PYP Set 8 · Set 8 Q64 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-065",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) There / (b) is / (c) enough chairs for everyone.",
+      "o": [
+        "There",
+        "is",
+        "enough chairs for everyone.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: There are enough chairs for everyone. 'There is/are' agrees with the noun that follows.",
+      "source": "SSC PYP Set 8 · Set 8 Q65 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-066",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Mohan takes / (b) a bath / (c) every morning.",
+      "o": [
+        "Mohan takes",
+        "a bath",
+        "every morning.",
+        "No error"
+      ],
+      "a": 3,
+      "explanation": "No error. Mohan takes a bath every morning.",
+      "source": "SSC PYP Set 8 · Set 8 Q66 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-067",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Kishore counted all the / (b) clifies / (c) carefully.",
+      "o": [
+        "Kishore counted all the",
+        "clifies",
+        "carefully.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Kishore counted all the cliffs carefully. The plural of 'cliff' is 'cliffs'.",
+      "source": "SSC PYP Set 8 · Set 8 Q67 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-068",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Vikas / (b) introduced him / (c) to the Principal.",
+      "o": [
+        "Vikas",
+        "introduced him",
+        "to the Principal.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Vikas introduced himself to the Principal. A reflexive pronoun is used when subject and object are the same.",
+      "source": "SSC PYP Set 8 · Set 8 Q68 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-069",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) One of the visitors / (b) were / (c) a foreigner.",
+      "o": [
+        "One of the visitors",
+        "were",
+        "a foreigner.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: One of the visitors was a foreigner. 'One of the + plural noun' takes a singular verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q69 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-070",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Tara did not buy / (b) some fruits / (c) from the market.",
+      "o": [
+        "Tara did not buy",
+        "some fruits",
+        "from the market.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Tara did not buy any fruits from the market. 'Any' is used in negative sentences.",
+      "source": "SSC PYP Set 8 · Set 8 Q70 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-071",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) Vikas resists / (b) to speak English / (c) regularly.",
+      "o": [
+        "Vikas resists",
+        "to speak English",
+        "regularly.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: Vikas resists speaking English regularly. The verb 'resists' is followed by a gerund (V-ing), not an infinitive.",
+      "source": "SSC PYP Set 8 · Set 8 Q71 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-072",
+      "c": "ssc-pyp-set-8",
+      "q": "Spot the error: (a) The young / (b) is / (c) the hope of the nation.",
+      "o": [
+        "The young",
+        "is",
+        "the hope of the nation.",
+        "No error"
+      ],
+      "a": 1,
+      "explanation": "Correct: The young are the hope of the nation. 'The + adjective' denotes a class of people and takes a plural verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q72 · Error Spotting"
+    },
+    {
+      "id": "ssc-pyp-s8-073",
+      "c": "ssc-pyp-set-8",
+      "q": "Kishore has _____ breakfast at eight every day.",
+      "o": [
+        "a",
+        "an",
+        "(none)",
+        "the"
+      ],
+      "a": 2,
+      "explanation": "(none) - No article before names of meals.",
+      "source": "SSC PYP Set 8 · Set 8 Q73 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-074",
+      "c": "ssc-pyp-set-8",
+      "q": "Mohan has _____ chances of winning.",
+      "o": [
+        "few",
+        "a little",
+        "little",
+        "much"
+      ],
+      "a": 0,
+      "explanation": "few - 'Few' is used with countable nouns.",
+      "source": "SSC PYP Set 8 · Set 8 Q74 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-075",
+      "c": "ssc-pyp-set-8",
+      "q": "Neither of the answers _____ damaged in the storm.",
+      "o": [
+        "was",
+        "be",
+        "been",
+        "were"
+      ],
+      "a": 0,
+      "explanation": "was - Each, every, either and neither take a singular verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q75 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-076",
+      "c": "ssc-pyp-set-8",
+      "q": "Whether Pooja comes _____ not, we will start at five.",
+      "o": [
+        "or",
+        "nor",
+        "and",
+        "but"
+      ],
+      "a": 0,
+      "explanation": "or - 'Whether ... or not' is a correlative pair.",
+      "source": "SSC PYP Set 8 · Set 8 Q76 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-077",
+      "c": "ssc-pyp-set-8",
+      "q": "Rahul wrote _____ letter to his uncle.",
+      "o": [
+        "an",
+        "(none)",
+        "a",
+        "the"
+      ],
+      "a": 2,
+      "explanation": "a - Use 'a' before a consonant sound.",
+      "source": "SSC PYP Set 8 · Set 8 Q77 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-078",
+      "c": "ssc-pyp-set-8",
+      "q": "The captain, together with his team, _____ reached the venue.",
+      "o": [
+        "have",
+        "be",
+        "been",
+        "has"
+      ],
+      "a": 3,
+      "explanation": "has - 'Along with / as well as / together with' do not change the number; the verb agrees with the first subject.",
+      "source": "SSC PYP Set 8 · Set 8 Q78 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-079",
+      "c": "ssc-pyp-set-8",
+      "q": "Kavita _____ classical music, very much.",
+      "o": [
+        "has been loving",
+        "love",
+        "is loving",
+        "loves"
+      ],
+      "a": 3,
+      "explanation": "loves - Stative verbs (know, own, want, believe...) are not used in continuous tenses.",
+      "source": "SSC PYP Set 8 · Set 8 Q79 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-080",
+      "c": "ssc-pyp-set-8",
+      "q": "Arjun is _____ than his sister.",
+      "o": [
+        "tallest",
+        "more taller",
+        "taller",
+        "more tall"
+      ],
+      "a": 2,
+      "explanation": "taller - Comparative: tall -> taller; never use a double comparative.",
+      "source": "SSC PYP Set 8 · Set 8 Q80 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-081",
+      "c": "ssc-pyp-set-8",
+      "q": "This is the house in _____ I was born.",
+      "o": [
+        "which",
+        "who",
+        "whom",
+        "whose"
+      ],
+      "a": 0,
+      "explanation": "which - A preposition before a relative pronoun for things takes 'which'.",
+      "source": "SSC PYP Set 8 · Set 8 Q81 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-082",
+      "c": "ssc-pyp-set-8",
+      "q": "Imran wants me to help _____.",
+      "o": [
+        "he",
+        "him",
+        "his",
+        "himself"
+      ],
+      "a": 1,
+      "explanation": "him - Objective case after the verb 'help'.",
+      "source": "SSC PYP Set 8 · Set 8 Q82 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-083",
+      "c": "ssc-pyp-set-8",
+      "q": "Dinesh blamed _____ for the failure.",
+      "o": [
+        "himself",
+        "he",
+        "him",
+        "his"
+      ],
+      "a": 0,
+      "explanation": "himself - A reflexive pronoun is used when subject and object are the same.",
+      "source": "SSC PYP Set 8 · Set 8 Q83 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-084",
+      "c": "ssc-pyp-set-8",
+      "q": "Would you like _____ tea with your meal?",
+      "o": [
+        "some",
+        "any",
+        "a",
+        "an"
+      ],
+      "a": 0,
+      "explanation": "some - 'Some' is used in offers and requests.",
+      "source": "SSC PYP Set 8 · Set 8 Q84 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-085",
+      "c": "ssc-pyp-set-8",
+      "q": "The wise _____ little.",
+      "o": [
+        "be",
+        "been",
+        "speak",
+        "speaks"
+      ],
+      "a": 2,
+      "explanation": "speak - 'The + adjective' denotes a class of people and takes a plural verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q85 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-086",
+      "c": "ssc-pyp-set-8",
+      "q": "Seema wanted _____ information about the course.",
+      "o": [
+        "many",
+        "some",
+        "a few",
+        "an"
+      ],
+      "a": 1,
+      "explanation": "some - 'Information' is uncountable.",
+      "source": "SSC PYP Set 8 · Set 8 Q86 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-087",
+      "c": "ssc-pyp-set-8",
+      "q": "Deepa _____ never been late for class so far.",
+      "o": [
+        "did",
+        "had",
+        "have",
+        "has"
+      ],
+      "a": 3,
+      "explanation": "has - Singular subject takes 'has' in the present perfect.",
+      "source": "SSC PYP Set 8 · Set 8 Q87 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-088",
+      "c": "ssc-pyp-set-8",
+      "q": "The board _____ decided to postpone the meeting.",
+      "o": [
+        "have",
+        "has",
+        "been",
+        "be"
+      ],
+      "a": 1,
+      "explanation": "has - A collective noun acting as one unit takes a singular verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q88 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-089",
+      "c": "ssc-pyp-set-8",
+      "q": "Sunita drives _____ at every function.",
+      "o": [
+        "most slow",
+        "slow",
+        "more slow",
+        "slowly"
+      ],
+      "a": 3,
+      "explanation": "slowly - A verb is modified by an adverb (slowly), not by the adjective 'slow'.",
+      "source": "SSC PYP Set 8 · Set 8 Q89 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-090",
+      "c": "ssc-pyp-set-8",
+      "q": "Rina gave the gift to you and _____ yesterday.",
+      "o": [
+        "mine",
+        "me",
+        "I",
+        "myself"
+      ],
+      "a": 1,
+      "explanation": "me - After a preposition (to), use the objective case.",
+      "source": "SSC PYP Set 8 · Set 8 Q90 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-091",
+      "c": "ssc-pyp-set-8",
+      "q": "Ravi has _____ the letter already.",
+      "o": [
+        "written",
+        "write",
+        "writtened",
+        "wrote"
+      ],
+      "a": 0,
+      "explanation": "written - After 'has' use the past participle of 'write' (written).",
+      "source": "SSC PYP Set 8 · Set 8 Q91 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-092",
+      "c": "ssc-pyp-set-8",
+      "q": "Pooja misses _____ pictures regularly.",
+      "o": [
+        "paints",
+        "paint",
+        "to paint",
+        "painting"
+      ],
+      "a": 3,
+      "explanation": "painting - The verb 'misses' is followed by a gerund (V-ing), not an infinitive.",
+      "source": "SSC PYP Set 8 · Set 8 Q92 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-093",
+      "c": "ssc-pyp-set-8",
+      "q": "Mohan refuses _____ songs regularly.",
+      "o": [
+        "sing",
+        "singing",
+        "to sing",
+        "sings"
+      ],
+      "a": 2,
+      "explanation": "to sing - The verb 'refuses' is followed by a to-infinitive, not a gerund.",
+      "source": "SSC PYP Set 8 · Set 8 Q93 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-094",
+      "c": "ssc-pyp-set-8",
+      "q": "Rekha will call you as soon as she _____ the office.",
+      "o": [
+        "would reach",
+        "reaches",
+        "will reach",
+        "reach"
+      ],
+      "a": 1,
+      "explanation": "reaches - After time conjunctions (when, as soon as, after, before) use simple present for future time.",
+      "source": "SSC PYP Set 8 · Set 8 Q94 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-095",
+      "c": "ssc-pyp-set-8",
+      "q": "Tara manages _____ French regularly.",
+      "o": [
+        "learns",
+        "to learn",
+        "learning",
+        "learn"
+      ],
+      "a": 1,
+      "explanation": "to learn - The verb 'manages' is followed by a to-infinitive, not a gerund.",
+      "source": "SSC PYP Set 8 · Set 8 Q95 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-096",
+      "c": "ssc-pyp-set-8",
+      "q": "Anita packed _____ baggage for the trip.",
+      "o": [
+        "many",
+        "all the",
+        "a",
+        "several"
+      ],
+      "a": 1,
+      "explanation": "all the - 'Baggage' is uncountable.",
+      "source": "SSC PYP Set 8 · Set 8 Q96 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-097",
+      "c": "ssc-pyp-set-8",
+      "q": "Sameer drank _____ glass of milk.",
+      "o": [
+        "an",
+        "the",
+        "a",
+        "(none)"
+      ],
+      "a": 2,
+      "explanation": "a - Use 'a' before a consonant sound.",
+      "source": "SSC PYP Set 8 · Set 8 Q97 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-098",
+      "c": "ssc-pyp-set-8",
+      "q": "Imran is the _____ of all the boys.",
+      "o": [
+        "best",
+        "most better",
+        "most good",
+        "better"
+      ],
+      "a": 0,
+      "explanation": "best - Superlative: good -> best; use 'the' before the superlative.",
+      "source": "SSC PYP Set 8 · Set 8 Q98 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-099",
+      "c": "ssc-pyp-set-8",
+      "q": "Tara _____ some rest, these days.",
+      "o": [
+        "is needing",
+        "needs",
+        "need",
+        "has been needing"
+      ],
+      "a": 1,
+      "explanation": "needs - Stative verbs (know, own, want, believe...) are not used in continuous tenses.",
+      "source": "SSC PYP Set 8 · Set 8 Q99 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-100",
+      "c": "ssc-pyp-set-8",
+      "q": "Ramesh is _____ honest man and tells the truth.",
+      "o": [
+        "the",
+        "an",
+        "a",
+        "(none)"
+      ],
+      "a": 1,
+      "explanation": "an - 'Honest' begins with a vowel sound (silent h).",
+      "source": "SSC PYP Set 8 · Set 8 Q100 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-101",
+      "c": "ssc-pyp-set-8",
+      "q": "Ravi _____ a big house, for sure.",
+      "o": [
+        "has been owning",
+        "is owning",
+        "owns",
+        "own"
+      ],
+      "a": 2,
+      "explanation": "owns - Stative verbs (know, own, want, believe...) are not used in continuous tenses.",
+      "source": "SSC PYP Set 8 · Set 8 Q101 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-102",
+      "c": "ssc-pyp-set-8",
+      "q": "Neither of the answers _____ in good condition.",
+      "o": [
+        "be",
+        "been",
+        "is",
+        "are"
+      ],
+      "a": 2,
+      "explanation": "is - Each, every, either and neither take a singular verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q102 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-103",
+      "c": "ssc-pyp-set-8",
+      "q": "Neha divided the sweets between her and _____.",
+      "o": [
+        "mine",
+        "me",
+        "I",
+        "myself"
+      ],
+      "a": 1,
+      "explanation": "me - After 'between', the objective case is used.",
+      "source": "SSC PYP Set 8 · Set 8 Q103 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-104",
+      "c": "ssc-pyp-set-8",
+      "q": "Rahul carried _____ luggage to the station.",
+      "o": [
+        "much",
+        "a few",
+        "many",
+        "several"
+      ],
+      "a": 0,
+      "explanation": "much - 'Luggage' is uncountable.",
+      "source": "SSC PYP Set 8 · Set 8 Q104 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-105",
+      "c": "ssc-pyp-set-8",
+      "q": "Kishore reads _____ Times of India every day.",
+      "o": [
+        "an",
+        "(none)",
+        "the",
+        "a"
+      ],
+      "a": 2,
+      "explanation": "the - 'The' is used before names of newspapers.",
+      "source": "SSC PYP Set 8 · Set 8 Q105 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-106",
+      "c": "ssc-pyp-set-8",
+      "q": "Deepa is the best of all the students _____ the school.",
+      "o": [
+        "in",
+        "than",
+        "among",
+        "of"
+      ],
+      "a": 0,
+      "explanation": "in - Use 'in' before a place/group.",
+      "source": "SSC PYP Set 8 · Set 8 Q106 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-107",
+      "c": "ssc-pyp-set-8",
+      "q": "Imran hopes _____ abroad regularly.",
+      "o": [
+        "travel",
+        "travelling",
+        "to travel",
+        "travels"
+      ],
+      "a": 2,
+      "explanation": "to travel - The verb 'hopes' is followed by a to-infinitive, not a gerund.",
+      "source": "SSC PYP Set 8 · Set 8 Q107 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-108",
+      "c": "ssc-pyp-set-8",
+      "q": "Dinesh _____ a mango in 2015.",
+      "o": [
+        "eats",
+        "had eaten",
+        "ate",
+        "has eaten"
+      ],
+      "a": 2,
+      "explanation": "ate - Simple past is used with a definite past time marker (in 2015).",
+      "source": "SSC PYP Set 8 · Set 8 Q108 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-109",
+      "c": "ssc-pyp-set-8",
+      "q": "Meena brought _____ good news from the office.",
+      "o": [
+        "some",
+        "few",
+        "many",
+        "a"
+      ],
+      "a": 0,
+      "explanation": "some - 'News' is uncountable.",
+      "source": "SSC PYP Set 8 · Set 8 Q109 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-110",
+      "c": "ssc-pyp-set-8",
+      "q": "Meena did not buy _____ milk from the market.",
+      "o": [
+        "a",
+        "some",
+        "an",
+        "any"
+      ],
+      "a": 3,
+      "explanation": "any - 'Any' is used in negative sentences.",
+      "source": "SSC PYP Set 8 · Set 8 Q110 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-111",
+      "c": "ssc-pyp-set-8",
+      "q": "Imran behaves _____ in the class.",
+      "o": [
+        "careful",
+        "most careful",
+        "carefully",
+        "more careful"
+      ],
+      "a": 2,
+      "explanation": "carefully - A verb is modified by an adverb (carefully), not by the adjective 'careful'.",
+      "source": "SSC PYP Set 8 · Set 8 Q111 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-112",
+      "c": "ssc-pyp-set-8",
+      "q": "Neither Arjun nor his friends _____ interested in the plan.",
+      "o": [
+        "is",
+        "was",
+        "has been",
+        "were"
+      ],
+      "a": 3,
+      "explanation": "were - With neither...nor, the verb agrees with the nearer subject.",
+      "source": "SSC PYP Set 8 · Set 8 Q112 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-113",
+      "c": "ssc-pyp-set-8",
+      "q": "Ramesh spoke _____ in the meeting.",
+      "o": [
+        "freed",
+        "freely",
+        "free",
+        "freedom"
+      ],
+      "a": 1,
+      "explanation": "freely - 'Freely' is the adverb of 'free'.",
+      "source": "SSC PYP Set 8 · Set 8 Q113 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-114",
+      "c": "ssc-pyp-set-8",
+      "q": "Seema _____ living in Kolkata since childhood.",
+      "o": [
+        "was",
+        "will be",
+        "is",
+        "has been"
+      ],
+      "a": 3,
+      "explanation": "has been - Present perfect continuous is used with 'since' (point of time).",
+      "source": "SSC PYP Set 8 · Set 8 Q114 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-115",
+      "c": "ssc-pyp-set-8",
+      "q": "Seema is poor _____ she is happy.",
+      "o": [
+        "but",
+        "so",
+        "because",
+        "or"
+      ],
+      "a": 0,
+      "explanation": "but - 'But' joins two contrasting ideas.",
+      "source": "SSC PYP Set 8 · Set 8 Q115 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-116",
+      "c": "ssc-pyp-set-8",
+      "q": "Seema is stronger _____ her brother.",
+      "o": [
+        "that",
+        "as",
+        "than",
+        "then"
+      ],
+      "a": 2,
+      "explanation": "than - Comparative is followed by 'than'.",
+      "source": "SSC PYP Set 8 · Set 8 Q116 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-117",
+      "c": "ssc-pyp-set-8",
+      "q": "Seema bought _____ apples from the market.",
+      "o": [
+        "little",
+        "a",
+        "much",
+        "some"
+      ],
+      "a": 3,
+      "explanation": "some - 'Some' is used with plural countable nouns in positive sentences.",
+      "source": "SSC PYP Set 8 · Set 8 Q117 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-118",
+      "c": "ssc-pyp-set-8",
+      "q": "Arjun wants _____ unique gift for his mother.",
+      "o": [
+        "(none)",
+        "the",
+        "a",
+        "an"
+      ],
+      "a": 2,
+      "explanation": "a - 'Unique' begins with a consonant sound /yu/.",
+      "source": "SSC PYP Set 8 · Set 8 Q118 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-119",
+      "c": "ssc-pyp-set-8",
+      "q": "Ravi does not have _____ friends here.",
+      "o": [
+        "much",
+        "any",
+        "some",
+        "no"
+      ],
+      "a": 1,
+      "explanation": "any - 'Any' is used in negative sentences.",
+      "source": "SSC PYP Set 8 · Set 8 Q119 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-120",
+      "c": "ssc-pyp-set-8",
+      "q": "Neither Imran nor his sisters _____ invited.",
+      "o": [
+        "be",
+        "was",
+        "were",
+        "been"
+      ],
+      "a": 2,
+      "explanation": "were - With either...or / neither...nor, the verb agrees with the nearer subject.",
+      "source": "SSC PYP Set 8 · Set 8 Q120 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-121",
+      "c": "ssc-pyp-set-8",
+      "q": "Pooja has _____ time for such things.",
+      "o": [
+        "no",
+        "neither",
+        "none",
+        "not"
+      ],
+      "a": 0,
+      "explanation": "no - 'No' is a determiner before a noun.",
+      "source": "SSC PYP Set 8 · Set 8 Q121 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-122",
+      "c": "ssc-pyp-set-8",
+      "q": "Vikas wants to do it _____.",
+      "o": [
+        "him",
+        "himself",
+        "his",
+        "he"
+      ],
+      "a": 1,
+      "explanation": "himself - A reflexive pronoun can emphasise the doer.",
+      "source": "SSC PYP Set 8 · Set 8 Q122 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-123",
+      "c": "ssc-pyp-set-8",
+      "q": "Amit reached the station _____ than the others.",
+      "o": [
+        "latter",
+        "latest",
+        "later",
+        "last"
+      ],
+      "a": 2,
+      "explanation": "later - 'Later' (time) is the comparative of 'late'.",
+      "source": "SSC PYP Set 8 · Set 8 Q123 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-124",
+      "c": "ssc-pyp-set-8",
+      "q": "Sameer is not so tall _____ his brother.",
+      "o": [
+        "like",
+        "that",
+        "than",
+        "as"
+      ],
+      "a": 3,
+      "explanation": "as - Negative comparison uses 'so ... as'.",
+      "source": "SSC PYP Set 8 · Set 8 Q124 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-125",
+      "c": "ssc-pyp-set-8",
+      "q": "Ramesh finishes _____ English regularly.",
+      "o": [
+        "speaks",
+        "speak",
+        "speaking",
+        "to speak"
+      ],
+      "a": 2,
+      "explanation": "speaking - The verb 'finishes' is followed by a gerund (V-ing), not an infinitive.",
+      "source": "SSC PYP Set 8 · Set 8 Q125 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-126",
+      "c": "ssc-pyp-set-8",
+      "q": "Arjun ran so fast _____ he won the race.",
+      "o": [
+        "than",
+        "which",
+        "as",
+        "that"
+      ],
+      "a": 3,
+      "explanation": "that - 'So ... that' shows result.",
+      "source": "SSC PYP Set 8 · Set 8 Q126 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-127",
+      "c": "ssc-pyp-set-8",
+      "q": "The secret is between you and _____ and must not be told to anyone.",
+      "o": [
+        "mine",
+        "me",
+        "myself",
+        "I"
+      ],
+      "a": 1,
+      "explanation": "me - After a preposition (between), use the objective case.",
+      "source": "SSC PYP Set 8 · Set 8 Q127 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-128",
+      "c": "ssc-pyp-set-8",
+      "q": "Pooja gave _____ a gift on my birthday.",
+      "o": [
+        "mine",
+        "my",
+        "I",
+        "me"
+      ],
+      "a": 3,
+      "explanation": "me - The objective case follows the verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q128 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-129",
+      "c": "ssc-pyp-set-8",
+      "q": "Neither of the sisters _____ ready to go.",
+      "o": [
+        "is",
+        "been",
+        "be",
+        "are"
+      ],
+      "a": 0,
+      "explanation": "is - Each, every, either and neither take a singular verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q129 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-130",
+      "c": "ssc-pyp-set-8",
+      "q": "Suresh had _____ the mango before I arrived.",
+      "o": [
+        "eat",
+        "ate",
+        "eatened",
+        "eaten"
+      ],
+      "a": 3,
+      "explanation": "eaten - After 'had' use the past participle of 'eat' (eaten).",
+      "source": "SSC PYP Set 8 · Set 8 Q130 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-131",
+      "c": "ssc-pyp-set-8",
+      "q": "Each of the rooms _____ damaged in the storm.",
+      "o": [
+        "was",
+        "been",
+        "were",
+        "be"
+      ],
+      "a": 0,
+      "explanation": "was - Each, every, either and neither take a singular verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q131 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-132",
+      "c": "ssc-pyp-set-8",
+      "q": "Ravi is _____ than his classmates.",
+      "o": [
+        "more big",
+        "more bigger",
+        "bigger",
+        "biggest"
+      ],
+      "a": 2,
+      "explanation": "bigger - Comparative: big -> bigger; never use a double comparative.",
+      "source": "SSC PYP Set 8 · Set 8 Q132 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-133",
+      "c": "ssc-pyp-set-8",
+      "q": "Tara speaks _____ in the office.",
+      "o": [
+        "most fluent",
+        "more fluent",
+        "fluently",
+        "fluent"
+      ],
+      "a": 2,
+      "explanation": "fluently - A verb is modified by an adverb (fluently), not by the adjective 'fluent'.",
+      "source": "SSC PYP Set 8 · Set 8 Q133 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-134",
+      "c": "ssc-pyp-set-8",
+      "q": "Pooja will have _____ a gift by evening.",
+      "o": [
+        "chosened",
+        "chose",
+        "choose",
+        "chosen"
+      ],
+      "a": 3,
+      "explanation": "chosen - After 'will have' use the past participle of 'choose' (chosen).",
+      "source": "SSC PYP Set 8 · Set 8 Q134 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-135",
+      "c": "ssc-pyp-set-8",
+      "q": "Sunita not only sings well _____ also dances well.",
+      "o": [
+        "but",
+        "nor",
+        "or",
+        "and"
+      ],
+      "a": 0,
+      "explanation": "but - 'Not only ... but also' is a correlative pair.",
+      "source": "SSC PYP Set 8 · Set 8 Q135 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-136",
+      "c": "ssc-pyp-set-8",
+      "q": "Although Imran is poor, he is _____ honest.",
+      "o": [
+        "(none)",
+        "still but",
+        "yet but",
+        "but"
+      ],
+      "a": 0,
+      "explanation": "(none) - With 'although/though' do not use 'but'.",
+      "source": "SSC PYP Set 8 · Set 8 Q136 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-137",
+      "c": "ssc-pyp-set-8",
+      "q": "If Tara _____ carefully, she will understand the lesson.",
+      "o": [
+        "listens",
+        "will listen",
+        "would listen",
+        "listen"
+      ],
+      "a": 0,
+      "explanation": "listens - In 'if' clauses of the first conditional, use simple present, not 'will'.",
+      "source": "SSC PYP Set 8 · Set 8 Q137 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-138",
+      "c": "ssc-pyp-set-8",
+      "q": "Either of the options _____ in good condition.",
+      "o": [
+        "be",
+        "is",
+        "are",
+        "been"
+      ],
+      "a": 1,
+      "explanation": "is - Each, every, either and neither take a singular verb.",
+      "source": "SSC PYP Set 8 · Set 8 Q138 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-139",
+      "c": "ssc-pyp-set-8",
+      "q": "Neha is _____ than her brother.",
+      "o": [
+        "biggest",
+        "more big",
+        "bigger",
+        "more bigger"
+      ],
+      "a": 2,
+      "explanation": "bigger - Comparative: big -> bigger; never use a double comparative.",
+      "source": "SSC PYP Set 8 · Set 8 Q139 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-140",
+      "c": "ssc-pyp-set-8",
+      "q": "Rina did not buy _____ tea from the market.",
+      "o": [
+        "any",
+        "some",
+        "an",
+        "a"
+      ],
+      "a": 0,
+      "explanation": "any - 'Any' is used in negative sentences.",
+      "source": "SSC PYP Set 8 · Set 8 Q140 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-141",
+      "c": "ssc-pyp-set-8",
+      "q": "Rina has crossed _____ Indian Ocean by ship.",
+      "o": [
+        "an",
+        "a",
+        "(none)",
+        "the"
+      ],
+      "a": 3,
+      "explanation": "the - 'The' is used before names of oceans.",
+      "source": "SSC PYP Set 8 · Set 8 Q141 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-142",
+      "c": "ssc-pyp-set-8",
+      "q": "Pooja walks _____ at home.",
+      "o": [
+        "skilfully",
+        "more skilful",
+        "most skilful",
+        "skilful"
+      ],
+      "a": 0,
+      "explanation": "skilfully - A verb is modified by an adverb (skilfully), not by the adjective 'skilful'.",
+      "source": "SSC PYP Set 8 · Set 8 Q142 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-143",
+      "c": "ssc-pyp-set-8",
+      "q": "Rahul asked how _____ sugar was needed.",
+      "o": [
+        "few",
+        "many",
+        "much",
+        "a few"
+      ],
+      "a": 2,
+      "explanation": "much - 'Much' is used with uncountable nouns.",
+      "source": "SSC PYP Set 8 · Set 8 Q143 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-144",
+      "c": "ssc-pyp-set-8",
+      "q": "Tara _____ just finished the work so far.",
+      "o": [
+        "has",
+        "have",
+        "did",
+        "had"
+      ],
+      "a": 0,
+      "explanation": "has - Singular subject takes 'has' in the present perfect.",
+      "source": "SSC PYP Set 8 · Set 8 Q144 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-145",
+      "c": "ssc-pyp-set-8",
+      "q": "Kavita drives _____ in public.",
+      "o": [
+        "most patient",
+        "more patient",
+        "patient",
+        "patiently"
+      ],
+      "a": 3,
+      "explanation": "patiently - A verb is modified by an adverb (patiently), not by the adjective 'patient'.",
+      "source": "SSC PYP Set 8 · Set 8 Q145 · Fill in the Blanks"
+    },
+    {
+      "id": "ssc-pyp-s8-146",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Rahul said to the boy, \"Work hard.\"",
+      "o": [
+        "Rahul advised the boy to work hard.",
+        "Rahul said the boy to work hard.",
+        "Rahul advised that the boy work hard.",
+        "Rahul advised to the boy to work hard."
+      ],
+      "a": 0,
+      "explanation": "Rahul advised the boy to work hard. - Reported command/request/advice: use 'ordered/requested/advised' + object + to-infinitive.",
+      "source": "SSC PYP Set 8 · Set 8 Q146 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-147",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"The doctor can build two bridges.\"",
+      "o": [
+        "Two bridges can be built from the doctor.",
+        "Two bridges can built by the doctor.",
+        "Two bridges can be built by the doctor.",
+        "Two bridges could be built by the doctor."
+      ],
+      "a": 2,
+      "explanation": "Two bridges can be built by the doctor. - Modal: can be + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q147 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-148",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Mohan said, \"I went to Delhi yesterday.\"",
+      "o": [
+        "Mohan said that he had gone to Delhi the day before.",
+        "Mohan said that he went to Delhi yesterday.",
+        "Mohan said that I had gone to Delhi the day before.",
+        "Mohan told that he had gone to Delhi the day before."
+      ],
+      "a": 0,
+      "explanation": "Mohan said that he had gone to Delhi the day before. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q148 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-149",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the INCORRECTLY spelt word.",
+      "o": [
+        "stregnth",
+        "miracle",
+        "exhibition",
+        "innocent"
+      ],
+      "a": 0,
+      "explanation": "stregnth - 'stregnth' is wrong; the correct spelling is 'strength'.",
+      "source": "SSC PYP Set 8 · Set 8 Q149 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-150",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Amit said, \"I will call the doctor tomorrow.\"",
+      "o": [
+        "Amit said that he will call the doctor tomorrow.",
+        "Amit said that I would call the doctor the next day.",
+        "Amit told that he would call the doctor the next day.",
+        "Amit said that he would call the doctor the next day."
+      ],
+      "a": 3,
+      "explanation": "Amit said that he would call the doctor the next day. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q150 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-151",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Neha said to the boy, \"Do not make a noise.\"",
+      "o": [
+        "Neha ordered to the boy not to make a noise.",
+        "Neha said the boy not to make a noise.",
+        "Neha ordered that the boy not make a noise.",
+        "Neha ordered the boy not to make a noise."
+      ],
+      "a": 3,
+      "explanation": "Neha ordered the boy not to make a noise. - Reported command/request/advice: use 'ordered/requested/advised' + object + to-infinitive.",
+      "source": "SSC PYP Set 8 · Set 8 Q151 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-152",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the INCORRECTLY spelt word.",
+      "o": [
+        "official",
+        "dilemma",
+        "Februry",
+        "affectionate"
+      ],
+      "a": 2,
+      "explanation": "Februry - 'Februry' is wrong; the correct spelling is 'February'.",
+      "source": "SSC PYP Set 8 · Set 8 Q152 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-153",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Meena said, \"I am very happy today.\"",
+      "o": [
+        "Meena told that she was very happy that day.",
+        "Meena said that she is very happy today.",
+        "Meena said that she was very happy that day.",
+        "Meena said that I was very happy that day."
+      ],
+      "a": 2,
+      "explanation": "Meena said that she was very happy that day. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q153 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-154",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the INCORRECTLY spelt word.",
+      "o": [
+        "unnecessary",
+        "publicly",
+        "apparent",
+        "cmmunicate"
+      ],
+      "a": 3,
+      "explanation": "cmmunicate - 'cmmunicate' is wrong; the correct spelling is 'communicate'.",
+      "source": "SSC PYP Set 8 · Set 8 Q154 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-155",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"Arjun is cooking many dishes.\"",
+      "o": [
+        "Many dishes are cooked by Arjun.",
+        "Many dishes have been cooked by Arjun.",
+        "Many dishes are being cooked by Arjun.",
+        "Many dishes is being cooked by Arjun."
+      ],
+      "a": 2,
+      "explanation": "Many dishes are being cooked by Arjun. - Present continuous: is/are being + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q155 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-156",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"The manager will paint these pictures.\"",
+      "o": [
+        "These pictures will painted by the manager.",
+        "These pictures will be painted by the manager.",
+        "These pictures would be painted by the manager.",
+        "These pictures will be painted from the manager."
+      ],
+      "a": 1,
+      "explanation": "These pictures will be painted by the manager. - Future simple: will be + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q156 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-157",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Ramesh said, \"I am going to Mumbai tomorrow.\"",
+      "o": [
+        "Ramesh said that he is going to Mumbai tomorrow.",
+        "Ramesh told that he was going to Mumbai the next day.",
+        "Ramesh said that he was going to Mumbai the next day.",
+        "Ramesh said that I was going to Mumbai the next day."
+      ],
+      "a": 2,
+      "explanation": "Ramesh said that he was going to Mumbai the next day. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q157 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-158",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"The police paints the wall.\"",
+      "o": [
+        "The wall is painted from the police.",
+        "The wall are painted by the police.",
+        "The wall is painted by the police.",
+        "The wall was painted by the police."
+      ],
+      "a": 2,
+      "explanation": "The wall is painted by the police. - Present simple: is/am/are + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q158 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-159",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Deepa said, \"I shall visit my uncle next week.\"",
+      "o": [
+        "Deepa said that I would visit her uncle the following week.",
+        "Deepa said that she will visit her uncle next week.",
+        "Deepa said that she would visit her uncle the following week.",
+        "Deepa told that she would visit her uncle the following week."
+      ],
+      "a": 2,
+      "explanation": "Deepa said that she would visit her uncle the following week. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q159 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-160",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"The teacher can buy a new phone.\"",
+      "o": [
+        "A new phone could be bought by the teacher.",
+        "A new phone can bought by the teacher.",
+        "A new phone can be bought from the teacher.",
+        "A new phone can be bought by the teacher."
+      ],
+      "a": 3,
+      "explanation": "A new phone can be bought by the teacher. - Modal: can be + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q160 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-161",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Arjun said, \"I want to become a doctor.\"",
+      "o": [
+        "Arjun told that he wanted to become a doctor.",
+        "Arjun said that he wanted to become a doctor.",
+        "Arjun said that he wants to become a doctor.",
+        "Arjun said that I wanted to become a doctor."
+      ],
+      "a": 1,
+      "explanation": "Arjun said that he wanted to become a doctor. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q161 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-162",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correctly spelt word.",
+      "o": [
+        "inqiiry",
+        "inqury",
+        "inqoiry",
+        "inquiry"
+      ],
+      "a": 3,
+      "explanation": "inquiry - The correct spelling is 'inquiry'.",
+      "source": "SSC PYP Set 8 · Set 8 Q162 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-163",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Seema said, \"I shall visit my uncle next week.\"",
+      "o": [
+        "Seema said that she will visit her uncle next week.",
+        "Seema told that she would visit her uncle the following week.",
+        "Seema said that she would visit her uncle the following week.",
+        "Seema said that I would visit her uncle the following week."
+      ],
+      "a": 2,
+      "explanation": "Seema said that she would visit her uncle the following week. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q163 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-164",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"Rina can invite the guests.\"",
+      "o": [
+        "The guests can be invited from Rina.",
+        "The guests can invited by Rina.",
+        "The guests can be invited by Rina.",
+        "The guests could be invited by Rina."
+      ],
+      "a": 2,
+      "explanation": "The guests can be invited by Rina. - Modal: can be + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q164 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-165",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correctly spelt word.",
+      "o": [
+        "dfendant",
+        "defendant",
+        "defendnt",
+        "defednant"
+      ],
+      "a": 1,
+      "explanation": "defendant - The correct spelling is 'defendant'.",
+      "source": "SSC PYP Set 8 · Set 8 Q165 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-166",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the INCORRECTLY spelt word.",
+      "o": [
+        "cosncientious",
+        "conference",
+        "disappear",
+        "accidentally"
+      ],
+      "a": 0,
+      "explanation": "cosncientious - 'cosncientious' is wrong; the correct spelling is 'conscientious'.",
+      "source": "SSC PYP Set 8 · Set 8 Q166 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-167",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the INCORRECTLY spelt word.",
+      "o": [
+        "weather",
+        "uniqe",
+        "precious",
+        "profession"
+      ],
+      "a": 1,
+      "explanation": "uniqe - 'uniqe' is wrong; the correct spelling is 'unique'.",
+      "source": "SSC PYP Set 8 · Set 8 Q167 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-168",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct collective noun: a ___ of employees.",
+      "o": [
+        "pack",
+        "choir",
+        "swarm",
+        "staff"
+      ],
+      "a": 3,
+      "explanation": "staff - The collective noun for employees is 'staff' (a staff of employees).",
+      "source": "SSC PYP Set 8 · Set 8 Q168 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-169",
+      "c": "ssc-pyp-set-8",
+      "q": "Complete the phrase: a cluster of ___.",
+      "o": [
+        "vehicles",
+        "cattle",
+        "grapes",
+        "ants"
+      ],
+      "a": 2,
+      "explanation": "grapes - A cluster of grapes is the correct collective phrase.",
+      "source": "SSC PYP Set 8 · Set 8 Q169 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-170",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Sunita said, \"I can swim well.\"",
+      "o": [
+        "Sunita said that she can swim well.",
+        "Sunita said that I could swim well.",
+        "Sunita told that she could swim well.",
+        "Sunita said that she could swim well."
+      ],
+      "a": 3,
+      "explanation": "Sunita said that she could swim well. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q170 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-171",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correctly spelt word.",
+      "o": [
+        "conscintious",
+        "concsientious",
+        "conscientious",
+        "cosncientious"
+      ],
+      "a": 2,
+      "explanation": "conscientious - The correct spelling is 'conscientious'.",
+      "source": "SSC PYP Set 8 · Set 8 Q171 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-172",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"Kavita can write the report.\"",
+      "o": [
+        "The report can be written by Kavita.",
+        "The report can be wrote by Kavita.",
+        "The report could be written by Kavita.",
+        "The report can written by Kavita."
+      ],
+      "a": 0,
+      "explanation": "The report can be written by Kavita. - Modal: can be + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q172 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-173",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the INCORRECTLY spelt word.",
+      "o": [
+        "address",
+        "opportunity",
+        "candidate",
+        "prcoedure"
+      ],
+      "a": 3,
+      "explanation": "prcoedure - 'prcoedure' is wrong; the correct spelling is 'procedure'.",
+      "source": "SSC PYP Set 8 · Set 8 Q173 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-174",
+      "c": "ssc-pyp-set-8",
+      "q": "The masculine gender of 'wife' is ___.",
+      "o": [
+        "monk",
+        "host",
+        "husband",
+        "duke"
+      ],
+      "a": 2,
+      "explanation": "husband - The masculine of 'wife' is 'husband'.",
+      "source": "SSC PYP Set 8 · Set 8 Q174 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-175",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the INCORRECTLY spelt word.",
+      "o": [
+        "politiccian",
+        "compulsory",
+        "millennium",
+        "preference"
+      ],
+      "a": 0,
+      "explanation": "politiccian - 'politiccian' is wrong; the correct spelling is 'politician'.",
+      "source": "SSC PYP Set 8 · Set 8 Q175 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-176",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"Rina is solving these questions.\"",
+      "o": [
+        "These questions have been solved by Rina.",
+        "These questions are being solved by Rina.",
+        "These questions are solved by Rina.",
+        "These questions is being solved by Rina."
+      ],
+      "a": 1,
+      "explanation": "These questions are being solved by Rina. - Present continuous: is/are being + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q176 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-177",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the INCORRECTLY spelt word.",
+      "o": [
+        "foroigner",
+        "surprise",
+        "guarantee",
+        "tomorrow"
+      ],
+      "a": 0,
+      "explanation": "foroigner - 'foroigner' is wrong; the correct spelling is 'foreigner'.",
+      "source": "SSC PYP Set 8 · Set 8 Q177 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-178",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"Ravi has solved the problem.\"",
+      "o": [
+        "The problem has been solved by Ravi.",
+        "The problem had been solved by Ravi.",
+        "The problem has solved by Ravi.",
+        "The problem have been solved by Ravi."
+      ],
+      "a": 0,
+      "explanation": "The problem has been solved by Ravi. - Present perfect: has/have been + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q178 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-179",
+      "c": "ssc-pyp-set-8",
+      "q": "The masculine gender of 'mistress' is ___.",
+      "o": [
+        "bull",
+        "master",
+        "heir",
+        "horse"
+      ],
+      "a": 1,
+      "explanation": "master - The masculine of 'mistress' is 'master'.",
+      "source": "SSC PYP Set 8 · Set 8 Q179 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-180",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"Rina has punished the boy.\"",
+      "o": [
+        "The boy have been punished by Rina.",
+        "The boy had been punished by Rina.",
+        "The boy has punished by Rina.",
+        "The boy has been punished by Rina."
+      ],
+      "a": 3,
+      "explanation": "The boy has been punished by Rina. - Present perfect: has/have been + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q180 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-181",
+      "c": "ssc-pyp-set-8",
+      "q": "Which one is the noun form of 'please'?",
+      "o": [
+        "depth",
+        "theft",
+        "pleasure",
+        "strength"
+      ],
+      "a": 2,
+      "explanation": "pleasure - The noun form of 'please' is 'pleasure'.",
+      "source": "SSC PYP Set 8 · Set 8 Q181 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-182",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"Mohan solved the problem.\"",
+      "o": [
+        "The problem was solved by Mohan.",
+        "The problem is solved by Mohan.",
+        "The problem was solved from Mohan.",
+        "The problem were solved by Mohan."
+      ],
+      "a": 0,
+      "explanation": "The problem was solved by Mohan. - Past simple: was/were + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q182 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-183",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the INCORRECTLY spelt word.",
+      "o": [
+        "yield",
+        "encourage",
+        "disiase",
+        "incidentally"
+      ],
+      "a": 2,
+      "explanation": "disiase - 'disiase' is wrong; the correct spelling is 'disease'.",
+      "source": "SSC PYP Set 8 · Set 8 Q183 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-184",
+      "c": "ssc-pyp-set-8",
+      "q": "The abstract noun form of 'grow' is ___.",
+      "o": [
+        "growness",
+        "growth",
+        "growity",
+        "growment"
+      ],
+      "a": 1,
+      "explanation": "growth - The noun form of 'grow' is 'growth'.",
+      "source": "SSC PYP Set 8 · Set 8 Q184 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-185",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Arjun said, \"My brother works in a bank.\"",
+      "o": [
+        "Arjun said that I brother worked in a bank.",
+        "Arjun told that his brother worked in a bank.",
+        "Arjun said that his brother worked in a bank.",
+        "Arjun said that his brother works in a bank."
+      ],
+      "a": 2,
+      "explanation": "Arjun said that his brother worked in a bank. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q185 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-186",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Meena said, \"I can swim well.\"",
+      "o": [
+        "Meena said that she could swim well.",
+        "Meena said that she can swim well.",
+        "Meena told that she could swim well.",
+        "Meena said that I could swim well."
+      ],
+      "a": 0,
+      "explanation": "Meena said that she could swim well. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q186 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-187",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Ravi said to the boy, \"Please wait here.\"",
+      "o": [
+        "Ravi requested that the boy wait there.",
+        "Ravi requested the boy to wait there.",
+        "Ravi said the boy to wait there.",
+        "Ravi requested to the boy to wait there."
+      ],
+      "a": 1,
+      "explanation": "Ravi requested the boy to wait there. - Reported command/request/advice: use 'ordered/requested/advised' + object + to-infinitive.",
+      "source": "SSC PYP Set 8 · Set 8 Q187 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-188",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"The manager has completed the work.\"",
+      "o": [
+        "The work has been completed by the manager.",
+        "The work has completed by the manager.",
+        "The work have been completed by the manager.",
+        "The work had been completed by the manager."
+      ],
+      "a": 0,
+      "explanation": "The work has been completed by the manager. - Present perfect: has/have been + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q188 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-189",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"The manager wrote many poems.\"",
+      "o": [
+        "Many poems was written by the manager.",
+        "Many poems are written by the manager.",
+        "Many poems were written by the manager.",
+        "Many poems were wrote by the manager."
+      ],
+      "a": 2,
+      "explanation": "Many poems were written by the manager. - Past simple: was/were + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q189 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-190",
+      "c": "ssc-pyp-set-8",
+      "q": "Which one is the noun form of 'free'?",
+      "o": [
+        "height",
+        "service",
+        "truth",
+        "liberty"
+      ],
+      "a": 3,
+      "explanation": "liberty - The noun form of 'free' is 'liberty'.",
+      "source": "SSC PYP Set 8 · Set 8 Q190 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-191",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"Arjun has broken the windows.\"",
+      "o": [
+        "The windows has been broken by Arjun.",
+        "The windows have been broken by Arjun.",
+        "The windows have broken by Arjun.",
+        "The windows have been broke by Arjun."
+      ],
+      "a": 1,
+      "explanation": "The windows have been broken by Arjun. - Present perfect: has/have been + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q191 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-192",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Suresh said, \"I am very happy today.\"",
+      "o": [
+        "Suresh told that he was very happy that day.",
+        "Suresh said that he was very happy that day.",
+        "Suresh said that I was very happy that day.",
+        "Suresh said that he is very happy today."
+      ],
+      "a": 1,
+      "explanation": "Suresh said that he was very happy that day. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q192 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-193",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correctly spelt word.",
+      "o": [
+        "ligghtning",
+        "lighhtning",
+        "lightning",
+        "lightnung"
+      ],
+      "a": 2,
+      "explanation": "lightning - The correct spelling is 'lightning'.",
+      "source": "SSC PYP Set 8 · Set 8 Q193 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-194",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Amit said, \"I live in Kolkata.\"",
+      "o": [
+        "Amit said that he lived in Kolkata.",
+        "Amit told that he lived in Kolkata.",
+        "Amit said that I lived in Kolkata.",
+        "Amit said that he lives in Kolkata."
+      ],
+      "a": 0,
+      "explanation": "Amit said that he lived in Kolkata. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q194 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-195",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correctly spelt word.",
+      "o": [
+        "ruign",
+        "regin",
+        "riegn",
+        "reign"
+      ],
+      "a": 3,
+      "explanation": "reign - The correct spelling is 'reign'.",
+      "source": "SSC PYP Set 8 · Set 8 Q195 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-196",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"Sameer writes a letter.\"",
+      "o": [
+        "A letter was written by Sameer.",
+        "A letter is wrote by Sameer.",
+        "A letter is written by Sameer.",
+        "A letter are written by Sameer."
+      ],
+      "a": 2,
+      "explanation": "A letter is written by Sameer. - Present simple: is/am/are + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q196 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-197",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the INCORRECTLY spelt word.",
+      "o": [
+        "exercise",
+        "stationery",
+        "siimlar",
+        "calendar"
+      ],
+      "a": 2,
+      "explanation": "siimlar - 'siimlar' is wrong; the correct spelling is 'similar'.",
+      "source": "SSC PYP Set 8 · Set 8 Q197 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-198",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correctly spelt word.",
+      "o": [
+        "diseasse",
+        "disease",
+        "diseuse",
+        "disiase"
+      ],
+      "a": 1,
+      "explanation": "disease - The correct spelling is 'disease'.",
+      "source": "SSC PYP Set 8 · Set 8 Q198 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-199",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct indirect speech of: Imran said, \"I bought this book last week.\"",
+      "o": [
+        "Imran said that he bought this book last week.",
+        "Imran told that he had bought that book the week before.",
+        "Imran said that he had bought that book the week before.",
+        "Imran said that I had bought that book the week before."
+      ],
+      "a": 2,
+      "explanation": "Imran said that he had bought that book the week before. - Reported statement: tense, pronouns and time words change; use 'said that' (not 'told that').",
+      "source": "SSC PYP Set 8 · Set 8 Q199 · Choose the Correct Answer"
+    },
+    {
+      "id": "ssc-pyp-s8-200",
+      "c": "ssc-pyp-set-8",
+      "q": "Choose the correct passive voice of: \"Meena had sent the parcel.\"",
+      "o": [
+        "The parcel had been sent by Meena.",
+        "The parcel had been sent from Meena.",
+        "The parcel had sent by Meena.",
+        "The parcel has been sent by Meena."
+      ],
+      "a": 0,
+      "explanation": "The parcel had been sent by Meena. - Past perfect: had been + V3.",
+      "source": "SSC PYP Set 8 · Set 8 Q200 · Choose the Correct Answer"
+    }
+  ]
+}
