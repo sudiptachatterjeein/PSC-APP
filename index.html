@@ -303,7 +303,7 @@ async function fetchQuestionAsset(file){
  // same-origin copies as offline/deployment fallbacks.
  const raw='https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encodeURIComponent(file);
  const local=[new URL('/'+file,location.origin).href,new URL(file,document.baseURI).href];
- const urls=[...new Set([raw+'?v=20261211',raw,...local])];
+ const urls=[...new Set([...local,raw+'?v=20261211',raw])];
  let last;
  for(const url of urls){
   try{
