@@ -531,7 +531,7 @@ const ACT={
  engsuper(){const blanks=pool('eng','all').filter(i=>/_{2,}|…{2,}|\.{3,}/.test(DB[i].q||''));const ids=shuffle(blanks).slice(0,100);if(!ids.length)return toast('English fill-in-the-blank questions are not loaded yet');launch(ids,'g:eng','English Super 100 · Fill in the Blanks',{mock:true,duration:100*60000})},
  mock100(){startPractice('all','all',100,true)},
  mission(){S.flags=S.flags||{};S.flags.aiMission={startedAt:Date.now(),version:1};save();render();toast('30-day exam mission started')},
- go(d){if(d.i!==undefined)return go(+d.i);if(locked()&&!['home','result'].includes(d.v)){view='home';render();toast('Study locked: complete overdue 14-hour revisions.');return}if(d.v==='practice'&&(dayPlan().mixed.some(x=>!x)||dayPlan().mathDone.length<2)){view='home';render();toast('Complete two mixed challenges and two Mathematics chapters first.');return}view=d.v;if(d.v==='practice')P.g=null;render();scrollTo(0,0)},
+ go(d){if(d.i!==undefined)return go(+d.i);view=d.v;if(d.v==='practice')P.g=null;render();scrollTo(0,0)},
  grp(d){P.g=d.g||null;P.q='';render();scrollTo(0,0)},
  open(d){sheet('count',d)},
  quick(){startPractice('all','all',10)},
