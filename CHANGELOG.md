@@ -6,6 +6,11 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v171 — WBPSC GS MCQ Capsule Parts 2 & 3
+- Added 1,000 General Studies MCQs from *WBPSC Clerkship Prelims GS MCQ Capsule* Part 2 (Q501–1000) and Part 3 (Q1001–1500), stored in `wbpsc_gs_capsule_pack.json` as a new subject card **WBPSC Clerkship · GS MCQ Capsule**.
+- Each question keeps the PDF answer key and its Bengali explanation (with the WBCS/Misc source year where given).
+- Pack is appended last in every loader, so existing question numbers, saved mistakes and history stay valid. Cache bumped to v171.
+
 ## v169 — Mock test and study resume fixes
 - Mock tests no longer reveal the correct answer after you tap an option. You can change or clear an answer until you submit, and answers are recorded at submit.
 - Pausing a study session now keeps it, so the Resume study card appears on Home again.

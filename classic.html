@@ -1687,7 +1687,8 @@ fetch('questions.json').then(async d=>{
   ['ca_pack.json','groups'],
   ['ca_nov25_pack.json','groups'],
   ['daily_super_set_500.json','groups'],
-  ['daily_english_grammar_50.json','groups']
+  ['daily_english_grammar_50.json','groups'],
+  ['wbpsc_gs_capsule_pack.json','groups']
  ];
  const loaded=await Promise.allSettled(packs.map(([url])=>fetch(url).then(r=>{if(!r.ok)throw Error(url+' unavailable');return r.json()})));
  loaded.forEach((res,i)=>{
