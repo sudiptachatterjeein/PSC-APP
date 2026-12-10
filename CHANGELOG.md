@@ -6,6 +6,9 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v173 — Static GK Book
+- Added the complete *Static GK (Ch 1–40)* PDF as `static_gk_book.pdf`, with a new **📖 Static GK Book** tile in Learning Intelligence that lists all 40 chapters and opens the PDF at each chapter's first page. PDFs are streamed from the server and are not cached by the service worker. Cache bumped to v173.
+
 ## v172 — Capsule Part 1 and Static GK (40 chapters)
 - Added **WBPSC GS MCQ Capsule Part 1** (500 MCQs) to the existing 📚 capsule subject, which now covers Parts 1–3 (1,500 MCQs).
 - Added new subject **🧭 Static GK · Focus WBCS** (`static_gk_pack.json`): the 50 practice MCQs from each of the 40 chapters (2,000 MCQs), with the PDF answer key. Chapters 9–16 are in English, the rest in Bengali.
