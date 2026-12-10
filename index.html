@@ -729,7 +729,7 @@ const QUESTION_ACTIONS=new Set(['subject','daily','quick','focus','mock100','sim
 async function dispatchAction(b){
  const action=b.dataset.a,d=Object.assign({},b.dataset,{el:b});
  const needsData=QUESTION_ACTIONS.has(action)||(action==='go'&&d.v==='practice');
- if(needsData&&!DB.length){
+ if(needsData&&!questionDataReady){
   b.disabled=true;
   try{await ensureQuestionData()}
   catch(e){toast('Question download failed. Check internet and try again.');console.error('On-demand question download failed:',e);b.disabled=false;return}
