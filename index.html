@@ -175,7 +175,7 @@ let DB=[],CATS=[],GR=[],DUP=new Set(),CNT={},CG={},view='home',P={g:null,q:''},Q
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2400)};
 const nm=n=>String(n).replace(/\s*\(\d+\)$/,'');
-function save(){S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);syncDirty=true;scheduleCloudSync()}
+function save(){S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);syncDirty=true;try{localStorage.setItem('psc_cloud_pending','1')}catch{}scheduleCloudSync()}
 
 /* ---------- data (same pack order as before, so saved question numbers stay valid) ---------- */
 const PACKS=['english_advanced_packs','error_correction_pack','prepositions_pack','history_science_pack','indian_history_practice_pack','indian_history_batch_01','more_pack','special_pack','wbpsc_sets_pack','ultra_pack','math_pack','general_science_ssc_mts','ca_pack','ca_nov25_pack','daily_super_set_500','daily_english_grammar_50','everyday_science_pack','wbpsc_gs_capsule_pack','static_gk_pack'];
@@ -221,24 +221,33 @@ async function fetchQuestionAsset(file){
  throw last||Error('Unable to load '+file);
 }
 let optionalPackLoad=null;
+const yieldQuestionBatch=()=>new Promise(resolve=>{
+ if(document.visibilityState==='hidden'){setTimeout(resolve,350);return}
+ if('requestIdleCallback'in window)requestIdleCallback(()=>resolve(),{timeout:900});
+ else setTimeout(resolve,250);
+});
 async function loadOptionalQuestionPacks(){
  if(optionalPackLoad)return optionalPackLoad;
  optionalPackLoad=(async()=>{
   let added=0;
-  // Preserve the original pack order so persisted numeric question IDs remain stable.
-  // Sequential fetching also avoids a large simultaneous network/JSON-parse burst.
-  for(const file of PACKS){
-   try{
-    const p=await fetchQuestionAsset(file+'.json');
-    if(Array.isArray(p.qs))DB=DB.concat(p.qs);
-    if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
-    if(Array.isArray(p.groups))GR=GR.concat(p.groups);
-    if(file==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
-    added++;
-   }catch(e){console.warn('Question pack skipped:',file,e)}
+  // Append in the exact legacy order: saved numeric question IDs must never shift.
+  // Three-pack batches keep fetch/JSON parsing work small and yield between batches.
+  for(let start=0;start<PACKS.length;start+=3){
+   let batchAdded=0;
+   for(const file of PACKS.slice(start,start+3)){
+    try{
+     const p=await fetchQuestionAsset(file+'.json');
+     if(Array.isArray(p.qs))DB=DB.concat(p.qs);
+     if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
+     if(Array.isArray(p.groups))GR=GR.concat(p.groups);
+     if(file==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
+     added++;batchAdded++;
+    }catch(e){console.warn('Question pack skipped:',file,e)}
+   }
+   if(batchAdded){finalizeQuestionData(false);render()}
+   if(start+3<PACKS.length)await yieldQuestionBatch();
   }
-  if(added){finalizeQuestionData(false);render()}
-  console.info('Optional question packs:',added+'/'+PACKS.length,'loaded; total questions:',DB.length);
+  console.info('Optional question packs:',added+'/'+PACKS.length,'loaded in batches; total questions:',DB.length);
   return added;
  })().catch(e=>{optionalPackLoad=null;console.warn('Optional question packs could not be loaded:',e);return 0});
  return optionalPackLoad;
@@ -291,7 +300,7 @@ let tk=0,autoAdvanceTimer=0;
 function persistQ(){try{Q?localStorage.pscQ=JSON.stringify(Q):localStorage.removeItem('pscQ');S.activeQuiz=Q?JSON.parse(JSON.stringify(Q)):null;save()}catch(e){console.warn('Could not save active quiz locally',e)}}
 function resumable(){try{const r=JSON.parse(localStorage.pscQ||JSON.stringify(S.activeQuiz||null));if(r&&Array.isArray(r.ids)&&r.ids.length&&Array.isArray(r.ch)&&r.ch.length===r.ids.length&&r.ids.every(i=>DB[i])&&r.ch.some(x=>x>=0||x<0))return r}catch(e){console.warn('Could not recover active quiz',e)}return null}
 function scheduleAutoAdvance(delay){clearTimeout(autoAdvanceTimer);if(!Q||Q.ch[Q.i]<0)return;const answeredAt=Q.i;autoAdvanceTimer=setTimeout(()=>{if(!Q||view!=='quiz'||Q.i!==answeredAt||Q.ch[answeredAt]<0)return;if(answeredAt<Q.ids.length-1)go(answeredAt+1);else finish()},Math.max(0,delay))}
-function tick(){clearInterval(tk);if(!Q||!Q.mock)return;tk=setInterval(()=>{if(!Q||view!=='quiz')return clearInterval(tk);const left=Math.round((Q.end-Date.now())/1000);if(left<=0){toast('Time is up. Submitting your test.');return finish()}document.querySelectorAll("#coin,#qtm").forEach(e=>e.textContent=fmt(left))},1000)}
+function tick(){clearInterval(tk);if(!Q||!Q.mock||document.visibilityState==='hidden')return;tk=setInterval(()=>{if(!Q||view!=='quiz'||document.visibilityState==='hidden')return clearInterval(tk);const left=Math.round((Q.end-Date.now())/1000);if(left<=0){toast('Time is up. Submitting your test.');return finish()}document.querySelectorAll("#coin,#qtm").forEach(e=>e.textContent=fmt(left))},1000)}
 function flushQuestionTime(){if(!Q)return;const now=Date.now(),i=Q.i;Q.qt=Q.qt||{};Q.qt[i]=Math.max(0,(Q.qt[i]||0)+now-(Q.qStartedAt||now));Q.qStartedAt=now}
 function scheduleRevision(id,correct,confidence){S.revision=S.revision||{};const old=S.revision[id]||{stage:0};let days;if(!correct||confidence==='low'){days=1;old.stage=0}else{old.stage=Math.min(4,(old.stage||0)+1);days=[1,3,7,15,30][old.stage]||30}S.revision[id]={stage:old.stage,dueAt:Date.now()+days*DAY,lastAt:Date.now(),confidence:confidence||'medium'};save()}
 function launch(ids,cat,label,o){if(!ids.length)return toast('No questions available here yet');const mock=o&&o.mock?1:0;Q={ids,ch:ids.map(()=>-1),conf:{},qt:{},qStartedAt:Date.now(),i:0,cat,label,t0:Date.now(),mock,end:mock?Date.now()+(o&&o.duration?o.duration:ids.length*60000):0,sid:'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)};persistQ();view='quiz';render();scrollTo(0,0);tick()}
@@ -572,7 +581,7 @@ function sheet(kind,d){closeSheet();const s=document.createElement('div');s.clas
 function closeSheet(){document.querySelectorAll('.sheet').forEach(s=>s.remove())}
 
 /* ---------- cloud sync (same Firestore document as before: users/<uid> {json, upd}) ---------- */
-const SYNC_INTERVAL=6*60*60*1000,SYNC_KEY='psc_cloud_sync_at';let syncTimer=null,syncDirty=(+localStorage.getItem(SYNC_KEY)||0)<(S.upd||0);let fb=null,fbLoading=null,user=null,SY={st:'local',at:+localStorage.getItem(SYNC_KEY)||0},unsub=null,pushing=null,lastSyncError='';
+const SYNC_INTERVAL=6*60*60*1000,SYNC_KEY='psc_cloud_sync_at',PENDING_KEY='psc_cloud_pending';let syncTimer=null,syncDirty=localStorage.getItem(PENDING_KEY)==='1'||(+localStorage.getItem(SYNC_KEY)||0)<(S.upd||0);let fb=null,fbLoading=null,user=null,SY={st:'local',at:+localStorage.getItem(SYNC_KEY)||0},unsub=null,pushing=null,lastSyncError='';
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
 const syncText=()=>!user?'Progress is saved on this device only':SY.st==='busy'?'Syncing…':SY.st==='err'?'Server error. Tap Sync to retry':SY.st==='off'?'Offline. Will sync when you reconnect':SY.st==='paused'?'Sync paused while app is in background':SY.at?'Synced '+ago(SY.at):'Signed in';
 function paintSync(){const b=$('#sync');if(!b)return;const st=!user?'local':SY.st;b.className=['ok','busy','err','off','paused'].includes(st)?st:'';$('#sl').textContent=!user?'Sign in':st==='busy'?'Syncing':st==='ok'?'Synced':st==='off'?'Offline':st==='paused'?'Paused':st==='err'?'Server issue':'Sync'}
@@ -597,15 +606,15 @@ function retryCloud(fn){return fn().catch(e=>{const c=e&&e.code||'';if(!['unavai
 function pushCloud(){if(!user||!fb||!navigator.onLine)return Promise.resolve();const uid=user.uid;setSync('busy');
  const task=(pushing||Promise.resolve()).catch(()=>{}).then(()=>{if(!user||user.uid!==uid)return 0;const latest={json:cloudJson(),upd:Math.max(S.upd||0,Date.now())};return retryCloud(()=>fb.db.doc('users/'+uid).set(latest))});pushing=task;
  task.then(()=>{if(pushing===task&&user&&user.uid===uid)setSync('ok',Date.now())},e=>{if(pushing===task)setSyncError(e)});return task}
-function scheduleCloudSync(){clearTimeout(syncTimer);if(!user||!fb||document.visibilityState==='hidden')return;const last=+localStorage.getItem(SYNC_KEY)||0,delay=Math.max(0,last+SYNC_INTERVAL-Date.now());syncTimer=setTimeout(()=>{syncTimer=null;if(document.visibilityState==='visible'&&navigator.onLine)syncNow(false)},delay)}
+function scheduleCloudSync(){clearTimeout(syncTimer);if(!user||!fb||document.visibilityState==='hidden')return;syncTimer=setTimeout(()=>{syncTimer=null;if(document.visibilityState==='visible'&&navigator.onLine)syncNow(false)},1400)}
 async function syncBoard(){if(!user||!fb)return;const uid=user.uid;try{await fb.db.doc('leaderboard/'+uid).set({name:(S.name||user.displayName||(user.email||'Student').split('@')[0]).slice(0,40),coins:Math.max(0,S.coins),quizzes:Math.max(0,S.quizzes),accuracy:S.answered?Math.round(S.correct/S.answered*100):0,activeAt:Date.now()});if(user&&user.uid===uid){leaderboardAt=0;if(view==='home')loadHomeLeaderboard(true)}}catch(e){console.warn('Leaderboard sync failed',e)}}
 function syncFailureMessage(e){const c=e&&e.code||'',m=e&&e.message||'';if(c==='permission-denied')return'Firebase permission denied. Check Firestore rules for users/{uid}.';if(c==='unauthenticated')return'Sign-in expired. Sign in again and retry.';if(c==='unavailable'||c==='deadline-exceeded')return'Firebase temporarily unavailable. Check connection.';return'Cloud sync failed'+(c?' ('+c+')':'')+(m?': '+m:'')+'. Local progress is safe.'}
 async function syncNow(manual){if(!navigator.onLine){setSync('off');manual&&toast('Offline. Your progress is saved locally and will sync when connected.');return}
  try{await loadFb()}catch(e){setSyncError(e);manual&&toast('Cloud sync unavailable: '+(e.message||'check your connection')+' · Local progress is safe.');return}
  if(!user){manual&&sheet('in');return}
- const last=+localStorage.getItem(SYNC_KEY)||0;if(!manual&&last&&Date.now()-last<SYNC_INTERVAL){SY.at=last;setSync('ok',last);scheduleCloudSync();return}
+ const last=+localStorage.getItem(SYNC_KEY)||0,pending=syncDirty||localStorage.getItem(PENDING_KEY)==='1';if(!manual&&!pending&&last&&Date.now()-last<SYNC_INTERVAL){SY.at=last;setSync('ok',last);scheduleCloudSync();return}
  const uid=user.uid;setSync('busy');try{const snap=await retryCloud(()=>fb.db.doc('users/'+uid).get());if(!user||user.uid!==uid)return;if(snap.exists){const r=snap.data();merge(JSON.parse(r.json||'{}'));S.upd=Math.max(S.upd||0,r.upd||0)}
-  S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);await pushCloud();if(!user||user.uid!==uid)return;await syncBoard();const syncedAt=Date.now();localStorage.setItem(SYNC_KEY,String(syncedAt));SY.at=syncedAt;syncDirty=false;scheduleCloudSync();render();
+  S.upd=Date.now();localStorage[KEY]=JSON.stringify(S);await pushCloud();if(!user||user.uid!==uid)return;await syncBoard();const syncedAt=Date.now();localStorage.setItem(SYNC_KEY,String(syncedAt));localStorage.removeItem(PENDING_KEY);SY.at=syncedAt;syncDirty=false;scheduleCloudSync();render();
   if(manual){const u=await checkUpdate().catch(e=>{console.warn('App update check failed',e);return'failed'});toast(u==='reloading'?'Progress synced. Installing the latest app…':u==='current'?'Progress synced · '+(window.CATALYST_BUILD?.version||'App')+' is current.':u==='pending'?'Progress synced. App update is still activating; tap Sync again shortly.':'Progress synced, but the app update check failed. Retry when online.')}} 
  catch(e){setSyncError(e);manual&&toast(syncFailureMessage(e)+' · Local progress is safe.')}}
 async function checkUpdate(){if(!('serviceWorker'in navigator))return'unsupported';
@@ -636,8 +645,8 @@ function persistBeforeExit(){try{if(Q){flushQuestionTime();persistQ()}localStora
 let lastExitFlush=0;
 function flushOnBackground(){const now=Date.now();if(now-lastExitFlush<5000)return;lastExitFlush=now;persistBeforeExit()}
 addEventListener('pagehide',()=>{clearTimeout(syncTimer);flushOnBackground()});
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(syncTimer);flushOnBackground();setSync('paused')}else if(user){if(navigator.onLine)scheduleCloudSync();else setSync('off')}});
-addEventListener('online',()=>user&&scheduleCloudSync());addEventListener('offline',()=>setSync('off'));addEventListener('storage',e=>{if(e.key==='pscTheme2'){const t=e.newValue||'auto';document.documentElement.dataset.theme=t;document.documentElement.dataset.t=(['midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'dark':'light'}});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(syncTimer);clearInterval(tk);flushOnBackground();setSync('paused')}else{if(Q&&Q.mock)tick();if(user){if(navigator.onLine){if(syncDirty||localStorage.getItem(PENDING_KEY)==='1')syncNow(false);else scheduleCloudSync()}else setSync('off')}}});
+addEventListener('online',()=>user&&(syncDirty||localStorage.getItem(PENDING_KEY)==='1'?syncNow(false):scheduleCloudSync()));addEventListener('offline',()=>setSync('off'));addEventListener('storage',e=>{if(e.key==='pscTheme2'){const t=e.newValue||'auto';document.documentElement.dataset.theme=t;document.documentElement.dataset.t=(['midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset'].includes(t)||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'dark':'light'}});
 
 
 /* Discourage casual copying of displayed app content. This is not DRM/security. */
