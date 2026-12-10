@@ -177,7 +177,7 @@ async function fetchQuestionAsset(file){
   try{
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
    try{
-    const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+    const response=await fetch(url,{cache:'default',signal:controller.signal});
     if(!response.ok)throw Error(file+' returned HTTP '+response.status);
     const data=await response.json();
     if(!data||typeof data!=='object')throw Error(file+' has an invalid data format');
@@ -191,17 +191,19 @@ let optionalPackLoad=null;
 async function loadOptionalQuestionPacks(){
  if(optionalPackLoad)return optionalPackLoad;
  optionalPackLoad=(async()=>{
-  const results=await Promise.allSettled(PACKS.map(f=>fetchQuestionAsset(f+'.json')));
   let added=0;
-  results.forEach((r,i)=>{
-   if(r.status!=='fulfilled'){console.warn('Question pack skipped:',PACKS[i],r.reason);return}
-   const p=r.value;
-   if(Array.isArray(p.qs))DB=DB.concat(p.qs);
-   if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
-   if(Array.isArray(p.groups))GR=GR.concat(p.groups);
-   if(PACKS[i]==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
-   added++;
-  });
+  // Preserve the original pack order so persisted numeric question IDs remain stable.
+  // Sequential fetching also avoids a large simultaneous network/JSON-parse burst.
+  for(const file of PACKS){
+   try{
+    const p=await fetchQuestionAsset(file+'.json');
+    if(Array.isArray(p.qs))DB=DB.concat(p.qs);
+    if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
+    if(Array.isArray(p.groups))GR=GR.concat(p.groups);
+    if(file==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
+    added++;
+   }catch(e){console.warn('Question pack skipped:',file,e)}
+  }
   if(added){finalizeQuestionData(false);render()}
   console.info('Optional question packs:',added+'/'+PACKS.length,'loaded; total questions:',DB.length);
   return added;
@@ -220,15 +222,15 @@ async function loadData(){
   console.info('Core question bank loaded:',DB.length,'questions');
   return;
  }catch(e){coreError=e;console.warn('Primary question bank unavailable; trying backup packs:',e)}
- const results=await Promise.allSettled(PACKS.map(f=>fetchQuestionAsset(f+'.json')));
- results.forEach((r,i)=>{
-  if(r.status!=='fulfilled'){console.warn('Question pack skipped:',PACKS[i],r.reason);return}
-  const p=r.value;
-  if(Array.isArray(p.qs))DB=DB.concat(p.qs);
-  if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
-  if(Array.isArray(p.groups))GR=GR.concat(p.groups);
-  if(PACKS[i]==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
- });
+ for(const file of PACKS){
+  try{
+   const p=await fetchQuestionAsset(file+'.json');
+   if(Array.isArray(p.qs))DB=DB.concat(p.qs);
+   if(Array.isArray(p.cats))CATS=CATS.concat(p.cats);
+   if(Array.isArray(p.groups))GR=GR.concat(p.groups);
+   if(file==='math_pack'){const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,{id:'sp-math',name:'Mathematics · Arithmetic',icon:'🧮'})}
+  }catch(e){console.warn('Question pack skipped:',file,e)}
+ }
  finalizeQuestionData(false);
  if(!DB.length)throw Error('Unable to load the core question bank ('+(coreError&&coreError.message||'network error')+') and no backup question packs were available. Check your internet connection and tap Retry.');
  render();
