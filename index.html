@@ -205,16 +205,22 @@ async function fetchQuestionAsset(file){
  // The Worker hostname may serve the app shell without exposing repository
  // JSON files. Fetch the published question bank directly first, then try
  // same-origin copies as offline/deployment fallbacks.
- const raw='https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encodeURIComponent(file);
+ const encoded=encodeURIComponent(file);
+ const raw='https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encoded;
+ const cdn='https://cdn.jsdelivr.net/gh/sudiptachatterjeein/PSC-APP@main/'+encoded;
  const local=[new URL('/'+file,location.origin).href,new URL(file,document.baseURI).href];
- const urls=[...new Set([...local,raw+'?v=20261211',raw])];
+ // Prefer public static-file CDNs: some Cloudflare Worker routes return the app
+ // shell for unknown paths, which is HTTP 200 but is not a question-bank JSON.
+ const urls=[...new Set([cdn+'?v=20261210',raw+'?v=20261210',...local,cdn,raw])];
  let last;
  for(const url of urls){
   try{
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
    try{
     const response=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});
     if(!response.ok)throw Error(file+' returned HTTP '+response.status);
+    const type=(response.headers.get('content-type')||'').toLowerCase();
+    if(type.includes('text/html'))throw Error(file+' returned HTML instead of JSON');
     const data=await response.json();
     if(!data||typeof data!=='object'||!Array.isArray(data.qs))throw Error(file+' has an invalid question-bank format (expected qs array)');
     return data;
@@ -635,11 +641,17 @@ window.addEventListener('popstate',()=>{
 const QUESTION_ACTIONS=new Set(['subject','daily','quick','focus','mock100','simulation','resume','rstudy','mist','saved','revision','uncertain','scheduledtopic','open','begin','engsuper','topictarget','topicretry','again','skillstart']);
 async function dispatchAction(b){
  const action=b.dataset.a,d=Object.assign({},b.dataset,{el:b});
+ if(action==='retryquestions'){
+  questionDataPromise=null;questionDataReady=false;
+  const v=$('#v');if(v)v.innerHTML='<div class="empty"><b>Retrying question download…</b></div>';
+  try{await ensureQuestionData();render()}catch(e){console.error('Question retry failed:',e);const v2=$('#v');if(v2)v2.innerHTML='<div class="empty card"><b>Still unable to load questions</b><p>Try again when your connection is stable.</p><button class="btn" data-a="retryquestions">Retry</button></div>'}
+  return;
+ }
  const needsData=QUESTION_ACTIONS.has(action)||(action==='go'&&d.v==='practice');
  if(needsData&&!questionDataReady){
   b.disabled=true;
   try{await ensureQuestionData()}
-  catch(e){toast('Question download failed. Check internet and try again.');console.error('On-demand question download failed:',e);b.disabled=false;return}
+  catch(e){toast('Question bank could not load. Tap Retry below.');console.error('On-demand question download failed:',e);const v=$('#v');if(v)v.innerHTML='<div class="empty card"><b>Questions could not be downloaded</b><p>Check your connection, then retry. Your saved progress is safe.</p><button class="btn" data-a="retryquestions">Retry question download</button></div>';b.disabled=false;return}
   b.disabled=false;
  }
  if(ACT[action])return ACT[action](d);
