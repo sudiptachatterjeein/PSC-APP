@@ -1,7 +1,7 @@
 /* Catalyst v2 interface layer — preserves the existing quiz engine and local progress schema. */
 (function(){
   'use strict';
-  if(!window.VIEWS || typeof window.render!=='function') return;
+  if(typeof VIEWS==='undefined' || typeof window.render!=='function') return;
   const safe=(v)=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const count=(g)=>{try{return gCount(g)}catch(_){return 0}};
   const done=(id)=>!!((S.topicTargets&&S.topicTargets[id]&&S.topicTargets[id].completed)||(S.completedTopics||[]).includes(id));
