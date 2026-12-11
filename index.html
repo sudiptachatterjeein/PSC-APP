@@ -439,7 +439,7 @@ function go(i){if(!Q||i<0||i>=Q.ids.length)return;clearTimeout(autoAdvanceTimer)
 function finish(){if(!Q)return;clearTimeout(autoAdvanceTimer);clearInterval(tk);if(Q.seq){S.seqpos[Q.seq.key]=Q.seq.next;save()}const mk=Q.mock;if(mk)Q.ids.forEach((id,k)=>{if(Q.ch[k]>=0)record(id,Q.ch[k]===DB[id].a,'exam',Q.sid+':'+k)});flushQuestionTime();const a={t:Date.now(),seq:null,cf:null,cat:Q.cat,ids:Q.ids,ch:Q.ch,conf:Q.conf||{},neg:mk?.25:0,mode:mk?'exam':'practice',sec:Math.floor((Date.now()-Q.t0)/1000),qt:Object.fromEntries(Object.entries(Q.qt||{}).map(([k,v])=>[k,Math.round(v/1000)]))};
  const c=calc(a);a.sum={r:c.r,w:c.w,s:c.s,n:c.n,sc:c.sc};if(c.r+c.w===0){Q=null;persistQ();view='practice';return render()}
  if(c.n>0&&c.r===c.n&&(!Q.priorAttempted||Q.priorAttempted.every(x=>!x))){const bonusId=Q.sid+':perfect-double';if(!S.rewardIds.includes(bonusId)){S.rewardIds.push(bonusId);S.rewardIds=S.rewardIds.slice(-10000);const b=c.r*20;S.coins+=b;S.coinLog.push({t:Date.now(),delta:b,kind:'perfect-double'});toast('Perfect score · coins doubled! +'+b+' bonus coins')}}
- S.history.unshift(a);S.history=S.history.slice(0,150);S.quizzes++;if(c.r+c.w===c.n&&Q.cat&&CATS.some(x=>x.id===Q.cat)){const p=learn().topics[Q.cat]||{rounds:0};p.rounds=(p.rounds||0)+1;p.lastAt=Date.now();learn().topics[Q.cat]=p;save();const n=topicRoundNotice(Q.cat);toast('Chapter practice completed · '+n+'/10 rounds'+(n>=10?' · Mastery target reached':' · Keep practising this chapter'));}if(Q.scheduledSlot&&c.r+c.w===c.n){const day=learn().slots[Q.scheduledSlot.day],slot=day&&day[Q.scheduledSlot.key];if(slot&&slot.topic===Q.scheduledSlot.topic)slot.done=true;save()}if(Q.topicTargetId){S.topicTargets=S.topicTargets||{};const prev=S.topicTargets[Q.topicTargetId]||{attempts:0,best:0,completed:false};const pct=Math.round(c.r/Math.max(1,c.n)*100);S.topicTargets[Q.topicTargetId]={attempts:prev.attempts+1,best:Math.max(prev.best||0,pct),completed:pct>=95};}save();syncBoard();R={a,label:Q.label,topicTargetId:Q.topicTargetId||null};Q=null;persistQ();view='result';render();scrollTo(0,0);setTimeout(()=>{if(typeof window.penPdf==='function')window.penPdf().catch(e=>{console.error('Automatic result PDF failed:',e);toast('PDF could not be downloaded. Use Download Result PDF to retry.')})},450)}
+ S.history.unshift(a);S.history=S.history.slice(0,150);S.quizzes++;if(c.r+c.w===c.n&&Q.cat&&CATS.some(x=>x.id===Q.cat)){const p=learn().topics[Q.cat]||{rounds:0};p.rounds=(p.rounds||0)+1;p.lastAt=Date.now();learn().topics[Q.cat]=p;save();const n=topicRoundNotice(Q.cat);toast('Chapter practice completed · '+n+'/10 rounds'+(n>=10?' · Mastery target reached':' · Keep practising this chapter'));}if(Q.scheduledSlot&&c.r+c.w===c.n){const day=learn().slots[Q.scheduledSlot.day],slot=day&&day[Q.scheduledSlot.key];if(slot&&slot.topic===Q.scheduledSlot.topic)slot.done=true;save()}if(Q.topicTargetId){S.topicTargets=S.topicTargets||{};const prev=S.topicTargets[Q.topicTargetId]||{attempts:0,best:0,completed:false};const pct=Math.round(c.r/Math.max(1,c.n)*100);S.topicTargets[Q.topicTargetId]={attempts:prev.attempts+1,best:Math.max(prev.best||0,pct),completed:pct>=95};}save();syncBoard();R={a,label:Q.label,topicTargetId:Q.topicTargetId||null};Q=null;persistQ();view='result';render();scrollTo(0,0);}
 const calc=a=>{let r=0,w=0,s=0;(a.ids||[]).forEach((id,k)=>{const q=DB[id],c=a.ch?a.ch[k]:-1;(c==null||c<0||!q)?s++:c===q.a?r++:w++});return{r,w,s,n:a.ids.length,sc:+(r-w*(a.neg||0)).toFixed(2)}};
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
@@ -883,9 +883,33 @@ const canon=v=>Array.isArray(v)?v.map(canon).map(x=>JSON.stringify(x)).sort():v&
 let snapPushes=[];
 function needsPush(r){let same=false;try{same=JSON.stringify(canon(S))===JSON.stringify(canon(JSON.parse(r.json||'{}')))}catch{}
  if(same)return false;const now=Date.now();snapPushes=snapPushes.filter(t=>now-t<120000);if(snapPushes.length>=3)return false;snapPushes.push(now);return true}
-function cloudJson(){let j=JSON.stringify(S);const sz=x=>new Blob([x]).size;if(sz(j)<=900000)return j;
- const c=JSON.parse(j);c.answerLog=(c.answerLog||[]).slice(-500);c.coinLog=(c.coinLog||[]).slice(-300);c.history=(c.history||[]).slice(0,40);j=JSON.stringify(c);
- if(sz(j)>1000000){delete c.history;j=JSON.stringify(c)}return j}
+function cloudJson(){
+ const c=JSON.parse(JSON.stringify(S)),limit=850000,sz=()=>new Blob([JSON.stringify(c)]).size;
+ // Compact only the cloud copy; the full local progress in S/localStorage is never changed.
+ c.answerLog=(c.answerLog||[]).slice(-500);c.coinLog=(c.coinLog||[]).slice(-300);c.history=(c.history||[]).slice(0,40);
+ c.attemptedIds=(c.attemptedIds||[]).slice(-12000);c.seen=(c.seen||[]).slice(-12000);c.rewardIds=(c.rewardIds||[]).slice(-5000);
+ const score=v=>+(v&&(v.lastAt||v.ts||v.t||v.dueAt))||0;
+ const shrinkMap=(key,max)=>{const o=c[key];if(!o||typeof o!=='object'||Array.isArray(o))return;const entries=Object.entries(o).sort((a,b)=>score(b[1])-score(a[1]));c[key]=Object.fromEntries(entries.slice(0,max))};
+ if(sz()>limit){shrinkMap('revision',12000);shrinkMap('wrong',12000);shrinkMap('saved',12000);shrinkMap('savedAt',12000);shrinkMap('flags',2000);shrinkMap('seqpos',3000);shrinkMap('topicTargets',3000)}
+ const arrays=['history','answerLog','coinLog','attemptedIds','seen','rewardIds','completedTopics'],maps=['revision','wrong','saved','savedAt','flags','seqpos','topicTargets'];
+ for(let pass=0;sz()>limit&&pass<32;pass++){
+  let best=null,bestSize=0;
+  for(const k of [...arrays,...maps,'activeQuiz']){if(c[k]==null)continue;const n=new Blob([JSON.stringify(c[k])]).size;if(n>bestSize){best=k;bestSize=n}}
+  if(!best)break;const v=c[best];
+  if(Array.isArray(v)){if(v.length>1)c[best]=best==='history'?v.slice(0,Math.ceil(v.length/2)):v.slice(-Math.ceil(v.length/2));else delete c[best]}
+  else if(best==='activeQuiz')delete c[best];
+  else if(v&&typeof v==='object'){const e=Object.entries(v);if(e.length>1)c[best]=Object.fromEntries(e.slice(-Math.ceil(e.length/2)));else delete c[best]}
+  else delete c[best];
+ }
+ if(sz()>limit){
+  const keep=new Set(['name','coins','quizzes','correct','answered','streak','lastPractice','upd','best','cleared','dailyGoal']);
+  const keys=Object.keys(c).filter(k=>!keep.has(k)).sort((a,b)=>new Blob([JSON.stringify(c[b])]).size-new Blob([JSON.stringify(c[a])]).size);
+  for(const k of keys){if(sz()<=limit)break;delete c[k]}
+ }
+ const result=JSON.stringify(c);
+ if(new Blob([result]).size>limit)throw Error('Progress backup is too large to sync safely. Local progress remains saved; download a backup before retrying.');
+ return result;
+}
 function watch(uid){
  loadHomeLeaderboard(true);
  scheduleCloudSync();
