@@ -36,9 +36,9 @@ function tables(q){
 function body(){
  if(!GD||!REF){load();return'<p class="empty">Loading English guide…</p>'}
  const q=low(E.q).trim();
- return E.tab==='rules'?rules(q):E.tab==='pv'?phrasal(q):E.tab==='prep'?preps(q):E.tab==='tbl'?tables(q):practice()}
+ return E.tab==='rules'?'<div class="card eh-intro"><b>English Error Correction Rulebook</b><small>'+GD.chapters.length+' chapters · '+GD.chapters.reduce((n,c)=>n+c.rules.length,0)+' rules · searchable explanations and correct/incorrect examples</small></div>'+rules(q):E.tab==='pv'?phrasal(q):E.tab==='prep'?preps(q):E.tab==='tbl'?tables(q):practice()}
 function ehubV(){
- const T=[['rules','Rules'],['pv','Phrasal'],['prep','Prepositions'],['tbl','Tables'],['prac','Practice']];
+ const T=[['rules','Error Rules'],['pv','Phrasal'],['prep','Prepositions'],['tbl','Tables'],['prac','Practice']];
  return`<div class="row" style="margin-bottom:10px"><button class="btn o" style="width:auto;padding:9px 14px" data-a="go" data-v="practice">‹ Back</button><b style="flex:1">📘 English Hub</b></div>
  <div class="seg eh-seg">${T.map(([k,l])=>`<button class="${E.tab===k?'on':''}" data-a="etab" data-t="${k}">${l}</button>`).join('')}</div>
  ${E.tab==='prac'?'':`<input id="ehq" type="search" placeholder="${E.tab==='rules'?'Search rules, e.g. since, each, lest…':'Search…'}" value="${esc(E.q)}" autocomplete="off" style="margin:10px 0">`}
@@ -51,7 +51,7 @@ Object.assign(ACT,{
   if(!c)return toast('Questions for this topic are not loaded yet');ACT.open({g:c.g,t:c.id})}});
 document.addEventListener('input',e=>{if(e.target.id!=='ehq')return;E.q=e.target.value;const l=$('#ehl');if(l)l.innerHTML=body()});
 const st=document.createElement('style');st.textContent=`
-.eh-seg{overflow-x:auto;white-space:nowrap}.eh-ch{padding:0;margin:0 0 10px;overflow:hidden}
+.eh-seg{overflow-x:auto;white-space:nowrap}.eh-intro{display:grid;gap:4px;border-left:3px solid var(--ac)}.eh-intro small{color:var(--mu);font-size:12px;line-height:1.45}.eh-ch{padding:0;margin:0 0 10px;overflow:hidden}
 .eh-ch>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px;cursor:pointer}.eh-ch>summary::-webkit-details-marker{display:none}
 .eh-ch>summary small{color:var(--mu)}.eh-ch[open]>summary{border-bottom:1px solid var(--bd)}.eh-ch>.list{padding:8px}
 .eh-rule{padding:12px 14px;border-bottom:1px solid var(--bd)}.eh-rule p{margin:0 0 6px;line-height:1.45}
