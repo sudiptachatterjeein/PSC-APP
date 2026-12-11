@@ -248,13 +248,13 @@ function finalizeQuestionData(cleanProgress){
 async function fetchQuestionAsset(file){
  // Resolve the deployed folder first (works for both domain-root and subfolder hosting),
  // then race independent public mirrors so one slow host cannot block question loading.
- const cacheName='catalyst-question-bank-v210';
+ const cacheName='catalyst-question-bank-v211';
  const cacheKey=new Request(new URL('/__catalyst_question_cache__/'+encodeURIComponent(file),location.origin).href);
  const local=[...new Set([new URL(file,document.baseURI).href,new URL('/'+file,location.origin).href])];
  const encoded=encodeURIComponent(file);
  const remote=[
-  'https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encoded+'?v=20261211-210',
-  'https://cdn.jsdelivr.net/gh/sudiptachatterjeein/PSC-APP@main/'+encoded+'?v=20261211-210'
+  'https://raw.githubusercontent.com/sudiptachatterjeein/PSC-APP/main/'+encoded+'?v=20261211-211',
+  'https://cdn.jsdelivr.net/gh/sudiptachatterjeein/PSC-APP@main/'+encoded+'?v=20261211-211'
  ];
  const controllers=[];
  async function download(url,timeoutMs){
