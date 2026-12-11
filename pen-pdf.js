@@ -14,18 +14,18 @@
   return pdfLibPromise;
  }
  function safeFileName(value){return String(value||'Quiz Result').normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)||'Quiz-Result'}
- function plain(value){return String(value==null?'':value).replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\\s+/g,' ').trim()}
+ function plain(value){return String(value==null?'':value).replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim()}
  function drawPdfText(value,x,opts={}){
   const raw=plain(value),size=opts.size||9,bold=!!opts.bold,maxWidth=opts.maxWidth||width;
   doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);
-  if(!/[\\u0980-\\u09FF]/.test(raw)){const lines=doc.splitTextToSize(raw,maxWidth);doc.text(lines,x,y);return lines.length;}
+  if(!/[\u0980-\u09FF]/.test(raw)){const lines=doc.splitTextToSize(raw,maxWidth);pageBreak(lines.length*(size*.42)+1);doc.text(lines,x,y);return lines.length;}
   // jsPDF's built-in fonts lack Bengali glyphs and script shaping.
   // Render Bengali-containing lines with the browser's Hind Siliguri font.
   const px=size*96/72,maxPx=maxWidth*96/25.4,lineHeight=px*1.38;
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
   ctx.font=(bold?'700 ':'400 ')+px+'px "Hind Siliguri", "Noto Sans Bengali", sans-serif';
   const lines=[];let line='';
-  for(const word of raw.split(/\\s+/)){
+  for(const word of raw.split(/\s+/)){
    const candidate=line?line+' '+word:word;
    if(ctx.measureText(candidate).width<=maxPx){line=candidate;continue;}
    if(line)lines.push(line);
@@ -41,7 +41,7 @@
   paint.font=(bold?'700 ':'400 ')+px+'px "Hind Siliguri", "Noto Sans Bengali", sans-serif';
   paint.fillStyle='#111';paint.textBaseline='alphabetic';
   lines.forEach((part,i)=>paint.fillText(part,0,px+i*lineHeight,maxPx));
-  const height=canvas.height*25.4/96;
+  const height=canvas.height*25.4/96;pageBreak(height+1);
   doc.addImage(canvas.toDataURL('image/png'),'PNG',x,y-px*.22*25.4/96,maxWidth,height);
   return lines.length;
  }
@@ -72,10 +72,9 @@
     const prefix=String.fromCharCode(65+i)+') ';
     const marker=i===q.a?'  [CORRECT ANSWER]':i===chosen?'  [YOUR ANSWER]':'';
     const lineCount=drawPdfText(prefix+plain(option)+marker,left+4,{size:8.5,bold:i===q.a||i===chosen,maxWidth:width-8});
-    pageBreak(lineCount*4+1);
     y+=lineCount*4+0.7;
    });
-   if(q.explanation){const lineCount=drawPdfText('Explanation: '+plain(exClean(q.explanation)),left+4,{size:8,maxWidth:width-8});pageBreak(lineCount*3.8+2);y+=lineCount*3.8+1}
+   if(q.explanation){const lineCount=drawPdfText('Explanation: '+plain(exClean(q.explanation)),left+4,{size:8,maxWidth:width-8});y+=lineCount*3.8+1}
    y+=4;pageBreak(3);doc.setDrawColor(225);doc.line(left,y,pageW-right,y);y+=4;
   });
   const pages=doc.getNumberOfPages();
