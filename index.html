@@ -575,12 +575,12 @@ function practiceV(){
  if(!P.g){const gs=GR.filter(g=>gCount(g.id)>0);const f=x=>(+x).toLocaleString('en-IN');return`${scheduleFeature()}<button class="card hub" data-a="ehub"><small>New</small><b>English Hub</b><span class="k">Rules with examples, phrasal verbs, prepositions and topic-wise practice</span></button><div class="grid" style="margin-bottom:10px"><button class="tile" data-a="open" data-t="all" data-g="all"><b>Full mix</b><span>${f(DB.length-DUP.size)} questions</span></button>${gs.map(g=>`<button class="tile" data-a="grp" data-g="${esc(g.id)}"><span class="row sp" style="width:100%;align-items:center"><b>${esc(nm(g.name))}</b>${testTick(groupAttemptCount(g.id))}</span><span>${f(gCount(g.id))} questions</span></button>`).join('')}</div>`}
 function chapterParent(c){
  const id=String(c.id||''),name=nm(c.name||'').trim();
- if(c.g==='sp-math'||/^ar\\d+$/i.test(id))return 'Mathematics Chapters';
+ if(c.g==='sp-math'||/^ar\d+$/i.test(id))return 'Mathematics Chapters';
  if(/^prep-set-/i.test(id))return 'Prepositions';
  if(/^eg20-set-/i.test(id))return 'English Grammar';
- if(/^sgk-\\d+/i.test(id))return 'Static GK Chapters';
- if(/^gs\\d+$/i.test(id))return 'General Science Sets';
- const m=name.match(/^(.+?)\\s*[·:—-]\\s*(?:Set|Part|Batch|Mock|Ch(?:apter)?\\s*\\d+)/i);
+ if(/^sgk-\d+/i.test(id))return 'Static GK Chapters';
+ if(/^gs\d+$/i.test(id))return 'General Science Sets';
+ const m=name.match(/^(.+?)\s*[·:—-]\s*(?:Set|Part|Batch|Mock|Ch(?:apter)?\s*\d+)/i);
  return m?m[1].trim():'';
 }
 function renderChapterTopics(cs){
