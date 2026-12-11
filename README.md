@@ -1,5 +1,12 @@
 # Catalyst — Android-installable PWA
 
+## v204 — English Error Correction Rulebook expansion
+- Expanded the searchable English Hub rulebook from 20 to **21 chapters**, adding 25 high-frequency competitive-exam grammar rules with incorrect/correct sentence pairs.
+- Renamed the Rules tab to **Error Rules** and added a live chapter/rule count at the top of the rulebook.
+- Existing Error Correction MCQs, spelling and vocabulary packs, question IDs, and saved progress remain unchanged.
+- Service-worker cache bumped to `psc-quiz-arena-v204`.
+
+
 Mobile-first quiz app with sign-in, instant answer solutions, coins, question navigation, offline caching and an active-student leaderboard. The question bank has 13,000 questions (7,500 original + 5,500 added in v5).\n\n## Release history\nSee the [consolidated version-wise change log](CHANGELOG.md) for the v107–v118 updates from 9 December 2026.
 
 ## Product roadmap
