@@ -573,6 +573,22 @@ function testTick(count){const n=Math.max(0,+count||0),done=n>=10;return '<span 
 function practiceV(){
  if(P.g==='special'){const sg=GR.filter(g=>g.special&&gCount(g.id)>0);return '<div class="row" style="margin-bottom:10px"><button class="btn o" style="width:auto;padding:9px 14px" data-a="grp" data-g="">‹ Back</button><b style="flex:1">Special Section</b></div><div class="list">'+sg.map(g=>'<button data-a="grp" data-g="'+esc(g.id)+'"><span>'+esc(nm(g.name))+'</span><span style="display:flex;align-items:center;gap:8px"><small>'+gCount(g.id)+'</small>'+testTick(groupAttemptCount(g.id))+'</span></button>').join('')+'</div>'}
  if(!P.g){const gs=GR.filter(g=>gCount(g.id)>0);const f=x=>(+x).toLocaleString('en-IN');return`${scheduleFeature()}<button class="card hub" data-a="ehub"><small>New</small><b>English Hub</b><span class="k">Rules with examples, phrasal verbs, prepositions and topic-wise practice</span></button><div class="grid" style="margin-bottom:10px"><button class="tile" data-a="open" data-t="all" data-g="all"><b>Full mix</b><span>${f(DB.length-DUP.size)} questions</span></button>${gs.map(g=>`<button class="tile" data-a="grp" data-g="${esc(g.id)}"><span class="row sp" style="width:100%;align-items:center"><b>${esc(nm(g.name))}</b>${testTick(groupAttemptCount(g.id))}</span><span>${f(gCount(g.id))} questions</span></button>`).join('')}</div>`}
+function chapterParent(c){
+ const id=String(c.id||''),name=nm(c.name||'').trim();
+ if(c.g==='sp-math'||/^ar\\d+$/i.test(id))return 'Mathematics Chapters';
+ if(/^prep-set-/i.test(id))return 'Prepositions';
+ if(/^eg20-set-/i.test(id))return 'English Grammar';
+ if(/^sgk-\\d+/i.test(id))return 'Static GK Chapters';
+ if(/^gs\\d+$/i.test(id))return 'General Science Sets';
+ const m=name.match(/^(.+?)\\s*[·:—-]\\s*(?:Set|Part|Batch|Mock|Ch(?:apter)?\\s*\\d+)/i);
+ return m?m[1].trim():'';
+}
+function renderChapterTopics(cs){
+ const groups=new Map();
+ cs.forEach(c=>{const p=chapterParent(c),key=p||'@'+c.id;if(!groups.has(key))groups.set(key,{name:p,items:[]});groups.get(key).items.push(c)});
+ const button=c=>'<button data-a="open" data-g="'+esc(P.g)+'" data-t="'+esc(c.id)+'"><span>'+esc(nm(c.name))+'</span><span style="display:flex;align-items:center;gap:8px"><small>'+CNT[c.id]+'</small>'+testTick(chapterAttemptCount(c.id))+'</span></button>';
+ return [...groups.values()].map(x=>x.name&&x.items.length>1?'<section class="card" style="padding:10px;margin-bottom:10px"><div class="row sp" style="margin:0 2px 8px"><b>'+esc(x.name)+'</b><small class="mu">'+x.items.length+' topics · '+x.items.reduce((n,c)=>n+(CNT[c.id]||0),0).toLocaleString('en-IN')+' questions</small></div><div class="list">'+x.items.map(button).join('')+'</div></section>':x.items.map(button).join('')).join('');
+}
  const g=GR.find(x=>x.id===P.g)||{},q=nz(P.q),cs=CATS.filter(c=>c.g===P.g&&CNT[c.id]&&(!q||nz(c.name).includes(q)));
  return`<div class="row" style="margin-bottom:10px"><button class="btn o" style="width:auto;padding:9px 14px" data-a="grp" data-g="">‹ Back</button><b style="flex:1">${esc(nm(g.name||''))}</b></div>
  ${g.id==='sp-math'?'<button class="tile" style="width:100%;margin-bottom:10px" data-a="skillstart" data-k="math"><em>🧠</em><b>Mind Calculation Practice</b><span>Moderate BODMAS · Simplification · Squares · Cubes · Number Series · Percentage · Multiplication · Addition</span></button>':''}
@@ -580,7 +596,7 @@ function practiceV(){
  ${g.id==='eng'?'<button class="tile" style="width:100%;margin-bottom:10px" data-a="ehub"><em>📘</em><b>English Hub</b><span>Chapter-wise rules with examples · Phrasal verbs · Appropriate prepositions · Topic-wise practice</span></button>':''}
  ${g.id==='eng'?'<button class="tile" style="width:100%;margin-bottom:10px" data-a="skillstart" data-k="spelling"><em>🔤</em><b>Spelling Correction Practice</b><span>Choose the correct spelling · unlimited generated questions</span></button>':''}
  <input id="sq" placeholder="Search topics" value="${esc(P.q)}" autocomplete="off" style="margin-bottom:10px">
- <div class="list"><button data-a="open" data-g="${esc(P.g)}" data-t="all"><b>All topics</b><small>${gCount(P.g)}</small></button>${cs.map(c=>`<button data-a="open" data-g="${esc(P.g)}" data-t="${esc(c.id)}"><span>${esc(nm(c.name))}</span><span style="display:flex;align-items:center;gap:8px"><small>${CNT[c.id]}</small>${testTick(chapterAttemptCount(c.id))}</span></button>`).join('')}</div>${cs.length?'':'<p class="empty">No topic matches your search.</p>'}`}
+ <div class="list"><button data-a="open" data-g="${esc(P.g)}" data-t="all"><b>All topics</b><small>${gCount(P.g)}</small></button></div>${renderChapterTopics(cs)}${cs.length?'':'<p class="empty">No topic matches your search.</p>'}}
 function reviewV(){const wk=weak(),o=open(),d=due().length,sv=saved(),revDue=Object.keys(S.revision||{}).filter(k=>DB[+k]&&(S.revision[k].dueAt||0)<=Date.now()).map(Number),rows=o.sort((a,b)=>(S.wrong[a].dueAt||0)-(S.wrong[b].dueAt||0)).slice(0,40);
  return`<div class="grid"><button class="btn" data-a="mist" ${o.length?'':'disabled'}>Practise ${o.length||''} mistakes</button><button class="btn o" data-a="saved" ${sv.length?'':'disabled'}>Saved (${sv.length})</button></div><div class="card"><div class="row sp"><b>Smart revision scheduler</b><b style="color:var(--ac)">${revDue.length} due</b></div><p class="mu" style="margin:5px 0 8px">Revisit difficult or uncertain questions after 1, 3, 7, 15 and 30 days.</p><button class="btn" data-a="revision" ${revDue.length?'':'disabled'}>Revise due questions</button></div>
  ${wk.length?`<h2>Weakest topics</h2><div class="list">${wk.map(x=>`<button data-a="open" data-g="${esc(CG[x.c]||'all')}" data-t="${esc(x.c)}"><span>${esc(catName(x.c))}</span><small>${x.p}% · ${x.n} answered</small></button>`).join('')}</div>`:''}
