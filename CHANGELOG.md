@@ -6,6 +6,15 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v213 — 2026-12-11 · Habit Engine (retention hooks)
+
+- New `habit-engine.js` + `habit-engine.css`, layered on the existing quiz engine (no question data or saved progress touched).
+- **XP, levels and ranks** (Aspirant → Unbeatable): +10 per correct answer, +2 for trying, combo bonus from a 5-answer streak, +15 for fixing an old mistake. Level-up celebration.
+- **Streak shield**: earned every 7-day streak (max 3); automatically saves a streak if exactly one day is missed. Red countdown banner when today's practice is still pending.
+- **Daily quests + surprise chest**: three quests scaled to your level; finishing them opens a variable reward (XP, 18% golden chest with bonus coins, small chance of a shield).
+- **Consistency heatmap** (16 weeks) with week-on-week trend, **Beat your ghost** target from your last/best mock, and a due-mistakes shortcut.
+- Cache bumped to `psc-quiz-arena-v213`.
+
 ## v205 — 2026-12-11 · Focus WBCS Physics (500 questions)
 
 - Added `focus_physics_pack.json`: 500 bilingual (English + বাংলা) General Science · Physics MCQs (Q501–Q1000 of *Focus WBCS – General Science 5000 MCQs, Part 02*), under a new **⚛️ General Science · Physics (Focus WBCS)** group.

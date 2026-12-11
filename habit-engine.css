@@ -1,0 +1,36 @@
+/* Catalyst Habit Engine v213 — inherits --ac/--s/--ln/--ink/--mu/--gold/--ok from the active theme */
+.hab{background:var(--s);border:1px solid var(--ln);border-radius:18px;padding:14px;margin:0 0 14px;color:var(--ink)}
+.hab-top{display:flex;align-items:center;gap:12px}
+.hab-badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--ac) 14%,var(--s));border:1.5px solid var(--ac)}
+.hab-rank{flex:1;min-width:0}.hab-rank b{display:block;font-size:1.02rem;font-weight:800}
+.hab small,.hab-cap{color:var(--mu);font-size:.78rem}
+.hab-fire{text-align:right}.hab-fire b{display:block;font-size:1.15rem;color:var(--gold)}
+.hab-bar{height:9px;border-radius:99px;background:var(--s2);overflow:hidden;margin:10px 0 4px}
+.hab-bar.s{height:5px;margin:6px 0 0;grid-column:1/-1}
+.hab-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--gold));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.hab-cap{display:flex;justify-content:space-between;gap:8px}
+.hab-h{font-weight:800;font-size:.86rem;letter-spacing:.02em;margin:14px 0 6px}
+.hab-warn{margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--nob);color:var(--no);border:1px solid var(--no);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;animation:habPulse 2.4s ease-in-out infinite}
+.hab-warn .btn{width:auto;padding:8px 14px}
+.hab-q{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;font-size:.92rem;border-top:1px dashed var(--ln)}
+.hab-q em{font-style:normal;color:var(--mu);font-weight:700}.hab-q.ok span{color:var(--ok)}
+.hab-chest{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1.5px dashed var(--ln);background:transparent;color:var(--mu);font:inherit;font-weight:700}
+.hab-chest.ready{border:1.5px solid var(--gold);color:var(--ink);background:color-mix(in srgb,var(--gold) 16%,var(--s));cursor:pointer;animation:habShake 1.6s ease-in-out infinite}
+.hab-chest.done{display:block;border-style:solid;color:var(--ok);background:var(--okb);font-size:.88rem}
+.hab-ghost{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--s2)}
+.hab-ghost b{display:block}.hab-ghost .btn{width:auto;padding:8px 12px;white-space:nowrap}
+.hab-due{width:100%;margin-top:10px;display:flex;justify-content:space-between;padding:11px 12px;border-radius:12px;border:1px solid var(--ac);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.hab-heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}
+.hab-heat i{aspect-ratio:1;border-radius:3px;background:var(--s2)}
+.hab-heat i.hz{background:transparent}
+.hab-heat i.h1{background:color-mix(in srgb,var(--ac) 25%,var(--s2))}.hab-heat i.h2{background:color-mix(in srgb,var(--ac) 50%,var(--s2))}
+.hab-heat i.h3{background:color-mix(in srgb,var(--ac) 75%,var(--s2))}.hab-heat i.h4{background:var(--ac)}
+.hab-cap+.hab-h,.hab-heat+.hab-cap{margin-top:6px}
+.hab-pop{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;pointer-events:none;
+ background:var(--ink);color:var(--bg,var(--s));padding:7px 14px;border-radius:99px;font-weight:800;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:habUp 1s ease-out forwards;white-space:nowrap}
+.hab-pop.big{bottom:42%;font-size:1.15rem;padding:12px 22px;background:var(--ac);color:var(--acx,#fff);animation:habBoom 2.2s ease-out forwards}
+@keyframes habUp{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
+@keyframes habBoom{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}12%{opacity:1;transform:translate(-50%,0) scale(1.12)}22%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-30px) scale(1)}}
+@keyframes habShake{0%,100%{transform:rotate(0)}8%{transform:rotate(-1.4deg)}16%{transform:rotate(1.4deg)}24%{transform:rotate(0)}}
+@keyframes habPulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--no) 18%,transparent)}}
+@media (prefers-reduced-motion:reduce){.hab-chest.ready,.hab-warn{animation:none}.hab-bar i{transition:none}}
