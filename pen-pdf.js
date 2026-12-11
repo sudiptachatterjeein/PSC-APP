@@ -13,12 +13,11 @@
   });
   return pdfLibPromise;
  }
- const ready=loadPdfLibrary().catch(e=>{console.warn('PDF generator unavailable:',e);return null});
  function safeFileName(value){return String(value||'Quiz Result').normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)||'Quiz-Result'}
  function plain(value){return String(value==null?'':value).replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim()}
  window.penPdf=async()=>{
   if(typeof R==='undefined'||!R||!R.a||!Array.isArray(R.a.ids))throw Error('Quiz result is not available. Please reopen the result screen.');
-  const JsPDF=await ready||await loadPdfLibrary();
+  const JsPDF=await loadPdfLibrary();
   const a=R.a,c=calc(a),doc=new JsPDF({orientation:'portrait',unit:'mm',format:'a4'});
   const pageW=doc.internal.pageSize.getWidth(),pageH=doc.internal.pageSize.getHeight(),left=15,right=15,width=pageW-left-right;
   let y=16;
@@ -54,5 +53,4 @@
   for(let n=1;n<=pages;n++){doc.setPage(n);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(110);doc.text('PSC Quiz Arena · '+n+' / '+pages,pageW/2,pageH-8,{align:'center'});}
   doc.save(safeFileName(R.label)+'-Result.pdf');
  };
- ready.then(lib=>{if(!lib)console.warn('Automatic PDF download will retry when requested.')});
 })();
