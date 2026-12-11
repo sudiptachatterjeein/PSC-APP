@@ -6,6 +6,12 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v205 — 2026-12-11 · Focus WBCS Physics (500 questions)
+
+- Added `focus_physics_pack.json`: 500 bilingual (English + বাংলা) General Science · Physics MCQs (Q501–Q1000 of *Focus WBCS – General Science 5000 MCQs, Part 02*), under a new **⚛️ General Science · Physics (Focus WBCS)** group.
+- 8 chapters: Thermodynamics, Sound and Waves, Light and Optics, Reflection and Refraction, Human Eye and Vision, Electricity, Magnetism, Electromagnetic Induction and AC. Every answer was cross-checked against the book's Quick Answer Key; each question has a Bengali explanation.
+- Pack is appended last in `PACKS`, so saved question numbers stay valid. Service-worker cache bumped to `psc-quiz-arena-v205`.
+
 ## v202 — 2026-12-11 · New "OMR Sheet" design
 
 - New default theme **OMR Sheet** (light) and **OMR Night** (dark), styled after exam-hall answer sheets: ballpoint-navy text, OMR-magenta accents, answer options drawn as bubbles that fill when picked, timing-mark strip under the header.
