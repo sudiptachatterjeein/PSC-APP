@@ -857,7 +857,7 @@ ensureQuestionData().catch(e=>{
 initAuth().catch(()=>{});
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(e=>console.warn('Service worker registration failed:',e)));
 </script>
-<script src="english-hub.js"></script>
+<script src="english-hub.js?v=204"></script>
 <script src="/catalyst-redesign.js?v=199"></script>
 </body>
 </html>
