@@ -214,7 +214,7 @@ function exClean(e){return String(e).replace(/^\s*✔\s*Correct answer:[^\n]*\n?
 const KEY='sscq_v2',L='ABCD',DAY=864e5,dk=t=>new Date(t).toISOString().slice(0,10);
 const blank=()=>({name:'',dailyGoal:50,topicTargets:{},history:[],wrong:{},coins:0,quizzes:0,correct:0,answered:0,streak:0,lastPractice:'',coinLog:[],answerLog:[],rewardIds:[],attemptedIds:[],upd:0,seen:[],seqpos:{},saved:{},completedTopics:[],badges:[],flags:{},revision:{},best:0,cleared:0});
 let S;try{S=Object.assign(blank(),JSON.parse(localStorage[KEY]))}catch{S=blank()}
-['history','coinLog','answerLog','rewardIds','attemptedIds','seen','completedTopics'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['wrong','saved','savedAt','flags','seqpos','revision','topicTargets'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});
+['history','coinLog','answerLog','rewardIds','attemptedIds','seen','completedTopics'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.attemptedIds.length&&S.answerLog.length)S.attemptedIds=[...new Set(S.answerLog.map(a=>a&&a.questionId!=null?String(a.questionId):'').filter(Boolean))].slice(-20000);['wrong','saved','savedAt','flags','seqpos','revision','topicTargets'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});
 ['coins','quizzes','correct','answered','streak','best','cleared','dailyGoal'].forEach(k=>S[k]=+S[k]||0);
 let DB=[],CATS=[],GR=[],DUP=new Set(),CNT={},CG={},view='home',P={g:null,q:''},Q=null,R=null,tabBusy=0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -232,6 +232,7 @@ function buildDup(){DUP=new Set();const g=new Map();DB.forEach((q,i)=>{if(!q||ty
 function finalizeQuestionData(cleanProgress){
  // Reject malformed rows before any screen can access q.a or q.o.
  DB=DB.filter(q=>q&&typeof q.q==='string'&&q.q.trim()&&Array.isArray(q.o)&&q.o.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&q.o[q.a]!=null&&typeof q.c==='string');
+ if(Array.isArray(S.seen)&&Array.isArray(S.attemptedIds)){const known=new Set(S.attemptedIds);S.seen.forEach(i=>{const q=DB[i];if(q){const id=String(q.id||i);if(!known.has(id)){known.add(id);S.attemptedIds.push(id)}}});if(S.attemptedIds.length>20000)S.attemptedIds=S.attemptedIds.slice(-20000)}
  CATS=CATS.filter(c=>c&&typeof c.id==='string'&&typeof c.g==='string');
  GR=GR.filter(g=>g&&typeof g.id==='string');
  CATS.forEach(c=>{if(!GR.some(g=>g.id===c.g))GR.push({id:c.g,name:c.g,icon:'📚'})});
