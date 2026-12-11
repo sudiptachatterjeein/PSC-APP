@@ -385,9 +385,14 @@ async function ensureQuestionData(){
 const gCount=g=>CATS.reduce((n,c)=>n+(c.g===g?CNT[c.id]||0:0),0);
 const pool=(g,t)=>DB.map((_,i)=>i).filter(i=>!DUP.has(i)&&(t==='all'||DB[i].c===t)&&(g==='all'||CG[DB[i].c]===g));
 function markSeen(id){const i=S.seen.lastIndexOf(id);if(i>=0)S.seen.splice(i,1);S.seen.push(id)}
-function pickFresh(p,n){const ss=new Set(S.seen),out=shuffle(p.filter(i=>!ss.has(i))).slice(0,n),f=out.length;
- if(out.length<n){const rk=new Map(S.seen.map((x,k)=>[x,k]));out.push(...p.filter(i=>ss.has(i)).sort((a,b)=>rk.get(a)-rk.get(b)).slice(0,n-out.length))}
- return{ids:shuffle(out),fresh:f}}
+function pickFresh(p,n){
+ const attempted=new Set(S.attemptedIds||[]),seen=new Set(S.seen||[]);
+ const fresh=p.filter(i=>!attempted.has(String(DB[i].id||i))&&!seen.has(i));
+ const old=p.filter(i=>attempted.has(String(DB[i].id||i))||seen.has(i));
+ const ids=shuffle(fresh).slice(0,n),freshCount=ids.length;
+ if(ids.length<n)ids.push(...shuffle(old).slice(0,n-ids.length));
+ return{ids:shuffle(ids),fresh:freshCount};
+}
 function weak(){const m=new Map(DB.map((q,i)=>[q.id??i,q.c])),t={};S.answerLog.slice(-1500).forEach(a=>{const c=m.get(a.questionId);if(!c)return;(t[c]=t[c]||{c,n:0,r:0}).n++;if(a.correct)t[c].r++});
  return Object.values(t).filter(x=>x.n>=5).map(x=>({...x,p:Math.round(x.r/x.n*100)})).sort((a,b)=>a.p-b.p).slice(0,5)}
 const due=()=>Object.keys(S.wrong).filter(k=>S.wrong[k].n>0&&DB[k]&&(S.wrong[k].dueAt||0)<=Date.now()).map(Number);
@@ -405,10 +410,14 @@ function scheduleAutoAdvance(delay){clearTimeout(autoAdvanceTimer);if(!Q||Q.ch[Q
 function tick(){clearInterval(tk);if(!Q||!Q.mock||Q.paused||document.visibilityState==='hidden')return;tk=setInterval(()=>{if(!Q||view!=='quiz'||document.visibilityState==='hidden')return clearInterval(tk);const left=Math.round((Q.end-Date.now())/1000);if(left<=0){toast('Time is up. Submitting your test.');return finish()}document.querySelectorAll("#coin,#qtm").forEach(e=>e.textContent=fmt(left))},1000)}
 function flushQuestionTime(){if(!Q)return;const now=Date.now(),i=Q.i;Q.qt=Q.qt||{};Q.qt[i]=Math.max(0,(Q.qt[i]||0)+now-(Q.qStartedAt||now));Q.qStartedAt=now}
 function scheduleRevision(id,correct,confidence){S.revision=S.revision||{};const old=S.revision[id]||{stage:0};let days;if(!correct||confidence==='low'){days=1;old.stage=0}else{old.stage=Math.min(4,(old.stage||0)+1);days=[1,3,7,15,30][old.stage]||30}S.revision[id]={stage:old.stage,dueAt:Date.now()+days*DAY,lastAt:Date.now(),confidence:confidence||'medium'};save()}
-function launch(ids,cat,label,o){if(!ids.length)return toast('No questions available here yet');const mock=o&&o.mock?1:0;Q={ids,ch:ids.map(()=>-1),conf:{},qt:{},qStartedAt:Date.now(),i:0,cat,label,t0:Date.now(),mock,end:mock?Date.now()+(o&&o.duration?o.duration:ids.length*60000):0,sid:'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,9),priorAttempted:ids.map(i=>(S.attemptedIds||[]).includes(String(DB[i].id||i)))};persistQ();view='quiz';render();scrollTo(0,0);tick()}
-function startPractice(g,t,n,mock,r){localStorage.pscLast2=JSON.stringify({g,t,n,mock:mock?1:0,r:r||null});const p=pool(g,t),key='pr:'+g+':'+t;let pos=r?r[0]-1:(S.seqpos[key]||0);if(pos>=p.length)pos=0;const ids=r?p.slice(r[0]-1,r[1]):Array.from({length:Math.min(n,p.length)},(_,k)=>p[(pos+k)%p.length]);
+function launch(ids,cat,label,o){ids=shuffle([...new Set((ids||[]).filter(i=>Number.isInteger(i)&&DB[i]&&!DUP.has(i)))]);if(!ids.length)return toast('No questions available here yet');const mock=o&&o.mock?1:0;Q={ids,ch:ids.map(()=>-1),conf:{},qt:{},qStartedAt:Date.now(),i:0,cat,label,t0:Date.now(),mock,end:mock?Date.now()+(o&&o.duration?o.duration:ids.length*60000):0,sid:'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,9),priorAttempted:ids.map(i=>(S.attemptedIds||[]).includes(String(DB[i].id||i)))};persistQ();view='quiz';render();scrollTo(0,0);tick()}
+function startPractice(g,t,n,mock,r){
+ localStorage.pscLast2=JSON.stringify({g,t,n,mock:mock?1:0,r:r||null});
+ const p=pool(g,t);if(!p.length)return toast('No questions available here yet');
+ const ids=r?shuffle(p.slice(r[0]-1,r[1])):pickFresh(p,Math.min(n,p.length)).ids;
  const lab=(t!=='all'?nm((CATS.find(c=>c.id===t)||{}).name||''):g==='all'?'Full mix':(GR.find(x=>x.id===g)||{}).name||'')+(r?' · Q'+r[0]+'–'+r[1]:'');
- launch(ids,t!=='all'?t:g==='all'?'all':'g:'+g,lab,{mock});if(!r&&Q){Q.seq={key,next:(pos+ids.length)%p.length};persistQ()}}
+ launch(ids,t!=='all'?t:g==='all'?'all':'g:'+g,lab,{mock});
+}
 function record(id,ok,mode,rewardId){if(rewardId){if(!Array.isArray(S.rewardIds))S.rewardIds=[];if(S.rewardIds.includes(rewardId))return false;S.rewardIds.push(rewardId);S.rewardIds=S.rewardIds.slice(-10000)}const ts=Date.now(),qid=String(DB[id].id||id);if(!Array.isArray(S.attemptedIds))S.attemptedIds=[];const previouslyAttempted=S.attemptedIds.includes(qid);if(!previouslyAttempted){S.attemptedIds.push(qid);S.attemptedIds=S.attemptedIds.slice(-20000)}const d=ok&&!previouslyAttempted?20:0;S.answered++;S.coins+=d;
  if(d)S.coinLog=S.coinLog.concat({t:ts,delta:d,kind:'earn'}).slice(-2000);S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:qid}).slice(-2000);
  if(ok)S.correct++;const today=studyDayKey(ts),y=studyDayKey(ts-DAY);if(S.lastPractice!==today){S.streak=S.lastPractice===y?S.streak+1:1;S.lastPractice=today}S.best=Math.max(S.best,S.streak);markSeen(id);
