@@ -1,0 +1,1635 @@
+{
+"version": 1,
+"description": "English · Hard Level — original topic-wise practice MCQs with explanations (English + Bengali notes). Practice questions, not previous-year questions.",
+"groups": [
+{
+"id": "hard-eng",
+"name": "English · Hard Level (Topic-wise)",
+"icon": "🔥"
+}
+],
+"cats": [
+{
+"id": "hard-syn",
+"name": "Synonyms · Hard",
+"g": "hard-eng"
+},
+{
+"id": "hard-ant",
+"name": "Antonyms · Hard",
+"g": "hard-eng"
+},
+{
+"id": "hard-idiom",
+"name": "Idioms & Phrases · Hard",
+"g": "hard-eng"
+},
+{
+"id": "hard-ows",
+"name": "One Word Substitution · Hard",
+"g": "hard-eng"
+},
+{
+"id": "hard-err",
+"name": "Error Spotting · Hard",
+"g": "hard-eng"
+},
+{
+"id": "hard-svagr",
+"name": "Subject–Verb Agreement · Hard",
+"g": "hard-eng"
+},
+{
+"id": "hard-tense",
+"name": "Tenses & Verb Forms · Hard",
+"g": "hard-eng"
+},
+{
+"id": "hard-prep",
+"name": "Prepositions & Phrasal Verbs · Hard",
+"g": "hard-eng"
+},
+{
+"id": "hard-art",
+"name": "Articles, Pronouns & Determiners · Hard",
+"g": "hard-eng"
+},
+{
+"id": "hard-voice",
+"name": "Voice & Narration · Hard",
+"g": "hard-eng"
+},
+{
+"id": "hard-spell",
+"name": "Spelling & Confused Words · Hard",
+"g": "hard-eng"
+},
+{
+"id": "hard-imp",
+"name": "Sentence Improvement · Hard",
+"g": "hard-eng"
+}
+],
+"qs": [
+{
+"id": "eh-0001",
+"c": "hard-syn",
+"q": "Choose the word closest in meaning to EPHEMERAL.",
+"o": [
+"Transient",
+"Fertile",
+"Perpetual",
+"Robust"
+],
+"a": 0,
+"explanation": "Correct answer: A. Transient. Ephemeral means lasting for a very short time; transient is the closest synonym. | ক্ষণস্থায়ী = Transient।"
+},
+{
+"id": "eh-0002",
+"c": "hard-syn",
+"q": "Choose the word closest in meaning to OBSEQUIOUS.",
+"o": [
+"Frugal",
+"Arrogant",
+"Servile",
+"Sullen"
+],
+"a": 2,
+"explanation": "Correct answer: C. Servile. Obsequious means excessively eager to please or obey; servile (fawning) matches. | অতিরিক্ত তোষামুদে = Servile।"
+},
+{
+"id": "eh-0003",
+"c": "hard-syn",
+"q": "Choose the word closest in meaning to TRUCULENT.",
+"o": [
+"Lucid",
+"Frail",
+"Docile",
+"Belligerent"
+],
+"a": 3,
+"explanation": "Correct answer: D. Belligerent. Truculent means eager to fight or quarrel; belligerent is the nearest. | ঝগড়াটে/যুদ্ধংদেহী = Belligerent।"
+},
+{
+"id": "eh-0004",
+"c": "hard-syn",
+"q": "Choose the word closest in meaning to PERFUNCTORY.",
+"o": [
+"Ardent",
+"Zealous",
+"Cursory",
+"Meticulous"
+],
+"a": 2,
+"explanation": "Correct answer: C. Cursory. Perfunctory means done as a routine, without real care; cursory (hasty, superficial) fits. | দায়সারা = Cursory।"
+},
+{
+"id": "eh-0005",
+"c": "hard-syn",
+"q": "Choose the word closest in meaning to RECALCITRANT.",
+"o": [
+"Obedient",
+"Defiant",
+"Gracious",
+"Timid"
+],
+"a": 1,
+"explanation": "Correct answer: B. Defiant. Recalcitrant means stubbornly resisting authority; defiant is closest. | অবাধ্য = Defiant।"
+},
+{
+"id": "eh-0006",
+"c": "hard-syn",
+"q": "Choose the word closest in meaning to MAGNANIMOUS.",
+"o": [
+"Petty",
+"Generous-hearted",
+"Miserly",
+"Vindictive"
+],
+"a": 1,
+"explanation": "Correct answer: B. Generous-hearted. Magnanimous means noble and generous, especially in forgiving; the others describe small-mindedness. | উদারমনা = Generous-hearted।"
+},
+{
+"id": "eh-0007",
+"c": "hard-syn",
+"q": "Choose the word closest in meaning to SYCOPHANT.",
+"o": [
+"Flatterer",
+"Miser",
+"Rebel",
+"Critic"
+],
+"a": 0,
+"explanation": "Correct answer: A. Flatterer. A sycophant flatters powerful people to gain favour. | চাটুকার = Flatterer।"
+},
+{
+"id": "eh-0008",
+"c": "hard-syn",
+"q": "Choose the word closest in meaning to LACONIC.",
+"o": [
+"Verbose",
+"Jovial",
+"Terse",
+"Eloquent"
+],
+"a": 2,
+"explanation": "Correct answer: C. Terse. Laconic means using very few words; terse is the synonym. | স্বল্পভাষী = Terse।"
+},
+{
+"id": "eh-0009",
+"c": "hard-syn",
+"q": "Choose the word closest in meaning to EQUIVOCAL.",
+"o": [
+"Ambiguous",
+"Definite",
+"Explicit",
+"Candid"
+],
+"a": 0,
+"explanation": "Correct answer: A. Ambiguous. Equivocal means open to more than one interpretation; ambiguous matches. | দ্ব্যর্থক = Ambiguous।"
+},
+{
+"id": "eh-0010",
+"c": "hard-syn",
+"q": "Choose the word closest in meaning to PERNICIOUS.",
+"o": [
+"Beneficial",
+"Ancient",
+"Trivial",
+"Destructive"
+],
+"a": 3,
+"explanation": "Correct answer: D. Destructive. Pernicious means causing harm in a gradual or subtle way; destructive is closest. | ক্ষতিকর = Destructive।"
+},
+{
+"id": "eh-0011",
+"c": "hard-ant",
+"q": "Choose the word opposite in meaning to MUNIFICENT.",
+"o": [
+"Stingy",
+"Opulent",
+"Benevolent",
+"Lavish"
+],
+"a": 0,
+"explanation": "Correct answer: A. Stingy. Munificent means very generous; its opposite is stingy. | উদার ↔ কৃপণ (Stingy)।"
+},
+{
+"id": "eh-0012",
+"c": "hard-ant",
+"q": "Choose the word opposite in meaning to ZENITH.",
+"o": [
+"Apex",
+"Pinnacle",
+"Nadir",
+"Summit"
+],
+"a": 2,
+"explanation": "Correct answer: C. Nadir. Zenith is the highest point; nadir is the lowest point. | শীর্ষবিন্দু ↔ সর্বনিম্ন বিন্দু (Nadir)।"
+},
+{
+"id": "eh-0013",
+"c": "hard-ant",
+"q": "Choose the word opposite in meaning to CANDID.",
+"o": [
+"Open",
+"Frank",
+"Honest",
+"Evasive"
+],
+"a": 3,
+"explanation": "Correct answer: D. Evasive. Candid means frank and straightforward; evasive means avoiding a direct answer. | স্পষ্টবাদী ↔ এড়িয়ে চলা (Evasive)।"
+},
+{
+"id": "eh-0014",
+"c": "hard-ant",
+"q": "Choose the word opposite in meaning to OSTENTATIOUS.",
+"o": [
+"Lavish",
+"Flamboyant",
+"Modest",
+"Showy"
+],
+"a": 2,
+"explanation": "Correct answer: C. Modest. Ostentatious means designed to impress; modest is the opposite. | আড়ম্বরপূর্ণ ↔ বিনয়ী (Modest)।"
+},
+{
+"id": "eh-0015",
+"c": "hard-ant",
+"q": "Choose the word opposite in meaning to GARRULOUS.",
+"o": [
+"Loquacious",
+"Talkative",
+"Voluble",
+"Taciturn"
+],
+"a": 3,
+"explanation": "Correct answer: D. Taciturn. Garrulous means excessively talkative; taciturn means habitually silent. | বাচাল ↔ মিতবাক (Taciturn)।"
+},
+{
+"id": "eh-0016",
+"c": "hard-ant",
+"q": "Choose the word opposite in meaning to BENIGN.",
+"o": [
+"Harmless",
+"Malignant",
+"Gentle",
+"Kindly"
+],
+"a": 1,
+"explanation": "Correct answer: B. Malignant. Benign means harmless or kindly (also a non-cancerous growth); malignant means harmful. | নিরীহ ↔ ক্ষতিকর (Malignant)।"
+},
+{
+"id": "eh-0017",
+"c": "hard-ant",
+"q": "Choose the word opposite in meaning to PRODIGAL.",
+"o": [
+"Wasteful",
+"Thrifty",
+"Reckless",
+"Extravagant"
+],
+"a": 1,
+"explanation": "Correct answer: B. Thrifty. Prodigal means wastefully extravagant; thrifty is the opposite. | অপব্যয়ী ↔ মিতব্যয়ী (Thrifty)।"
+},
+{
+"id": "eh-0018",
+"c": "hard-ant",
+"q": "Choose the word opposite in meaning to OBDURATE.",
+"o": [
+"Stubborn",
+"Rigid",
+"Adamant",
+"Pliable"
+],
+"a": 3,
+"explanation": "Correct answer: D. Pliable. Obdurate means hard-hearted and stubborn; pliable means easily influenced. | একগুঁয়ে ↔ নমনীয় (Pliable)।"
+},
+{
+"id": "eh-0019",
+"c": "hard-ant",
+"q": "Choose the word opposite in meaning to LANGUID.",
+"o": [
+"Energetic",
+"Sluggish",
+"Weary",
+"Listless"
+],
+"a": 0,
+"explanation": "Correct answer: A. Energetic. Languid means lacking energy; energetic is the opposite. | নিস্তেজ ↔ কর্মঠ (Energetic)।"
+},
+{
+"id": "eh-0020",
+"c": "hard-ant",
+"q": "Choose the word opposite in meaning to HACKNEYED.",
+"o": [
+"Stale",
+"Trite",
+"Banal",
+"Original"
+],
+"a": 3,
+"explanation": "Correct answer: D. Original. Hackneyed means overused and unoriginal; original is the opposite. | বহুব্যবহৃত ↔ মৌলিক (Original)।"
+},
+{
+"id": "eh-0021",
+"c": "hard-idiom",
+"q": "Choose the meaning of the idiom: “Pyrrhic victory”",
+"o": [
+"An easy win",
+"A victory by luck",
+"A victory won at too great a cost",
+"A narrow escape"
+],
+"a": 2,
+"explanation": "Correct answer: C. A victory won at too great a cost. The phrase comes from King Pyrrhus, whose win cost him most of his army. | চরম মূল্যের বিনিময়ে জয়।"
+},
+{
+"id": "eh-0022",
+"c": "hard-idiom",
+"q": "Choose the meaning of the idiom: “Sword of Damocles”",
+"o": [
+"A constant threat of impending danger",
+"A decisive weapon",
+"A hidden treasure",
+"A royal honour"
+],
+"a": 0,
+"explanation": "Correct answer: A. A constant threat of impending danger. Damocles sat beneath a sword hanging by a single hair; it signals danger hanging over someone. | মাথার উপর ঝুলন্ত বিপদ।"
+},
+{
+"id": "eh-0023",
+"c": "hard-idiom",
+"q": "Choose the meaning of the idiom: “To cut the Gordian knot”",
+"o": [
+"To waste time",
+"To solve a complex problem by a bold stroke",
+"To tie a difficult knot",
+"To end a friendship"
+],
+"a": 1,
+"explanation": "Correct answer: B. To solve a complex problem by a bold stroke. Alexander cut the knot with his sword; the idiom means a bold, direct solution. | জটিল সমস্যার সাহসী সমাধান।"
+},
+{
+"id": "eh-0024",
+"c": "hard-idiom",
+"q": "Choose the meaning of the idiom: “Swan song”",
+"o": [
+"A sad poem",
+"A new beginning",
+"A beautiful melody",
+"A final performance or act"
+],
+"a": 3,
+"explanation": "Correct answer: D. A final performance or act. Legend says a swan sings once before it dies; the idiom means a last appearance. | শেষ কাজ/শেষ প্রদর্শনী।"
+},
+{
+"id": "eh-0025",
+"c": "hard-idiom",
+"q": "Choose the meaning of the idiom: “Hobson's choice”",
+"o": [
+"No real choice at all",
+"A wise choice",
+"A difficult choice",
+"A free choice"
+],
+"a": 0,
+"explanation": "Correct answer: A. No real choice at all. Thomas Hobson offered customers only the horse nearest the door: take it or leave it. | আসলে কোনো বিকল্প নেই।"
+},
+{
+"id": "eh-0026",
+"c": "hard-idiom",
+"q": "Choose the meaning of the idiom: “To bell the cat”",
+"o": [
+"To take a risk for the common good",
+"To avoid danger",
+"To tame a pet",
+"To make noise"
+],
+"a": 0,
+"explanation": "Correct answer: A. To take a risk for the common good. In the fable, mice want the cat belled but none dares do it; it means to undertake a dangerous task. | সবার জন্য ঝুঁকিপূর্ণ কাজ নেওয়া।"
+},
+{
+"id": "eh-0027",
+"c": "hard-idiom",
+"q": "Choose the meaning of the idiom: “A red herring”",
+"o": [
+"A rare fish",
+"A costly gift",
+"A warning sign",
+"A misleading clue"
+],
+"a": 3,
+"explanation": "Correct answer: D. A misleading clue. A red herring is something that distracts from the real issue. | বিভ্রান্তিকর সূত্র।"
+},
+{
+"id": "eh-0028",
+"c": "hard-idiom",
+"q": "Choose the meaning of the idiom: “Achilles' heel”",
+"o": [
+"A family secret",
+"A hidden talent",
+"A person's weak spot",
+"A strong point"
+],
+"a": 2,
+"explanation": "Correct answer: C. A person's weak spot. Achilles was vulnerable only in his heel; the idiom means a fatal weakness. | দুর্বল স্থান।"
+},
+{
+"id": "eh-0029",
+"c": "hard-idiom",
+"q": "Choose the meaning of the idiom: “A white elephant”",
+"o": [
+"A sacred object",
+"A big success",
+"A costly but useless possession",
+"A rare treasure"
+],
+"a": 2,
+"explanation": "Correct answer: C. A costly but useless possession. Gifts of white elephants ruined their owners by upkeep costs; it means a burdensome possession. | ব্যয়বহুল অথচ অকেজো সম্পদ।"
+},
+{
+"id": "eh-0030",
+"c": "hard-idiom",
+"q": "Choose the meaning of the idiom: “Halcyon days”",
+"o": [
+"Days of war",
+"Days of hardship",
+"Uncertain times",
+"A peaceful and happy period"
+],
+"a": 3,
+"explanation": "Correct answer: D. A peaceful and happy period. Halcyon refers to a mythical bird that calmed the sea; the phrase means a calm, happy past. | শান্তি ও সুখের দিন।"
+},
+{
+"id": "eh-0031",
+"c": "hard-ows",
+"q": "One who is indifferent to pleasure and pain",
+"o": [
+"Epicure",
+"Cynic",
+"Stoic",
+"Sceptic"
+],
+"a": 2,
+"explanation": "Correct answer: C. Stoic. A stoic bears pain and pleasure without complaint. | সুখ-দুঃখে উদাসীন = Stoic।"
+},
+{
+"id": "eh-0032",
+"c": "hard-ows",
+"q": "That which cannot be corrected",
+"o": [
+"Incorrigible",
+"Intangible",
+"Incurable",
+"Inevitable"
+],
+"a": 0,
+"explanation": "Correct answer: A. Incorrigible. Incorrigible describes a person or habit too set to be corrected. | সংশোধনের অযোগ্য = Incorrigible।"
+},
+{
+"id": "eh-0033",
+"c": "hard-ows",
+"q": "Government by a small group of people",
+"o": [
+"Monarchy",
+"Oligarchy",
+"Democracy",
+"Autocracy"
+],
+"a": 1,
+"explanation": "Correct answer: B. Oligarchy. Oligarchy = rule by the few. | স্বল্পজনতন্ত্র = Oligarchy।"
+},
+{
+"id": "eh-0034",
+"c": "hard-ows",
+"q": "The study of the origin of words",
+"o": [
+"Ethnology",
+"Entomology",
+"Etymology",
+"Philology"
+],
+"a": 2,
+"explanation": "Correct answer: C. Etymology. Etymology studies word origins; entomology is the study of insects. | শব্দের উৎপত্তি = Etymology।"
+},
+{
+"id": "eh-0035",
+"c": "hard-ows",
+"q": "Fear of open spaces",
+"o": [
+"Hydrophobia",
+"Acrophobia",
+"Agoraphobia",
+"Claustrophobia"
+],
+"a": 2,
+"explanation": "Correct answer: C. Agoraphobia. Agoraphobia is fear of open or crowded places; claustrophobia is fear of confined spaces. | খোলা জায়গার ভয় = Agoraphobia।"
+},
+{
+"id": "eh-0036",
+"c": "hard-ows",
+"q": "One who hates mankind",
+"o": [
+"Misanthrope",
+"Pessimist",
+"Philanthropist",
+"Misogynist"
+],
+"a": 0,
+"explanation": "Correct answer: A. Misanthrope. A misanthrope hates or distrusts people in general. | মানবদ্বেষী = Misanthrope।"
+},
+{
+"id": "eh-0037",
+"c": "hard-ows",
+"q": "A speech by a character alone on the stage",
+"o": [
+"Epilogue",
+"Monologue to a crowd",
+"Dialogue",
+"Soliloquy"
+],
+"a": 3,
+"explanation": "Correct answer: D. Soliloquy. A soliloquy reveals a character's thoughts when alone. | স্বগতোক্তি = Soliloquy।"
+},
+{
+"id": "eh-0038",
+"c": "hard-ows",
+"q": "Killing of one's own brother",
+"o": [
+"Fratricide",
+"Patricide",
+"Regicide",
+"Matricide"
+],
+"a": 0,
+"explanation": "Correct answer: A. Fratricide. Fratricide = killing a brother (or sister); patricide = father; matricide = mother; regicide = king. | ভ্রাতৃহত্যা = Fratricide।"
+},
+{
+"id": "eh-0039",
+"c": "hard-ows",
+"q": "That which cannot be read",
+"o": [
+"Legible",
+"Illegible",
+"Ineligible",
+"Eligible"
+],
+"a": 1,
+"explanation": "Correct answer: B. Illegible. Illegible means unreadable; ineligible means not qualified. | অপাঠ্য = Illegible।"
+},
+{
+"id": "eh-0040",
+"c": "hard-ows",
+"q": "A person who can use both hands equally well",
+"o": [
+"Ambidextrous",
+"Ambivalent",
+"Amphibious",
+"Ambiguous"
+],
+"a": 0,
+"explanation": "Correct answer: A. Ambidextrous. Ambidextrous = equally skilled with both hands. | দুই হাতেই দক্ষ = Ambidextrous।"
+},
+{
+"id": "eh-0041",
+"c": "hard-err",
+"q": "Identify the part containing an error:\n(A) One of the most important reasons\n(B) for the project's failure\n(C) were the lack of planning.\n(D) No error",
+"o": [
+"(A) One of the most important reasons",
+"(B) for the project's failure",
+"(C) were the lack of planning.",
+"(D) No error"
+],
+"a": 2,
+"explanation": "Correct answer: C. 'One' is the subject, so the verb should be 'was'. | One-এর সাথে was।"
+},
+{
+"id": "eh-0042",
+"c": "hard-err",
+"q": "Identify the part containing an error:\n(A) Hardly had he reached the station\n(B) when the train had left\n(C) without him.\n(D) No error",
+"o": [
+"(A) Hardly had he reached the station",
+"(B) when the train had left",
+"(C) without him.",
+"(D) No error"
+],
+"a": 1,
+"explanation": "Correct answer: B. After 'Hardly had…', use simple past: 'when the train left'. | Hardly had…when + simple past।"
+},
+{
+"id": "eh-0043",
+"c": "hard-err",
+"q": "Identify the part containing an error:\n(A) Had I known about the traffic,\n(B) I would not have taken\n(C) this road yesterday evening.\n(D) No error",
+"o": [
+"(A) Had I known about the traffic,",
+"(B) I would not have taken",
+"(C) this road yesterday evening.",
+"(D) No error"
+],
+"a": 3,
+"explanation": "Correct answer: D. This is a correct third conditional. | এটি সঠিক Third conditional।"
+},
+{
+"id": "eh-0044",
+"c": "hard-err",
+"q": "Identify the part containing an error:\n(A) The teacher, along with his students,\n(B) were invited to the ceremony\n(C) held in the city hall.\n(D) No error",
+"o": [
+"(A) The teacher, along with his students,",
+"(B) were invited to the ceremony",
+"(C) held in the city hall.",
+"(D) No error"
+],
+"a": 1,
+"explanation": "Correct answer: B. 'Along with' does not make the subject plural, so use 'was invited'. | Along with-এ কর্তা বদলায় না।"
+},
+{
+"id": "eh-0045",
+"c": "hard-err",
+"q": "Identify the part containing an error:\n(A) He is senior than me\n(B) in age but not\n(C) in experience.\n(D) No error",
+"o": [
+"(A) He is senior than me",
+"(B) in age but not",
+"(C) in experience.",
+"(D) No error"
+],
+"a": 0,
+"explanation": "Correct answer: A. 'Senior' takes 'to', not 'than': 'senior to me'. | Senior to।"
+},
+{
+"id": "eh-0046",
+"c": "hard-err",
+"q": "Identify the part containing an error:\n(A) Scarcely had the meeting begun\n(B) than the power failed\n(C) and everyone left.\n(D) No error",
+"o": [
+"(A) Scarcely had the meeting begun",
+"(B) than the power failed",
+"(C) and everyone left.",
+"(D) No error"
+],
+"a": 1,
+"explanation": "Correct answer: B. 'Scarcely' pairs with 'when', not 'than'. | Scarcely…when।"
+},
+{
+"id": "eh-0047",
+"c": "hard-err",
+"q": "Identify the part containing an error:\n(A) The news of his arrival\n(B) were received with\n(C) great enthusiasm.\n(D) No error",
+"o": [
+"(A) The news of his arrival",
+"(B) were received with",
+"(C) great enthusiasm.",
+"(D) No error"
+],
+"a": 1,
+"explanation": "Correct answer: B. 'News' is singular; use 'was received'. | News = singular।"
+},
+{
+"id": "eh-0048",
+"c": "hard-err",
+"q": "Identify the part containing an error:\n(A) If he would have worked hard,\n(B) he would have passed\n(C) the examination.\n(D) No error",
+"o": [
+"(A) If he would have worked hard,",
+"(B) he would have passed",
+"(C) the examination.",
+"(D) No error"
+],
+"a": 0,
+"explanation": "Correct answer: A. The if-clause of a third conditional needs 'had worked'. | If + had + V3।"
+},
+{
+"id": "eh-0049",
+"c": "hard-err",
+"q": "Identify the part containing an error:\n(A) She prevented me\n(B) to go there\n(C) alone at night.\n(D) No error",
+"o": [
+"(A) She prevented me",
+"(B) to go there",
+"(C) alone at night.",
+"(D) No error"
+],
+"a": 1,
+"explanation": "Correct answer: B. 'Prevent' takes 'from' + gerund: 'from going'. | Prevent from + V-ing।"
+},
+{
+"id": "eh-0050",
+"c": "hard-err",
+"q": "Identify the part containing an error:\n(A) Mathematics are\n(B) a subject that requires\n(C) regular practice.\n(D) No error",
+"o": [
+"(A) Mathematics are",
+"(B) a subject that requires",
+"(C) regular practice.",
+"(D) No error"
+],
+"a": 0,
+"explanation": "Correct answer: A. 'Mathematics' is singular; use 'is'. | Mathematics = singular।"
+},
+{
+"id": "eh-0051",
+"c": "hard-svagr",
+"q": "Neither the teacher nor the students ___ aware of the change.",
+"o": [
+"is",
+"were",
+"has been",
+"was"
+],
+"a": 1,
+"explanation": "Correct answer: B. were. With neither…nor, the verb agrees with the nearer subject (students, plural). | Neither…nor-এ কাছের কর্তার সাথে ক্রিয়া।"
+},
+{
+"id": "eh-0052",
+"c": "hard-svagr",
+"q": "A large number of applicants ___ waiting outside.",
+"o": [
+"are",
+"has been",
+"is",
+"was"
+],
+"a": 0,
+"explanation": "Correct answer: A. are. 'A number of' takes a plural verb; 'The number of' takes a singular verb. | A number of + plural verb।"
+},
+{
+"id": "eh-0053",
+"c": "hard-svagr",
+"q": "Bread and butter ___ my usual breakfast.",
+"o": [
+"have been",
+"is",
+"are",
+"were"
+],
+"a": 1,
+"explanation": "Correct answer: B. is. Two nouns forming one idea take a singular verb. | একক ধারণা হলে singular verb।"
+},
+{
+"id": "eh-0054",
+"c": "hard-svagr",
+"q": "Ten kilometres ___ a long distance to walk.",
+"o": [
+"have been",
+"are",
+"were",
+"is"
+],
+"a": 3,
+"explanation": "Correct answer: D. is. Distances, sums and periods of time are treated as a single unit. | দূরত্ব/অর্থ/সময় = singular।"
+},
+{
+"id": "eh-0055",
+"c": "hard-svagr",
+"q": "Either of the two candidates ___ eligible.",
+"o": [
+"is",
+"were",
+"have been",
+"are"
+],
+"a": 0,
+"explanation": "Correct answer: A. is. 'Either' and 'neither' take a singular verb. | Either/Neither + singular verb।"
+},
+{
+"id": "eh-0056",
+"c": "hard-svagr",
+"q": "The police ___ searching for the missing child.",
+"o": [
+"has been",
+"was",
+"is",
+"are"
+],
+"a": 3,
+"explanation": "Correct answer: D. are. 'Police' is a plural collective noun and always takes a plural verb. | Police সবসময় plural।"
+},
+{
+"id": "eh-0057",
+"c": "hard-svagr",
+"q": "Not only the manager but also his assistants ___ responsible.",
+"o": [
+"has been",
+"are",
+"was",
+"is"
+],
+"a": 1,
+"explanation": "Correct answer: B. are. With not only…but also, the verb agrees with the nearer subject (assistants). | Not only…but also-এ কাছের কর্তা।"
+},
+{
+"id": "eh-0058",
+"c": "hard-svagr",
+"q": "Every one of the boys ___ given a prize.",
+"o": [
+"have been",
+"was",
+"were",
+"are"
+],
+"a": 1,
+"explanation": "Correct answer: B. was. 'Every one' is singular, so the verb must be singular. | Every one = singular।"
+},
+{
+"id": "eh-0059",
+"c": "hard-svagr",
+"q": "The scissors ___ on the table.",
+"o": [
+"are",
+"was",
+"has been",
+"is"
+],
+"a": 0,
+"explanation": "Correct answer: A. are. Scissors, trousers and spectacles are plural in form and take plural verbs. | Scissors = plural।"
+},
+{
+"id": "eh-0060",
+"c": "hard-svagr",
+"q": "He is one of those who ___ always ready to help.",
+"o": [
+"has been",
+"are",
+"was",
+"is"
+],
+"a": 1,
+"explanation": "Correct answer: B. are. In 'one of those who', the relative pronoun refers to 'those' (plural), so use a plural verb. | one of those who + plural verb।"
+},
+{
+"id": "eh-0061",
+"c": "hard-tense",
+"q": "By the time the police arrived, the thief ___.",
+"o": [
+"had escaped",
+"escaped",
+"has escaped",
+"was escaping"
+],
+"a": 0,
+"explanation": "Correct answer: A. had escaped. An earlier past action before another past action takes the past perfect. | আগের অতীত ক্রিয়া = Past perfect।"
+},
+{
+"id": "eh-0062",
+"c": "hard-tense",
+"q": "I wish I ___ taller.",
+"o": [
+"am",
+"was being",
+"were",
+"will be"
+],
+"a": 2,
+"explanation": "Correct answer: C. were. 'Wish' for an unreal present takes the past subjunctive 'were'. | Wish-এর পরে were।"
+},
+{
+"id": "eh-0063",
+"c": "hard-tense",
+"q": "No sooner ___ than the students rushed out.",
+"o": [
+"did the bell ring",
+"had the bell rung",
+"the bell had rung",
+"has the bell rung"
+],
+"a": 1,
+"explanation": "Correct answer: B. had the bell rung. 'No sooner' is followed by an inverted past perfect and 'than'. | No sooner had + subject + V3 + than।"
+},
+{
+"id": "eh-0064",
+"c": "hard-tense",
+"q": "If it ___ tomorrow, we shall cancel the match.",
+"o": [
+"would rain",
+"rained",
+"will rain",
+"rains"
+],
+"a": 3,
+"explanation": "Correct answer: D. rains. In the first conditional, the if-clause takes the simple present. | If-clause-এ simple present।"
+},
+{
+"id": "eh-0065",
+"c": "hard-tense",
+"q": "He suggested that she ___ a doctor.",
+"o": [
+"sees",
+"saw",
+"see",
+"will see"
+],
+"a": 2,
+"explanation": "Correct answer: C. see. After 'suggest that', the subjunctive base form is used. | Suggest that + base form।"
+},
+{
+"id": "eh-0066",
+"c": "hard-tense",
+"q": "This time next week, I ___ on a beach.",
+"o": [
+"have lain",
+"will lie",
+"am lying",
+"will be lying"
+],
+"a": 3,
+"explanation": "Correct answer: D. will be lying. An action in progress at a future time takes the future continuous. | ভবিষ্যতের চলমান কাজ = Future continuous।"
+},
+{
+"id": "eh-0067",
+"c": "hard-tense",
+"q": "The teacher said that the sun ___ in the east.",
+"o": [
+"rises",
+"rose",
+"had risen",
+"would rise"
+],
+"a": 0,
+"explanation": "Correct answer: A. rises. A universal truth stays in the simple present even in reported speech. | চিরন্তন সত্য = Simple present।"
+},
+{
+"id": "eh-0068",
+"c": "hard-tense",
+"q": "She asked me where I ___ the previous day.",
+"o": [
+"had been",
+"have been",
+"was being",
+"would be"
+],
+"a": 0,
+"explanation": "Correct answer: A. had been. Reported past questions shift to the past perfect. | Reported speech-এ had been।"
+},
+{
+"id": "eh-0069",
+"c": "hard-tense",
+"q": "The patient ___ before the doctor arrived.",
+"o": [
+"died had",
+"has died",
+"was dying",
+"had died"
+],
+"a": 3,
+"explanation": "Correct answer: D. had died. Past perfect shows the earlier of two past events. | আগের ঘটনা = Past perfect।"
+},
+{
+"id": "eh-0070",
+"c": "hard-tense",
+"q": "It is high time we ___ our policy.",
+"o": [
+"changed",
+"will change",
+"change",
+"have changed"
+],
+"a": 0,
+"explanation": "Correct answer: A. changed. 'It is high time' is followed by the simple past for a present need. | It is high time + past tense।"
+},
+{
+"id": "eh-0071",
+"c": "hard-prep",
+"q": "He is addicted ___ gambling.",
+"o": [
+"in",
+"to",
+"with",
+"for"
+],
+"a": 1,
+"explanation": "Correct answer: B. to. 'Addicted' always takes 'to'. | Addicted to।"
+},
+{
+"id": "eh-0072",
+"c": "hard-prep",
+"q": "She was accused ___ theft.",
+"o": [
+"of",
+"about",
+"with",
+"for"
+],
+"a": 0,
+"explanation": "Correct answer: A. of. 'Accuse' is followed by 'of'. | Accuse of।"
+},
+{
+"id": "eh-0073",
+"c": "hard-prep",
+"q": "The meeting was called off. 'Called off' means",
+"o": [
+"started",
+"cancelled",
+"attended",
+"postponed"
+],
+"a": 1,
+"explanation": "Correct answer: B. cancelled. 'Call off' = cancel. | Call off = বাতিল করা।"
+},
+{
+"id": "eh-0074",
+"c": "hard-prep",
+"q": "He cannot put up ___ such rudeness.",
+"o": [
+"for",
+"to",
+"with",
+"on"
+],
+"a": 2,
+"explanation": "Correct answer: C. with. 'Put up with' = tolerate. | Put up with = সহ্য করা।"
+},
+{
+"id": "eh-0075",
+"c": "hard-prep",
+"q": "The boy is good ___ mathematics.",
+"o": [
+"on",
+"at",
+"in",
+"with"
+],
+"a": 1,
+"explanation": "Correct answer: B. at. 'Good at' is used for a skill. | Good at।"
+},
+{
+"id": "eh-0076",
+"c": "hard-prep",
+"q": "He died ___ cancer.",
+"o": [
+"by",
+"of",
+"from",
+"for"
+],
+"a": 1,
+"explanation": "Correct answer: B. of. A person dies 'of' a disease. | Die of (disease)।"
+},
+{
+"id": "eh-0077",
+"c": "hard-prep",
+"q": "She was brought up ___ her grandparents.",
+"o": [
+"from",
+"to",
+"by",
+"with"
+],
+"a": 2,
+"explanation": "Correct answer: C. by. 'Brought up' = raised, and the agent takes 'by'. | Bring up = লালনপালন করা।"
+},
+{
+"id": "eh-0078",
+"c": "hard-prep",
+"q": "The meeting was put ___ till next Monday.",
+"o": [
+"out",
+"off",
+"away",
+"down"
+],
+"a": 1,
+"explanation": "Correct answer: B. off. 'Put off' = postpone. | Put off = পিছিয়ে দেওয়া।"
+},
+{
+"id": "eh-0079",
+"c": "hard-prep",
+"q": "He has been suffering ___ fever since Monday.",
+"o": [
+"on",
+"with",
+"by",
+"from"
+],
+"a": 3,
+"explanation": "Correct answer: D. from. 'Suffer from' is correct. | Suffer from।"
+},
+{
+"id": "eh-0080",
+"c": "hard-prep",
+"q": "Many people look down ___ those who are poor.",
+"o": [
+"for",
+"to",
+"on",
+"at"
+],
+"a": 2,
+"explanation": "Correct answer: C. on. 'Look down on' = despise. | Look down on = অবজ্ঞা করা।"
+},
+{
+"id": "eh-0081",
+"c": "hard-art",
+"q": "___ European delegation arrived yesterday.",
+"o": [
+"A",
+"No article",
+"The",
+"An"
+],
+"a": 0,
+"explanation": "Correct answer: A. A. 'European' begins with a /yoo/ sound, so it takes 'a'. | Sound অনুযায়ী article: a European।"
+},
+{
+"id": "eh-0082",
+"c": "hard-art",
+"q": "She is ___ M.A. in English.",
+"o": [
+"no article",
+"a",
+"the",
+"an"
+],
+"a": 3,
+"explanation": "Correct answer: D. an. M is pronounced 'em' (a vowel sound), so 'an'. | M.A. = an M.A.।"
+},
+{
+"id": "eh-0083",
+"c": "hard-art",
+"q": "The Ganga is ___ holiest of all rivers in India.",
+"o": [
+"the",
+"a",
+"no article",
+"an"
+],
+"a": 0,
+"explanation": "Correct answer: A. the. The superlative takes 'the'. | Superlative-এর আগে the।"
+},
+{
+"id": "eh-0084",
+"c": "hard-art",
+"q": "Between you and ___, the plan will fail.",
+"o": [
+"mine",
+"me",
+"myself",
+"I"
+],
+"a": 1,
+"explanation": "Correct answer: B. me. A preposition takes the objective case. | Preposition-এর পর objective case।"
+},
+{
+"id": "eh-0085",
+"c": "hard-art",
+"q": "The principal gave the prize to Ravi and ___.",
+"o": [
+"mine",
+"myself",
+"me",
+"I"
+],
+"a": 2,
+"explanation": "Correct answer: C. me. 'To' is a preposition, so the objective 'me' is used. | To Ravi and me।"
+},
+{
+"id": "eh-0086",
+"c": "hard-art",
+"q": "Each of the boys must bring ___ own book.",
+"o": [
+"her",
+"its",
+"their",
+"his"
+],
+"a": 3,
+"explanation": "Correct answer: D. his. 'Each' is singular, and the boys are male, so 'his'. | Each + singular pronoun।"
+},
+{
+"id": "eh-0087",
+"c": "hard-art",
+"q": "How ___ people attended the seminar?",
+"o": [
+"much",
+"more much",
+"many",
+"a lot"
+],
+"a": 2,
+"explanation": "Correct answer: C. many. 'People' is countable, so use 'many'. | Countable noun-এর আগে many।"
+},
+{
+"id": "eh-0088",
+"c": "hard-art",
+"q": "The man ___ car was stolen reported to the police.",
+"o": [
+"whom",
+"whose",
+"which",
+"who"
+],
+"a": 1,
+"explanation": "Correct answer: B. whose. 'Whose' shows possession. | Whose = যার।"
+},
+{
+"id": "eh-0089",
+"c": "hard-art",
+"q": "He is ___ university student.",
+"o": [
+"the",
+"a",
+"an",
+"no article"
+],
+"a": 1,
+"explanation": "Correct answer: B. a. 'University' starts with a /yoo/ sound, so 'a'. | University = a university।"
+},
+{
+"id": "eh-0090",
+"c": "hard-art",
+"q": "She is one of ___ most talented singers in the country.",
+"o": [
+"no article",
+"an",
+"the",
+"a"
+],
+"a": 2,
+"explanation": "Correct answer: C. the. 'One of the' + superlative. | One of the + superlative।"
+},
+{
+"id": "eh-0091",
+"c": "hard-voice",
+"q": "Change into passive: Who wrote this letter?",
+"o": [
+"By whom was this letter written?",
+"By who this letter was written?",
+"Who was this letter written by?",
+"Whom was this letter written?"
+],
+"a": 0,
+"explanation": "Correct answer: A. By whom was this letter written?. 'Who' becomes 'by whom' in the passive. | Who → By whom।"
+},
+{
+"id": "eh-0092",
+"c": "hard-voice",
+"q": "Change into passive: Open the door.",
+"o": [
+"The door is opened.",
+"The door be open.",
+"Open be the door.",
+"Let the door be opened."
+],
+"a": 3,
+"explanation": "Correct answer: D. Let the door be opened.. An imperative passive uses 'Let + object + be + V3'. | Imperative → Let…be V3।"
+},
+{
+"id": "eh-0093",
+"c": "hard-voice",
+"q": "Change into passive: She is singing a song.",
+"o": [
+"A song was being sung by her.",
+"A song is sung by her.",
+"A song has been sung by her.",
+"A song is being sung by her."
+],
+"a": 3,
+"explanation": "Correct answer: D. A song is being sung by her.. Present continuous passive = is/am/are + being + V3. | is being + V3।"
+},
+{
+"id": "eh-0094",
+"c": "hard-voice",
+"q": "Change into passive: They will have completed the work.",
+"o": [
+"The work would have been completed by them.",
+"The work has been completed by them.",
+"The work will be completed by them.",
+"The work will have been completed by them."
+],
+"a": 3,
+"explanation": "Correct answer: D. The work will have been completed by them.. Future perfect passive = will have been + V3. | will have been + V3।"
+},
+{
+"id": "eh-0095",
+"c": "hard-voice",
+"q": "Change into active: The cat was chased by the dog.",
+"o": [
+"The dog is chasing the cat.",
+"The dog has chased the cat.",
+"The dog chased the cat.",
+"The cat chases the dog."
+],
+"a": 2,
+"explanation": "Correct answer: C. The dog chased the cat.. Past simple passive becomes past simple active. | Passive → Active।"
+},
+{
+"id": "eh-0096",
+"c": "hard-voice",
+"q": "Change into indirect: He said, \"I am busy.\"",
+"o": [
+"He said that I was busy.",
+"He said him busy.",
+"He said that he was busy.",
+"He said that he is busy."
+],
+"a": 2,
+"explanation": "Correct answer: C. He said that he was busy.. Pronoun changes to 'he' and present shifts to past. | I → he, am → was।"
+},
+{
+"id": "eh-0097",
+"c": "hard-voice",
+"q": "Change into indirect: She said to me, \"Where do you live?\"",
+"o": [
+"She said me where I lived.",
+"She asked me where do I live.",
+"She asked me where did I live.",
+"She asked me where I lived."
+],
+"a": 3,
+"explanation": "Correct answer: D. She asked me where I lived.. Questions use 'asked' with normal word order. | Question-এ asked, normal order।"
+},
+{
+"id": "eh-0098",
+"c": "hard-voice",
+"q": "Change into indirect: He said, \"Alas! I am ruined.\"",
+"o": [
+"He exclaimed sadly that he was ruined.",
+"He said that alas he was ruined.",
+"He asked sadly that he was ruined.",
+"He exclaimed that I was ruined."
+],
+"a": 0,
+"explanation": "Correct answer: A. He exclaimed sadly that he was ruined.. An exclamation is reported with 'exclaimed with sorrow'. | Exclamation → exclaimed।"
+},
+{
+"id": "eh-0099",
+"c": "hard-voice",
+"q": "Change into indirect: The teacher said, \"The earth moves round the sun.\"",
+"o": [
+"The teacher said that the earth moved round the sun.",
+"The teacher said that the earth moves round the sun.",
+"The teacher told that earth moves round the sun.",
+"The teacher said that the earth had moved round the sun."
+],
+"a": 1,
+"explanation": "Correct answer: B. The teacher said that the earth moves round the sun.. Universal truths do not change tense in indirect speech. | চিরন্তন সত্যে tense বদলায় না।"
+},
+{
+"id": "eh-0100",
+"c": "hard-voice",
+"q": "Change into indirect: \"Please help me,\" she said to him.",
+"o": [
+"She requested him to help her.",
+"She ordered him help her.",
+"She asked him that help her.",
+"She said that please help me."
+],
+"a": 0,
+"explanation": "Correct answer: A. She requested him to help her.. A polite request uses 'requested'. | Request → requested।"
+},
+{
+"id": "eh-0101",
+"c": "hard-spell",
+"q": "Choose the correctly spelt word.",
+"o": [
+"Accommodation",
+"Acommodation",
+"Acommodatoin",
+"Accomodation"
+],
+"a": 0,
+"explanation": "Correct answer: A. Accommodation. Accommodation has double c and double m. | Accommodation: cc ও mm।"
+},
+{
+"id": "eh-0102",
+"c": "hard-spell",
+"q": "Choose the correctly spelt word.",
+"o": [
+"Embarasment",
+"Embarrasment",
+"Embarrassment",
+"Embarassment"
+],
+"a": 2,
+"explanation": "Correct answer: C. Embarrassment. Embarrassment has double r and double s. | Embarrassment: rr ও ss।"
+},
+{
+"id": "eh-0103",
+"c": "hard-spell",
+"q": "Choose the correctly spelt word.",
+"o": [
+"Consciencious",
+"Conscientous",
+"Conscientius",
+"Conscientious"
+],
+"a": 3,
+"explanation": "Correct answer: D. Conscientious. Conscientious ends in -tious. | Conscientious।"
+},
+{
+"id": "eh-0104",
+"c": "hard-spell",
+"q": "Choose the correctly spelt word.",
+"o": [
+"Maintainance",
+"Maintanance",
+"Maintenence",
+"Maintenance"
+],
+"a": 3,
+"explanation": "Correct answer: D. Maintenance. The noun is 'maintenance', from maintain. | Maintenance।"
+},
+{
+"id": "eh-0105",
+"c": "hard-spell",
+"q": "Choose the correctly spelt word.",
+"o": [
+"Ocurrence",
+"Occurance",
+"Occurence",
+"Occurrence"
+],
+"a": 3,
+"explanation": "Correct answer: D. Occurrence. Occurrence has double c and double r. | Occurrence: cc ও rr।"
+},
+{
+"id": "eh-0106",
+"c": "hard-spell",
+"q": "The minister's speech had a great ___ on the audience.",
+"o": [
+"effect",
+"efect",
+"affects",
+"affect"
+],
+"a": 0,
+"explanation": "Correct answer: A. effect. 'Effect' is a noun (result); 'affect' is usually a verb. | Effect = noun, affect = verb।"
+},
+{
+"id": "eh-0107",
+"c": "hard-spell",
+"q": "He never compromises his ___.",
+"o": [
+"principle's",
+"principals",
+"principles",
+"principal"
+],
+"a": 2,
+"explanation": "Correct answer: C. principles. 'Principles' means moral rules; 'principal' means head or main. | Principle = নীতি, principal = প্রধান।"
+},
+{
+"id": "eh-0108",
+"c": "hard-spell",
+"q": "The wine was a perfect ___ to the meal.",
+"o": [
+"compliment",
+"complament",
+"complement",
+"complemant"
+],
+"a": 2,
+"explanation": "Correct answer: C. complement. 'Complement' completes something; 'compliment' is praise. | Complement = পরিপূরক।"
+},
+{
+"id": "eh-0109",
+"c": "hard-spell",
+"q": "She bought some ___ from the shop.",
+"o": [
+"stationry",
+"stationnery",
+"stationery",
+"stationary"
+],
+"a": 2,
+"explanation": "Correct answer: C. stationery. 'Stationery' = writing materials; 'stationary' = not moving. | Stationery = লেখার সামগ্রী।"
+},
+{
+"id": "eh-0110",
+"c": "hard-spell",
+"q": "The lawyer gave sound ___ to his client.",
+"o": [
+"cousel",
+"consul",
+"counsel",
+"council"
+],
+"a": 2,
+"explanation": "Correct answer: C. counsel. 'Counsel' = advice; 'council' = a group; 'consul' = an official. | Counsel = পরামর্শ।"
+},
+{
+"id": "eh-0111",
+"c": "hard-imp",
+"q": "Select the best improvement for the sentence:\nHe insisted to go there alone.",
+"o": [
+"insisted to going",
+"insisted on going",
+"No improvement",
+"insisted for going"
+],
+"a": 1,
+"explanation": "Correct answer: B. insisted on going. 'Insist' is followed by 'on' + gerund. | Insist on + V-ing।"
+},
+{
+"id": "eh-0112",
+"c": "hard-imp",
+"q": "Select the best improvement for the sentence:\nI am looking forward to meet you.",
+"o": [
+"looking forward to met",
+"looking forward to meeting",
+"looking forward for meeting",
+"No improvement"
+],
+"a": 1,
+"explanation": "Correct answer: B. looking forward to meeting. 'To' here is a preposition, so a gerund follows. | Look forward to + V-ing।"
+},
+{
+"id": "eh-0113",
+"c": "hard-imp",
+"q": "Select the best improvement for the sentence:\nHe is fond of to read novels.",
+"o": [
+"fond for reading",
+"fond of reading",
+"fond to read",
+"No improvement"
+],
+"a": 1,
+"explanation": "Correct answer: B. fond of reading. A preposition is followed by a gerund. | Fond of + V-ing।"
+},
+{
+"id": "eh-0114",
+"c": "hard-imp",
+"q": "Select the best improvement for the sentence:\nShe cannot but to admire his courage.",
+"o": [
+"No improvement",
+"cannot but admired",
+"cannot but admiring",
+"cannot but admire"
+],
+"a": 3,
+"explanation": "Correct answer: D. cannot but admire. 'Cannot but' takes the bare infinitive. | Cannot but + base verb।"
+},
+{
+"id": "eh-0115",
+"c": "hard-imp",
+"q": "Select the best improvement for the sentence:\nI prefer tea than coffee.",
+"o": [
+"No improvement",
+"prefer tea over to coffee",
+"prefer tea to coffee",
+"prefer tea from coffee"
+],
+"a": 2,
+"explanation": "Correct answer: C. prefer tea to coffee. 'Prefer' takes 'to', not 'than'. | Prefer A to B।"
+},
+{
+"id": "eh-0116",
+"c": "hard-imp",
+"q": "Select the best improvement for the sentence:\nHe denied to have taken the money.",
+"o": [
+"No improvement",
+"denied for taking",
+"denied to taking",
+"denied having taken"
+],
+"a": 3,
+"explanation": "Correct answer: D. denied having taken. 'Deny' is followed by a gerund. | Deny + V-ing।"
+},
+{
+"id": "eh-0117",
+"c": "hard-imp",
+"q": "Select the best improvement for the sentence:\nThe more you read, the better you will understand.",
+"o": [
+"the best you will understand",
+"No improvement",
+"the more good you will understand",
+"more better you will understand"
+],
+"a": 1,
+"explanation": "Correct answer: B. No improvement. The comparative-comparative construction 'the more…the better' is correct. | The more…the better ঠিক আছে।"
+},
+{
+"id": "eh-0118",
+"c": "hard-imp",
+"q": "Select the best improvement for the sentence:\nHe objected to be treated like a child.",
+"o": [
+"objected for being treated",
+"No improvement",
+"objected to being treated",
+"objected to treat"
+],
+"a": 2,
+"explanation": "Correct answer: C. objected to being treated. 'Object to' takes a gerund. | Object to + V-ing।"
+},
+{
+"id": "eh-0119",
+"c": "hard-imp",
+"q": "Select the best improvement for the sentence:\nRarely I have seen such courage.",
+"o": [
+"Rarely I saw",
+"No improvement",
+"Rarely seen I have",
+"Rarely have I seen"
+],
+"a": 3,
+"explanation": "Correct answer: D. Rarely have I seen. A negative adverb at the start triggers inversion. | Rarely + auxiliary + subject।"
+},
+{
+"id": "eh-0120",
+"c": "hard-imp",
+"q": "Select the best improvement for the sentence:\nUnless you do not work hard, you will fail.",
+"o": [
+"Unless you will not work hard",
+"No improvement",
+"Unless you work hard",
+"If unless you work hard"
+],
+"a": 2,
+"explanation": "Correct answer: C. Unless you work hard. 'Unless' already means 'if not', so no second negative. | Unless-এ negative লাগে না।"
+}
+]
+}

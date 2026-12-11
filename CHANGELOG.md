@@ -6,6 +6,11 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v215 — 2026-12-11 · English Hard Level, batch 1
+
+- Added `english_hard_01.json`: 120 original hard-level English MCQs in 12 topic chapters under **🔥 English · Hard Level (Topic-wise)** — Synonyms, Antonyms, Idioms, One-word substitution, Error spotting, Subject–verb agreement, Tenses, Prepositions & phrasal verbs, Articles/pronouns, Voice & narration, Spelling & confused words, Sentence improvement.
+- Every question has an English explanation plus a short Bengali note. Pack is appended last, so saved progress stays valid. Cache bumped to `psc-quiz-arena-v215`.
+
 ## v214 — 2026-12-11 · Focus Arena
 
 - New `focus-arena.js`: **exam countdown** with phase (Build / Strengthen / Revise) and a daily new-question pace, **Focus Lock** sessions (15–60 min, wake-lock, breaks if you leave the app, 1.5× XP for a clean run), **today vs yesterday** bar and **8 badges**.
