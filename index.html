@@ -269,7 +269,7 @@ async function fetchQuestionAsset(file){
    if(!data||typeof data!=='object'||!Array.isArray(data.qs))throw Error('Invalid question-bank JSON: missing qs array');
    try{
     const cache=await caches.open(cacheName);
-    await cache.put(cacheKey,new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}));
+    await cache.put(cacheKey,new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}}));
    }catch(cacheError){console.warn('Question bank cache write skipped:',cacheError)}
    return data;
   }finally{clearTimeout(timer)}
