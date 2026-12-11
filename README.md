@@ -318,3 +318,10 @@ The suite is additive and uses existing question IDs and progress records. The s
 - Added Revision Coach, Weakness Elimination, Full Exam Simulator entry point, English Mastery, Maths Speed Lab, Consistency Score, AI Doubt Solver entry point and Weekly Performance Report.
 - Practice launchers use the existing question bank and answer ledger. AI Doubt Solver requires the authenticated backend and configured server secrets. Full Exam Simulator currently launches the existing client-side mock flow; server-authoritative scoring still requires Netlify configuration and published Firestore exam packs.
 - Service-worker cache bumped to `psc-quiz-arena-v95` and includes `catalyst-2.js`.
+
+
+## v203 — English vocabulary expansion
+- Added Most Asked Spelling Errors (500 MCQs) in `spelling_errors_500_pack.json`.
+- Added Top Vocabulary · Moderate Level (500 MCQs) in `top_vocabulary_500_pack.json`.
+- Both banks contain four-option questions with explanations. They are original exam-oriented practice, not asserted to be verbatim PYQs.
+- Registered both packs in the lazy-load manifest and bumped the service-worker cache to v203.
