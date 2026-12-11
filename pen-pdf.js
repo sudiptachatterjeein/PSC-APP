@@ -17,7 +17,7 @@
  function safeFileName(value){return String(value||'Quiz Result').normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)||'Quiz-Result'}
  function plain(value){return String(value==null?'':value).replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim()}
  window.penPdf=async()=>{
-  if(!window.R||!R.a||!Array.isArray(R.a.ids))throw Error('Quiz result is not available. Please reopen the result screen.');
+  if(typeof R==='undefined'||!R||!R.a||!Array.isArray(R.a.ids))throw Error('Quiz result is not available. Please reopen the result screen.');
   const JsPDF=await ready||await loadPdfLibrary();
   const a=R.a,c=calc(a),doc=new JsPDF({orientation:'portrait',unit:'mm',format:'a4'});
   const pageW=doc.internal.pageSize.getWidth(),pageH=doc.internal.pageSize.getHeight(),left=15,right=15,width=pageW-left-right;
