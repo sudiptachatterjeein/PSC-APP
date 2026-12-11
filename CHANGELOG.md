@@ -6,6 +6,11 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v214 — 2026-12-11 · Focus Arena
+
+- New `focus-arena.js`: **exam countdown** with phase (Build / Strengthen / Revise) and a daily new-question pace, **Focus Lock** sessions (15–60 min, wake-lock, breaks if you leave the app, 1.5× XP for a clean run), **today vs yesterday** bar and **8 badges**.
+- Cache bumped to `psc-quiz-arena-v214`.
+
 ## v213 — 2026-12-11 · Habit Engine (retention hooks)
 
 - New `habit-engine.js` + `habit-engine.css`, layered on the existing quiz engine (no question data or saved progress touched).

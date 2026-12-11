@@ -34,3 +34,15 @@
 @keyframes habShake{0%,100%{transform:rotate(0)}8%{transform:rotate(-1.4deg)}16%{transform:rotate(1.4deg)}24%{transform:rotate(0)}}
 @keyframes habPulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--no) 18%,transparent)}}
 @media (prefers-reduced-motion:reduce){.hab-chest.ready,.hab-warn{animation:none}.hab-bar i{transition:none}}
+/* Focus Arena v214 */
+.fa-ex{display:flex;align-items:center;gap:14px;padding:4px 0 10px;border-bottom:1px dashed var(--ln)}.fa-ex>div:first-child{text-align:center;min-width:70px}.fa-ex>div:first-child b{display:block;font-size:2.2rem;line-height:1;color:var(--ac);font-weight:900}
+.fa-ph{flex:1}.fa-ph small{display:block}.fa-x{background:none;border:0;color:var(--mu);font-size:1.1rem;cursor:pointer}
+.fa-set{width:100%;padding:11px;border-radius:12px;border:1.5px dashed var(--ac);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.fa-focus{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:12px}.fa-focus b{display:block}.fa-focus .btn{width:auto;padding:10px 22px}
+.fa-vs{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.82rem;color:var(--mu)}.fa-vs i{flex:1;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--ac) var(--w,100%),var(--s2) 0);max-width:100%}
+.fa-bd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fa-bd span{text-align:center;padding:8px 2px;border-radius:12px;background:var(--s2);opacity:.4;filter:grayscale(1)}.fa-bd span.on{opacity:1;filter:none;border:1px solid var(--gold)}.fa-bd em{display:block;font-style:normal;font-size:1.4rem}.fa-bd small{font-size:.68rem}
+#fa-ov{position:fixed;inset:0;z-index:10000;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+.fa-ring{--p:0deg;width:min(70vw,280px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ac) var(--p),var(--s2) 0);display:grid;place-items:center;position:relative}
+.fa-ring::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--bg)}.fa-ring b{position:relative;z-index:1;font-size:3rem;font-variant-numeric:tabular-nums}
+.fa-sheet{position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.5);display:flex;align-items:flex-end}.fa-sheet>div{width:100%;background:var(--s);color:var(--ink);padding:18px;border-radius:20px 20px 0 0;display:grid;gap:10px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.fa-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fa-sheet .btn{width:auto;padding:10px}

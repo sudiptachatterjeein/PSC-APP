@@ -1,6 +1,6 @@
-/* PSC Quiz Arena service worker v213: cache static assets locally; fetch optional packs only when requested. */
-const C='psc-quiz-arena-v213';
-const F=['/','/pen-pdf.js','/pen-font.woff2','/index.html','/classic.html','/guide.json','/config.js','/study-planner.js','/bulk-tools.js','/app-version.js','/app-enhancements.js','/intelligence-center.js','/catalyst-backend.js','/catalyst-suite.js','/catalyst-2.js','/catalyst-redesign.js','/catalyst-redesign.css','/omr-theme.css','/habit-engine.js','/habit-engine.css','/speed-practice.js','/india-static-gk.js','/desktop.html','/english-hub.js','/icon.svg','/manifest.json','/icon-192.png','/icon-512.png'];
+/* PSC Quiz Arena service worker v214: cache static assets locally; fetch optional packs only when requested. */
+const C='psc-quiz-arena-v214';
+const F=['/','/pen-pdf.js','/pen-font.woff2','/index.html','/classic.html','/guide.json','/config.js','/study-planner.js','/bulk-tools.js','/app-version.js','/app-enhancements.js','/intelligence-center.js','/catalyst-backend.js','/catalyst-suite.js','/catalyst-2.js','/catalyst-redesign.js','/catalyst-redesign.css','/omr-theme.css','/habit-engine.js','/focus-arena.js','/habit-engine.css','/speed-practice.js','/india-static-gk.js','/desktop.html','/english-hub.js','/icon.svg','/manifest.json','/icon-192.png','/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(C);
  // Never let one slow asset hold the entire service-worker installation open.
