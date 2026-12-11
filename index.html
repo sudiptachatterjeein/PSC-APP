@@ -168,6 +168,35 @@ body.quiz-large-text .opt small{font-size:15px}
 .opt .bi-en{display:block;line-height:1.3}
 .opt .bi-bn{display:block;margin-top:2px;font-size:.86em;line-height:1.45;opacity:.72}
 </style>
+<style id="mock-trend-css">
+.mt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mt-sub{font-size:12px;margin-top:2px}
+.mt-seg{width:auto;flex:none}.mt-seg button{min-width:36px;padding:5px 9px;font-size:12px}
+.mt-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}
+.mt-kpi{background:var(--bg);border-radius:10px;padding:8px 6px;text-align:center;min-width:0}
+.mt-kpi b{display:block;font-size:17px;line-height:1.2;color:var(--ink)}.mt-kpi span{font-size:10.5px;color:var(--mu)}
+.mt-kpi .mt-up{color:var(--ok)}.mt-kpi .mt-down{color:var(--no)}
+.mt-chart{margin:2px -4px 0}.mt-svg{display:block;width:100%;height:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mt-grid{stroke:var(--ln);stroke-width:1;stroke-dasharray:2 4}
+.mt-ax{fill:var(--mu);font-size:9.5px}.mt-axs{fill:var(--ink);font-weight:700}
+.mt-avg{stroke:var(--mu);stroke-width:1;stroke-dasharray:5 4;opacity:.7}.mt-avgt{font-size:9px;font-weight:600}
+.mt-line{fill:none;stroke:var(--ac);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mt-guide{stroke:var(--ac);stroke-width:1;stroke-dasharray:3 3;opacity:.5}
+.mt-dot{fill:var(--s);stroke:var(--ac);stroke-width:2.2}.mt-dots{fill:var(--ac);stroke:var(--s);stroke-width:2.5}
+.mt-halo{fill:var(--ac);opacity:.14;pointer-events:none}
+.mt-anim .mt-line{stroke-dasharray:1;stroke-dashoffset:1;animation:mtDraw 1s ease-out forwards}
+.mt-anim .mt-area{opacity:0;animation:mtFade .7s .45s ease-out forwards}
+.mt-anim .mt-dot{opacity:0;animation:mtFade .3s ease-out forwards}
+.mt-anim .mt-halo{opacity:0;animation:mtHalo .4s 1s ease-out forwards}
+@keyframes mtDraw{to{stroke-dashoffset:0}}@keyframes mtFade{to{opacity:1}}@keyframes mtHalo{to{opacity:.14}}
+@media (prefers-reduced-motion:reduce){.mt-anim .mt-line,.mt-anim .mt-area,.mt-anim .mt-dot,.mt-anim .mt-halo{animation:none;opacity:1;stroke-dashoffset:0}.mt-anim .mt-halo{opacity:.14}}
+.mt-tip{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:6px}
+.mt-tip-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mu)}.mt-tip-h b{font-size:20px;color:var(--ac)}
+.mt-bar{display:flex;height:7px;border-radius:99px;overflow:hidden;background:var(--ln);margin:7px 0}.mt-bar i{display:block;height:100%}
+.mt-tip-r{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:600}
+.mt-hint{font-size:11px;text-align:center;margin-top:6px}
+.mt-empty{text-align:center;padding:14px 0 4px}.mt-empty svg{width:140px;height:auto}
+</style>
 </head>
 <body>
 <div id="app"><header><button id="ex" class="sy" data-a="exit" hidden aria-label="Pause and save progress">Pause</button><h1 id="ttl">Catalyst</h1><span class="coin" id="coin"></span><button id="sb" class="sy" data-a="ask" hidden>Submit</button><button id="sync" data-a="sync" aria-label="Sync now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg><i></i><span id="sl">Sync</span></button></header><main id="v"><p class="empty">Loading questions…</p></main></div>
@@ -380,10 +409,10 @@ function record(id,ok,mode,rewardId){if(rewardId){if(!Array.isArray(S.rewardIds)
 function pick(k){if(Q&&Q.mock){const i=Q.i;Q.ch[i]=Q.ch[i]===k?-1:k;persistQ();render();return}if(!Q||Q.ch[Q.i]>=0)return;flushQuestionTime();const index=Q.i,id=Q.ids[index],ok=k===DB[id].a;Q.ch[index]=k;Q.qStartedAt=0;Q.answeredAt=Date.now();scheduleRevision(id,ok,'medium');if(!Q.mock)record(id,ok,Q.cat,Q.sid+':'+index);persistQ();render()}
 function go(i){if(!Q||i<0||i>=Q.ids.length)return;clearTimeout(autoAdvanceTimer);flushQuestionTime();Q.i=i;Q.qStartedAt=Q.ch[i]>=0?0:Date.now();delete Q.answeredAt;persistQ();render();scrollTo(0,0)}
 function finish(){if(!Q)return;clearTimeout(autoAdvanceTimer);clearInterval(tk);if(Q.seq){S.seqpos[Q.seq.key]=Q.seq.next;save()}const mk=Q.mock;if(mk)Q.ids.forEach((id,k)=>{if(Q.ch[k]>=0)record(id,Q.ch[k]===DB[id].a,'exam',Q.sid+':'+k)});flushQuestionTime();const a={t:Date.now(),seq:null,cf:null,cat:Q.cat,ids:Q.ids,ch:Q.ch,conf:Q.conf||{},neg:mk?.25:0,mode:mk?'exam':'practice',sec:Math.floor((Date.now()-Q.t0)/1000),qt:Object.fromEntries(Object.entries(Q.qt||{}).map(([k,v])=>[k,Math.round(v/1000)]))};
- const c=calc(a);if(c.r+c.w===0){Q=null;persistQ();view='practice';return render()}
+ const c=calc(a);a.sum={r:c.r,w:c.w,s:c.s,n:c.n,sc:c.sc};if(c.r+c.w===0){Q=null;persistQ();view='practice';return render()}
  if(c.n>0&&c.r===c.n){const bonusId=Q.sid+':perfect-double';if(!S.rewardIds.includes(bonusId)){S.rewardIds.push(bonusId);S.rewardIds=S.rewardIds.slice(-10000);const b=c.r*20;S.coins+=b;S.coinLog.push({t:Date.now(),delta:b,kind:'perfect-double'});toast('Perfect score · coins doubled! +'+b+' bonus coins')}}
  S.history.unshift(a);S.history=S.history.slice(0,150);S.quizzes++;if(c.r+c.w===c.n&&Q.cat&&CATS.some(x=>x.id===Q.cat)){const p=learn().topics[Q.cat]||{rounds:0};p.rounds=(p.rounds||0)+1;p.lastAt=Date.now();learn().topics[Q.cat]=p;save();const n=topicRoundNotice(Q.cat);toast('Chapter practice completed · '+n+'/10 rounds'+(n>=10?' · Mastery target reached':' · Keep practising this chapter'));}if(Q.scheduledSlot&&c.r+c.w===c.n){const day=learn().slots[Q.scheduledSlot.day],slot=day&&day[Q.scheduledSlot.key];if(slot&&slot.topic===Q.scheduledSlot.topic)slot.done=true;save()}if(Q.topicTargetId){S.topicTargets=S.topicTargets||{};const prev=S.topicTargets[Q.topicTargetId]||{attempts:0,best:0,completed:false};const pct=Math.round(c.r/Math.max(1,c.n)*100);S.topicTargets[Q.topicTargetId]={attempts:prev.attempts+1,best:Math.max(prev.best||0,pct),completed:pct>=95};}save();syncBoard();R={a,label:Q.label,topicTargetId:Q.topicTargetId||null};Q=null;persistQ();view='result';render();scrollTo(0,0)}
-const calc=a=>{let r=0,w=0,s=0;a.ids.forEach((id,k)=>{const c=a.ch[k];c<0?s++:c===DB[id].a?r++:w++});return{r,w,s,n:a.ids.length,sc:+(r-w*(a.neg||0)).toFixed(2)}};
+const calc=a=>{let r=0,w=0,s=0;(a.ids||[]).forEach((id,k)=>{const q=DB[id],c=a.ch?a.ch[k]:-1;(c==null||c<0||!q)?s++:c===q.a?r++:w++});return{r,w,s,n:a.ids.length,sc:+(r-w*(a.neg||0)).toFixed(2)}};
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
 /* ---------- study (flashcards + reading) ---------- */
@@ -541,9 +570,47 @@ function reviewV(){const wk=weak(),o=open(),d=due().length,sv=saved(),revDue=Obj
  ${wk.length?`<h2>Weakest topics</h2><div class="list">${wk.map(x=>`<button data-a="open" data-g="${esc(CG[x.c]||'all')}" data-t="${esc(x.c)}"><span>${esc(catName(x.c))}</span><small>${x.p}% · ${x.n} answered</small></button>`).join('')}</div>`:''}
  <p class="mu" style="margin:8px 2px">${d} due now · ${S.cleared} cleared so far. A mistake is cleared after 3 correct reviews.</p>
  ${rows.length?`<h2>Mistakes</h2>${rows.map(k=>{const q=DB[k],w=S.wrong[k];return`<div class="card"><div class="tag">${esc(catName(q.c))} · missed ${w.n}×</div><div class="qt" style="font-size:15px;margin:4px 0">${biQ(q.q)}</div><div style="color:var(--ok);font-weight:600">✓ ${esc(q.o[q.a])}</div></div>`}).join('')}`:'<p class="empty">No mistakes saved. Wrong answers will appear here.</p>'}`}
+/* ---------- Mock test trend: dynamic line chart ---------- */
+let MT={range:10,sel:null,anim:true};
+function mockTrendV(){
+ if(!ACT.mockpt)Object.assign(ACT,{
+  mockpt(d){MT.sel=+d.i;MT.anim=false;const el=document.getElementById('mock-trend');if(el)el.outerHTML=mockTrendV()},
+  mockrange(d){MT.range=+d.k;MT.sel=null;MT.anim=true;const el=document.getElementById('mock-trend');if(el)el.outerHTML=mockTrendV()}
+ });
+ const all=(S.history||[]).filter(a=>a&&a.mode==='exam'&&Array.isArray(a.ids)&&a.ids.length).sort((x,y)=>(x.t||0)-(y.t||0)),total=0;
+ const clamp=v=>Math.max(0,Math.min(100,v));
+ const scored=all.map(a=>({a,c:a.sum||calc(a)})).filter(x=>x.a.sum||x.c.r+x.c.w>0);
+ const list=scored.slice(-MT.range).map(({a,c},i,arr)=>{const n=Math.max(1,c.n);return{no:scored.length-arr.length+i+1,p:clamp(Math.round(c.sc/n*100)),acc:c.r+c.w?Math.round(c.r/(c.r+c.w)*100):0,r:c.r,w:c.w,s:c.s,n:c.n,sc:c.sc,t:a.t,sec:a.sec||0}});
+ const seg='<div class="seg mt-seg">'+[5,10,20].map(k=>'<button class="'+(MT.range===k?'on':'')+'" data-a="mockrange" data-k="'+k+'">'+k+'</button>').join('')+'</div>';
+ const head='<div class="mt-head"><div><b>Mock test trend</b><div class="mu mt-sub">Net score % · last '+MT.range+' mocks</div></div>'+seg+'</div>';
+ if(!list.length)return'<section class="card mt-card" id="mock-trend">'+head+'<div class="mt-empty"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 32 C30 30 34 14 58 18 S92 6 116 8" fill="none" stroke="var(--ln)" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/></svg><p class="mu">Finish a mock test to start your score trend.</p></div></section>';
+ const L=list.length,sel=(MT.sel==null||MT.sel>=L)?L-1:MT.sel,cur=list[sel];
+ const avg=Math.round(list.reduce((a,m)=>a+m.p,0)/L),best=Math.max(...list.map(m=>m.p)),last=list[L-1];
+ const prev=L>1?Math.round(list.slice(0,-1).reduce((a,m)=>a+m.p,0)/(L-1)):null,delta=prev==null?null:last.p-prev;
+ const W=340,H=176,pl=30,pr=18,pt=16,pb=28,iw=W-pl-pr,ih=H-pt-pb;
+ const X=i=>L>1?pl+i*iw/(L-1):pl+iw/2,Y=p=>pt+(100-p)/100*ih,cy=v=>Math.max(pt,Math.min(pt+ih,v));
+ const P=list.map((m,i)=>[X(i),Y(m.p)]),f=v=>v.toFixed(1);
+ let line='M'+f(P[0][0])+' '+f(P[0][1]);
+ for(let i=0;i<L-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;line+=' C'+f(p1[0]+(p2[0]-p0[0])/6)+' '+f(cy(p1[1]+(p2[1]-p0[1])/6))+' '+f(p2[0]-(p3[0]-p1[0])/6)+' '+f(cy(p2[1]-(p3[1]-p1[1])/6))+' '+f(p2[0])+' '+f(p2[1])}
+ const base=pt+ih,area=L>1?line+' L'+f(P[L-1][0])+' '+base+' L'+f(P[0][0])+' '+base+' Z':'';
+ const grid=[0,25,50,75,100].map(v=>'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+f(Y(v))+'" y2="'+f(Y(v))+'" class="mt-grid"/><text x="'+(pl-6)+'" y="'+f(Y(v)+3.5)+'" text-anchor="end" class="mt-ax">'+v+'</text>').join('');
+ const dl=t=>t?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
+ const lbl=list.map((m,i)=>(L<=6||i===0||i===L-1||i===sel)?'<text x="'+f(X(i))+'" y="'+(H-8)+'" text-anchor="'+(L>1&&i===0?'start':L>1&&i===L-1?'end':'middle')+'" class="mt-ax'+(i===sel?' mt-axs':'')+'">'+dl(m.t)+'</text>':'').join('');
+ const step=L>1?iw/(L-1):iw;
+ const hits=list.map((m,i)=>'<rect data-a="mockpt" data-i="'+i+'" x="'+f(X(i)-step/2)+'" y="0" width="'+f(step)+'" height="'+H+'" fill="transparent" style="cursor:pointer"><title>Mock '+m.no+': '+m.p+'%</title></rect>').join('');
+ const dots=P.map((q,i)=>'<circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="'+(i===sel?5.5:3.5)+'" class="mt-dot'+(i===sel?' mt-dots':'')+'" style="animation-delay:'+(MT.anim?(.35+i*.06).toFixed(2):0)+'s"/>').join('');
+ const sx=f(P[sel][0]),sy=f(P[sel][1]);
+ const svg='<svg class="mt-svg'+(MT.anim?' mt-anim':'')+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Mock test score trend, latest '+last.p+' percent, average '+avg+' percent"><defs><linearGradient id="mtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:0"/></linearGradient></defs>'+grid+
+  '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+f(Y(avg))+'" y2="'+f(Y(avg))+'" class="mt-avg"/><text x="'+(pl+4)+'" y="'+f(Y(avg)+(avg>85?11:-4))+'" text-anchor="start" class="mt-ax mt-avgt">avg '+avg+'%</text>'+
+  (area?'<path d="'+area+'" fill="url(#mtg)" class="mt-area"/>':'')+'<line x1="'+sx+'" x2="'+sx+'" y1="'+pt+'" y2="'+base+'" class="mt-guide"/>'+
+  (L>1?'<path d="'+line+'" pathLength="1" class="mt-line"/>':'')+dots+'<circle cx="'+sx+'" cy="'+sy+'" r="11" class="mt-halo"/>'+lbl+hits+'</svg>';
+ const kpi=(v,l,cls)=>'<div class="mt-kpi"><b class="'+(cls||'')+'">'+v+'</b><span>'+l+'</span></div>';
+ const kpis='<div class="mt-kpis">'+kpi(last.p+'%','Latest')+kpi(avg+'%','Average')+kpi(best+'%','Best')+kpi(delta==null?'—':(delta>0?'▲ ':delta<0?'▼ ':'')+Math.abs(delta)+'%','vs earlier',delta>0?'mt-up':delta<0?'mt-down':'')+'</div>';
+ const tip='<div class="mt-tip"><div class="mt-tip-h"><span>Mock '+cur.no+' · '+(cur.t?new Date(cur.t).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'')+'</span><b>'+cur.p+'%</b></div><div class="mt-bar"><i style="width:'+(cur.n?cur.r/cur.n*100:0)+'%;background:var(--ok)"></i><i style="width:'+(cur.n?cur.w/cur.n*100:0)+'%;background:var(--no)"></i></div><div class="mt-tip-r"><span style="color:var(--ok)">✓ '+cur.r+'</span><span style="color:var(--no)">✕ '+cur.w+'</span><span class="mu">– '+cur.s+' skipped</span><span class="mu">Net '+cur.sc+' / '+cur.n+'</span><span class="mu">'+cur.acc+'% accuracy'+(cur.sec?' · '+Math.round(cur.sec/60)+' min':'')+'</span></div></div>';
+ return'<section class="card mt-card" id="mock-trend">'+head+kpis+'<div class="mt-chart">'+svg+'</div>'+tip+'<div class="mu mt-hint">Tap the chart to see any mock.</div></section>';
+}
 function meV(){const qt=S.history.flatMap(h=>Object.entries(h.qt||{}).map(([i,v])=>({id:h.ids[+i],sec:+v||0}))).filter(x=>x.sec>0),avgSec=qt.length?Math.round(qt.reduce((a,x)=>a+x.sec,0)/qt.length):0,slowCats=(()=>{const m={};qt.forEach(x=>{const q=DB[x.id],k=q?q.c:'Other';(m[k]||(m[k]={n:0,s:0})).n++;m[k].s+=x.sec});return Object.entries(m).map(([k,v])=>({k,s:Math.round(v.s/v.n)})).sort((a,b)=>b.s-a.s).slice(0,3)})();const lowConf=S.history.reduce((n,h)=>n+Object.values(h.conf||{}).filter(v=>v==='low').length,0),days=[...Array(7)].map((_,i)=>{const t=Date.now()-(6-i)*DAY,k=dk(t);return{l:new Date(t).toLocaleDateString('en',{weekday:'narrow'}),n:S.answerLog.filter(a=>dk(a.t)===k).length}}),mx=Math.max(1,...days.map(d=>d.n)),th=localStorage.pscTheme2||'auto',fs=localStorage.pscFs||'m';
- const mocks=S.history.filter(a=>a.mode==='exam').slice(0,10).reverse().map((a,i)=>{const c=calc(a);return{n:i+1,p:Math.max(0,Math.min(100,Math.round(c.sc/Math.max(1,c.n)*100))),date:new Date(a.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'}),score:c.sc,total:c.n}});
- const mockTrend=mocks.length?(()=>{const W=500,H=150,step=mocks.length>1?460/(mocks.length-1):0,pts=mocks.map((m,i)=>(20+i*step)+','+(120-m.p*1.05)).join(' ');return '<section class="card"><div class="row sp"><b>Last 10 mock-test scores</b><span class="mu">'+mocks.length+' tests</span></div><div class="mu" style="font-size:12px;margin-top:3px">Net score as percentage of total marks · latest 10 completed mocks</div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Last ten mock test score trend" style="width:100%;height:auto;margin-top:8px"><path d="M20 15H480 M20 67.5H480 M20 120H480" stroke="var(--ln)" stroke-dasharray="3 4" fill="none"/><text x="2" y="18" fill="var(--mu)" font-size="10">100%</text><text x="5" y="70" fill="var(--mu)" font-size="10">50%</text><text x="10" y="123" fill="var(--mu)" font-size="10">0%</text><polyline points="'+pts+'" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+mocks.map((m,i)=>'<circle cx="'+(20+i*step)+'" cy="'+(120-m.p*1.05)+'" r="4" fill="var(--ac)"/><text x="'+(20+i*step)+'" y="'+Math.max(11,112-m.p*1.05)+'" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="600">'+m.p+'%</text>').join('')+'</svg><div style="display:flex;justify-content:space-between;gap:3px;font-size:10px;color:var(--mu)">'+mocks.map((m,i)=>'<span style="flex:1;text-align:center">'+(m.n===1?'#1':'#'+m.n)+'<br>'+m.date+'</span>').join('')+'</div><div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px">'+mocks.slice(-4).map(m=>'<div style="background:var(--bg);border-radius:8px;padding:7px;font-size:12px"><b>Mock '+m.n+'</b><span style="float:right;color:var(--ac);font-weight:700">'+m.p+'%</span><div class="mu">'+m.score+' / '+m.total+' · '+m.date+'</div></div>').join('')+'</div></section>'})():'<section class="card"><b>Last 10 mock-test scores</b><p class="mu" style="margin-top:5px">Complete a mock test to start tracking your score trend here.</p></section>';
+ const mockTrend=mockTrendV();
  const readiness=S.answered>=30?Math.round((S.correct/Math.max(1,S.answered))*45+Math.min(100,qt.length)*.15+Math.min(100,S.history.filter(h=>h.mode==='exam').length*10)*.2+Math.min(100,new Set(S.answerLog.filter(x=>Date.now()-x.t<7*DAY).map(x=>dk(x.t))).size/5*100)*.1+Math.min(100,CATS.length?new Set(S.answerLog.map(x=>{const q=DB.find(q=>String(q.id??DB.indexOf(q))===String(x.questionId));return q&&q.c}).filter(Boolean)).size/CATS.length*100:0)*.1):null;
   return`${mockTrend}<div class="card"><div class="row sp"><b>Exam readiness</b><b style="color:var(--ac)">${readiness===null?'Build your data':readiness+'/100'}</b></div><div class="bar" style="margin:8px 0"><b style="width:${readiness||0}%"></b></div><div class="mu">Based on accuracy, speed, mock experience and topic coverage. Not an exam prediction.</div></div><div class="card"><b>Question time tracker</b><div class="stats" style="margin-top:8px"><div><b>${avgSec||'—'}</b><span>Avg sec / Q</span></div><div><b>${qt.length}</b><span>Timed Qs</span></div><div><b>${lowConf}</b><span>Low confidence</span></div><div><b>${slowCats.length?slowCats[0].s+'s':'—'}</b><span>Slowest topic avg</span></div></div>${slowCats.length?'<div class="mu" style="margin-top:8px">Slow topics: '+slowCats.map(x=>esc(catName(x.k))+' · '+x.s+'s').join(' | ')+'</div>':''}</div><div class="card"><div class="chart">${days.map(d=>`<div><span>${d.n||''}</span><i style="height:${d.n/mx*44}px"></i>${d.l}</div>`).join('')}</div></div>
  <div class="card" style="display:grid;gap:10px"><label class="mu">Name<input id="nm" value="${esc(S.name)}" placeholder="Your name"></label><label class="mu">Daily goal (questions)<input id="gl" type="number" min="5" max="500" value="${S.dailyGoal||50}"></label>
