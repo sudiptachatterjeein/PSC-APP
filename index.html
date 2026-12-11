@@ -202,6 +202,12 @@ body.quiz-large-text .opt small{font-size:15px}
 <body>
 <div id="app"><header><button id="ex" class="sy" data-a="exit" hidden aria-label="Pause and save progress">Pause</button><h1 id="ttl">Catalyst</h1><span class="coin" id="coin"></span><button id="sb" class="sy" data-a="ask" hidden>Submit</button><button id="sync" data-a="sync" aria-label="Sync now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg><i></i><span id="sl">Sync</span></button></header><main id="v"><p class="empty">Loading questions…</p></main></div>
 <nav id="tabs"><div></div></nav>
+<script>/* v216: keep the phone status bar the same colour as the app (no bright white strip on dark/AMOLED themes) */
+(function(){function ok(c){return c&&c!=='transparent'&&!/rgba\(.*,\s*0\)$/.test(c)}
+function sync(){try{var m=document.querySelector('meta[name=theme-color]');if(!m)return;var r=document.documentElement,c=document.body&&getComputedStyle(document.body).backgroundColor;
+if(!ok(c))c=getComputedStyle(r).getPropertyValue('--bg').trim();if(!ok(c))c=r.dataset.t==='dark'?'#0b0f14':'#f2f3f8';m.setAttribute('content',c)}catch(e){}}
+var o=new MutationObserver(sync);o.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-t']});
+addEventListener('DOMContentLoaded',function(){sync();o.observe(document.body,{attributes:true,attributeFilter:['class']})});addEventListener('load',sync);document.addEventListener('visibilitychange',sync);setTimeout(sync,800)})()</script>
 <script src="app-version.js"></script>
 <script src="config.js"></script>
 <script src="catalyst-backend.js"></script>

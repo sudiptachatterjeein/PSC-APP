@@ -6,6 +6,10 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v216 — 2026-12-11 · Dark status bar
+
+- The phone status bar colour (`theme-color`) is now synced to the active theme and quiz screen, so dark/AMOLED themes no longer show a bright white strip at the top (which also wastes battery on OLED screens).
+
 ## v215 — 2026-12-11 · English Hard Level, batch 1
 
 - Added `english_hard_01.json`: 120 original hard-level English MCQs in 12 topic chapters under **🔥 English · Hard Level (Topic-wise)** — Synonyms, Antonyms, Idioms, One-word substitution, Error spotting, Subject–verb agreement, Tenses, Prepositions & phrasal verbs, Articles/pronouns, Voice & narration, Spelling & confused words, Sentence improvement.
