@@ -18,7 +18,7 @@
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* v227: two themes from the approved mock */
-:root[data-theme=arena]{--bg:#0e1614;--s:#1a2522;--s2:#26332f;--ink:#f1f7f5;--mu:#9db0aa;--ln:#26332f;--ac:#2dd4bf;--acx:#04231e;--ok:#4ade80;--okb:#123523;--no:#fb7185;--nob:#3b1820}
+:root[data-theme=arena]{--bg:#000;--s:#0e0e10;--s2:#1f1f23;--ink:#f5f5f5;--mu:#a1a1aa;--ln:#27272a;--ac:#60a5fa;--acx:#000;--ok:#4ade80;--okb:#123523;--no:#fb7185;--nob:#3b1820}
 :root[data-theme=light]{--bg:#f6f8fb;--s:#fff;--s2:#e3e9f3;--ink:#14213d;--mu:#5a6785;--ln:#d8dee9;--ac:#2563eb;--acx:#fff}
 .goal{order:0;display:flex;align-items:center;gap:16px;padding:14px;border-radius:16px;background:var(--s);border:1px solid var(--ln)}
 .goal strong,.goal span{display:block}.goal span{color:var(--mu);font-size:.85rem}
