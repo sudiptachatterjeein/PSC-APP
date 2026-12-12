@@ -34,3 +34,12 @@
 :root[data-theme=arena] .ar-grid .ar-tile:nth-child(4n){background:#1f4028;color:#cff5d6}
 .ar-tile small{color:inherit}
 #v:has(>.ar-cta)>.goal{order:0}
+
+/* v232: clearly separated options to prevent mis-taps */
+:root[data-theme] .opt{border:2px solid #8b8b96!important;margin-block:14px}
+:root[data-theme=light] .opt{border-color:#7b87a6!important}
+:root[data-theme] .opt.sel{border-color:var(--ac)!important}
+:root[data-theme] .opt.ok{border-color:var(--ok)!important}
+:root[data-theme] .opt.no{border-color:var(--no)!important}
+:root[data-theme] .opt:active{background:var(--s2)!important}
+:root[data-theme] .opt.dim{opacity:1}
