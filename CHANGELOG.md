@@ -6,6 +6,12 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v225 — 2026-12-12 · Arena UI: new Home, Subjects and Topics
+
+- New Home: one big action (Continue session / Start 10 questions), four quick tiles (Mock, Revise, Saved, Stats) and a subject grid, under the XP/quest/focus cards.
+- New Subjects screen (tile grid + full-mix button) and Topics screen (search, completion marks, counts). `content-visibility` keeps long topic lists fast.
+- Same actions and saved data as before.
+
 ## v224 — 2026-12-12 · Back flow + speed
 
 - **Back button:** quiz → topic list → home → (second back within 2 s) exits the app. Results also go back to the topic list.
