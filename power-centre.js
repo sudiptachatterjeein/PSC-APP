@@ -8,7 +8,7 @@ const escx=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const keyOf=q=>String(q&&q.id!=null?q.id:'');
 function state(){S.power=S.power||{notes:[],review:{},bookmarks:{},sessions:[],goal:100};S.power.notes=Array.isArray(S.power.notes)?S.power.notes:[];S.power.review=S.power.review||{};S.power.bookmarks=S.power.bookmarks||{};return S.power}
 function qid(i){const q=DB[i];return String(q&&q.id!=null?q.id:i)}
-function questionIndex(id){return DB.findIndex((q,i)=>qid(i)===String(id))}
+function questionIndex(id){return qIndexOf(id)}
 function answerRows(){return Array.isArray(S.answerLog)?S.answerLog:[]}
 function accuracy(rows){return rows.length?Math.round(rows.filter(x=>x.correct).length/rows.length*100):0}
 function dueItems(){const p=state(),now=Date.now(),out=new Map();if(typeof dueMistIds==='function')dueMistIds().forEach(i=>{if(DB[i])out.set(qid(i),{id:qid(i),r:S.wrong&&S.wrong[i]||{},i})});Object.entries(p.review).filter(([id,r])=>!r.done&&(+r.due||0)<=now).forEach(([id,r])=>{const i=questionIndex(id);if(i>=0)out.set(id,{id,r,i})});return [...out.values()]}
