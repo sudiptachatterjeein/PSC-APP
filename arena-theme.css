@@ -1,0 +1,11 @@
+/* Arena theme v216 — near-black navy + lime, from the "New Look" mockup */
+:root[data-theme=arena]{--bg:#0f1020;--s:#181a33;--s2:#23264a;--ink:#f3f2ff;--mu:#a9a7cc;--ln:#2e3263;--ac:#c6ff3d;--acx:#0f1020;--ok:#5ee08f;--okb:#12321f;--no:#ff7a70;--nob:#3a1513;--gold:#f2c14e;color-scheme:dark;
+ --cat-ink:var(--ink);--cat-muted:var(--mu);--cat-line:var(--ln);--cat-paper:var(--bg);--cat-green:var(--ac);--cat-lime:var(--ac)}
+:root[data-theme=arena] body{background:var(--bg);color:var(--ink)}
+:root[data-theme=arena] :is(h1,h2,#ttl){font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.01em}
+:root[data-theme=arena] .card{border-radius:20px;border:0;background:var(--s)}
+:root[data-theme=arena] .btn:not(.o){border-radius:16px;background:var(--ac);color:var(--acx);font-weight:700;min-height:48px}
+:root[data-theme=arena] .btn.o{border-radius:16px;border:1.5px solid var(--ln);background:transparent;color:var(--ink)}
+:root[data-theme=arena] #app>header{background:var(--bg);border-bottom:1px solid var(--s2)}
+:root[data-theme=arena] .hab{border:0;border-radius:22px}
+:root[data-theme=arena] .hab-fire b,:root[data-theme=arena] .fa-ex>div:first-child b{font-size:2.4rem;letter-spacing:-.02em}

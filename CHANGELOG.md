@@ -6,6 +6,10 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v223 — 2026-12-12 · Arena Neon theme (re-applied on v222)
+
+- Added the **Arena Neon** theme (`arena-theme.css`): near-black navy + lime accent, rounded cards, bold numerals. Becomes the default once on update; switch back in Settings → Theme. Cache bumped to v223.
+
 ## v216 — 2026-12-11 · Dark status bar
 
 - The phone status bar colour (`theme-color`) is now synced to the active theme and quiz screen, so dark/AMOLED themes no longer show a bright white strip at the top (which also wastes battery on OLED screens).
