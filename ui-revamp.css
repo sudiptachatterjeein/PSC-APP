@@ -1,0 +1,36 @@
+/* v226 study-first layer. Layout rules apply to all themes; colours stay with the theme. */
+:root{--r:12px;--sp:12px}
+/* Home: next action first, gamification last */
+#v:has(>.ar-cta){display:flex;flex-direction:column;gap:var(--sp)}
+#v:has(>.ar-cta)>*{order:5;margin-block:0;flex-shrink:0}
+#v>.ar-cta{order:1!important}
+#v:has(>.ar-cta)>.hab.fa{order:4}
+#v:has(>.ar-cta)>:is(.ar-h,.ar-grid){order:3}
+#v:has(>.ar-cta)>.hab:not(.fa){order:6}
+/* Calmer surfaces */
+:root[data-theme] :is(.card,.hab,.ar-tile,.ar-go){border-radius:var(--r)!important;box-shadow:none}
+:root[data-theme] :is(.btn){border-radius:10px;min-height:48px}
+/* Long-session quiz reading */
+.opt{min-height:56px;line-height:1.55;margin-block:10px;border-radius:var(--r)!important;text-align:left;overflow-wrap:anywhere;font-size:max(1rem,16px)}
+.qt{line-height:1.65;overflow-wrap:anywhere}
+:is(button,a,input,select,[tabindex]):focus-visible{outline:3px solid var(--ac,#2563eb);outline-offset:2px}
+@media (min-width:800px){#v{max-width:820px;margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v227: two themes from the approved mock */
+:root[data-theme=arena]{--bg:#0e1614;--s:#1a2522;--s2:#26332f;--ink:#f1f7f5;--mu:#9db0aa;--ln:#26332f;--ac:#2dd4bf;--acx:#04231e;--ok:#4ade80;--okb:#123523;--no:#fb7185;--nob:#3b1820}
+:root[data-theme=light]{--bg:#f6f8fb;--s:#fff;--s2:#e3e9f3;--ink:#14213d;--mu:#5a6785;--ln:#d8dee9;--ac:#2563eb;--acx:#fff}
+.goal{order:0;display:flex;align-items:center;gap:16px;padding:14px;border-radius:16px;background:var(--s);border:1px solid var(--ln)}
+.goal strong,.goal span{display:block}.goal span{color:var(--mu);font-size:.85rem}
+.ring{width:78px;height:78px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--s2) 0)}
+.ring b{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--s)}
+:root[data-theme] .ar-grid .ar-tile{border:0;background:#dbe4ff;color:#1e2a5a}
+:root[data-theme] .ar-grid .ar-tile:nth-child(4n+2){background:#ffe2d1;color:#5a2410}
+:root[data-theme] .ar-grid .ar-tile:nth-child(4n+3){background:#d3ecff;color:#0c3654}
+:root[data-theme] .ar-grid .ar-tile:nth-child(4n){background:#d6f5dc;color:#14431f}
+:root[data-theme=arena] .ar-grid .ar-tile{background:#2b2a55;color:#d9d6ff}
+:root[data-theme=arena] .ar-grid .ar-tile:nth-child(4n+2){background:#4a2a1c;color:#ffd6c2}
+:root[data-theme=arena] .ar-grid .ar-tile:nth-child(4n+3){background:#163a52;color:#c7e8ff}
+:root[data-theme=arena] .ar-grid .ar-tile:nth-child(4n){background:#1f4028;color:#cff5d6}
+.ar-tile small{color:inherit}
+#v:has(>.ar-cta)>.goal{order:0}
