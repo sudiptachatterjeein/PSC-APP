@@ -9,8 +9,8 @@ This log consolidates the release-related GitHub commits and the requested featu
 ## v226 — 2026-12-12 · BlackBook GS pack
 
 - Added **BlackBook · General Awareness (Top Questions)**: 3,608 MCQs across 14 topics (History, Art & Culture, Geography, Polity, Economy, Physics, Chemistry, Biology, Ecology, Sports, Awards, Books, General Science, Current Affairs/Misc), stored in `blackbook_ga_mcq_pack.json` and registered in `index.html`, `classic.html` and the offline-download list.
-- `blackbook_ga_qa_only_flashcards.json` (2,030 question–answer pairs with no options) is bundled but not loaded as quiz data.
-- Service-worker cache bumped to v233.
+- Added **BlackBook GS Read mode** (`blackbook-read.html`): 2,030 question–answer pairs from `blackbook_ga_qa_only_flashcards.json`, read-only (category filter, search, bookmarks, remembers position). Not loaded into quizzes. Linked from the app's Me screen footer.
+- Service-worker cache bumped to v234.
 
 ## v225 — 2026-12-12 · Arena UI: new Home, Subjects and Topics
 
