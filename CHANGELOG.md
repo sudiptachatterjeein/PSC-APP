@@ -6,6 +6,12 @@
 
 This log consolidates the release-related GitHub commits and the requested feature work visible in the 9 December development session. Version entries describe changes confirmed by repository commits; broader feature notes are included only where they are supported by the session history. A version bump or service-worker commit is listed with the functional change it accompanies rather than as a separate user-facing feature.
 
+## v226 — 2026-12-12 · BlackBook GS pack
+
+- Added **BlackBook · General Awareness (Top Questions)**: 3,608 MCQs across 14 topics (History, Art & Culture, Geography, Polity, Economy, Physics, Chemistry, Biology, Ecology, Sports, Awards, Books, General Science, Current Affairs/Misc), stored in `blackbook_ga_mcq_pack.json` and registered in `index.html`, `classic.html` and the offline-download list.
+- `blackbook_ga_qa_only_flashcards.json` (2,030 question–answer pairs with no options) is bundled but not loaded as quiz data.
+- Service-worker cache bumped to v233.
+
 ## v225 — 2026-12-12 · Arena UI: new Home, Subjects and Topics
 
 - New Home: one big action (Continue session / Start 10 questions), four quick tiles (Mock, Revise, Saved, Stats) and a subject grid, under the XP/quest/focus cards.
