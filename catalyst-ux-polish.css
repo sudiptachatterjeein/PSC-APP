@@ -1,0 +1,106 @@
+/* Catalyst UI/UX polish v251 — visual-only layer; no quiz, reward, sync or storage logic changes. */
+:root{
+  --ux-radius:18px;
+  --ux-shadow:0 8px 28px rgba(15,23,42,.055);
+  --ux-focus:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent);
+}
+body{letter-spacing:.005em;text-rendering:optimizeLegibility}
+#app>header{min-height:56px;gap:10px;padding-inline:clamp(12px,2vw,24px)}
+#ttl{font-weight:800;letter-spacing:-.025em}
+#sync,#desktopAccount,#sb,#ex{min-height:40px;border-radius:12px;font-weight:700}
+#sync{padding-inline:12px}
+#app>main{padding-top:clamp(14px,2vw,26px);padding-bottom:calc(var(--tab,64px) + 28px)}
+:where(.card,.v2-goal,.v2-row,.v2-tile,.ar-tile,.ar-go,.clh-card,.hab,.pp-card){
+  border-radius:var(--ux-radius);
+}
+:where(.card,.v2-goal,.v2-row,.v2-tile,.ar-tile,.ar-go,.clh-card){
+  box-shadow:var(--ux-shadow);
+}
+:where(button,.btn,[role=button],input,select,textarea){-webkit-tap-highlight-color:transparent}
+:where(button,.btn,[role=button]):focus-visible,
+:where(input,select,textarea):focus-visible{outline:0;box-shadow:var(--ux-focus)}
+:where(button,.btn,[role=button]){transition:transform .14s ease,filter .14s ease,border-color .14s ease}
+:where(button,.btn,[role=button]):active{transform:scale(.985)}
+:where(.btn,.sy,.v2-go,.ar-go,.ar-tile,.v2-row,.v2-tile){font-weight:700}
+:where(.btn,.sy,.v2-go,.ar-go){min-height:46px}
+:where(h1,h2,h3){letter-spacing:-.02em}
+:where(.mu,.v2-mu,.v2-tx small,.ar-list small){line-height:1.45}
+/* Subject and practice screens */
+.v2-h{font-size:clamp(23px,3vw,30px);letter-spacing:-.04em}
+.v2-list{gap:10px}
+.v2-row{min-height:64px;padding:11px 15px;border-radius:15px}
+.v2-ic{width:40px;height:40px;border-radius:12px}
+.v2-tile{min-height:84px;padding:13px;border-radius:15px}
+.ar-h{margin-top:24px}
+.ar-t{font-size:clamp(22px,3vw,28px);font-weight:800}
+.ar-list{gap:9px}
+.ar-list button{min-height:62px;border-radius:15px;padding:13px 15px}
+.ar-grid{gap:12px}
+.ar-tile{min-height:120px;padding:16px;border-radius:18px}
+.ar-search{min-height:48px}
+/* Coin Centre and learning review */
+.clh-card{padding:clamp(15px,2vw,22px);border-radius:20px}
+.clh-top h3{font-size:clamp(18px,2vw,22px);letter-spacing:-.025em}
+.clh-stats span,.clh-metrics span{border-radius:13px;padding:12px}
+.clh-actions button,.clh-back{min-height:44px;border-radius:12px;font-size:12px}
+.clh-overlay{padding:16px}
+.clh-modal{border-radius:22px;box-shadow:0 24px 80px #0004}
+.clh-modal>header{min-height:64px;border-radius:22px 22px 0 0}
+.clh-modal>header button{width:42px;height:42px;border-radius:13px}
+.clh-body{padding:16px}
+.clh-subject,.clh-topic,.clh-ledger{padding:13px 14px;border-radius:13px}
+.clh-subject{min-height:70px}
+.clh-ledger{margin-top:8px}
+/* Focused exam-reading experience */
+.qt{max-width:900px;font-size:clamp(17px,1.5vw,20px);line-height:1.7;letter-spacing:0}
+.opt{min-height:58px;padding:14px 16px;line-height:1.55;border-radius:15px}
+.qprogress{border-radius:13px;padding:11px 13px}
+.qbar{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.qbar .qpause{min-width:52px;min-height:52px;border-radius:14px}
+.qbar .qnext,.qbar .btn:not(.o){min-height:52px;border-radius:14px}
+.pause-card{border-radius:22px}
+/* Better desktop density without stretching reading widths */
+@media(min-width:800px){
+  #app>main{padding-inline:clamp(28px,4vw,64px);max-width:1500px}
+  #app>header{padding-inline:clamp(24px,3vw,44px)}
+  #tabs{padding:24px 14px}
+  #tabs::before{font-size:18px;letter-spacing:.04em}
+  #tabs button{min-height:48px;border-radius:13px;margin:3px 0;padding:0 14px;text-align:left}
+  #tabs button.on{font-weight:800}
+  .v2-home{max-width:1120px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);align-items:start;gap:16px}
+  .v2-home>*{min-width:0}
+  .v2-home>.v2-top,.v2-home>.v2-goal,.v2-home>.v2-sec,.v2-home>.v2-list{grid-column:1/-1}
+  .v2-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .clh-card{max-width:1120px}
+  .clh-top{align-items:center}
+  .clh-stats{gap:10px}
+  .clh-overlay{align-items:center}
+  .clh-modal{max-height:min(84vh,900px);border-radius:22px}
+  .qbar{padding:12px 24px}
+  .qbar>div{max-width:980px}
+  .qt{margin-block:18px 22px}
+  .opt{max-width:980px}
+}
+@media(max-width:799px){
+  #app>main{padding-inline:12px}
+  #app>header{gap:7px}
+  #sync{min-width:40px;padding-inline:9px}
+  .clh-top{align-items:flex-start}
+  .clh-actions{gap:7px}
+  .clh-actions button{min-height:44px;padding:8px 6px}
+  .qt{font-size:17px;line-height:1.65}
+  .opt{min-height:56px;margin-bottom:10px}
+  .qbar{left:0;right:0}
+  #tabs button{min-height:52px}
+}
+@media(max-width:380px){
+  .clh-stats{gap:5px}
+  .clh-stats span{padding:8px 6px}
+  .clh-actions{grid-template-columns:1fr 1fr}
+  .clh-actions .clh-primary{grid-column:1/-1}
+  .qbar .qpause{width:48px;flex-basis:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  :where(button,.btn,[role=button]){transition:none}
+  :where(button,.btn,[role=button]):active{transform:none}
+}
