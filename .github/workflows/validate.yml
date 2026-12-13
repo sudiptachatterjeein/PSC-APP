@@ -16,6 +16,7 @@ jobs:
         shell: bash
         run: |
           node --check bulk-tools.js
+          node --check wbpsc-exam-revision.js
           node --check study-planner.js
           node --check catalyst-backend.js
           node --check catalyst-suite.js
