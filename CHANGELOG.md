@@ -1,3 +1,10 @@
+## v238 — 2026-12-13 · PSC Pro feature expansion
+
+- Added editable practice presets for Clerkship, Miscellaneous, WBCS and quick section tests; presets are clearly labelled as practice configurations, not official exam notifications.
+- Added section-specific timed mocks, recent mock comparison, weekly/monthly study planning with task completion and JSON export.
+- Added in-quiz question reporting with local report storage and export, plus adaptive practice prioritising due revisions and repeated mistakes.
+- Added the PSC Pro dashboard to the main app and refreshed the offline cache.
+
 # PSC-APP — Consolidated Change Log
 
 ## v236 — 2026-12-13 · Focus Lock + chapter mastery
