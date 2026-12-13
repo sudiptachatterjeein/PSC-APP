@@ -27,6 +27,7 @@ nav{gap:2px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0
 .rs{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));width:auto;margin:0;z-index:5;display:flex;justify-content:space-between;background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700;box-shadow:0 6px 18px #0f172a33}
 .feat{background:#1e1b4b;border-radius:20px}.feat progress::-webkit-progress-value{background:#a5b4fc}.feat progress::-moz-progress-bar{background:#a5b4fc}.feat .h .y{background:#fff;border-color:#fff;color:#312e81}
 .pal{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 0}.pal button{width:30px;height:30px;padding:0;margin:0;border-radius:8px;font-size:11px;font-weight:700;text-align:center;background:var(--ln);color:var(--mu)}.pal .a{background:var(--ok);border-color:var(--ok);color:var(--s)}.pal .w{background:var(--s);border-color:var(--no);color:var(--no)}.pal .c{outline:2px solid var(--ac);outline-offset:1px}
+.goal{display:flex;align-items:center;gap:16px;background:#1e1b4b;color:#fff;border-radius:20px;padding:18px;margin:14px 0}.goal small{color:#c7d2fe}.goal b{display:block;font-size:19px;margin:2px 0}.goal .rg{position:relative;width:72px;height:72px;flex:none}.goal .rg span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:15px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'White',soft:'Soft grey',black:'Black',night:'Night'};
@@ -159,13 +160,13 @@ function render(){
  const last=S.lite.last,day=t=>new Date(t).toDateString(),days=new Set(S.answerLog.map(a=>day(a.t))),n=S.answerLog.filter(a=>day(a.t)===day(Date.now())).length,goal=+S.dailyGoal||50;
  let k=Date.now(),streak=0;if(!days.has(day(k)))k-=864e5;while(days.has(day(k))){streak++;k-=864e5}
  const a2=A2(),tot=a2.reduce((t,c)=>t+Q[c].length,0),gd=a2.reduce((t,c)=>t+got(c),0),next=a2.find(c=>got(c)<Q[c].length)||a2[0],full=Math.min(20,Math.floor(n/goal*20));
- $.innerHTML='<div class="t">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" style="background:${SW[k]}" class="${document.documentElement.dataset.t===k?'on':''}" aria-label="${m} theme"></button>`).join('')+'</div><div class="h"><h1>PSC Quiz</h1><button data-go="y" style="margin-left:auto">⟳ <span id="sy">'+E(syncLabel())+'</span></button></div>'+
- `<div class="omr" aria-hidden="true">${Array.from({length:20},(_,i)=>`<i class="${i<full?'f':''}"></i>`).join('')}</div><small>${n} of ${goal} questions today. ${streak}-day streak.</small>`+
+ $.innerHTML='<div class="t">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" style="background:${SW[k]}" class="${document.documentElement.dataset.t===k?'on':''}" aria-label="${m} theme"></button>`).join('')+'</div><div class="h"><div><small>PSC Quiz Arena</small><h1>Ready to practise?</h1></div><button data-go="y" style="margin-left:auto">⟳ <span id="sy">'+E(syncLabel())+'</span></button></div>'+
+ `<div class="goal"><div class="rg"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#3730a3" stroke-width="8"/><circle cx="36" cy="36" r="30" fill="none" stroke="#a5b4fc" stroke-width="8" stroke-linecap="round" stroke-dasharray="${Math.round(Math.min(1,n/goal)*188)} 189" transform="rotate(-90 36 36)"/></svg><span>${n}/${goal}</span></div><div><small>Daily goal</small><b>${n>=goal?'Goal reached':(goal-n)+' more to go'}</b><small>${streak}-day streak</small></div></div>`+
  '<input type="search" data-find placeholder="Search all questions" aria-label="Search all questions"><div id="found"></div>'+
  (next?`<section class="feat"><h2>Top 2000 Arithmetic</h2><small>WBPSC Clerkship and WBCS, বাংলা ও English, with solutions</small><progress max="${tot}" value="${gd}"></progress><small>${gd} of ${tot} answered</small><div class="h"><button class="y" data-go="t/${next}">${gd?'Continue':'Start'} practice</button><button data-go="g/sp-math">Chapters</button></div></section>`:'')+
  (S.lite.test&&!S.lite.test.done?'<button class="p" data-go="x">Resume test</button>':'')+(Q[last]?`<button class="p" data-go="t/${E(last)}">Continue ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
  '<h2>Practice tools</h2><div class="g f4"><button data-x="mock">Math mock<small>25 questions, 25 minutes</small></button><button data-x="daily">Daily mix<small>20 from all subjects</small></button><button data-go="r">Fix mistakes<small>See wrong answers</small></button><button data-go="b">Saved<small>Your starred questions</small></button></div>'+
- '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+navbar('');
+ '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<small style="text-align:center;margin-top:18px">Build v254</small>'+navbar('');
 }
 $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=decodeURIComponent(location.hash.slice(3));
  if(d.au){auth(d.au);return}
@@ -190,5 +191,5 @@ async function get(f){const z=f==='boundary_lines_101_pack',r=await fetch('/'+f+
 (async()=>{try{const list=await get('packs');add(await get(list[0]));render();
  const res=await Promise.allSettled(list.slice(1).map(get));res.forEach(r=>r.value&&add(r.value))}catch{}
  loading=false;render();if(!Object.keys(Q).length)$.innerHTML='Questions could not load. Check your internet and reopen the app.'})();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');
+if('serviceWorker'in navigator){const hc=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hc&&!rl++)location.reload()});navigator.serviceWorker.register('/sw.js')}
 </script></body></html>
