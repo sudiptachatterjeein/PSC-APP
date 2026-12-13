@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PSC Quiz</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#f7f6fe"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PSC Quiz</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <style>
 :root{--bg:#f7f6fe;--s:#fff;--ln:#e4e2f5;--tx:#1b1b2f;--mu:#55556d;--ac:#4338ca;--on:#fff}
 [data-t=soft]{--bg:#e9eef0;--ln:#d5dee1;--tx:#182428;--mu:#4c5a60;--ac:#0d6b63}
@@ -23,6 +23,24 @@ progress::-webkit-progress-bar{background:var(--ln)}progress::-webkit-progress-v
 nav{position:fixed;inset:auto 0 0;background:var(--s);border-top:1px solid var(--ln);display:flex;gap:10px;justify-content:center;padding:4px 14px env(safe-area-inset-bottom)}nav button{max-width:200px;text-align:center;border-radius:28px;background:var(--bg)}nav .p,nav .on{background:var(--ac);color:var(--on)}
 .t{display:flex;gap:10px;justify-content:flex-end}.t button{width:30px;height:30px;border-radius:50%;padding:0;margin:0;border:2px solid var(--mu)}.t .on{outline:3px solid var(--ac);outline-offset:2px}
 .h{display:flex;gap:10px;align-items:center}.h button{width:auto}.h input{width:90px;margin-left:auto}.h b{margin-left:auto;font-size:18px;font-variant-numeric:tabular-nums}
+
+:root{--g1:#4f46e5;--g2:#9333ea;--sh:0 8px 24px -10px #312e8140}
+[data-t=soft]{--g1:#0f766e;--g2:#0369a1;--sh:0 8px 24px -10px #134e4a40}
+[data-t=black]{--g1:#047857;--g2:#0e7490;--sh:none}
+[data-t=night]{--g1:#4c3fd1;--g2:#8b2fb8;--sh:0 10px 26px -12px #000}
+button,a.b,.c,input{box-shadow:var(--sh);border:1.5px solid var(--ln);transition:transform .12s}button:active{transform:scale(.97)}
+.p{background:linear-gradient(135deg,var(--g1),var(--g2));border:0;color:#fff;box-shadow:0 12px 24px -12px var(--g1)}.p small{color:#fffd}.p progress::-webkit-progress-value{background:#fff}
+main>button[data-go]:first-child,.h button{width:auto;display:inline-block;border-radius:99px;padding:7px 16px}
+.hero{display:flex;gap:16px;align-items:center;padding:20px;margin:10px 0;border-radius:28px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 18px 32px -18px var(--g1)}
+.hero small{color:#fffd}.hero b{display:block;font-size:19px}
+.ring{flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--p)*1%),#fff3 0)}
+.ring span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--g1)}
+.g button,[data-t=black] .g button,[data-t=night] .g button{border:0;color:#fff;min-height:118px;border-radius:24px}.g small,.g button small,[data-t=black] .g small,[data-t=night] .g small{color:#fffd}
+.g .c0,[data-t] .g .c0{background:linear-gradient(140deg,#4338ca,#7c3aed)}.g .c1,[data-t] .g .c1{background:linear-gradient(140deg,#c2410c,#be123c)}.g .c2,[data-t] .g .c2{background:linear-gradient(140deg,#047857,#0e7490)}.g .c3,[data-t] .g .c3{background:linear-gradient(140deg,#be185d,#7e22ce)}
+.g svg{display:block;width:30px;height:30px;padding:6px;margin-bottom:10px;border-radius:10px;background:#fff3}
+.q{background:var(--s);padding:18px;border-radius:22px;border:1.5px solid var(--ln);box-shadow:var(--sh)}
+nav{inset:auto 12px calc(10px + env(safe-area-inset-bottom));max-width:576px;margin:auto;padding:4px 8px;border:1px solid var(--ln);border-radius:30px;box-shadow:0 14px 34px -12px #0007}
+nav button{box-shadow:none;border:0;font-weight:700}nav .on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'White',soft:'Soft grey',black:'Black',night:'Night'};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -100,13 +118,16 @@ async function sync(){
    let m;if(S.ownerUid&&S.ownerUid!==uid){localStorage.setItem(KEY+'_backup_'+S.ownerUid,JSON.stringify(S));m={lite:{last:'',t:{}},attemptedIds:[],answerLog:[],...C}}else m=merge(C);
    m.ownerUid=uid;m.upd=Date.now();
    const up={...m,answerLog:(m.answerLog||[]).slice(-500),attemptedIds:(m.attemptedIds||[]).slice(-12000),lite:{...m.lite,test:null}};delete up.activeQuiz;
-   const json=JSON.stringify(up);if(new Blob([json]).size>950000)throw Error('Progress is too large to sync.');
+   up.history=(up.history||[]).slice(0,40);up.coinLog=(up.coinLog||[]).slice(-300);if(up.seen)up.seen=up.seen.slice(-12000);if(up.rewardIds)up.rewardIds=up.rewardIds.slice(-5000);
+   const size=v=>new Blob([JSON.stringify(v??null)]).size;
+   for(let n=0;n<40&&size(up)>850000;n++){const k=['history','coinLog','answerLog','seen','rewardIds','attemptedIds','revision','wrong','saved','savedAt','flags','seqpos'].filter(k=>up[k]).sort((a,b)=>size(up[b])-size(up[a]))[0];if(!k)break;const v=up[k],h=a=>k==='history'?a.slice(0,a.length>>1):a.slice(-(a.length>>1)||a.length);up[k]=Array.isArray(v)?h(v):Object.fromEntries(Object.entries(v).slice(-(Object.keys(v).length>>1)||Object.keys(v).length))}
+   const json=JSON.stringify(up);if(new Blob([json]).size>950000)throw Error('Progress is too large to sync');
    tx.set(ref,{json,upd:m.upd},{merge:true});return m});
   const test=S.ownerUid&&S.ownerUid!==uid?null:S.lite.test;
   S=S.ownerUid&&S.ownerUid!==uid?merged:merge(merged);S.ownerUid=uid;S.lite.test=test;
   localStorage[KEY]=JSON.stringify(S);S.attemptedIds.forEach(i=>done.add(i));
   setStatus('Synced '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));if(!['#y','#x'].includes(location.hash))render();
- }catch(e){console.warn(e);setStatus('Sync failed, tap to retry')}finally{busy=false}}
+ }catch(e){console.warn(e);setStatus('Sync failed: '+(e.code||e.message||e))}finally{busy=false}}
 function syncView(){
  if(!fb)loadFb().then(render).catch(e=>setStatus(e.message));
  return '<button data-go="">‹ Home</button><h1>Sync</h1><p id="sy">'+E(syncLabel())+'</p>'+(user?`<div class="c">${E(user.email)}</div><button class="p" data-au="sync">Sync now</button><button data-au="out">Sign out</button>`:'<button class="p" data-au="google">Sign in with Google</button><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button data-au="in">Sign in with email</button><button data-au="up">Create account</button><button data-au="reset">Forgot password</button>')}
@@ -119,14 +140,18 @@ async function auth(a){try{await loadFb();const em=document.getElementById('em')
  else await sync()}catch(e){setStatus(e.message)}}
 if(localStorage.pscLiteSync)loadFb().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(user)sync()});addEventListener('online',()=>sync());
+const ICON=['<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>','<path d="M4 9l8-5 8 5M6 10v8M12 10v8M18 10v8M4 20h16"/>','<path d="M9 3h6M10 3v6l-5 10h14L14 9V3"/>','<path d="M5 8h6M8 5v6M14 8h5M6 15l4 4M10 15l-4 4M14 17h5"/>'];
+const icon=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[i%4]}</svg>`;
+const paint=()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor};
 const SW={white:'#fff',soft:'#d3dadf',black:'#000',night:'#1b202c'};
 let loading=true;
 function render(){
+ requestAnimationFrame(paint);
  const [v,...rest]=decodeURIComponent(location.hash.slice(1)).split('/'),x=rest.join('/');
  const ids=Object.keys(Q),gs=c=>cats[c]?.g||'other';
  if(v==='y'){$.innerHTML=syncView();return}
  if(v==='x'){$.innerHTML=testView();return}
- const G0=[...new Set(ids.map(gs))],tiles='<div class="g">'+G0.map((g,i)=>`<button class="c${i%4}" data-go="g/${E(g)}">${E(groups[g]||g)}<small>${ids.filter(c=>gs(c)===g).length} topics</small></button>`).join('')+'</div>';
+ const G0=[...new Set(ids.map(gs))],tiles='<div class="g">'+G0.map((g,i)=>`<button class="c${i%4}" data-go="g/${E(g)}">${icon(i)}${E(groups[g]||g)}<small>${ids.filter(c=>gs(c)===g).length} topics</small></button>`).join('')+'</div>';
  if(v==='s'){$.innerHTML='<h1>Subjects</h1>'+tiles+navbar('s');return}
  if(v==='r'){const w=ids.flatMap(c=>Q[c].filter(q=>{const k=st(c).a[id(q)];return k!=null&&k!==q.a})).slice(0,50);$.innerHTML='<h1>Review mistakes</h1>'+(w.map(q=>`<div class="c">${E(q.q)}<small>Correct: ${E(q.o[q.a])}</small></div>`).join('')||'<p>No mistakes to review yet.</p>')+navbar('r');return}
  if(v==='g'){$.innerHTML=`<div class="h"><button data-go="">‹ Home</button></div><h1>${E(groups[x]||x)}</h1><input type="search" placeholder="Search topics" aria-label="Search topics" data-g="${E(x)}"><div id="l">${ids.filter(c=>gs(c)===x).map(row).join('')}</div>`;return}
@@ -139,7 +164,7 @@ function render(){
   (d&&ex?`<p class="ex">${E(ex)}</p>`:'')+`<button data-x="new">Take a timed test<small>20 questions, 1 minute each</small></button><button data-restart>Start this topic again</button><nav><button data-step="-1">Previous</button><button class="p" data-step="1">Next</button></nav>`;return}
  const last=S.lite.last,day=t=>new Date(t).toDateString(),n=S.answerLog.filter(a=>day(a.t)===day(Date.now())).length,goal=+S.dailyGoal||50;
  $.innerHTML='<div class="t">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" style="background:${SW[k]}" class="${document.documentElement.dataset.t===k?'on':''}" aria-label="${m} theme"></button>`).join('')+'</div><div class="h"><h1>PSC Quiz</h1><button data-go="y" style="margin-left:auto">⟳ <span id="sy">'+E(syncLabel())+'</span></button></div>'+
- `<small>Today: ${n} of ${goal} questions</small><progress max="${goal}" value="${n}"></progress>`+
+ `<div class="hero"><div class="ring" style="--p:${Math.min(100,Math.round(n/goal*100))}"><span>${Math.min(100,Math.round(n/goal*100))}%</span></div><div><b>Daily goal</b><small>${n} of ${goal} questions today</small></div></div>`+
  (S.lite.test&&!S.lite.test.done?'<button class="p" data-go="x">Resume test</button>':'')+(Q[last]?`<button class="p" data-go="t/${E(last)}">Continue ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
  '<h2>Subjects</h2>'+tiles+
  (loading?'<small>Loading more topics…</small>':'')+navbar('');
