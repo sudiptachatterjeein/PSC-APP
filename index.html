@@ -1,27 +1,29 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PSC Quiz</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <style>
-:root{--bg:#fff;--s:#f4f6fa;--ln:#dde2ec;--tx:#141a2a;--mu:#5d667a;--ac:#2f3fbf;--on:#fff}
-[data-t=soft]{--bg:#e9edf0;--s:#fff;--ln:#d3dadf;--tx:#1b2530;--ac:#0d6b63}
-[data-t=black]{--bg:#000;--s:#111;--ln:#2a2a2a;--tx:#f2f2f2;--mu:#a3a3a3;--ac:#5ee08f;--on:#000}
-[data-t=night]{--bg:#11141c;--s:#1b202c;--ln:#2e3546;--tx:#e8ebf2;--mu:#9ba5b8;--ac:#8fb2ff;--on:#0b0f18}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
-main{max-width:620px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
-button,a.b,input{font:inherit;color:inherit;background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:13px 15px;width:100%;text-align:left;display:block;margin:8px 0;text-decoration:none}
+:root{--bg:#f7f6fe;--s:#fff;--ln:#e4e2f5;--tx:#1b1b2f;--mu:#55556d;--ac:#4338ca;--on:#fff}
+[data-t=soft]{--bg:#e9eef0;--ln:#d5dee1;--tx:#182428;--mu:#4c5a60;--ac:#0d6b63}
+[data-t=black]{--bg:#000;--s:#151515;--ln:#2c2c2c;--tx:#f4f4f4;--mu:#ababab;--ac:#5ee0a0;--on:#04190d}
+[data-t=night]{--bg:#0d0d14;--s:#1c1c28;--ln:#2e2e40;--tx:#f3f2ff;--mu:#a9a8c0;--ac:#a9a2ff;--on:#15123a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom))}
+button,a.b,input,.c{font:inherit;color:inherit;background:var(--s);border:2px solid transparent;border-radius:22px;padding:15px 18px;width:100%;text-align:left;display:block;margin:10px 0;text-decoration:none}
 button,a.b{cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-h1{font-size:24px;margin:6px 0 14px;letter-spacing:-.02em}h2{font-size:15px;margin:24px 0 4px}small{display:block;color:var(--mu)}
-.p{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}.p small{color:var(--on)}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g>*{margin:0;min-height:84px}
-progress{display:block;width:100%;height:5px;border:0;border-radius:9px;margin-top:8px;appearance:none;background:var(--ln);overflow:hidden}
+h1{font-size:28px;font-weight:800;margin:6px 0 14px}h2{font-size:17px;margin:24px 0 4px}small{display:block;color:var(--mu)}
+.p{background:var(--ac);color:var(--on);font-weight:700;border-radius:28px}.p small{color:var(--on)}.p b{display:block;font-size:22px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g>*{margin:0;min-height:108px;font-weight:800}.g small{font-weight:500}
+.c0{background:#dcd9ff}.c1{background:#ffe1c7}.c2{background:#c9f0dc}.c3{background:#ffd6e4}.g button{color:#1b1b2f}.g button small{color:#3d3d55}
+[data-t=black] .g button,[data-t=night] .g button{background:var(--s);color:var(--tx)}[data-t=black] .g small,[data-t=night] .g small{color:var(--mu)}
+progress{display:block;width:100%;height:8px;border:0;border-radius:9px;margin-top:8px;appearance:none;background:var(--ln);overflow:hidden}
 progress::-webkit-progress-bar{background:var(--ln)}progress::-webkit-progress-value{background:var(--ac)}progress::-moz-progress-bar{background:var(--ac)}
-.q{font-size:19px;font-weight:600;white-space:pre-line;margin:18px 0}
-.o{display:flex;gap:12px;align-items:center}.o i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--mu);display:grid;place-items:center;font:600 13px system-ui}
-.ok{border:2px solid #16a34a}.ok i{background:#16a34a;border-color:#16a34a;color:#fff}.no{border:2px solid #dc2626}.no i{background:#dc2626;border-color:#dc2626;color:#fff}
-.ex{border-left:3px solid var(--ac);padding:4px 12px;white-space:pre-line}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--ln);display:flex;gap:10px;justify-content:center;padding:4px 16px env(safe-area-inset-bottom)}nav button{max-width:300px;text-align:center}
-.t{display:flex;gap:10px;justify-content:flex-end}.t button{width:30px;height:30px;border-radius:50%;padding:0;margin:0;border:2px solid var(--mu)}
-.t .on{outline:3px solid var(--ac);outline-offset:2px}
-.h{display:flex;gap:10px;align-items:center}.h button{width:auto}.h input{width:90px;margin-left:auto}
-</style></head><body><main id="v">Loading…</main><script>
+.p progress,.p progress::-webkit-progress-bar{background:#8884}.p progress::-webkit-progress-value{background:var(--on)}
+.q{font-size:21px;font-weight:700;white-space:pre-line;margin:20px 0}
+.o{display:flex;gap:14px;align-items:center;font-weight:600}.o i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ln);display:grid;place-items:center;font-style:normal;font-size:14px}
+.sel{border-color:var(--ac)}.sel i{background:var(--ac);color:var(--on)}.ok{border-color:#16a34a}.ok i{background:#16a34a;color:#fff}.no{border-color:#dc2626}.no i{background:#dc2626;color:#fff}
+.ex{background:var(--s);border-radius:20px;padding:16px;white-space:pre-line}
+nav{position:fixed;inset:auto 0 0;background:var(--s);border-top:1px solid var(--ln);display:flex;gap:10px;justify-content:center;padding:4px 14px env(safe-area-inset-bottom)}nav button{max-width:200px;text-align:center;border-radius:28px;background:var(--bg)}nav .p,nav .on{background:var(--ac);color:var(--on)}
+.t{display:flex;gap:10px;justify-content:flex-end}.t button{width:30px;height:30px;border-radius:50%;padding:0;margin:0;border:2px solid var(--mu)}.t .on{outline:3px solid var(--ac);outline-offset:2px}
+.h{display:flex;gap:10px;align-items:center}.h button{width:auto}.h input{width:90px;margin-left:auto}.h b{margin-left:auto;font-size:22px;font-variant-numeric:tabular-nums}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'White',soft:'Soft grey',black:'Black',night:'Night'};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S={};try{S=JSON.parse(localStorage[KEY])||{}}catch{}
@@ -38,27 +40,65 @@ const st=c=>S.lite.t[c]||(S.lite.t[c]={at:'',a:{}});
 function index(c){const l=Q[c],s=st(c);let i=l.findIndex(q=>id(q)===s.at);if(i<0){i=l.findIndex(q=>!done.has(id(q)));if(i<0)i=0}return i}
 const got=c=>{const a=st(c).a;return Q[c].filter(q=>a[id(q)]!=null).length};
 const row=c=>`<button data-go="t/${E(c)}">${name(c)}<small>${got(c)} of ${Q[c].length} answered</small><progress max="${Q[c].length}" value="${got(c)}"></progress></button>`;
+const navbar=on=>'<nav>'+[['','Home'],['s','Subjects'],['r','Review']].map(([h,n])=>`<button data-go="${h}" class="${on===h?'on':''}">${n}</button>`).join('')+'</nav>';
+const opt=(o,k,cls,mark,attr)=>`<button ${attr}="${k}" class="o ${cls}"><i>${mark||'ABCDEF'[k]||k+1}</i><span>${E(o)}</span></button>`;
+const clock=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+if(S.lite.test&&!S.lite.test.done)S.lite.test.paused=true;
+const tq=T=>T.ids.map(i=>(Q[T.c]||[]).find(q=>id(q)===i)).filter(Boolean);
+function testView(){
+ const T=S.lite.test;if(!T)return '<button data-go="">Home</button><p>No test running. Open a topic to start one.</p>';
+ const l=tq(T);if(l.length<T.ids.length)return loading?'Loading test…':'<p>This test could not load.</p><button data-x="quit">Discard test</button>';
+ const n=Object.keys(T.ch).length;
+ if(T.done){const r=l.filter(q=>T.ch[id(q)]===q.a).length,w=n-r;
+  return `<h1>Test result</h1><div class="p c">Score<b>${r-w*.25} of ${l.length}</b></div><div class="c">${r} correct, ${w} wrong, ${l.length-n} skipped<small>+1 for correct, −0.25 for wrong</small></div>`+
+  l.map((q,k)=>`<div class="c">${k+1}. ${E(q.q)}<small>Your answer: ${T.ch[id(q)]==null?'Skipped':E(q.o[T.ch[id(q)]])}. Correct: ${E(q.o[q.a])}</small></div>`).join('')+'<button class="p" data-x="quit">Done</button>'}
+ if(T.paused)return `<h1>Test paused</h1><div class="c">${clock(T.left)} left<small>${n} of ${l.length} answered</small></div><button class="p" data-x="resume">Resume test</button><button data-x="ask">Submit test</button><button data-go="">Home</button>`;
+ if(T.ask)return `<h1>Submit test?</h1><div class="c">${n} answered, ${l.length-n} unanswered<small>${clock(T.left)} left</small></div><button class="p" data-x="submit">Submit</button><button data-x="back">Keep answering</button>`;
+ const q=l[T.i];
+ return `<div class="h"><button data-x="pause">Pause</button><b id="clk">${clock(T.left)}</b></div><small>Question ${T.i+1} of ${l.length}</small><progress max="${l.length}" value="${T.i+1}"></progress><div class="q">${E(q.q)}</div>`+
+ q.o.map((o,k)=>opt(o,k,T.ch[id(q)]===k?'sel':'','','data-x="pick" data-k')).join('')+'<button data-x="ask">Submit test</button><nav><button data-x="prev">Previous</button><button class="p" data-x="next">Next</button></nav>';
+}
+function submit(){const T=S.lite.test;T.done=true;T.paused=false;tq(T).forEach(q=>{const k=T.ch[id(q)];if(k==null)return;st(T.c).a[id(q)]=k;if(!done.has(id(q))){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(k===q.a)S.correct=(+S.correct||0)+1;S.answerLog=S.answerLog.concat({t:Date.now(),correct:k===q.a,questionId:id(q)}).slice(-2000)})}
+function testAct(d,c){let T=S.lite.test;
+ if(d.x==='new'){if(T&&!T.done){location.hash='x';return}const l=[...Q[c]].sort(()=>Math.random()-.5).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,20);S.lite.test={c,ids:l.map(id),ch:{},i:0,left:l.length*60};save();location.hash='x';return}
+ if(d.x==='quit'){delete S.lite.test;save();location.hash='';return}
+ if(d.x==='pick'){const i=T.ids[T.i];T.ch[i]===+d.k?delete T.ch[i]:T.ch[i]=+d.k}
+ else if(d.x==='prev'||d.x==='next')T.i=Math.max(0,Math.min(T.ids.length-1,T.i+(d.x==='next'?1:-1)));
+ else if(d.x==='pause')T.paused=true;
+ else if(d.x==='resume')T.paused=T.ask=false;
+ else if(d.x==='ask'){T.ask=true;T.paused=false}
+ else if(d.x==='back')T.ask=false;
+ else if(d.x==='submit')submit();
+ save();render();scrollTo(0,0)}
+function pause(){const T=S.lite.test;if(T&&!T.done&&!T.paused){T.paused=true;T.ask=false;save();render()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('pagehide',pause);
+setInterval(()=>{const T=S.lite.test;if(!T||T.done||T.paused||document.hidden||location.hash!=='#x'||!Q[T.c])return;if(--T.left<=0){T.left=0;submit();render()}else{const e=document.getElementById('clk');if(e)e.textContent=clock(T.left)}save()},1000);
 const SW={white:'#fff',soft:'#d3dadf',black:'#000',night:'#1b202c'};
 let loading=true;
 function render(){
  const [v,...rest]=decodeURIComponent(location.hash.slice(1)).split('/'),x=rest.join('/');
  const ids=Object.keys(Q),gs=c=>cats[c]?.g||'other';
+ if(v==='x'){$.innerHTML=testView();return}
+ const G0=[...new Set(ids.map(gs))],tiles='<div class="g">'+G0.map((g,i)=>`<button class="c${i%4}" data-go="g/${E(g)}">${E(groups[g]||g)}<small>${ids.filter(c=>gs(c)===g).length} topics</small></button>`).join('')+'</div>';
+ if(v==='s'){$.innerHTML='<h1>Subjects</h1>'+tiles+navbar('s');return}
+ if(v==='r'){const w=ids.flatMap(c=>Q[c].filter(q=>{const k=st(c).a[id(q)];return k!=null&&k!==q.a})).slice(0,50);$.innerHTML='<h1>Review mistakes</h1>'+(w.map(q=>`<div class="c">${E(q.q)}<small>Correct: ${E(q.o[q.a])}</small></div>`).join('')||'<p>No mistakes to review yet.</p>')+navbar('r');return}
  if(v==='g'){$.innerHTML=`<div class="h"><button data-go="">‹ Home</button></div><h1>${E(groups[x]||x)}</h1><input type="search" placeholder="Search topics" aria-label="Search topics" data-g="${E(x)}"><div id="l">${ids.filter(c=>gs(c)===x).map(row).join('')}</div>`;return}
  if(v==='t'){if(!Q[x]){$.innerHTML='<button data-go="">‹ Home</button>'+(loading?'Loading topic…':'Topic not found.');return}
   const l=Q[x],i=index(x),q=l[i],s=st(x),ch=s.a[id(q)],d=ch!=null,ex=q.explanation||q.ex?.[q.a]||'';
   if(S.lite.last!==x||s.at!==id(q)){S.lite.last=x;s.at=id(q);save()}
   const right=l.filter(z=>s.a[id(z)]===z.a).length;
   $.innerHTML=`<div class="h"><button data-go="g/${E(gs(x))}">‹ Topics</button><input type="number" inputmode="numeric" min="1" max="${l.length}" value="${i+1}" aria-label="Jump to question number" data-jump><span>of ${l.length}</span></div><small>${name(x)}. ${right} correct of ${got(x)} answered.</small><progress max="${l.length}" value="${i+1}"></progress><div class="q">${E(q.q)}</div>`+
-  q.o.map((o,k)=>`<button data-pick="${k}" class="o ${d?(k===q.a?'ok':k===ch?'no':''):''}"><i>${d&&k===q.a?'✓':d&&k===ch?'✗':'ABCDEF'[k]||k+1}</i><span>${E(o)}</span></button>`).join('')+
-  (d&&ex?`<p class="ex">${E(ex)}</p>`:'')+`<button data-restart>Start this topic again</button><nav><button data-step="-1">Previous</button><button class="p" data-step="1">Next</button></nav>`;return}
- const last=S.lite.last,G=[...new Set(ids.map(gs))],day=t=>new Date(t).toDateString(),n=S.answerLog.filter(a=>day(a.t)===day(Date.now())).length,goal=+S.dailyGoal||50;
+  q.o.map((o,k)=>opt(o,k,d?(k===q.a?'ok':k===ch?'no':''):'',d&&k===q.a?'✓':d&&k===ch?'✗':'','data-pick')).join('')+
+  (d&&ex?`<p class="ex">${E(ex)}</p>`:'')+`<button data-x="new">Take a timed test<small>20 questions, 1 minute each</small></button><button data-restart>Start this topic again</button><nav><button data-step="-1">Previous</button><button class="p" data-step="1">Next</button></nav>`;return}
+ const last=S.lite.last,day=t=>new Date(t).toDateString(),n=S.answerLog.filter(a=>day(a.t)===day(Date.now())).length,goal=+S.dailyGoal||50;
  $.innerHTML='<div class="t">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" style="background:${SW[k]}" class="${document.documentElement.dataset.t===k?'on':''}" aria-label="${m} theme"></button>`).join('')+'</div><h1>PSC Quiz</h1>'+
  `<small>Today: ${n} of ${goal} questions</small><progress max="${goal}" value="${n}"></progress>`+
- (Q[last]?`<button class="p" data-go="t/${E(last)}">Continue ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
- '<h2>Subjects</h2><div class="g">'+G.map(g=>`<button data-go="g/${E(g)}">${E(groups[g]||g)}<small>${ids.filter(c=>gs(c)===g).length} topics</small></button>`).join('')+'</div>'+
- (loading?'<small>Loading more topics…</small>':'')+'<h2>More</h2><a class="b" href="/full.html">Old full app<small>Mock tests, sign in, sync, revision</small></a>';
+ (S.lite.test&&!S.lite.test.done?'<button class="p" data-go="x">Resume test</button>':'')+(Q[last]?`<button class="p" data-go="t/${E(last)}">Continue ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
+ '<h2>Subjects</h2>'+tiles+
+ (loading?'<small>Loading more topics…</small>':'')+'<h2>More</h2><a class="b" href="/full.html">Old full app<small>Sign in, sync, revision</small></a>'+navbar('');
 }
 $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=decodeURIComponent(location.hash.slice(3));
+ if(d.x){testAct(d,x);return}
  if(d.go!=null){location.hash=d.go;return}
  if(d.theme){theme(d.theme);render();return}
  const s=st(x),l=Q[x],i=index(x),q=l[i];
