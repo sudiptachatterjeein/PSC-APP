@@ -1,3 +1,11 @@
+# v242
+- New Home: one "Start today's session" button, daily goal ring, exam countdown, "Picked for you" rows, subject progress tiles.
+- New question list (palette) and "Mark for review" in every quiz; compact bottom bar; light vibration on answer.
+- Progress (mistakes, bookmarks, revision, seen) is now also stored by question ID, so adding/removing/re-ordering question files no longer mixes up saved progress.
+- Faster, lighter loading: question files load from your own site first (mirrors only if that fails), no second copy in browser storage, fewer recalculations, fonts no longer block the first screen.
+- Service worker rewrite: app opens instantly from cache and updates quietly ("A new version is ready" notice). Question banks are cached separately and re-checked once a week. Bump PACK_VERSION in sw.js whenever you change a question file.
+- New installs default to the light "Fresh" theme; existing users keep their theme.
+
 ## v238 — 2026-12-13 · PSC Pro feature expansion
 
 - Added editable practice presets for Clerkship, Miscellaneous, WBCS and quick section tests; presets are clearly labelled as practice configurations, not official exam notifications.

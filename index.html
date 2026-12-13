@@ -8,12 +8,12 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800;112,900&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/catalyst-redesign.css?v=199">
 <link rel="stylesheet" href="/omr-theme.css?v=201">
 <link rel="stylesheet" href="/arena-theme.css?v=225">
 <link rel="stylesheet" href="/habit-engine.css?v=214">
-<script>(function(){window.T2=function(t){return ['light','omr','sepia'].indexOf(t)>-1||(t==='auto'&&!matchMedia('(prefers-color-scheme:dark)').matches)?'light':'arena'};try{if(!localStorage.pscClassicLayoutV1){localStorage.pscTheme2='omr';localStorage.pscClassicLayoutV1='1'}if(!localStorage.pscOmrThemeV1){localStorage.pscTheme2=localStorage.pscTheme2==='dark'||matchMedia('(prefers-color-scheme:dark)').matches&&localStorage.pscTheme2==='auto'?'omrnight':'omr';localStorage.pscOmrThemeV1='1'}if(!localStorage.pscArenaV1){localStorage.pscTheme2='arena';localStorage.pscArenaV1='1'}var t=localStorage.pscTheme2=T2(localStorage.pscTheme2||'arena'),p=t==='dark'?'catalyst':t,d=['arena','catalyst','omrnight','midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset','slate-dusk'].includes(p)||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=p;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[localStorage.pscFs||'m']);document.documentElement.dataset.eyeComfort=localStorage.pscEyeComfort==='1'?'1':'0'}catch(e){document.documentElement.dataset.theme='light';document.documentElement.dataset.t='light'}})()</script>
+<script>(function(){window.T2=function(t){return ['light','omr','sepia'].indexOf(t)>-1||(t==='auto'&&!matchMedia('(prefers-color-scheme:dark)').matches)?'light':'arena'};try{if(!localStorage.pscFreshV1){if(!localStorage.pscTheme2){localStorage.pscTheme2='light';localStorage.pscClassicLayoutV1='1';localStorage.pscOmrThemeV1='1';localStorage.pscArenaV1='1'}localStorage.pscFreshV1='1'}if(!localStorage.pscClassicLayoutV1){localStorage.pscTheme2='omr';localStorage.pscClassicLayoutV1='1'}if(!localStorage.pscOmrThemeV1){localStorage.pscTheme2=localStorage.pscTheme2==='dark'||matchMedia('(prefers-color-scheme:dark)').matches&&localStorage.pscTheme2==='auto'?'omrnight':'omr';localStorage.pscOmrThemeV1='1'}if(!localStorage.pscArenaV1){localStorage.pscTheme2='arena';localStorage.pscArenaV1='1'}var t=localStorage.pscTheme2=T2(localStorage.pscTheme2||'arena'),p=t==='dark'?'catalyst':t,d=['arena','catalyst','omrnight','midnight','amoled','emerald','purple','copper','ocean','rose','forest','sunset','slate-dusk'].includes(p)||(p==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.dataset.theme=p;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--fs',{s:'14px',m:'15px',l:'17px'}[localStorage.pscFs||'m']);document.documentElement.dataset.eyeComfort=localStorage.pscEyeComfort==='1'?'1':'0'}catch(e){document.documentElement.dataset.theme='light';document.documentElement.dataset.t='light'}})()</script>
 <style>
 :root{--bg:#f1f5f3;--s:#fff;--s2:#e7eeea;--ink:#13231f;--mu:#5d716b;--ln:#d5dfda;--ac:#0f766e;--acx:#fff;--ok:#15803d;--okb:#dcf3e3;--no:#c2410c;--nob:#fde4d8;--gold:#b45309;--tab:64px}
 :root[data-t=dark]{--bg:#000;--s:#0e0e10;--s2:#1f1f23;--ink:#f5f5f5;--mu:#a1a1aa;--ln:#27272a;--ac:#60a5fa;--acx:#000;--ok:#4ade80;--okb:#12341f;--no:#fb923c;--nob:#3a1f12;--gold:#fbbf24}
@@ -291,6 +291,7 @@ button,.btn,[role="button"],input,select,textarea{touch-action:manipulation}
 @media (max-width: 799px) { #desktopAccount { display: none; } }
 </style>
 <link rel="stylesheet" href="/ui-revamp.css?v=232">
+<link rel="stylesheet" href="/catalyst-v2.css?v=242">
 <script src="/app-lock.js?v=232"></script>
 </head>
 <body>
@@ -365,7 +366,7 @@ async function fetchQuestionAsset(file){
   const controller=new AbortController();controllers.push(controller);
   const timer=setTimeout(()=>controller.abort(),timeoutMs);
   try{
-   const response=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json,text/plain'}});
+   const response=await fetch(url,{signal:controller.signal,headers:{'Accept':'application/json,text/plain'}});
    if(!response.ok)throw Error('HTTP '+response.status+' from '+new URL(url).host);
    const type=(response.headers.get('content-type')||'').toLowerCase();
    if(type.includes('text/html'))throw Error('HTML received from '+new URL(url).host+' instead of question data');
@@ -377,17 +378,14 @@ async function fetchQuestionAsset(file){
     data=JSON.parse(await new Response(stream).text());
    }else data=await response.json();
    if(!data||typeof data!=='object'||!Array.isArray(data.qs))throw Error('Invalid question-bank JSON: missing qs array');
-   try{
-    const cache=await caches.open(cacheName);
-    await cache.put(cacheKey,new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}}));
-   }catch(cacheError){console.warn('Question bank cache write skipped:',cacheError)}
+   /* v242: the service worker keeps the offline copy, so the page no longer stores a second one */
    return data;
   }finally{clearTimeout(timer)}
  }
  let errors=[];
  try{
   // Race local hosting and both mirrors; a slow/broken host no longer delays the others.
-  return await Promise.any([...local,...remote].map(url=>download(url,22000)));
+  try{return await Promise.any(local.map(url=>download(url,22000)))}catch(localError){return await Promise.any(remote.map(url=>download(url,22000)))}
  }catch(networkError){
   if(networkError&&Array.isArray(networkError.errors))errors=networkError.errors.map(e=>e&&e.message||String(e));
   try{
@@ -441,9 +439,10 @@ async function loadOptionalQuestionPacks(){
     if(result.status==='fulfilled'){appendQuestionPack(file,result.value);added++;batchAdded++}
     else console.warn('Question pack skipped:',file,result.reason);
    });
-   if(batchAdded){finalizeQuestionData(false);if(view==='home'||view==='practice')render()}
+   if(batchAdded&&(start/3)%4===3){finalizeQuestionData(false);if(view==='home'||view==='practice')render()}
    if(start+3<remaining.length)await yieldQuestionBatch();
   }
+  if(added){finalizeQuestionData(false);if(view==='home'||view==='practice')render()}
   console.info('Optional question packs:',added+'/'+PACKS.length,'loaded; total questions:',DB.length);
   return added;
  })().catch(e=>{optionalPackLoad=null;console.warn('Optional question packs could not be loaded:',e);return 0});
@@ -1131,5 +1130,6 @@ if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWork
 <script src="/ui-home.js?v=232"></script>
 <script src="/wbpsc-exam-revision.js?v=235"></script>
 <script src="/psc-pro-features.js?v=2"></script>
+<script src="/catalyst-v2.js?v=242"></script>
 </body>
 </html>

@@ -1,63 +1,47 @@
-/* PSC Quiz Arena service worker v241: cache static assets locally; fetch optional packs only when requested. */
-const C='psc-quiz-arena-v241';
-const F=['/','/pen-pdf.js','/pen-font.woff2','/index.html','/classic.html','/guide.json','/config.js','/study-planner.js','/bulk-tools.js','/app-version.js','/app-enhancements.js','/intelligence-center.js','/catalyst-backend.js','/catalyst-suite.js','/catalyst-2.js','/catalyst-redesign.js','/catalyst-redesign.css','/omr-theme.css','/arena-theme.css','/ui-revamp.css','/ui-home.js','/app-lock.js','/ui-home.js','/app-lock.js','/habit-engine.js','/focus-arena.js','/nav-flow.js','/arena-ui.js','/habit-engine.css','/speed-practice.js','/india-static-gk.js','/desktop.html','/blackbook-read.html','/english-hub.js','/wbpsc-exam-revision.js','/psc-pro-features.js','/math_focus_pack.json','/icon.svg','/manifest.json','/icon-192.png','/icon-512.png'];
-self.addEventListener('install',event=>event.waitUntil((async()=>{
- const cache=await caches.open(C);
- // Never let one slow asset hold the entire service-worker installation open.
- await Promise.all(F.map(async url=>{
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);
-  try{
-   const response=await fetch(url,{cache:'reload',signal:controller.signal});
-   if(response.ok)await cache.put(url,response);
-  }catch(error){console.warn('Precache skipped:',url,error)}
-  finally{clearTimeout(timer)}
- }));
-})().then(()=>self.skipWaiting())));
-self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});
-self.addEventListener('activate',event=>event.waitUntil((async()=>{
- const keys=await caches.keys();
- await Promise.all(keys.filter(key=>key.startsWith('psc-quiz-arena-')&&key!==C).map(key=>caches.delete(key)));
+/* Catalyst service worker v242
+   - App shell: open instantly from cache, refresh quietly in the background, tell the page when a new version is ready.
+   - Question banks (.json): cache-first. Re-checked at most once every 7 days. Bump PACK_VERSION when you change any question file
+     and every phone will download the new banks once.
+   - Banks are kept in their own cache, so a new app version does not make phones re-download ~20 MB. */
+const SHELL='psc-shell-v242',PACK_VERSION='1',PACKS='psc-packs-'+PACK_VERSION,WEEK=7*24*3600*1000;
+const F=['/','/index.html','/classic.html','/desktop.html','/blackbook-read.html','/manifest.json','/config.js','/app-version.js','/icon.svg','/icon-192.png','/icon-512.png','/pen-font.woff2',
+'/catalyst-redesign.css','/omr-theme.css','/arena-theme.css','/habit-engine.css','/ui-revamp.css','/catalyst-v2.css',
+'/app-lock.js','/pen-pdf.js','/study-planner.js','/bulk-tools.js','/app-enhancements.js','/intelligence-center.js','/catalyst-backend.js','/catalyst-suite.js','/catalyst-2.js','/catalyst-redesign.js','/habit-engine.js','/focus-arena.js','/nav-flow.js','/arena-ui.js','/ui-home.js','/speed-practice.js','/india-static-gk.js','/english-hub.js','/wbpsc-exam-revision.js','/psc-pro-features.js','/catalyst-v2.js'];
+const timed=(ms)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return{signal:c.signal,done:()=>clearTimeout(t)}};
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(SHELL);
+ await Promise.all(F.map(async u=>{const t=timed(7000);try{const r=await fetch(u,{cache:'reload',signal:t.signal});if(r.ok)await cache.put(u,r)}catch(err){}finally{t.done()}}));
+ self.skipWaiting();
+})()));
+self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ const keys=await caches.keys(),packs=await caches.open(PACKS);
+ // keep already-downloaded question banks from older versions instead of downloading them again
+ for(const k of keys){if(k.startsWith('psc-quiz-arena-')){const old=await caches.open(k);for(const req of await old.keys()){if(new URL(req.url).pathname.endsWith('.json')&&!(await packs.match(req))){const r=await old.match(req);if(r){const body=await r.blob();await packs.put(new URL(req.url).pathname,new Response(body,{headers:{'Content-Type':'application/json','x-fetched':String(Date.now())}}))}}}}}
+ await Promise.all(keys.filter(k=>(k.startsWith('psc-quiz-arena-')||k.startsWith('psc-shell-')&&k!==SHELL||k.startsWith('psc-packs-')&&k!==PACKS)).map(k=>caches.delete(k)));
  await self.clients.claim();
 })()));
+async function tell(msg){const cs=await self.clients.matchAll({type:'window'});cs.forEach(c=>c.postMessage(msg))}
 self.addEventListener('fetch',event=>{
- const request=event.request;
- if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
- const url=new URL(request.url);
+ const req=event.request,url=new URL(req.url);
+ if(req.method!=='GET'||url.origin!==self.location.origin)return;
  event.respondWith((async()=>{
-  const cache=await caches.open(C);
-  const cached=await cache.match(request)||await cache.match(url.pathname);
-  if(request.mode==='navigate'){
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
-   try{
-    const response=await fetch(request,{cache:'no-store',signal:controller.signal});
-    if(response&&response.ok)cache.put('/index.html',response.clone()).catch(()=>{});
-    return response;
-   }catch(error){return cached||await cache.match('/index.html')||Response.error()}
-   finally{clearTimeout(timer)}
+  const shell=await caches.open(SHELL);
+  if(req.mode==='navigate'){
+   const cached=await shell.match('/index.html');
+   const refresh=(async()=>{const t=timed(8000);try{const r=await fetch(req,{cache:'no-cache',signal:t.signal});if(r&&r.ok){const old=cached&&(cached.headers.get('etag')||cached.headers.get('last-modified')),now=r.headers.get('etag')||r.headers.get('last-modified');await shell.put('/index.html',r.clone());if(cached&&old&&now&&old!==now)tell({type:'SHELL_UPDATED'})}return r}finally{t.done()}})();
+   if(cached){refresh.catch(()=>{});return cached}
+   try{return await refresh}catch(err){return Response.error()}
   }
-  // Question banks use stale-while-revalidate: show the cached copy instantly,
-  // then refresh it quietly so the next launch has the latest questions.
   if(url.pathname.endsWith('.json')){
-   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
-   const refresh=fetch(request,{cache:'no-store',signal:controller.signal}).then(response=>{
-    if(response&&response.ok){
-     const clone=response.clone();
-     if((clone.headers.get('content-type')||'').includes('json'))cache.put(url.pathname,clone).catch(()=>{});
-    }
-    return response;
-   }).finally(()=>clearTimeout(timer));
-   if(cached){refresh.catch(error=>console.warn('Question bank refresh skipped:',error));return cached}
-   try{
-    const response=await refresh;
-    if(response&&response.ok)return response;
-    throw new Error('Question asset request failed: '+response.status);
-   }catch(error){return Response.error()}
+   const packs=await caches.open(PACKS),key=url.pathname,cached=await packs.match(key);
+   const get=async()=>{const t=timed(20000);try{const r=await fetch(req,{signal:t.signal});if(r&&r.ok&&(r.headers.get('content-type')||'').includes('json')){const body=await r.clone().blob();await packs.put(key,new Response(body,{headers:{'Content-Type':'application/json','x-fetched':String(Date.now())}}))}return r}finally{t.done()}};
+   if(cached){const age=Date.now()-(+cached.headers.get('x-fetched')||0);if(age>WEEK)get().catch(()=>{});return cached}
+   try{return await get()}catch(err){return Response.error()}
   }
-  if(cached)return cached;
-  try{
-   const response=await fetch(request);
-   if(response&&response.ok)cache.put(request,response.clone()).catch(()=>{});
-   return response;
-  }catch(error){return Response.error()}
+  const cached=await shell.match(req)||await shell.match(url.pathname);
+  const refresh=fetch(req).then(r=>{if(r&&r.ok)shell.put(req,r.clone()).catch(()=>{});return r});
+  if(cached){refresh.catch(()=>{});return cached}
+  try{return await refresh}catch(err){return Response.error()}
  })());
 });

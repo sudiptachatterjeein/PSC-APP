@@ -1,0 +1,51 @@
+/* Catalyst v242 — new Home, question list, light "Fresh" colours. Uses the theme variables, so it works in light and dark. */
+:root[data-theme=light]{--bg:#F6F5F1;--s:#fff;--s2:#E1F0ED;--ink:#14201C;--mu:#56655F;--ln:#E3E1D9;--ac:#0F766E;--acx:#fff;--ok:#166534;--okb:#DCF3E3;--no:#9A3412;--nob:#FDE4D8;--gold:#92400E}
+/* old injected cards move below the new Home */
+#v:has(.v2-home){display:flex;flex-direction:column}
+#v:has(.v2-home)>.v2-home{order:1}#v:has(.v2-home)>#wbpsc-home-card{order:5}#v:has(.v2-home)>#psc-pro-centre{order:6}#v:has(.v2-home)>.v2-cta{order:9}
+.v2-home{display:flex;flex-direction:column;gap:14px;padding-bottom:110px}
+.v2-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.v2-mu{font-size:13px;color:var(--mu)}
+.v2-h{margin:2px 0 0;font-size:25px;line-height:1.15;font-weight:700;color:var(--ink)}
+.v2-streak{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;background:var(--s2);color:var(--gold);font-weight:600;font-size:13px;white-space:nowrap}
+.v2-goal{display:flex;align-items:center;gap:16px;padding:16px;background:var(--s);border:1px solid var(--ln);border-radius:18px}
+.v2-goal b{display:block;font-size:17px;color:var(--ink)}.v2-goal span{display:block;font-size:13px;color:var(--mu);margin-top:3px}
+.v2-exam{position:relative;display:inline-block;margin-top:8px;padding:6px 10px;min-height:32px;border-radius:10px;background:var(--s2);color:var(--ink);font-size:12.5px;font-weight:600}
+.v2-exam input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.v2-load{font-size:12.5px;color:var(--mu);text-align:center}
+.v2-sec{margin:4px 0 -4px;font-size:14px;font-weight:700;color:var(--ink)}
+.v2-list{display:flex;flex-direction:column;gap:8px}
+.v2-row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;background:var(--s);border:1px solid var(--ln);border-radius:14px;text-align:left;color:var(--ink)}
+.v2-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--s2);color:var(--ac)}
+.v2-ic.warn{background:var(--nob);color:var(--no)}
+.v2-tx{flex:1;min-width:0}.v2-tx b{display:block;font-size:15px;font-weight:600}.v2-tx small{display:block;font-size:12.5px;color:var(--mu);margin-top:1px}
+.v2-pill{font-size:13px;background:var(--nob);color:var(--no);padding:4px 10px;border-radius:12px}
+.v2-cont{border-color:var(--ac)}
+.v2-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.v2-tile{display:flex;flex-direction:column;gap:6px;min-height:72px;padding:10px 12px;text-align:left;background:var(--s);border:1px solid var(--ln);border-radius:14px;color:var(--ink)}
+.v2-tile b{font-size:13.5px;font-weight:600}.v2-tile small{font-size:11.5px;color:var(--mu)}
+.v2-tile i{display:block;height:5px;border-radius:3px;background:var(--s2);overflow:hidden}.v2-tile u{display:block;height:5px;border-radius:3px;background:var(--ac);text-decoration:none}
+/* big thumb-zone button, sits just above the tab bar */
+.v2-cta{position:fixed;left:0;right:0;bottom:calc(var(--tab,64px) + env(safe-area-inset-bottom));z-index:11;padding:10px 16px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.v2-go{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:640px;margin:0 auto;min-height:56px;padding:0 20px;border:0;border-radius:16px;background:var(--ac);color:var(--acx);font-size:16px;font-weight:700}
+.v2-go em{font-style:normal;font-size:13px;font-weight:600;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.18)}
+@media(min-width:800px){.v2-cta{left:248px;bottom:0}.v2-home{max-width:760px}}
+/* quiz bottom bar: compact previous button + mark for review + question list */
+.qbar .qprev{font-size:0;width:52px!important;flex:0 0 52px!important}.qbar .qprev::before{content:'‹';font-size:26px;line-height:1}
+.qbar .qflag{flex:0 0 52px;min-height:50px;display:grid;place-items:center;border:1px solid var(--ln);border-radius:12px;background:var(--s);color:var(--ink)}
+.qbar .qflag.on{background:var(--nob);border-color:var(--no);color:var(--no)}
+.qbar .qpal{display:flex;align-items:center;gap:5px;min-height:50px;padding:0 8px;border:0;background:none;color:var(--ink);font-weight:600}
+.pal-layer{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45)}
+.pal-card{width:100%;max-width:560px;max-height:80vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:var(--s);color:var(--ink);border-radius:20px 20px 0 0}
+.pal-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pal-h span{flex:1;font-size:12.5px;color:var(--mu)}
+.pal-h button{width:44px;height:44px;border:0;border-radius:22px;background:var(--s2);color:var(--ink);font-size:16px}
+.pal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pc{min-height:48px;border-radius:12px;border:1.5px solid var(--ln);background:var(--s);color:var(--ink);font-weight:600;font-size:15px}
+.pc.ans{background:var(--s2);border-color:var(--ac)}.pc.flg{border-color:var(--no);box-shadow:inset 0 -4px 0 var(--no)}.pc.cur{outline:3px solid var(--ac);outline-offset:1px}
+.pal-k{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--mu)}.pal-k span{display:flex;align-items:center;gap:6px}
+.pal-k i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ln);background:var(--s)}.pal-k i.ans{background:var(--s2);border-color:var(--ac)}.pal-k i.flg{border-color:var(--no);box-shadow:inset 0 -3px 0 var(--no)}
+/* update notice */
+.v2-upd{position:fixed;left:12px;right:12px;bottom:calc(var(--tab,64px) + 80px);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:520px;margin:0 auto;padding:10px 14px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px}
+.v2-upd button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--ac);color:var(--acx);font-weight:700}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
