@@ -1,3 +1,9 @@
+# v249 — Coin Centre + Subject Learning Report
+- Added a compact Coin Centre to the full Catalyst app with current balance, daily/7-day earnings, daily practice progress and a clear explanation of existing coin rules.
+- Added a transaction-history view and subject-level analytics: question-bank size, unique questions attempted, attempts, accuracy, correct/wrong answers, due reviews and topic-by-topic breakdown.
+- Added immediate feedback when existing first-time-correct-answer coins are awarded and a single quiz-completion coin summary. No second reward ledger or new client-side coin minting was introduced.
+- Preserved existing question IDs, answer history, coin balance, reward IDs, quiz engine and current UI/navigation.
+
 # v242
 - New Home: one "Start today's session" button, daily goal ring, exam countdown, "Picked for you" rows, subject progress tiles.
 - New question list (palette) and "Mark for review" in every quiz; compact bottom bar; light vibration on answer.
