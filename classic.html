@@ -1384,7 +1384,7 @@ function vHome() {
    <div class="home-basic-tools"><div class="home-dynamic-slot" aria-label="Exam deadline"></div><button type="button" class="sync-indicator sync-action ${user&&cloudSyncState==="synced"?"is-synced":"is-unsynced"}" onclick="manualSync()" aria-label="Sync progress">${user?(cloudSyncState==="synced"?"✓ Synced":"↻ Sync"):"Local"}</button><span class="coin home-basic-coins">🪙 ${Number(S.coins)||0}</span></div>
   </header>
   <section class="home-basic-section"><h2>Choose your subject</h2><div class="home-basic-subjects">
-   <button type="button" class="home-basic-tile math" onclick="openDirectSubject('sp-math')"><span>🧮</span><b>Mathematics</b><small>Chapters and practice</small></button>
+   <button type="button" class="home-basic-tile math" onclick="openDirectSubject('sp-math')"><span>🧮</span><b>Math</b><small>Chapters and practice</small></button>
    <button type="button" class="home-basic-tile english" onclick="openDirectSubject('gold')"><span>📘</span><b>English</b><small>Grammar and vocabulary</small></button>
   </div></section>
   <button type="button" class="home-basic-current" onclick="v='currentaffairs';render();window.scrollTo(0,0)"><span>📰</span><span><b>Current Affairs</b><small>Daily updates and quizzes</small></span><span class="home-arrow">›</span></button>
@@ -1692,7 +1692,8 @@ fetch('questions.json').then(async d=>{
   ['wbpsc_gs_capsule_pack.json','groups'],
   ['static_gk_pack.json','groups'],
   ['english_grammar_20_sets.json','groups'],
-  ['blackbook_ga_mcq_pack.json','groups']
+  ['blackbook_ga_mcq_pack.json','groups'],
+  ['arith2000_pack.json','plain']
  ];
  const loaded=await Promise.allSettled(packs.map(([url])=>fetch(url).then(r=>{if(!r.ok)throw Error(url+' unavailable');return r.json()})));
  loaded.forEach((res,i)=>{
@@ -1701,7 +1702,7 @@ fetch('questions.json').then(async d=>{
   if(p.groups)GR=GR.concat(p.groups);
   if(p.u)PU=p.u;
   if(packs[i][1]==='math'){
-   const mg={id:'sp-math',name:'Mathematics · Arithmetic (Formulas + MCQs)',icon:'🧮',special:true};
+   const mg={id:'sp-math',name:'Math',icon:'🧮',special:true};
    const fi=GR.findIndex(g=>g.special);GR.splice(fi<0?GR.length:fi,0,mg);
   }
  });
