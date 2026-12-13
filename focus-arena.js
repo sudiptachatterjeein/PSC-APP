@@ -35,6 +35,7 @@ function open(min){
   F={min,end:Date.now()+min*6e4,breaks:0,away:0,ov};
   ov.innerHTML='<div class="fa-ring" id="fa-ring"><b id="fa-t"></b></div><p id="fa-m">Phone down. Only this app. Every second counts toward your rank.</p><button class="btn o" id="fa-q">Give up</button>';
   document.body.append(ov);document.body.classList.add('fa-on');
+  try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch{}
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}catch{}
   ov.querySelector('#fa-q').onclick=()=>stop(false);F.tk=setInterval(tick,500);tick();
 }
@@ -46,6 +47,7 @@ function tick(){
 }
 function stop(done){
   if(!F)return;clearInterval(F.tk);F.ov.remove();document.body.classList.remove('fa-on');try{wl&&wl.release()}catch{}
+  try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch{}
   const h=H(),f=F;F=null;
   if(done){const clean=!f.breaks,xp=Math.round(f.min*2*(clean?1.5:1));h.xp+=xp;h.fm[key(Date.now())]=today()+f.min;
     toast((clean?'🧘 Clean focus! ':'✅ Session done. ')+'+'+xp+' XP · '+f.min+' min');keep()}
