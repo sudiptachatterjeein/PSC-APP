@@ -1,16 +1,26 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PSC Quiz</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <style>
-:root{--bg:#fff;--s:#f3f4f6;--tx:#111827;--mu:#5b6472;--ac:#1d4ed8;--on:#fff}
-[data-t=soft]{--bg:#eef1f4;--s:#fff;--tx:#1c2430;--ac:#0f766e}
-[data-t=black]{--bg:#000;--s:#141414;--tx:#f2f2f2;--mu:#a3a3a3;--ac:#4ade80;--on:#000}
-[data-t=night]{--bg:#12151c;--s:#1e232d;--tx:#e8ebf1;--mu:#9aa4b5;--ac:#8ab4ff;--on:#0b0f17}
+:root{--bg:#fff;--s:#f4f6fa;--ln:#dde2ec;--tx:#141a2a;--mu:#5d667a;--ac:#2f3fbf;--on:#fff}
+[data-t=soft]{--bg:#e9edf0;--s:#fff;--ln:#d3dadf;--tx:#1b2530;--ac:#0d6b63}
+[data-t=black]{--bg:#000;--s:#111;--ln:#2a2a2a;--tx:#f2f2f2;--mu:#a3a3a3;--ac:#5ee08f;--on:#000}
+[data-t=night]{--bg:#11141c;--s:#1b202c;--ln:#2e3546;--tx:#e8ebf2;--mu:#9ba5b8;--ac:#8fb2ff;--on:#0b0f18}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
-button,a.b{font:inherit;color:inherit;background:var(--s);border:2px solid transparent;border-radius:10px;padding:12px 14px;width:100%;text-align:left;margin:4px 0;display:block;text-decoration:none;cursor:pointer}
-button.p{background:var(--ac);color:var(--on);font-weight:600}small{color:var(--mu);display:block}button.p small{color:var(--on)}
-.r{display:flex;gap:8px}.r>*{text-align:center}h1{font-size:20px;margin:8px 0}
-.ok{border-color:#16a34a}.no{border-color:#dc2626}
-progress{width:100%;height:6px;accent-color:var(--ac)}
+main{max-width:620px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+button,a.b,input{font:inherit;color:inherit;background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:13px 15px;width:100%;text-align:left;display:block;margin:8px 0;text-decoration:none}
+button,a.b{cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h1{font-size:24px;margin:6px 0 14px;letter-spacing:-.02em}h2{font-size:15px;margin:24px 0 4px}small{display:block;color:var(--mu)}
+.p{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}.p small{color:var(--on)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g>*{margin:0;min-height:84px}
+progress{display:block;width:100%;height:5px;border:0;border-radius:9px;margin-top:8px;appearance:none;background:var(--ln);overflow:hidden}
+progress::-webkit-progress-bar{background:var(--ln)}progress::-webkit-progress-value{background:var(--ac)}progress::-moz-progress-bar{background:var(--ac)}
+.q{font-size:19px;font-weight:600;white-space:pre-line;margin:18px 0}
+.o{display:flex;gap:12px;align-items:center}.o i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--mu);display:grid;place-items:center;font:600 13px system-ui}
+.ok{border:2px solid #16a34a}.ok i{background:#16a34a;border-color:#16a34a;color:#fff}.no{border:2px solid #dc2626}.no i{background:#dc2626;border-color:#dc2626;color:#fff}
+.ex{border-left:3px solid var(--ac);padding:4px 12px;white-space:pre-line}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--ln);display:flex;gap:10px;justify-content:center;padding:4px 16px env(safe-area-inset-bottom)}nav button{max-width:300px;text-align:center}
+.t{display:flex;gap:10px;justify-content:flex-end}.t button{width:30px;height:30px;border-radius:50%;padding:0;margin:0;border:2px solid var(--mu)}
+.t .on{outline:3px solid var(--ac);outline-offset:2px}
+.h{display:flex;gap:10px;align-items:center}.h button{width:auto}.h input{width:90px;margin-left:auto}
 </style></head><body><main id="v">Loading…</main><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'White',soft:'Soft grey',black:'Black',night:'Night'};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -26,33 +36,40 @@ function add(p){(p.groups||[]).forEach(g=>groups[g.id]=g.name);(p.cats||[]).forE
 const name=c=>E((cats[c]?.name||c).replace(/\s*\(\d+\)$/,''));
 const st=c=>S.lite.t[c]||(S.lite.t[c]={at:'',a:{}});
 function index(c){const l=Q[c],s=st(c);let i=l.findIndex(q=>id(q)===s.at);if(i<0){i=l.findIndex(q=>!done.has(id(q)));if(i<0)i=0}return i}
-const row=c=>`<button data-go="t/${E(c)}">${name(c)}<small>Question ${index(c)+1} of ${Q[c].length}</small></button>`;
+const got=c=>{const a=st(c).a;return Q[c].filter(q=>a[id(q)]!=null).length};
+const row=c=>`<button data-go="t/${E(c)}">${name(c)}<small>${got(c)} of ${Q[c].length} answered</small><progress max="${Q[c].length}" value="${got(c)}"></progress></button>`;
+const SW={white:'#fff',soft:'#d3dadf',black:'#000',night:'#1b202c'};
 let loading=true;
 function render(){
  const [v,...rest]=decodeURIComponent(location.hash.slice(1)).split('/'),x=rest.join('/');
  const ids=Object.keys(Q),gs=c=>cats[c]?.g||'other';
- const back='<button data-go="">‹ Home</button>';
- if(v==='g'){$.innerHTML=back+`<h1>${E(groups[x]||x)}</h1>`+ids.filter(c=>gs(c)===x).map(row).join('');return}
- if(v==='t'){if(!Q[x]){$.innerHTML=back+(loading?'Loading topic…':'Topic not found.');return}
+ if(v==='g'){$.innerHTML=`<div class="h"><button data-go="">‹ Home</button></div><h1>${E(groups[x]||x)}</h1><input type="search" placeholder="Search topics" aria-label="Search topics" data-g="${E(x)}"><div id="l">${ids.filter(c=>gs(c)===x).map(row).join('')}</div>`;return}
+ if(v==='t'){if(!Q[x]){$.innerHTML='<button data-go="">‹ Home</button>'+(loading?'Loading topic…':'Topic not found.');return}
   const l=Q[x],i=index(x),q=l[i],s=st(x),ch=s.a[id(q)],d=ch!=null,ex=q.explanation||q.ex?.[q.a]||'';
   if(S.lite.last!==x||s.at!==id(q)){S.lite.last=x;s.at=id(q);save()}
-  $.innerHTML=`<button data-go="g/${E(gs(x))}">‹ ${name(x)}</button><small>Question ${i+1} of ${l.length}</small><progress max="${l.length}" value="${i+1}"></progress><h1 style="white-space:pre-line">${E(q.q)}</h1>`+
-  q.o.map((o,k)=>`<button data-pick="${k}" class="${d?(k===q.a?'ok':k===ch?'no':''):''}">${d&&k===q.a?'✓ ':d&&k===ch?'✗ ':''}${E(o)}</button>`).join('')+
-  (d&&ex?`<p>${E(ex)}</p>`:'')+`<div class="r"><button data-step="-1">Previous</button><button class="p" data-step="1">Next</button></div><button data-restart>Start this topic again</button>`;return}
- const last=S.lite.last,G=[...new Set(ids.map(gs))];
- $.innerHTML='<h1>PSC Quiz</h1>'+(Q[last]?`<button class="p" data-go="t/${E(last)}">Continue: ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
- G.map(g=>`<button data-go="g/${E(g)}">${E(groups[g]||g)}<small>${ids.filter(c=>gs(c)===g).length} topics</small></button>`).join('')+
- (loading?'<small>Loading more topics…</small>':'')+
- '<h1>Theme</h1><div class="r">'+Object.entries(TH).map(([k,n])=>`<button data-theme="${k}">${n}</button>`).join('')+'</div><a class="b" href="/full.html">Old full app<small>Mock tests, sign in, sync, revision</small></a>';
+  const right=l.filter(z=>s.a[id(z)]===z.a).length;
+  $.innerHTML=`<div class="h"><button data-go="g/${E(gs(x))}">‹ Topics</button><input type="number" inputmode="numeric" min="1" max="${l.length}" value="${i+1}" aria-label="Jump to question number" data-jump><span>of ${l.length}</span></div><small>${name(x)}. ${right} correct of ${got(x)} answered.</small><progress max="${l.length}" value="${i+1}"></progress><div class="q">${E(q.q)}</div>`+
+  q.o.map((o,k)=>`<button data-pick="${k}" class="o ${d?(k===q.a?'ok':k===ch?'no':''):''}"><i>${d&&k===q.a?'✓':d&&k===ch?'✗':'ABCDEF'[k]||k+1}</i><span>${E(o)}</span></button>`).join('')+
+  (d&&ex?`<p class="ex">${E(ex)}</p>`:'')+`<button data-restart>Start this topic again</button><nav><button data-step="-1">Previous</button><button class="p" data-step="1">Next</button></nav>`;return}
+ const last=S.lite.last,G=[...new Set(ids.map(gs))],day=t=>new Date(t).toDateString(),n=S.answerLog.filter(a=>day(a.t)===day(Date.now())).length,goal=+S.dailyGoal||50;
+ $.innerHTML='<div class="t">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" style="background:${SW[k]}" class="${document.documentElement.dataset.t===k?'on':''}" aria-label="${m} theme"></button>`).join('')+'</div><h1>PSC Quiz</h1>'+
+ `<small>Today: ${n} of ${goal} questions</small><progress max="${goal}" value="${n}"></progress>`+
+ (Q[last]?`<button class="p" data-go="t/${E(last)}">Continue ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
+ '<h2>Subjects</h2><div class="g">'+G.map(g=>`<button data-go="g/${E(g)}">${E(groups[g]||g)}<small>${ids.filter(c=>gs(c)===g).length} topics</small></button>`).join('')+'</div>'+
+ (loading?'<small>Loading more topics…</small>':'')+'<h2>More</h2><a class="b" href="/full.html">Old full app<small>Mock tests, sign in, sync, revision</small></a>';
 }
 $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=decodeURIComponent(location.hash.slice(3));
  if(d.go!=null){location.hash=d.go;return}
- if(d.theme){theme(d.theme);return}
+ if(d.theme){theme(d.theme);render();return}
  const s=st(x),l=Q[x],i=index(x),q=l[i];
  if(d.pick!=null){if(s.a[id(q)]!=null)return;const k=+d.pick,ok=k===q.a;s.a[id(q)]=k;if(!done.has(id(q))){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(ok)S.correct=(+S.correct||0)+1;S.answerLog=S.answerLog.concat({t:Date.now(),correct:ok,questionId:id(q)}).slice(-2000)}
  else if(d.step){s.at=id(l[Math.max(0,Math.min(l.length-1,i+ +d.step))]);scrollTo(0,0)}
  else if('restart'in d){if(b.textContent!=='Tap again to restart'){b.textContent='Tap again to restart';return}S.lite.t[x]={at:id(l[0]),a:{}}}
  save();render()};
+$.oninput=e=>{const g=e.target.dataset.g;if(g==null)return;const t=e.target.value.toLowerCase();document.getElementById('l').innerHTML=Object.keys(Q).filter(c=>(cats[c]?.g||'other')===g&&name(c).toLowerCase().includes(t)).map(row).join('')||'<small>No topic matches. Try another word.</small>'};
+$.onchange=e=>{if(!('jump'in e.target.dataset))return;const c=decodeURIComponent(location.hash.slice(3)),l=Q[c];st(c).at=id(l[Math.max(0,Math.min(l.length-1,(+e.target.value||1)-1))]);save();render()};
+let X,Y;ontouchstart=e=>{X=e.touches[0].clientX;Y=e.touches[0].clientY};
+ontouchend=e=>{const dx=e.changedTouches[0].clientX-X,dy=e.changedTouches[0].clientY-Y;if(Math.abs(dx)>80&&Math.abs(dy)<50)$.querySelector(`[data-step="${dx<0?1:-1}"]`)?.click()};
 onhashchange=()=>{render();scrollTo(0,0)};
 async function get(f){const z=f==='boundary_lines_101_pack',r=await fetch('/'+f+(z?'.json.gz.b64':'.json'));if(!r.ok)throw 0;if(!z)return r.json();
  const u=Uint8Array.from(atob((await r.text()).trim()),c=>c.charCodeAt(0));return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}
