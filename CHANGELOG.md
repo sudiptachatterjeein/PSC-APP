@@ -1,5 +1,13 @@
 # PSC-APP — Consolidated Change Log
 
+## v235 — 2026-12-13 · WBPSC exam simulator + smart revision
+
+- Added a configurable WBPSC-style mock simulator: choose subject/topic, 25/50/100/200 questions and duration; default practice marking is +1/−0.25/0.
+- Added a computer-based test question palette with answered/unanswered/marked-for-review states, jump navigation, clear response, submit confirmation and keyboard shortcuts (M to mark, C to clear).
+- Saved marked question IDs with completed mock history. Existing mock scoring, answer records, question IDs and progress format are retained.
+- Improved spaced revision intervals to 1, 3, 7, 15 and 30 days, with Again/Hard/Good/Easy recall ratings; added home and Review dashboard entry points for due revision and mistakes.
+- Added `wbpsc-exam-revision.js`; service-worker cache bumped to v235.
+
 **Release series:** Catalyst / PSC-APP v107–v118  
 **Consolidated on:** 9 December 2026  
 **Branch:** `main`
