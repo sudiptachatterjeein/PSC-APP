@@ -1,5 +1,12 @@
 # Catalyst — Android-installable PWA
 
+## v235 — WBPSC Exam Simulator & Smart Revision
+- Home now includes a WBPSC exam simulator entry point. Configure syllabus/topic, question count (25–200) and duration (10–240 minutes).
+- Exam screen adds a question palette, answered/unanswered/review states, mark-for-review, clear-response and submit controls. Keyboard shortcuts: `M` mark for review, `C` clear response, `1`–`4` answer, arrows navigate.
+- Practice and mock answers feed the smart revision schedule. Recall intervals: 1, 3, 7, 15 and 30 days; Again resets to 1 day, while Hard/Good/Easy adjust progression.
+- Default mock marking in this practice simulator is +1/−0.25/0; this is configurable in the simulator description and is not presented as a universal WBPSC rule.
+- Existing question IDs, saved progress, account sync and prior mock records are preserved. Service-worker cache: `psc-quiz-arena-v235`.
+
 ## v204 — English Error Correction Rulebook expansion
 - Expanded the searchable English Hub rulebook from 20 to **21 chapters**, adding 25 high-frequency competitive-exam grammar rules with incorrect/correct sentence pairs.
 - Renamed the Rules tab to **Error Rules** and added a live chapter/rule count at the top of the rulebook.
