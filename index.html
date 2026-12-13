@@ -8,7 +8,7 @@
 main{max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
 h1,h2,.d{font-family:'Bricolage Grotesque','Hind Siliguri',system-ui,sans-serif;line-height:1.15}h1{font-size:28px;margin:6px 0 14px}h2{font-size:18px;margin:26px 0 8px}
 button,input,.c,.ex,.q{font:inherit;color:inherit;background:var(--s);border:1.5px solid var(--ln);border-radius:14px;padding:13px 15px;margin:8px 0;width:100%;text-align:left;display:block}
-button{cursor:pointer}button:active{transform:scale(.99)}:focus-visible{outline:3px solid var(--om);outline-offset:2px}small{display:block;color:var(--mu)}
+a.c{text-decoration:none}button{cursor:pointer}button:active{transform:scale(.99)}:focus-visible{outline:3px solid var(--om);outline-offset:2px}small{display:block;color:var(--mu)}
 .p{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}.p small{color:inherit}
 progress{display:block;width:100%;height:6px;border:0;border-radius:9px;margin-top:8px;appearance:none;background:var(--ln);overflow:hidden}progress::-webkit-progress-bar{background:var(--ln)}progress::-webkit-progress-value{background:var(--om)}progress::-moz-progress-bar{background:var(--om)}
 .h{display:flex;gap:10px;align-items:center}.h button{width:auto}.h h1{margin:0}.h input{width:90px;margin-left:auto}.h b{margin-left:auto;font-size:19px;font-variant-numeric:tabular-nums}
@@ -139,7 +139,7 @@ function render(){
  if(v==='s'){$.innerHTML='<h1>Subjects</h1>'+tiles+navbar('s');return}
  if(v==='r'){const w=ids.flatMap(c=>Q[c].filter(q=>{const k=st(c).a[id(q)];return k!=null&&k!==q.a})).slice(0,50);$.innerHTML='<h1>Review mistakes</h1>'+(w.map(q=>`<div class="c">${E(q.q)}<small>Correct: ${E(q.o[q.a])}</small></div>`).join('')||'<p>No mistakes to review yet.</p>')+navbar('r');return}
  if(v==='b'){const l=Object.keys(S.stars||{}).filter(k=>S.stars[k]&&B[k]);$.innerHTML='<h1>Saved questions</h1>'+(l.map(k=>`<div class="c">${E(B[k].q)}<small>Correct: ${E(B[k].o[B[k].a])}</small></div><button data-star="${E(k)}">Remove from saved</button>`).join('')||'<p>Tap “Save question” while practising to keep it here.</p>')+navbar('b');return}
- if(v==='g'){$.innerHTML=`<div class="h"><button data-go="">‹ Home</button></div><h1>${E(groups[x]||x)}</h1><input type="search" placeholder="Search topics" aria-label="Search topics" data-g="${E(x)}"><div id="l">${ids.filter(c=>gs(c)===x).sort((a,b)=>b.startsWith('a2k')-a.startsWith('a2k')).map(row).join('')}</div>`;return}
+ if(v==='g'){$.innerHTML=`<div class="h"><button data-go="">‹ Home</button></div><h1>${E(groups[x]||x)}</h1>${x==='sp-math'?'<a class="c" href="/reading-pdfs/WBPSC_Clerkship_Top_2000_Arithmetic_Complete_Focus_WBCS.pdf" target="_blank" rel="noopener">Read the book (PDF)<small>Top 2000 Arithmetic · Q.1–2000 · 304 pages · questions, answer keys and solutions</small></a>':''}<input type="search" placeholder="Search topics" aria-label="Search topics" data-g="${E(x)}"><div id="l">${ids.filter(c=>gs(c)===x).sort((a,b)=>b.startsWith('a2k')-a.startsWith('a2k')).map(row).join('')}</div>`;return}
  if(v==='t'){if(!Q[x]){$.innerHTML='<button data-go="">‹ Home</button>'+(loading?'Loading topic…':'Topic not found.');return}
   const l=Q[x],i=index(x),q=l[i],s=st(x),ch=s.a[id(q)],d=ch!=null,ex=q.explanation||q.ex?.[q.a]||'';
   if(S.lite.last!==x||s.at!==id(q)){S.lite.last=x;s.at=id(q);save()}
