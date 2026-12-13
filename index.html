@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#f7f6fe"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PSC Quiz</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <style>
-:root{--bg:#f6f7fc;--s:#fff;--ln:#dcdff0;--tx:#161d4f;--mu:#565c85;--ac:#2b37b8;--on:#fff;--om:#d22f66;--hl:#ffd23f;--ok:#12855a;--no:#c92a2a}
+:root{--bg:#f6f7fb;--s:#fff;--ln:#e2e8f0;--tx:#0f172a;--mu:#475569;--ac:#4338ca;--on:#fff;--om:#4338ca;--hl:#ffd23f;--ok:#15803d;--no:#b91c1c}
 [data-t=soft]{--bg:#e9edef;--s:#f9fbfb;--ln:#ced8dc;--tx:#1b2b33;--mu:#4d626b;--ac:#14606e}
-[data-t=black]{--bg:#000;--s:#111218;--ln:#2a2c3a;--tx:#f1f2fa;--mu:#a3a7c0;--ac:#9aa5ff;--on:#080b2a;--om:#ff6b9d;--ok:#4ade9f;--no:#ff7b7b}
-[data-t=night]{--bg:#10142e;--s:#1a1f41;--ln:#30366a;--tx:#eef0ff;--mu:#abb0d8;--ac:#a7b0ff;--on:#10142e;--om:#ff77a6;--ok:#4ade9f;--no:#ff8585}
+[data-t=black]{--bg:#000;--s:#111218;--ln:#2a2c3a;--tx:#f1f2fa;--mu:#a3a7c0;--ac:#9aa5ff;--on:#080b2a;--om:#a5b4fc;--ok:#4ade9f;--no:#ff7b7b}
+[data-t=night]{--bg:#10142e;--s:#1a1f41;--ln:#30366a;--tx:#eef0ff;--mu:#abb0d8;--ac:#a7b0ff;--on:#10142e;--om:#a5b4fc;--ok:#4ade9f;--no:#ff8585}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 'Hind Siliguri',system-ui,sans-serif}
 main{max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
 h1,h2,.d{font-family:'Bricolage Grotesque','Hind Siliguri',system-ui,sans-serif;line-height:1.15}h1{font-size:28px;margin:6px 0 14px}h2{font-size:18px;margin:26px 0 8px}
@@ -21,6 +21,12 @@ progress{display:block;width:100%;height:6px;border:0;border-radius:9px;margin-t
 .sel i{background:var(--tx);border-color:var(--tx);color:var(--s)}.sel{border-color:var(--tx)}.ok{border-color:var(--ok)}.ok i{background:var(--ok);border-color:var(--ok);color:var(--s)}.no{border-color:var(--no)}.no i{background:var(--no);border-color:var(--no);color:var(--s)}
 .ex,.c{white-space:pre-line}
 nav{position:fixed;inset:auto 0 0;background:var(--s);border-top:1px solid var(--ln);display:flex;gap:6px;justify-content:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}nav button{max-width:180px;margin:0;border:0;text-align:center;font-weight:600}nav .on{background:var(--ac);color:var(--on)}
+.dn{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--s));font-weight:700}.dn small{color:color-mix(in srgb,var(--ok) 70%,var(--tx));font-weight:600}.dn progress::-webkit-progress-value{background:var(--ok)}.dn progress::-moz-progress-bar{background:var(--ok)}
+button,input,.c,.ex,.q{border-width:1px;border-radius:16px;padding:14px 16px}main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}h1{font-size:26px}
+nav{gap:2px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0f172a14}nav button{flex:1;font-size:12px;padding:10px 2px;border-radius:12px}
+.rs{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));width:auto;margin:0;z-index:5;display:flex;justify-content:space-between;background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700;box-shadow:0 6px 18px #0f172a33}
+.feat{background:#1e1b4b;border-radius:20px}.feat progress::-webkit-progress-value{background:#a5b4fc}.feat progress::-moz-progress-bar{background:#a5b4fc}.feat .h .y{background:#fff;border-color:#fff;color:#312e81}
+.pal{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 0}.pal button{width:30px;height:30px;padding:0;margin:0;border-radius:8px;font-size:11px;font-weight:700;text-align:center;background:var(--ln);color:var(--mu)}.pal .a{background:var(--ok);border-color:var(--ok);color:var(--s)}.pal .w{background:var(--s);border-color:var(--no);color:var(--no)}.pal .c{outline:2px solid var(--ac);outline-offset:1px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'White',soft:'Soft grey',black:'Black',night:'Night'};
@@ -37,10 +43,12 @@ function add(p){(p.groups||[]).forEach(g=>{if(g.id!=='sp-math')groups[g.id]=g.na
  (p.qs||[]).forEach(q=>{if(!q||!q.q||!q.o||!(q.a>=0&&q.a<q.o.length))return;const k=q.c+'|'+q.q+'|'+q.o[q.a];if(seen.has(k))return;seen.add(k);B[id(q)]=q;(Q[q.c]=Q[q.c]||[]).push(q)})}
 const name=c=>E((cats[c]?.name||c).replace(/\s*\(\d+\)$/,''));
 const st=c=>S.lite.t[c]||(S.lite.t[c]={at:'',a:{}});
-function index(c){const l=Q[c],s=st(c);let i=l.findIndex(q=>id(q)===s.at);if(i<0){i=l.findIndex(q=>!done.has(id(q)));if(i<0)i=0}return i}
+const ORD={};
+function qs(c){const l=Q[c],s=st(c);let o=ORD[c];if(!o||o.n!==l.length){const u=l.filter(q=>s.a[id(q)]==null),w=l.filter(q=>s.a[id(q)]!=null);o=ORD[c]={n:l.length,k:[...u,...w].map(id)};if(u.length)s.at=id(u[0])}return o.k.map(k=>B[k])}
+function index(c){const l=qs(c),s=st(c),i=l.findIndex(q=>id(q)===s.at);return i<0?0:i}
 const got=c=>{const a=st(c).a;return Q[c].filter(q=>a[id(q)]!=null).length};
-const row=c=>`<button data-go="t/${E(c)}">${name(c)}<small>${got(c)} of ${Q[c].length} answered</small><progress max="${Q[c].length}" value="${got(c)}"></progress></button>`;
-const navbar=on=>'<nav>'+[['','Home'],['s','Subjects'],['r','Mistakes'],['b','Saved']].map(([h,n])=>`<button data-go="${h}" class="${on===h?'on':''}">${n}</button>`).join('')+'</nav>';
+const row=c=>{const n=Q[c].length,g=got(c),ok=g>=n;return `<button data-go="t/${E(c)}"${ok?' class="dn"':''}>${ok?'✓ ':''}${name(c)}<small>${ok?'Completed · '+n+' of '+n+' answered':g+' of '+n+' answered'}</small><progress max="${n}" value="${g}"></progress></button>`};
+const navbar=on=>{const L=S.lite.last,r=Q[L]&&on!==''?`<button class="rs" data-go="t/${E(L)}"><span>Resume · ${name(L)} · Q${index(L)+1}</span><span>›</span></button>`:'';return r+'<nav>'+[['','Home'],['s','Subjects'],['p','Progress'],['r','Mistakes'],['b','Saved']].map(([h,n])=>`<button data-go="${h}" class="${on===h?'on':''}">${n}</button>`).join('')+'</nav>'};
 const opt=(o,k,cls,mark,attr)=>`<button ${attr}="${k}" class="o ${cls}"><i>${mark||'ABCDEF'[k]||k+1}</i><span>${E(o)}</span></button>`;
 const clock=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 if(S.lite.test&&!S.lite.test.done)S.lite.test.paused=true;
@@ -137,16 +145,17 @@ function render(){
  if(v==='x'){$.innerHTML=testView();return}
  const G0=[...new Set(ids.map(gs))].sort((a,b)=>(b==='sp-math')-(a==='sp-math')),tiles='<div class="g">'+G0.map((g,i)=>`<button data-go="g/${E(g)}">${E(groups[g]||g)}<small>${ids.filter(c=>gs(c)===g).length} topics</small></button>`).join('')+'</div>';
  if(v==='s'){$.innerHTML='<h1>Subjects</h1>'+tiles+navbar('s');return}
+ if(v==='p'){const rw=ids.map(c=>{const a=st(c).a,n=got(c);return{c,n,r:Q[c].filter(q=>a[id(q)]===q.a).length}}).filter(o=>o.n),T=rw.reduce((t,o)=>t+o.n,0),R=rw.reduce((t,o)=>t+o.r,0);rw.sort((a,b)=>a.r/a.n-b.r/b.n);$.innerHTML=`<h1>Progress</h1><div class="p c">Overall accuracy<b style="display:block;font-size:34px">${T?Math.round(R/T*100):0}%</b><small>${R} correct of ${T} answered</small></div><h2>Weakest topics first</h2>`+(rw.map(o=>{const k=Math.round(o.r/o.n*100);return `<button data-go="t/${E(o.c)}">${name(o.c)}<small>${k}% correct · ${o.r} of ${o.n}</small><progress max="100" value="${k}"></progress></button>`}).join('')||'<p>Answer some questions to see your accuracy here.</p>')+navbar('p');return}
  if(v==='r'){const w=ids.flatMap(c=>Q[c].filter(q=>{const k=st(c).a[id(q)];return k!=null&&k!==q.a})).slice(0,50);$.innerHTML='<h1>Review mistakes</h1>'+(w.map(q=>`<div class="c">${E(q.q)}<small>Correct: ${E(q.o[q.a])}</small></div>`).join('')||'<p>No mistakes to review yet.</p>')+navbar('r');return}
  if(v==='b'){const l=Object.keys(S.stars||{}).filter(k=>S.stars[k]&&B[k]);$.innerHTML='<h1>Saved questions</h1>'+(l.map(k=>`<div class="c">${E(B[k].q)}<small>Correct: ${E(B[k].o[B[k].a])}</small></div><button data-star="${E(k)}">Remove from saved</button>`).join('')||'<p>Tap “Save question” while practising to keep it here.</p>')+navbar('b');return}
- if(v==='g'){$.innerHTML=`<div class="h"><button data-go="">‹ Home</button></div><h1>${E(groups[x]||x)}</h1>${x==='sp-math'?'<a class="c" href="/reading-pdfs/WBPSC_Clerkship_Top_2000_Arithmetic_Complete_Focus_WBCS.pdf" target="_blank" rel="noopener">Read the book (PDF)<small>Top 2000 Arithmetic · Q.1–2000 · 304 pages · questions, answer keys and solutions</small></a>':''}<input type="search" placeholder="Search topics" aria-label="Search topics" data-g="${E(x)}"><div id="l">${ids.filter(c=>gs(c)===x).sort((a,b)=>b.startsWith('a2k')-a.startsWith('a2k')).map(row).join('')}</div>`;return}
+ if(v==='g'){$.innerHTML=`<div class="h"><button data-go="">‹ Home</button></div><h1>${E(groups[x]||x)}</h1>${x==='sp-math'?'<a class="c" href="/reading-pdfs/WBPSC_Clerkship_Top_2000_Arithmetic_Complete_Focus_WBCS.pdf" target="_blank" rel="noopener">Read the book (PDF)<small>Top 2000 Arithmetic · Q.1–2000 · 304 pages · questions, answer keys and solutions</small></a>':''}<input type="search" placeholder="Search topics" aria-label="Search topics" data-g="${E(x)}"><div id="l">${ids.filter(c=>gs(c)===x).sort((a,b)=>(got(a)>=Q[a].length)-(got(b)>=Q[b].length)||b.startsWith('a2k')-a.startsWith('a2k')).map(row).join('')}</div>`;return}
  if(v==='t'){if(!Q[x]){$.innerHTML='<button data-go="">‹ Home</button>'+(loading?'Loading topic…':'Topic not found.');return}
-  const l=Q[x],i=index(x),q=l[i],s=st(x),ch=s.a[id(q)],d=ch!=null,ex=q.explanation||q.ex?.[q.a]||'';
+  const l=qs(x),i=index(x),q=l[i],s=st(x),ch=s.a[id(q)],d=ch!=null,ex=q.explanation||q.ex?.[q.a]||'';
   if(S.lite.last!==x||s.at!==id(q)){S.lite.last=x;s.at=id(q);save()}
-  const right=l.filter(z=>s.a[id(z)]===z.a).length;
-  $.innerHTML=`<div class="h"><button data-go="g/${E(gs(x))}">‹ Topics</button><input type="number" inputmode="numeric" min="1" max="${l.length}" value="${i+1}" aria-label="Jump to question number" data-jump><span>of ${l.length}</span></div><small>${name(x)}. ${right} correct of ${got(x)} answered.</small><progress max="${l.length}" value="${i+1}"></progress><div class="q">${E(q.q)}</div>`+
+  const right=l.filter(z=>s.a[id(z)]===z.a).length,wr=l.filter(z=>{const k=s.a[id(z)];return k!=null&&k!==z.a}).length,w0=Math.max(0,Math.min(i-15,l.length-30)),pal=l.slice(w0,w0+30).map((z,k)=>{const a=s.a[id(z)],j=w0+k;return `<button data-pal="${j}" class="${a==null?'':a===z.a?'a':'w'}${j===i?' c':''}" aria-label="Question ${j+1}">${j+1}</button>`}).join('');
+  $.innerHTML=`<div class="h"><button data-go="g/${E(gs(x))}">‹ Topics</button><input type="number" inputmode="numeric" min="1" max="${l.length}" value="${i+1}" aria-label="Jump to question number" data-jump><span>of ${l.length}</span></div><small>${name(x)}. ${right} correct of ${got(x)} answered. ${got(x)>=l.length?'Topic complete ✓':(l.length-got(x))+' unattempted left'}</small><progress max="${l.length}" value="${i+1}"></progress><div class="pal">${pal}</div><div class="q">${E(q.q)}</div>`+
   `<button data-star="${E(id(q))}">${S.stars?.[id(q)]?'★ Saved':'☆ Save question'}</button>`+q.o.map((o,k)=>opt(o,k,d?(k===q.a?'ok':k===ch?'no':''):'',d&&k===q.a?'✓':d&&k===ch?'✗':'','data-pick')).join('')+
-  (d&&ex?`<p class="ex">${E(ex)}</p>`:'')+`<button data-x="new">Take a timed test<small>20 questions, 1 minute each</small></button><button data-restart>Start this topic again</button><nav><button data-step="-1">Previous</button><button class="p" data-step="1">Next</button></nav>`;return}
+  (d&&ex?`<p class="ex">${E(ex)}</p>`:'')+`${wr?`<button data-retry>Retry wrong only<small>${wr} wrong answers</small></button>`:''}<button data-x="new">Take a timed test<small>20 questions, 1 minute each</small></button><button data-restart>Start this topic again</button><nav><button data-step="-1">Previous</button><button class="p" data-step="1">Next</button></nav>`;return}
  const last=S.lite.last,day=t=>new Date(t).toDateString(),days=new Set(S.answerLog.map(a=>day(a.t))),n=S.answerLog.filter(a=>day(a.t)===day(Date.now())).length,goal=+S.dailyGoal||50;
  let k=Date.now(),streak=0;if(!days.has(day(k)))k-=864e5;while(days.has(day(k))){streak++;k-=864e5}
  const a2=A2(),tot=a2.reduce((t,c)=>t+Q[c].length,0),gd=a2.reduce((t,c)=>t+got(c),0),next=a2.find(c=>got(c)<Q[c].length)||a2[0],full=Math.min(20,Math.floor(n/goal*20));
@@ -164,16 +173,18 @@ $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,
  if(d.star){S.stars=S.stars||{};S.stars[d.star]=S.stars[d.star]?0:Date.now();save();render();return}
  if(d.go!=null){location.hash=d.go;return}
  if(d.theme){theme(d.theme);render();return}
- const s=st(x),l=Q[x],i=index(x),q=l[i];
+ const s=st(x),l=qs(x),i=index(x),q=l[i];
  if(d.pick!=null){if(s.a[id(q)]!=null)return;const k=+d.pick,ok=k===q.a;s.a[id(q)]=k;if(!done.has(id(q))){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(ok)S.correct=(+S.correct||0)+1;S.answerLog=S.answerLog.concat({t:Date.now(),correct:ok,questionId:id(q)}).slice(-2000)}
  else if(d.step){s.at=id(l[Math.max(0,Math.min(l.length-1,i+ +d.step))]);scrollTo(0,0)}
- else if('restart'in d){if(b.textContent!=='Tap again to restart'){b.textContent='Tap again to restart';return}S.lite.t[x]={at:id(l[0]),a:{},r:Date.now()}}
+ else if(d.pal!=null){s.at=id(l[+d.pal]);scrollTo(0,0)}
+ else if('retry'in d){const w=l.filter(z=>{const k=s.a[id(z)];return k!=null&&k!==z.a}).map(id);if(!w.length)return;w.forEach(k=>delete s.a[k]);ORD[x]={n:l.length,k:[...w,...l.map(id).filter(k=>!w.includes(k))]};s.at=w[0];scrollTo(0,0)}
+ else if('restart'in d){if(b.textContent!=='Tap again to restart'){b.textContent='Tap again to restart';return}S.lite.t[x]={at:id(Q[x][0]),a:{},r:Date.now()};delete ORD[x]}
  save();render()};
 $.oninput=e=>{if('find'in e.target.dataset){const t=e.target.value.trim().toLowerCase(),r=t.length<3?[]:Object.values(B).filter(q=>q.q.toLowerCase().includes(t)).slice(0,20);document.getElementById('found').innerHTML=r.map(q=>`<div class="c">${E(q.q)}<small>Correct: ${E(q.o[q.a])}</small></div>`).join('')||(t.length<3?'':'<small>No question matches. Try another word.</small>');return}const g=e.target.dataset.g;if(g==null)return;const t=e.target.value.toLowerCase();document.getElementById('l').innerHTML=Object.keys(Q).filter(c=>(cats[c]?.g||'other')===g&&name(c).toLowerCase().includes(t)).map(row).join('')||'<small>No topic matches. Try another word.</small>'};
-$.onchange=e=>{if(!('jump'in e.target.dataset))return;const c=decodeURIComponent(location.hash.slice(3)),l=Q[c];st(c).at=id(l[Math.max(0,Math.min(l.length-1,(+e.target.value||1)-1))]);save();render()};
+$.onchange=e=>{if(!('jump'in e.target.dataset))return;const c=decodeURIComponent(location.hash.slice(3)),l=qs(c);st(c).at=id(l[Math.max(0,Math.min(l.length-1,(+e.target.value||1)-1))]);save();render()};
 let X,Y;ontouchstart=e=>{X=e.touches[0].clientX;Y=e.touches[0].clientY};
 ontouchend=e=>{const dx=e.changedTouches[0].clientX-X,dy=e.changedTouches[0].clientY-Y;if(Math.abs(dx)>80&&Math.abs(dy)<50)$.querySelector(`[data-step="${dx<0?1:-1}"]`)?.click()};
-onhashchange=()=>{render();scrollTo(0,0)};
+onhashchange=()=>{for(const k in ORD)delete ORD[k];render();scrollTo(0,0)};
 async function get(f){const z=f==='boundary_lines_101_pack',r=await fetch('/'+f+(z?'.json.gz.b64':'.json'));if(!r.ok)throw 0;if(!z)return r.json();
  const u=Uint8Array.from(atob((await r.text()).trim()),c=>c.charCodeAt(0));return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}
 (async()=>{try{const list=await get('packs');add(await get(list[0]));render();
