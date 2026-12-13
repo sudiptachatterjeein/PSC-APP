@@ -58,9 +58,10 @@ document.addEventListener('visibilitychange',()=>{
   else if(F.away){const s=Math.round((Date.now()-F.away)/1e3);F.away=0;if(s>=10){F.breaks++;toast('⚠️ You left for '+s+'s — clean bonus lost. Stay with it.')}}
 });
 function pickMin(){
-  const o=document.createElement('div');o.className='fa-sheet';
-  o.innerHTML='<div><b>Choose a focus block</b><div class="fa-ch">'+[15,25,45,60].map(m=>'<button class="btn o" data-m="'+m+'">'+m+' min</button>').join('')+'</div><small>Finish without leaving the app for a 1.5× XP bonus.</small><button class="btn o" data-m="0">Cancel</button></div>';
-  o.onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(m===undefined&&e.target!==o)return;o.remove();if(+m)open(+m)};
+  const o=document.createElement('div');o.className='fa-sheet';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Choose focus duration');
+  o.innerHTML='<div><b>Choose a focus block</b><div class="fa-ch">'+[15,25,45,60].map(m=>'<button type="button" class="btn o" data-m="'+m+'">'+m+' min</button>').join('')+'</div><small>Finish without leaving the app for a 1.5× XP bonus.</small><button type="button" class="btn o" data-m="0">Cancel</button></div>';
+  o.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b){if(e.target===o)o.remove();return}const m=Number(b.dataset.m);o.remove();if(m>0)open(m)});
+  document.addEventListener('keydown',function esc(e){if(e.key==='Escape'&&o.isConnected){o.remove();document.removeEventListener('keydown',esc)}});
   document.body.append(o);
 }
 document.addEventListener('click',e=>{

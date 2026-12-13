@@ -1,5 +1,14 @@
 # PSC-APP — Consolidated Change Log
 
+## v236 — 2026-12-13 · Focus Lock + chapter mastery
+
+- Added Focus Lock access directly on the Practice screen, with reliable duration selection for 15, 25, 45 or 60 minutes.
+- A chapter practice round now includes every question in that topic; partial ranges do not count as full-topic rounds.
+- Topic rows turn green after one completed full round and purple after 10 full rounds; progress displays 0–10.
+- Existing historic partial-round counts are not misrepresented as full-topic mastery; new full rounds are tracked separately.
+- Bumped the service-worker cache to v236 and added a syntax check for `focus-arena.js`.
+
+
 ## v235 — 2026-12-13 · WBPSC exam simulator + smart revision
 
 - Added a configurable WBPSC-style mock simulator: choose subject/topic, 25/50/100/200 questions and duration; default practice marking is +1/−0.25/0.
