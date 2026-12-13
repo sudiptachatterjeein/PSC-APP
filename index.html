@@ -41,6 +41,55 @@ main>button[data-go]:first-child,.h button{width:auto;display:inline-block;borde
 .q{background:var(--s);padding:18px;border-radius:22px;border:1.5px solid var(--ln);box-shadow:var(--sh)}
 nav{inset:auto 12px calc(10px + env(safe-area-inset-bottom));max-width:576px;margin:auto;padding:4px 8px;border:1px solid var(--ln);border-radius:30px;box-shadow:0 14px 34px -12px #0007}
 nav button{box-shadow:none;border:0;font-weight:700}nav .on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+
+/* Catalyst root-entry visual refresh v1 — index.html is the installed app's / entrypoint. */
+:root{--bg:#f3f6f4;--s:#fff;--ln:#dfe8e3;--tx:#15251f;--mu:#63736b;--ac:#087f68;--on:#fff;--g1:#087f68;--g2:#145f91;--sh:0 8px 26px rgba(17,55,42,.07)}
+[data-t=soft]{--bg:#eaf0ef;--s:#fff;--ln:#d4e0dd;--tx:#172a29;--mu:#526765;--ac:#087f68;--g1:#087f68;--g2:#145f91}
+[data-t=black]{--bg:#050807;--s:#111916;--ln:#26342e;--tx:#edf7f1;--mu:#9aada3;--ac:#56d6a8;--on:#07130e;--g1:#075c49;--g2:#124d70;--sh:none}
+[data-t=night]{--bg:#101722;--s:#1a2632;--ln:#2b3a48;--tx:#edf3f8;--mu:#a7b6c4;--ac:#7dd3c7;--on:#10211f;--g1:#245b69;--g2:#3b4d86;--sh:0 8px 26px #0004}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 54%),var(--bg);color:var(--tx);font-family:Inter,'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.01em}
+main{max-width:760px;padding:calc(22px + env(safe-area-inset-top)) 18px calc(116px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(24px,4vw,30px);font-weight:800;letter-spacing:-.045em;margin:8px 0 18px}
+h2{font-size:15px;font-weight:800;letter-spacing:.01em;margin:24px 2px 12px;color:var(--mu);text-transform:uppercase}
+button,a.b,input,.c{background:var(--s);color:var(--tx);border:1px solid var(--ln);border-radius:16px;padding:13px 15px;margin:8px 0;box-shadow:var(--sh);transition:transform .14s,border-color .14s,background .14s;line-height:1.4}
+button:active{transform:scale(.985)}
+button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 32%,transparent);outline-offset:2px}
+small{color:var(--mu);font-size:12.5px;line-height:1.45}
+.p{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;border:0;border-radius:16px;box-shadow:0 10px 22px color-mix(in srgb,var(--g1) 24%,transparent);font-weight:750}
+.p small{color:#eafff8}
+.hero{padding:20px;border-radius:22px;gap:17px;margin:16px 0 20px;background:linear-gradient(125deg,var(--g1),var(--g2));box-shadow:0 16px 34px color-mix(in srgb,var(--g1) 20%,transparent)}
+.hero b{font-size:18px;letter-spacing:-.02em}.hero small{font-size:13px}
+.ring{width:72px;height:72px;background:conic-gradient(#fff calc(var(--p)*1%),#ffffff42 0)}
+.ring span{width:58px;height:58px;background:var(--g1);font-size:15px}
+.g{gap:11px}
+.g button,[data-t=black] .g button,[data-t=night] .g button{position:relative;min-height:112px;padding:15px 14px;border:1px solid color-mix(in srgb,#fff 18%,transparent);border-radius:18px;box-shadow:0 8px 20px #10251b12;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;font-size:14px;letter-spacing:-.01em}
+.g button::after{content:'›';position:absolute;right:13px;top:12px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#ffffff25;font-size:20px;font-weight:500}
+.g svg{width:32px;height:32px;padding:6px;margin:0 0 auto;border-radius:11px;background:#ffffff24}
+.g small,.g button small,[data-t=black] .g small,[data-t=night] .g small{margin-top:5px;font-size:11.5px;opacity:.88}
+.g .c0,[data-t] .g .c0{background:linear-gradient(145deg,#176b9b,#244c8c)}
+.g .c1,[data-t] .g .c1{background:linear-gradient(145deg,#bd5b26,#8d3c42)}
+.g .c2,[data-t] .g .c2{background:linear-gradient(145deg,#087f68,#176d69)}
+.g .c3,[data-t] .g .c3{background:linear-gradient(145deg,#914a9e,#5b4b9b)}
+main>button[data-go]:first-child,.h button{border-radius:12px;padding:9px 13px;background:var(--s);font-weight:650}
+.h{gap:8px}.h input{border-radius:12px}
+main> .t{margin-bottom:12px}
+.t button{width:26px;height:26px;border:2px solid var(--ln);box-shadow:none}
+.t .on{outline-color:var(--ac)}
+nav{inset:auto 12px calc(10px + env(safe-area-inset-bottom));max-width:560px;padding:7px;border-radius:18px;background:color-mix(in srgb,var(--s) 94%,transparent);backdrop-filter:blur(18px);border:1px solid var(--ln);box-shadow:0 12px 35px #0002;gap:6px}
+nav button{flex:1;min-height:44px;margin:0;border-radius:12px;background:transparent;color:var(--mu);font-size:13px;text-align:center;padding:9px 6px;box-shadow:none}
+nav .on,nav .p{background:var(--ac);color:var(--on)}
+.q{font-size:18px;line-height:1.65;font-weight:750;border-radius:18px;padding:20px;margin:18px 0;box-shadow:var(--sh)}
+.o{min-height:58px;border-radius:15px;margin:10px 0;gap:12px;padding:13px 15px;box-shadow:none;border:1.5px solid var(--ln)}
+.o i{width:30px;height:30px;background:color-mix(in srgb,var(--ac) 12%,var(--s));color:var(--ac);font-weight:800}
+.o.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--s))}
+.o.ok{border-color:#16a34a}.o.no{border-color:#dc2626}
+progress{height:7px;border-radius:10px}
+.ex{border:1px solid var(--ln);border-radius:16px;line-height:1.65}
+.c{border-radius:15px;line-height:1.6}
+@media(min-width:700px){main{padding-inline:30px}.g{grid-template-columns:repeat(3,minmax(0,1fr))}.g button{min-height:130px!important}}
+@media(max-width:380px){main{padding-inline:12px}.g{gap:8px}.g button{min-height:104px!important;padding:12px}.hero{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'White',soft:'Soft grey',black:'Black',night:'Night'};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
