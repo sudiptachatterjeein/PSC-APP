@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Catalyst</title>
 <meta name="theme-color" content="#f2f3f8">
 <link rel="manifest" href="manifest.json">
@@ -173,6 +173,38 @@ body.quiz-large-text .opt small{font-size:15px}
  .qbar .qpause{width:46px;flex-basis:46px}.qbar .qnext{padding-inline:9px;font-size:14px}
 }
 @media(prefers-reduced-motion:no-preference){.opt,.qbar .btn,.qh .pill{transition:background .15s ease,border-color .15s ease,transform .12s ease}.opt:active,.qbar .btn:active,.qh .pill:active{transform:scale(.985)}}
+</style>
+<style id="psc-mobile-first-css">
+/* PSC mobile-first polish: accessible zoom, thumb-sized controls and safe-area sheets */
+#app,main,#v{min-width:0;max-width:100%;overflow-x:clip}
+button,.btn,[role="button"],input,select,textarea{touch-action:manipulation}
+.pp-card{min-width:0;overflow-wrap:anywhere}
+.pp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pp-actions button{min-width:0;min-height:48px;white-space:normal;line-height:1.25}
+.pp-actions button:first-child:last-child{grid-column:1/-1}
+.pp-kpis>div{min-width:0;overflow-wrap:anywhere}
+.pp-task{flex-wrap:wrap;align-items:center}
+.pp-task>div{flex:1 1 100%;overflow-wrap:anywhere}
+.pp-task button{min-width:44px;min-height:44px;flex:1}
+.pp-wrap{align-items:flex-end;padding:0}
+.pp-dialog{width:100%;max-width:640px;max-height:90dvh;max-height:90vh;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.pp-dialog button{min-height:48px}
+.pp-dialog input,.pp-dialog select,.pp-dialog textarea{min-height:46px;font-size:16px}
+@media(min-width:700px){
+ .pp-wrap{align-items:center;padding:18px}
+ .pp-dialog{width:min(100%,540px);border-radius:18px;padding:20px;max-height:88vh}
+ .pp-task>div{flex:1 1 0}
+ .pp-task button{flex:0 0 auto}
+}
+@media(max-width:360px){
+ main{padding-left:9px;padding-right:9px}
+ .pp-card{padding:11px}
+ .pp-kpis{gap:5px}
+ .pp-kpis>div{padding:7px 4px}
+ .pp-kpis small{font-size:9px}
+ .pp-actions button{padding:9px 7px;font-size:13px}
+ .qh .qhead-actions{gap:4px}
+}
 </style>
 <style id="bilingual-css">
 .qt .bi{display:flex;flex-direction:column;gap:8px;width:100%}
