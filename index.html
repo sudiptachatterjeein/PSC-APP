@@ -66,10 +66,13 @@ h2{font-size:15px;font-weight:700;margin:14px 2px 8px}
 .list button{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;background:var(--s);border:1px solid var(--ln);border-top-width:0;text-align:left}
 .topic-round-badge{display:inline-flex;align-items:center;gap:3px;min-width:42px;justify-content:center;padding:3px 6px;border-radius:999px;background:var(--s2);color:var(--mu);font-size:11px;letter-spacing:0}
 .topic-round-badge b{font-size:14px}.topic-round-badge small{font-size:10px;color:inherit}
-.topic-round-row.completed{background:color-mix(in srgb,#16a34a 12%,var(--s));border-left:4px solid #16a34a}
-.topic-round-row.completed .topic-round-badge{background:#16a34a;color:#fff}
-.topic-round-row.mastered{background:color-mix(in srgb,#a855f7 19%,var(--s));border-left:4px solid #a855f7}
-.topic-round-row.mastered .topic-round-badge{background:#a855f7;color:#fff}
+/* Persistent topic completion colours: green after one full round, purple after ten. */
+.topic-round-row.completed{background:rgba(22,163,74,.16)!important;border-left:5px solid #16a34a!important;color:var(--ink)}
+.topic-round-row.completed .topic-round-badge{background:#16a34a!important;color:#fff!important}
+.topic-round-row.mastered{background:rgba(168,85,247,.20)!important;border-left:5px solid #a855f7!important;color:var(--ink)}
+.topic-round-row.mastered .topic-round-badge{background:#a855f7!important;color:#fff!important}
+.topic-round-row.completed>span:first-child,.topic-round-row.mastered>span:first-child{font-weight:750}
+.topic-round-row .topic-round-badge{flex-shrink:0}
 .fa-practice-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;margin:0 0 12px;border:1px solid var(--ac);border-radius:14px;background:color-mix(in srgb,var(--ac) 10%,var(--s))}
 .fa-practice-entry b,.fa-practice-entry small{display:block}.fa-practice-entry small{font-size:11px;color:var(--mu);margin-top:3px}.fa-practice-entry .btn{width:auto;white-space:nowrap}
 .topic-full-note{padding:12px;border:1px solid var(--ac);border-radius:10px;background:color-mix(in srgb,var(--ac) 10%,var(--s));font-size:13px;font-weight:700}
@@ -705,7 +708,7 @@ function chapterParent(c){
 function renderChapterTopics(cs){
  const groups=new Map();
  cs.forEach(c=>{const p=chapterParent(c),key=p||'@'+c.id;if(!groups.has(key))groups.set(key,{name:p,items:[]});groups.get(key).items.push(c)});
- const button=c=>{const n=chapterAttemptCount(c.id),state=n>=10?'mastered':n>0?'completed':'';return '<button class="topic-round-row '+state+'" data-a="open" data-g="'+esc(P.g)+'" data-t="'+esc(c.id)+'"><span>'+esc(nm(c.name))+'</span><span style="display:flex;align-items:center;gap:8px"><small>'+CNT[c.id]+'</small>'+testTick(n)+'</span></button>'};
+ const button=c=>{const n=chapterAttemptCount(c.id),state=n>=10?'mastered':n>0?'completed':'';const status=n>=10?'Mastered: 10 full rounds completed':n>0?'Completed: '+n+' full round'+(n===1?'':'s'):'Not completed';return '<button class="topic-round-row '+state+'" data-a="open" data-g="'+esc(P.g)+'" data-t="'+esc(c.id)+'" data-rounds="'+n+'" aria-label="'+esc(nm(c.name))+'. '+status+'" title="'+status+'"><span>'+esc(nm(c.name))+'</span><span style="display:flex;align-items:center;gap:8px"><small>'+CNT[c.id]+'</small>'+testTick(n)+'</span></button>'};
  return [...groups.values()].map(x=>x.name&&x.items.length>1?'<section class="card" style="padding:10px;margin-bottom:10px"><div class="row sp" style="margin:0 2px 8px"><b>'+esc(x.name)+'</b><small class="mu">'+x.items.length+' topics · '+x.items.reduce((n,c)=>n+(CNT[c.id]||0),0).toLocaleString('en-IN')+' questions</small></div><div class="list">'+x.items.map(button).join('')+'</div></section>':x.items.map(button).join('')).join('');
 }
  const g=GR.find(x=>x.id===P.g)||{},q=nz(P.q),cs=CATS.filter(c=>c.g===P.g&&CNT[c.id]&&(!q||nz(c.name).includes(q)));
