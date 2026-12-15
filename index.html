@@ -81,7 +81,7 @@ function testAct(d,c){let T=S.lite.test;
  save();render();scrollTo(0,0)}
 function pause(){const T=S.lite.test;if(T&&!T.done&&!T.paused){T.paused=true;T.ask=false;save();render()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('pagehide',pause);
-setInterval(()=>{const T=S.lite.test;if(!T||T.done||T.paused||document.hidden||location.hash!=='#x'||!tq(T).length)return;if(--T.left<=0){T.left=0;submit();render()}else{const e=document.getElementById('clk');if(e)e.textContent=clock(T.left)}save(false)},1000);
+setInterval(()=>{const T=S.lite.test;if(!T||T.done||T.paused||document.hidden||location.hash!=='#x'||!tq(T).length)return;if(--T.left<=0){T.left=0;submit();render()}else{const e=document.getElementById('clk');if(e)e.textContent=clock(T.left)}},1000);
 const uniq=(a,b,key)=>[...new Map([...(a||[]),...(b||[])].map(v=>[key(v),v])).values()];
 function merge(C){
  const L=S,o={...L,...C},lt=L.lite,ct=C.lite||{t:{}},t={...ct.t};
@@ -188,8 +188,28 @@ ontouchend=e=>{const dx=e.changedTouches[0].clientX-X,dy=e.changedTouches[0].cli
 onhashchange=()=>{for(const k in ORD)delete ORD[k];render();scrollTo(0,0)};
 async function get(f){const z=f==='boundary_lines_101_pack',r=await fetch('/'+f+(z?'.json.gz.b64':'.json'));if(!r.ok)throw 0;if(!z)return r.json();
  const u=Uint8Array.from(atob((await r.text()).trim()),c=>c.charCodeAt(0));return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}
-(async()=>{try{const list=await get('packs');add(await get(list[0]));render();
- const res=await Promise.allSettled([...new Set([...list.slice(1),'syn_ant_pack','syn_book_pack','prev_papers_pack','english_practice_pack'])].map(get));res.forEach(r=>r.value&&add(r.value))}catch{}
- loading=false;render();if(!Object.keys(Q).length)$.innerHTML='Questions could not load. Check your internet and reopen the app.'})();
+(async()=>{
+ const failed=[];
+ try{
+  const list=await get('packs');
+  add(await get(list[0]));
+  loading=false;
+  render();
+  const pending=[...new Set([...list.slice(1),'syn_ant_pack','syn_book_pack','prev_papers_pack','english_practice_pack'])];
+  for(let i=0;i<pending.length;i+=3){
+   const batch=pending.slice(i,i+3);
+   const results=await Promise.allSettled(batch.map(get));
+   results.forEach((result,j)=>{
+    if(result.status==='fulfilled')add(result.value);
+    else failed.push(batch[j]);
+   });
+   render();
+  }
+ }catch(error){console.warn('Question loading failed:',error);failed.push('question index or first pack')}
+ loading=false;
+ render();
+ if(failed.length)console.warn('Some question packs could not be loaded:',failed);
+ if(!Object.keys(Q).length)$.innerHTML='Questions could not load. Check your internet and reopen the app. <button onclick="location.reload()">Retry</button>';
+})();;
 if('serviceWorker'in navigator){const hc=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hc&&!rl++)location.reload()});navigator.serviceWorker.register('/sw.js')}
 </script></body></html>
