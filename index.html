@@ -81,7 +81,7 @@ function testAct(d,c){let T=S.lite.test;
  save();render();scrollTo(0,0)}
 function pause(){const T=S.lite.test;if(T&&!T.done&&!T.paused){T.paused=true;T.ask=false;save();render()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('pagehide',pause);
-setInterval(()=>{const T=S.lite.test;if(!T||T.done||T.paused||document.hidden||location.hash!=='#x'||!tq(T).length)return;if(--T.left<=0){T.left=0;submit();render()}else{const e=document.getElementById('clk');if(e)e.textContent=clock(T.left)}},1000);
+setInterval(()=>{const T=S.lite.test;if(!T||T.done||T.paused||document.hidden||location.hash!=='#x'||!tq(T).length)return;if(--T.left<=0){T.left=0;submit();save();render()}else{const e=document.getElementById('clk');if(e)e.textContent=clock(T.left)}},1000);
 const uniq=(a,b,key)=>[...new Map([...(a||[]),...(b||[])].map(v=>[key(v),v])).values()];
 function merge(C){
  const L=S,o={...L,...C},lt=L.lite,ct=C.lite||{t:{}},t={...ct.t};
