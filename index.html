@@ -119,6 +119,7 @@ async function sync(){
   localStorage[KEY]=JSON.stringify(S);dirtyActions=0;S.attemptedIds.forEach(i=>done.add(i));
   setStatus('Synced '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));if(!['#y','#x'].includes(location.hash))render();
  }catch(e){console.warn(e);setStatus('Sync failed: '+(e.code||e.message||e));if(user&&navigator.onLine){clearTimeout(syncT);syncT=setTimeout(()=>sync(),30000)}}finally{busy=false;if(dirtyActions>=6&&user){clearTimeout(syncT);syncT=setTimeout(()=>sync(),1200)}}
+}
 function syncView(){
  if(!fb)loadFb().then(render).catch(e=>setStatus(e.message));
  return '<button data-go="">‹ Home</button><h1>Sync</h1><p id="sy">'+E(syncLabel())+'</p>'+(user?`<div class="c">${E(user.email)}</div><button class="p" data-au="sync">Sync now</button><button data-au="out">Sign out</button>`:'<button class="p" data-au="google">Sign in with Google</button><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button data-au="in">Sign in with email</button><button data-au="up">Create account</button><button data-au="reset">Forgot password</button>')}
