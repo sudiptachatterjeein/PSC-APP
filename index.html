@@ -66,7 +66,8 @@ function testView(){
 }
 function submit(){const T=S.lite.test;T.done=true;T.paused=false;tq(T).forEach(q=>{const k=T.ch[id(q)];if(k==null)return;st(q.c).a[id(q)]=k;if(!done.has(id(q))){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(k===q.a)S.correct=(+S.correct||0)+1;S.answerLog=S.answerLog.concat({t:Date.now(),correct:k===q.a,questionId:id(q)}).slice(-2000)})}
 const isM=c=>cats[c]?.g==='sp-math',A2=()=>Object.keys(Q).filter(c=>c.startsWith('a2k'));
-const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v};\nconst pickQ=(l,n)=>shuffle(l).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,n);
+const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v};
+const pickQ=(l,n)=>shuffle(l).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,n);
 function testAct(d,c){let T=S.lite.test;
  if(d.x==='daily'||d.x==='mock'){if(T&&!T.done){location.hash='x';return}const n=d.x==='daily'?20:25,l=pickQ(Object.keys(Q).filter(k=>!cats[k]?.fill&&(d.x==='daily'||isM(k))).flatMap(k=>Q[k]),n);if(!l.length)return;S.lite.test={c:l[0].c,ids:l.map(id),ch:{},i:0,left:n*60};save();location.hash='x';return}
  if(d.x==='new'){if(T&&!T.done){location.hash='x';return}const l=shuffle(Q[c]).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,20);S.lite.test={c,ids:l.map(id),ch:{},i:0,left:l.length*60};save();location.hash='x';return}
