@@ -31,8 +31,8 @@ const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'Blue white',black:
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S={};try{S=JSON.parse(localStorage[KEY])||{}}catch{}
 S.lite=S.lite||{last:'',t:{}};S.attemptedIds=S.attemptedIds||[];S.answerLog=S.answerLog||[];
-let syncT=0,user=null,fb=null,status='';
-const save=()=>{S.upd=Date.now();if(user){clearTimeout(syncT);syncT=setTimeout(()=>sync(),15000)}try{localStorage[KEY]=JSON.stringify(S)}catch{alert('Storage is full. Progress was not saved.')}};
+let syncT=0,user=null,fb=null,status='',dirtyActions=0;
+const save=(meaningful=true)=>{S.upd=Date.now();if(meaningful){dirtyActions++;if(user){clearTimeout(syncT);syncT=setTimeout(()=>sync(),dirtyActions>=6?1200:15000)}}try{localStorage[KEY]=JSON.stringify(S)}catch{setStatus('Device storage is full. Free space before continuing.')}};
 const theme=t=>{t={soft:'eye',night:'black'}[t]||(TH[t]?t:'white');document.documentElement.dataset.t=t;try{localStorage.pscLiteTheme=t}catch{}};
 theme(localStorage.pscLiteTheme||'white');
 const done=new Set(S.attemptedIds),cats={},groups={'sp-math':'Math'},B={},Q={},seen=new Set();
@@ -66,10 +66,10 @@ function testView(){
 }
 function submit(){const T=S.lite.test;T.done=true;T.paused=false;tq(T).forEach(q=>{const k=T.ch[id(q)];if(k==null)return;st(q.c).a[id(q)]=k;if(!done.has(id(q))){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(k===q.a)S.correct=(+S.correct||0)+1;S.answerLog=S.answerLog.concat({t:Date.now(),correct:k===q.a,questionId:id(q)}).slice(-2000)})}
 const isM=c=>cats[c]?.g==='sp-math',A2=()=>Object.keys(Q).filter(c=>c.startsWith('a2k'));
-const pickQ=(l,n)=>[...l].sort(()=>Math.random()-.5).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,n);
+const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v};\nconst pickQ=(l,n)=>shuffle(l).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,n);
 function testAct(d,c){let T=S.lite.test;
  if(d.x==='daily'||d.x==='mock'){if(T&&!T.done){location.hash='x';return}const n=d.x==='daily'?20:25,l=pickQ(Object.keys(Q).filter(k=>!cats[k]?.fill&&(d.x==='daily'||isM(k))).flatMap(k=>Q[k]),n);if(!l.length)return;S.lite.test={c:l[0].c,ids:l.map(id),ch:{},i:0,left:n*60};save();location.hash='x';return}
- if(d.x==='new'){if(T&&!T.done){location.hash='x';return}const l=[...Q[c]].sort(()=>Math.random()-.5).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,20);S.lite.test={c,ids:l.map(id),ch:{},i:0,left:l.length*60};save();location.hash='x';return}
+ if(d.x==='new'){if(T&&!T.done){location.hash='x';return}const l=shuffle(Q[c]).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,20);S.lite.test={c,ids:l.map(id),ch:{},i:0,left:l.length*60};save();location.hash='x';return}
  if(d.x==='quit'){delete S.lite.test;save();location.hash='';return}
  if(d.x==='pick'){const i=T.ids[T.i];T.ch[i]===+d.k?delete T.ch[i]:T.ch[i]=+d.k}
  else if(d.x==='prev'||d.x==='next')T.i=Math.max(0,Math.min(T.ids.length-1,T.i+(d.x==='next'?1:-1)));
@@ -115,9 +115,9 @@ async function sync(){
    tx.set(ref,{json,upd:m.upd},{merge:true});return m});
   const test=S.ownerUid&&S.ownerUid!==uid?null:S.lite.test;
   S=S.ownerUid&&S.ownerUid!==uid?merged:merge(merged);S.ownerUid=uid;S.lite.test=test;
-  localStorage[KEY]=JSON.stringify(S);S.attemptedIds.forEach(i=>done.add(i));
+  localStorage[KEY]=JSON.stringify(S);dirtyActions=0;S.attemptedIds.forEach(i=>done.add(i));
   setStatus('Synced '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));if(!['#y','#x'].includes(location.hash))render();
- }catch(e){console.warn(e);setStatus('Sync failed: '+(e.code||e.message||e))}finally{busy=false}}
+ }catch(e){console.warn(e);setStatus('Sync failed: '+(e.code||e.message||e));if(user&&navigator.onLine){clearTimeout(syncT);syncT=setTimeout(()=>sync(),30000)}}finally{busy=false}}
 function syncView(){
  if(!fb)loadFb().then(render).catch(e=>setStatus(e.message));
  return '<button data-go="">‹ Home</button><h1>Sync</h1><p id="sy">'+E(syncLabel())+'</p>'+(user?`<div class="c">${E(user.email)}</div><button class="p" data-au="sync">Sync now</button><button data-au="out">Sign out</button>`:'<button class="p" data-au="google">Sign in with Google</button><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button data-au="in">Sign in with email</button><button data-au="up">Create account</button><button data-au="reset">Forgot password</button>')}
