@@ -94,6 +94,54 @@ main:has(.sp2) .o i{width:30px;height:30px;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* v268 · immersive dark MCQ layout inspired by the supplied reference */
+
+/* v269 · adaptive MCQ sizing: fit more content on screen without clipping */
+.quiz-screen{width:min(100%,900px);min-width:0}
+.quiz-card{padding:clamp(12px,2.6vh,28px);border-radius:clamp(18px,3vh,30px)}
+.quiz-source{font-size:clamp(11px,1.7vh,14px);margin-bottom:clamp(5px,1.2vh,12px)}
+.quiz-card .q{font-size:clamp(16px,2.65vh,27px);line-height:1.38;padding:clamp(12px,2.4vh,28px);margin-bottom:clamp(10px,1.8vh,20px);border-radius:clamp(16px,2.8vh,26px)}
+.quiz-card .o{min-height:clamp(48px,8.2vh,72px);padding:clamp(7px,1.4vh,13px) clamp(10px,2vw,18px);gap:clamp(9px,1.6vw,16px);margin-bottom:clamp(7px,1.25vh,13px);font-size:clamp(15px,2.2vh,22px);line-height:1.28;border-radius:clamp(14px,2.4vh,22px)}
+.quiz-card .o i{width:clamp(34px,5.6vh,46px);height:clamp(34px,5.6vh,46px);flex-basis:clamp(34px,5.6vh,46px);font-size:clamp(14px,2.1vh,19px)}
+.quiz-top{margin-bottom:clamp(8px,1.7vh,18px)}
+.quiz-top button{width:clamp(42px,7.2vh,58px);height:clamp(42px,7.2vh,58px)}
+.quiz-progress{height:clamp(5px,1vh,8px);margin-bottom:clamp(9px,1.7vh,18px)}
+.quiz-footer{padding-top:clamp(8px,1.5vh,14px);padding-bottom:calc(clamp(9px,1.7vh,16px) + env(safe-area-inset-bottom))}
+.quiz-footer button{min-height:clamp(48px,8.4vh,70px);padding:clamp(7px,1.4vh,13px);font-size:clamp(16px,2.4vh,21px)}
+.quiz-tools{gap:7px;margin:8px 0}
+.quiz-tools button{padding:8px 10px;font-size:13px}
+main:has(.quiz-screen){padding-top:calc(clamp(7px,1.5vh,16px) + env(safe-area-inset-top));padding-bottom:calc(clamp(90px,13vh,112px) + env(safe-area-inset-bottom))}
+@media(max-height:760px){
+ .quiz-top{margin-top:0;margin-bottom:8px}
+ .quiz-card{padding:10px}
+ .quiz-card .q{font-size:clamp(16px,2.8vh,21px);line-height:1.3;padding:12px;margin-bottom:9px}
+ .quiz-card .o{min-height:clamp(44px,7.4vh,58px);padding:6px 10px;margin-bottom:7px;font-size:clamp(15px,2.35vh,18px)}
+ .quiz-card .o i{width:clamp(32px,5vh,38px);height:clamp(32px,5vh,38px);flex-basis:clamp(32px,5vh,38px)}
+ .quiz-tools{margin:5px 0}
+}
+@media(max-height:650px){
+ main:has(.quiz-screen){padding-top:calc(4px + env(safe-area-inset-top))}
+ .quiz-top{grid-template-columns:42px minmax(0,1fr) 40px 40px;gap:7px;margin-bottom:6px}
+ .quiz-top button{width:40px;height:40px;border-radius:12px;font-size:18px}
+ .quiz-heading b{font-size:17px}.quiz-heading small{font-size:12px}
+ .quiz-progress{margin-bottom:7px}
+ .quiz-card{padding:8px;border-radius:16px}
+ .quiz-source{font-size:10px;margin-bottom:3px}
+ .quiz-card .q{font-size:16px;line-height:1.22;padding:9px;margin-bottom:7px;border-width:2px}
+ .quiz-card .o{min-height:40px;padding:5px 8px;margin-bottom:5px;font-size:14px;gap:8px;border-radius:12px}
+ .quiz-card .o i{width:29px;height:29px;flex-basis:29px;font-size:13px}
+ .quiz-footer button{min-height:44px;font-size:15px;border-radius:14px}
+ .quiz-tools{display:none}
+}
+@media(max-width:420px){
+ .quiz-screen{max-width:none}
+ .quiz-card .q{font-size:clamp(16px,2.55vh,20px)}
+ .quiz-card .o{font-size:clamp(14px,2.25vh,17px)}
+}
+.quiz-card.quiz-compact .q{font-size:clamp(15px,2.35vh,22px);line-height:1.3;padding:clamp(10px,1.8vh,18px);margin-bottom:clamp(8px,1.2vh,12px)}
+.quiz-card.quiz-compact .o{min-height:clamp(42px,6.7vh,60px);font-size:clamp(14px,1.95vh,19px);padding:6px 10px;margin-bottom:6px}
+.quiz-card.quiz-compact .o i{width:clamp(30px,4.8vh,38px);height:clamp(30px,4.8vh,38px);flex-basis:clamp(30px,4.8vh,38px)}
+@media(prefers-reduced-motion:no-preference){.quiz-card,.quiz-card .q,.quiz-card .o{transition:padding .15s ease,font-size .15s ease,min-height .15s ease}}
+
 body:has(.quiz-screen){background:#000!important;color:#F5F5F7!important;color-scheme:dark}
 main:has(.quiz-screen){width:100%;max-width:none;margin:0;padding:calc(16px + env(safe-area-inset-top)) clamp(16px,4.5vw,34px) calc(112px + env(safe-area-inset-bottom));min-height:100dvh}
 .quiz-screen{width:100%;max-width:900px;margin:0 auto;color:#F5F5F7}
@@ -330,7 +378,7 @@ function render(){
   const l=qs(x),i=index(x),q=l[i],s=st(x),ch=s.a[id(q)],d=ch!=null,ex=q.explanation||q.ex?.[q.a]||'';
   if(S.lite.last!==x||s.at!==id(q)){S.lite.last=x;s.at=id(q);save()}
   const right=l.filter(z=>s.a[id(z)]===z.a).length,wr=l.filter(z=>{const k=s.a[id(z)];return k!=null&&k!==z.a}).length,w0=Math.max(0,Math.min(i-5,l.length-12)),pal=l.slice(w0,w0+12).map((z,k)=>{const a=s.a[id(z)],j=w0+k;return `<button data-pal="${j}" class="${a==null?'':a===z.a?'a':'w'}${j===i?' c':''}" aria-label="Question ${j+1}">${j+1}</button>`}).join('');
-  $.innerHTML=`<section class="quiz-screen"><header class="quiz-top"><button aria-label="Back to topics" data-go="g/${E(gs(x))}">×</button><div class="quiz-heading"><b>Q ${i+1} of ${l.length}</b><small>${E(name(x))}</small></div><button aria-label="Save question" data-star="${E(id(q))}">${S.stars?.[id(q)]?'★':'☆'}</button><button class="quiz-grid" aria-label="Show question palette" data-pal-toggle>▦</button></header><progress class="quiz-progress" max="${l.length}" value="${i+1}"></progress><div class="quiz-palette pal" hidden>${pal}</div><section class="quiz-card"><div class="quiz-source">${E(q.source||q.exam||name(x))}</div><div class="q">${E(q.q)}</div>${q.acc?(d?`<div class="c ${ch===q.a?'ok':'no'}">${ch===q.a?'✓ Correct':'✗ Not correct'}<small>Answer: ${E(q.acc.join(' or '))}</small></div>`:'<input id="fb" aria-label="Your answer" placeholder="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="p" data-fill>Check answer</button>'):q.o.map((o,k)=>opt(o,k,d?(k===q.a?'ok':k===ch?'no':''):'',d&&k===q.a?'✓':d&&k===ch?'✗':'','data-pick')).join('')}</section><div class="quiz-tools"><button data-star="${E(id(q))}">${S.stars?.[id(q)]?'★ Saved':'☆ Save question'}</button>${wr?`<button data-retry>Retry wrong only · ${wr}</button>`:''}<button data-go="rd/${E(x)}">Read explanations</button>${cats[x]?.fill?'':'<button data-x="new">Timed test</button>'}<button data-restart>Restart topic</button></div><footer class="quiz-footer"><button data-step="-1" ${i===0?'disabled':''}>‹ Prev</button><button class="p" data-step="1" ${i===l.length-1?'disabled':''}>Next ›</button></footer></section>`;return}
+  $.innerHTML=`<section class="quiz-screen"><header class="quiz-top"><button aria-label="Back to topics" data-go="g/${E(gs(x))}">×</button><div class="quiz-heading"><b>Q ${i+1} of ${l.length}</b><small>${E(name(x))}</small></div><button aria-label="Save question" data-star="${E(id(q))}">${S.stars?.[id(q)]?'★':'☆'}</button><button class="quiz-grid" aria-label="Show question palette" data-pal-toggle>▦</button></header><progress class="quiz-progress" max="${l.length}" value="${i+1}"></progress><div class="quiz-palette pal" hidden>${pal}</div><section class="quiz-card ${((q.q||'').length>150||(q.o||[]).some(o=>o.length>65))?'quiz-compact':''}"><div class="quiz-source">${E(q.source||q.exam||name(x))}</div><div class="q">${E(q.q)}</div>${q.acc?(d?`<div class="c ${ch===q.a?'ok':'no'}">${ch===q.a?'✓ Correct':'✗ Not correct'}<small>Answer: ${E(q.acc.join(' or '))}</small></div>`:'<input id="fb" aria-label="Your answer" placeholder="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="p" data-fill>Check answer</button>'):q.o.map((o,k)=>opt(o,k,d?(k===q.a?'ok':k===ch?'no':''):'',d&&k===q.a?'✓':d&&k===ch?'✗':'','data-pick')).join('')}</section><div class="quiz-tools"><button data-star="${E(id(q))}">${S.stars?.[id(q)]?'★ Saved':'☆ Save question'}</button>${wr?`<button data-retry>Retry wrong only · ${wr}</button>`:''}<button data-go="rd/${E(x)}">Read explanations</button>${cats[x]?.fill?'':'<button data-x="new">Timed test</button>'}<button data-restart>Restart topic</button></div><footer class="quiz-footer"><button data-step="-1" ${i===0?'disabled':''}>‹ Prev</button><button class="p" data-step="1" ${i===l.length-1?'disabled':''}>Next ›</button></footer></section>`;return}
  const last=S.lite.last,day=t=>new Date(t).toDateString(),days=new Set(S.answerLog.map(a=>day(a.t))),n=S.answerLog.filter(a=>day(a.t)===day(Date.now())).length,goal=+S.dailyGoal||50;
  let k=Date.now(),streak=0;if(!days.has(day(k)))k-=864e5;while(days.has(day(k))){streak++;k-=864e5}
  const a2=A2(),tot=a2.reduce((t,c)=>t+Q[c].length,0),gd=a2.reduce((t,c)=>t+got(c),0),next=a2.find(c=>got(c)<Q[c].length)||a2[0],full=Math.min(20,Math.floor(n/goal*20));
