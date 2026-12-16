@@ -247,3 +247,10 @@ The following are ongoing app capabilities, not newly introduced in every versio
 
 - Practice → English Hub: 20 chapters of rules with right/wrong examples, 77 phrasal verbs, 145 appropriate-preposition entries, irregular verbs and plurals, and topic-wise English practice.
 - New files: `english-hub.js`, `english_ref.json`. Service-worker cache: `psc-quiz-arena-v174`.
+
+
+## v270 — Last Minute English mixed practice
+- Added a separate 5,000-question English mixed practice pack under English → Last Minute.
+- Includes 2,000 grammar fill-in-the-blank questions, 1,500 vocabulary questions and 1,500 phrasal-verb questions.
+- Added the pack to the question index, highlighted its topic tiles and updated the Last Minute total to 21,300 MCQs.
+- Bumped the service-worker cache version so updated files are fetched after deployment.
