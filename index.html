@@ -45,6 +45,14 @@ main:has(.sp2) .o{min-height:48px;font-size:16px;line-height:1.3;padding:7px 12p
 main:has([data-jump]) .o i{width:30px;height:30px;font-size:14px}
 main:has(.sp2) .o i{width:30px;height:30px;font-size:14px}
 
+/* v265: progress chart, settings block */
+[hidden]{display:none!important}
+.wk{display:flex;gap:8px;height:160px;background:var(--s);border:2px solid var(--ink);border-radius:16px;padding:14px 10px 8px;margin:8px 0 12px}
+.wk>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.wk .wb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.wk i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--ac);min-height:2px}
+.wk b{font-size:12px;line-height:1}.wk span{font-size:12px;color:var(--mu);font-weight:700;line-height:1}
+.set{margin-top:26px;padding-top:6px;border-top:2px solid var(--ln)}.set h2{font-size:18px;margin:16px 0 6px}
 /* result screen (v263): gold ring, coloured stat cards, time-per-question chart */
 .res{--g:#F2B01E;--gb:#FFF1CC;--gt:var(--ln);--cb:var(--s);--cl:var(--ln);--gr:#15803D;--grb:#E6F6EC;--rd:#D84848;--rdb:#FDEAEA;--sk:#7B8494;--skb:var(--s);--tm:var(--mu);--bk:#14161B}
 [data-t=black] .res{--g:#F6C453;--gb:#3A301A;--gt:#2D3038;--cb:#1B1D23;--cl:#2E3139;--gr:#34D07A;--grb:#17261F;--rd:#F27575;--rdb:#2A1E20;--sk:#A8ADB8;--skb:#202228;--tm:#A8ADB8}
@@ -237,6 +245,15 @@ function sp2View(){const sp=S.sprint,head='<div class="h"><button data-go="">‹
  (!d&&r<2?`<small>${r===0?'You missed this in Pass 1':'You saved this question'}</small>`:'')+`<div class="q">${E(q.q)}</div>`+
  q.o.map((o,k)=>opt(o,k,d?(k===q.a?'ok':k===ch?'no':''):'',d&&k===q.a?'✓':d&&k===ch?'✗':'','data-sp="pick" data-k')).join('')+
  (d&&ex?`<p class="ex">${E(ex)}</p>`:'')+(d?'<button class="p" data-sp="next">Next ›</button>':'')+'</div>'+navbar('sp')}
+function bkAct(a){if(a==='import'){document.getElementById('bkf')?.click();return}
+ const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),el=document.createElement('a');el.href=u;el.download='catalyst-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);setStatus('Backup saved')}
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(e.target.tagName==='BUTTON'&&(k===' '||k==='enter'))return;
+ const f=t=>$.querySelector(t),n='1234abcd'.indexOf(k),o=n>=0?n%4:-1;let b=null;
+ if(o>=0)b=f(`[data-pick="${o}"]`)||f(`[data-sp="pick"][data-k="${o}"]`)||f(`[data-x="pick"][data-k="${o}"]`);
+ else if(['n','arrowright',' ','enter'].includes(k))b=f('[data-sp="next"]')||f('[data-step="1"]')||f('[data-x="next"]');
+ else if(k==='p'||k==='arrowleft')b=f('[data-step="-1"]')||f('[data-x="prev"]');
+ if(b){e.preventDefault();b.click()}});
+['online','offline'].forEach(t=>addEventListener(t,()=>{if(!location.hash)render()}));
 function spAct(d,b){let sp=S.sprint;
  if(d.sp==='start'){S.sprint={start:Date.now(),p2:{},auto:true};save();render();return}
  if(!sp)return;
@@ -257,7 +274,9 @@ function render(){
  if(v==='x'){$.innerHTML=testView();return}
  const G0=[...new Set(ids.map(gs))].sort((a,b)=>(b==='sp-math')-(a==='sp-math')),tiles='<div class="g">'+G0.map((g,i)=>`<button data-go="g/${E(g)}">${E(groups[g]||g)}<small>${ids.filter(c=>gs(c)===g).length} topics</small></button>`).join('')+'</div>';
  if(v==='s'){$.innerHTML='<h1>Subjects</h1>'+tiles+navbar('s');return}
- if(v==='p'){const rw=ids.map(c=>{const a=st(c).a,n=got(c);return{c,n,r:Q[c].filter(q=>a[id(q)]===q.a).length}}).filter(o=>o.n),T=rw.reduce((t,o)=>t+o.n,0),R=rw.reduce((t,o)=>t+o.r,0);rw.sort((a,b)=>a.r/a.n-b.r/b.n);$.innerHTML=`<h1>Progress</h1><div class="p c">Overall accuracy<b style="display:block;font-size:34px">${T?Math.round(R/T*100):0}%</b><small>${R} correct of ${T} answered</small></div><h2>Weakest topics first</h2>`+(rw.map(o=>{const k=Math.round(o.r/o.n*100);return `<button data-go="t/${E(o.c)}">${name(o.c)}<small>${k}% correct · ${o.r} of ${o.n}</small><progress max="100" value="${k}"></progress></button>`}).join('')||'<p>Answer some questions to see your accuracy here.</p>')+navbar('p');return}
+ if(v==='p'){const wk=Array.from({length:7},(_,i)=>{const t=dayStart(Date.now()-(6-i)*864e5),l=S.answerLog.filter(a=>dayStart(a.t)===t);return{t,n:l.length,r:l.filter(a=>a.correct).length}}),wm=Math.max(1,...wk.map(d=>d.n)),
+ chart=`<h2>Last 7 days</h2><div class="wk" role="img" aria-label="Questions answered per day for the last 7 days">${wk.map(d=>`<div><b>${d.n||''}</b><div class="wb"><i style="height:${d.n?Math.max(6,Math.round(d.n/wm*100)):0}%"></i></div><span>${new Date(d.t).toLocaleDateString([],{weekday:'narrow'})}</span></div>`).join('')}</div><small>${wk.reduce((t,d)=>t+d.n,0)} answered this week · ${wk.reduce((t,d)=>t+d.r,0)} correct</small>`,
+ rw=ids.map(c=>{const a=st(c).a,n=got(c);return{c,n,r:Q[c].filter(q=>a[id(q)]===q.a).length}}).filter(o=>o.n),T=rw.reduce((t,o)=>t+o.n,0),R=rw.reduce((t,o)=>t+o.r,0);rw.sort((a,b)=>a.r/a.n-b.r/b.n);$.innerHTML=`<h1>Progress</h1><div class="p c">Overall accuracy<b style="display:block;font-size:34px">${T?Math.round(R/T*100):0}%</b><small>${R} correct of ${T} answered</small></div>${chart}<h2>Weakest topics first</h2>`+(rw.map(o=>{const k=Math.round(o.r/o.n*100);return `<button data-go="t/${E(o.c)}">${name(o.c)}<small>${k}% correct · ${o.r} of ${o.n}</small><progress max="100" value="${k}"></progress></button>`}).join('')||'<p>Answer some questions to see your accuracy here.</p>')+navbar('p');return}
  if(v==='r'){const w=ids.flatMap(c=>Q[c].filter(q=>{const k=st(c).a[id(q)];return k!=null&&k!==q.a})).slice(0,50);$.innerHTML='<h1>Review mistakes</h1>'+(w.map(q=>`<div class="c">${E(q.q)}<small>Correct: ${E(q.o[q.a])}</small></div>`).join('')||'<p>No mistakes to review yet.</p>')+navbar('r');return}
  if(v==='b'){const l=Object.keys(S.stars||{}).filter(k=>S.stars[k]&&B[k]);$.innerHTML='<h1>Saved questions</h1>'+(l.map(k=>`<div class="c">${E(B[k].q)}<small>Correct: ${E(B[k].o[B[k].a])}</small></div><button data-star="${E(k)}">Remove from saved</button>`).join('')||'<p>Tap “Save question” while practising to keep it here.</p>')+navbar('b');return}
  if(v==='g'){$.innerHTML=`<div class="h"><button data-go="">‹ Home</button></div><h1>${E(groups[x]||x)}</h1><div class="seg"><button data-mode="p" class="${RD()?'':'on'}">Practice MCQ</button><button data-mode="r" class="${RD()?'on':''}">Read with explanations</button></div>${x==='sp-math'?'<a class="c" href="/WBPSC_Clerkship_Top_2000_Arithmetic_Complete_Focus_WBCS.pdf" target="_blank" rel="noopener">Read the book (PDF)<small>Top 2000 Arithmetic · Q.1–2000 · 304 pages · questions, answer keys and solutions</small></a>':''}<input type="search" placeholder="Search topics" aria-label="Search topics" data-g="${E(x)}"><div id="l">${ids.filter(c=>gs(c)===x).sort((a,b)=>(got(a)>=Q[a].length)-(got(b)>=Q[b].length)||b.startsWith('a2k')-a.startsWith('a2k')).map(row).join('')}</div>`;return}
@@ -275,19 +294,22 @@ function render(){
  let k=Date.now(),streak=0;if(!days.has(day(k)))k-=864e5;while(days.has(day(k))){streak++;k-=864e5}
  const a2=A2(),tot=a2.reduce((t,c)=>t+Q[c].length,0),gd=a2.reduce((t,c)=>t+got(c),0),next=a2.find(c=>got(c)<Q[c].length)||a2[0],full=Math.min(20,Math.floor(n/goal*20));
  const spS=next?spStats():null,spCard=!next?'':spS?`<section class="feat"><h2>5-Day Sprint</h2><small>Day ${Math.min(spS.dayN,5)} of 5${spS.over?' · extra day, finish what is left':''}</small><small style="margin-top:10px"><b>Today: ${spS.td} done · ${spS.need?spS.need+' more to stay on track (about '+Math.ceil(spS.need*35/60)+' min)':'target reached ✓'}</b></small><small style="margin-top:10px">Pass 1 · ${spS.p1} of ${spS.tot}</small><progress max="${spS.tot}" value="${spS.p1}"></progress><small style="margin-top:8px">Pass 2 · ${spS.p2} of ${spS.tot}</small><progress max="${spS.tot}" value="${spS.p2}"></progress><div class="h" style="margin-top:12px"><button data-go="t/${next}">Pass 1</button><button data-go="sp2">Pass 2</button></div><button data-sp="auto">Auto-next on correct: ${S.sprint.auto?'On':'Off'}</button><button data-sp="reset">Reset sprint</button></section>`:`<button class="p" data-sp="start">Start 5-Day Sprint<small>2000 Math questions, twice. Daily target and Pass 2 list tracked for you</small></button>`;
- $.innerHTML='<div class="seg" role="group" aria-label="Theme">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" class="${document.documentElement.dataset.t===k?'on':''}">${m}</button>`).join('')+'</div><div class="h"><div><small>Catalyst</small><h1>Ready to practise?</h1></div><button data-go="y" style="margin-left:auto">⟳ <span id="sy">'+E(syncLabel())+'</span></button></div>'+
+ const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening',
+ weak=ids.map(c=>{const a=S.lite.t[c]?.a;if(!a)return null;const n=Q[c].filter(q=>a[id(q)]!=null).length,r=Q[c].filter(q=>a[id(q)]===q.a).length;return n>=5?{c,k:r/n}:null}).filter(o=>o&&o.k<.75).sort((a,b)=>a.k-b.k)[0];
+ $.innerHTML='<div class="h"><div><small>Catalyst'+(navigator.onLine?'':' · Offline, progress saves on this phone')+'</small><h1>'+greet+'</h1></div><button data-go="y" style="margin-left:auto">⟳ <span id="sy">'+E(syncLabel())+'</span></button></div>'+
  `<div class="goal"><div class="rg"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--tr)" stroke-width="8"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--hl)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${Math.round(Math.min(1,n/goal)*188)} 189" transform="rotate(-90 36 36)"/></svg><span>${n}/${goal}</span></div><div><small>Daily goal</small><b>${n>=goal?'Goal reached':(goal-n)+' more to go'}</b><small>${streak}-day streak</small></div></div>`+
  '<input type="search" data-find placeholder="Search all questions" aria-label="Search all questions"><div id="found"></div>'+
  spCard+(next?`<section class="feat"><h2>Top 2000 Arithmetic</h2><small>WBPSC Clerkship and WBCS, বাংলা ও English, with solutions</small><progress max="${tot}" value="${gd}"></progress><small>${gd} of ${tot} answered</small><div class="h"><button class="y" data-go="t/${next}">${gd?'Continue':'Start'} practice</button><button data-go="g/sp-math">Chapters</button></div></section>`:'')+
  (S.lite.test&&!S.lite.test.done?'<button class="p" data-go="x">Resume test</button>':'')+(Q[last]?`<button class="p" data-go="t/${E(last)}">Continue ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
- '<h2>Practice tools</h2><div class="g f4"><button data-x="mock">Math mock<small>25 questions, 25 minutes</small></button><button data-x="daily">Daily mix<small>20 from all subjects</small></button><button data-go="r">Fix mistakes<small>See wrong answers</small></button><button data-go="b">Saved<small>Your starred questions</small></button></div>'+
- '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<small style="text-align:center;margin-top:18px">Catalyst · Build v264</small>'+navbar('');
+ '<h2>Practice tools</h2>'+(weak?`<button class="p" data-go="t/${E(weak.c)}">Weakest topic<small>${name(weak.c)} · ${Math.round(weak.k*100)}% correct</small></button>`:'')+'<div class="g f4"><button data-x="mock">Math mock<small>25 questions, 25 minutes</small></button><button data-x="daily">Daily mix<small>20 from all subjects</small></button><button data-go="r">Fix mistakes<small>See wrong answers</small></button><button data-go="b">Saved<small>Your starred questions</small></button></div>'+
+ '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<div class="set"><h2>Appearance</h2><div class="seg" role="group" aria-label="Theme">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" class="${document.documentElement.dataset.t===k?'on':''}">${m}</button>`).join('')+'</div><h2>Your data</h2><div class="g"><button data-bk="export">Back up progress<small>Save a file to this phone</small></button><button data-bk="import">Restore backup<small>Load a saved file</small></button></div><input id="bkf" type="file" accept="application/json,.json" hidden></div><small style="text-align:center;margin-top:18px">Catalyst · Build v265</small>'+navbar('');
 }
 $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=decodeURIComponent(location.hash.slice(3));
  if(d.au){auth(d.au);return}
  if(d.x){testAct(d,x);return}
  if(d.star){S.stars=S.stars||{};S.stars[d.star]=S.stars[d.star]?0:Date.now();save();render();return}
  if(d.sp){spAct(d,b);return}
+ if(d.bk){bkAct(d.bk);return}
  if(d.go!=null){location.hash=d.go;return}
  if(d.mode){localStorage.pscMode=d.mode;render();return}  if(d.theme){theme(d.theme);render();return}
  const s=st(x),l=qs(x),i=index(x),q=l[i];
@@ -300,7 +322,8 @@ $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,
  if(d.pick!=null&&S.sprint?.auto&&s.a[id(q)]===q.a){const me=q;setTimeout(()=>{if(location.hash.startsWith('#t/')&&qs(x)[index(x)]===me)$.querySelector('[data-step="1"]')?.click()},700)}};
 $.oninput=e=>{if('find'in e.target.dataset){const t=e.target.value.trim().toLowerCase(),r=t.length<3?[]:Object.values(B).filter(q=>q.q.toLowerCase().includes(t)).slice(0,20);document.getElementById('found').innerHTML=r.map(q=>`<div class="c">${E(q.q)}<small>Correct: ${E(q.o[q.a])}</small></div>`).join('')||(t.length<3?'':'<small>No question matches. Try another word.</small>');return}const g=e.target.dataset.g;if(g==null)return;const t=e.target.value.toLowerCase();document.getElementById('l').innerHTML=Object.keys(Q).filter(c=>(cats[c]?.g||'other')===g&&name(c).toLowerCase().includes(t)).map(row).join('')||'<small>No topic matches. Try another word.</small>'};
 $.onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='fb')$.querySelector('[data-fill]')?.click()};
-$.onchange=e=>{if(!('jump'in e.target.dataset))return;const c=decodeURIComponent(location.hash.slice(3)),l=qs(c);st(c).at=id(l[Math.max(0,Math.min(l.length-1,(+e.target.value||1)-1))]);save();render()};
+$.onchange=e=>{if(e.target.id==='bkf'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const C=JSON.parse(t);if(!C||typeof C!=='object'||(!C.lite&&!C.attemptedIds))throw 0;S=merge(C);S.lite=S.lite||{last:'',t:{}};S.attemptedIds=S.attemptedIds||[];S.answerLog=S.answerLog||[];S.attemptedIds.forEach(i=>done.add(i));save();render();setStatus('Backup restored')}catch{alert('This file is not a valid Catalyst backup.')}});e.target.value='';return}
+ if(!('jump'in e.target.dataset))return;const c=decodeURIComponent(location.hash.slice(3)),l=qs(c);st(c).at=id(l[Math.max(0,Math.min(l.length-1,(+e.target.value||1)-1))]);save();render()};
 let X,Y;ontouchstart=e=>{X=e.touches[0].clientX;Y=e.touches[0].clientY};
 ontouchend=e=>{const dx=e.changedTouches[0].clientX-X,dy=e.changedTouches[0].clientY-Y;if(Math.abs(dx)>80&&Math.abs(dy)<50)$.querySelector(`[data-step="${dx<0?1:-1}"]`)?.click()};
 onhashchange=()=>{for(const k in ORD)delete ORD[k];render();scrollTo(0,0)};
