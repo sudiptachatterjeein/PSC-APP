@@ -92,6 +92,48 @@ main:has(.sp2) .o i{width:30px;height:30px;font-size:14px}
 .res .opts button{width:100%;margin:10px 0;border:2px solid var(--cl);border-radius:18px;background:var(--cb);padding:16px 18px;text-align:left;font-size:18px;font-weight:800}
 .lm-tile{background:#25184A!important;color:#FFF!important;border-color:#F4C45E!important;box-shadow:0 5px 0 #A56B16!important}.lm-tile small{color:#FFE7A6!important}.lm-topic{background:#FFF3D2!important;color:#25184A!important;border-color:#D99A22!important;box-shadow:0 4px 0 #A56B16!important}.lm-topic small{color:#65460C!important}.lm-topic progress{border-color:#8A5A12}.lm-topic progress::-webkit-progress-value{background:#D99A22}.lm-topic progress::-moz-progress-bar{background:#D99A22}.history-top-tile{background:#123B36!important;color:#FFF!important;border-color:#D5B66A!important;box-shadow:0 5px 0 #80652B!important}.history-top-tile small{color:#F7E6B5!important}.history-topic{background:#E6F2EF!important;color:#123B36!important;border-color:#4D897D!important;box-shadow:0 4px 0 #2C6158!important}.history-topic small{color:#315E56!important}.history-topic progress{border-color:#4D897D}.history-topic progress::-webkit-progress-value{background:#34796B}.history-topic progress::-moz-progress-bar{background:#34796B}.geography-rank4-tile{background:#56321F!important;color:#FFF!important;border-color:#E7B76C!important;box-shadow:0 5px 0 #8D572B!important}.geography-rank4-tile small{color:#FFE5B8!important}.static-gk-tile{background:#263B63!important;color:#FFF!important;border-color:#D8B66A!important;box-shadow:0 5px 0 #80652B!important}.static-gk-tile small{color:#F6E7BD!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* v268 · immersive dark MCQ layout inspired by the supplied reference */
+body:has(.quiz-screen){background:#000!important;color:#F5F5F7!important;color-scheme:dark}
+main:has(.quiz-screen){width:100%;max-width:none;margin:0;padding:calc(16px + env(safe-area-inset-top)) clamp(16px,4.5vw,34px) calc(112px + env(safe-area-inset-bottom));min-height:100dvh}
+.quiz-screen{width:100%;max-width:900px;margin:0 auto;color:#F5F5F7}
+.quiz-top{display:grid;grid-template-columns:58px minmax(0,1fr) auto auto;align-items:center;gap:12px;margin:4px 0 20px}
+.quiz-top button{width:58px;height:58px;min-width:0;margin:0;padding:0;display:grid;place-items:center;border:2px solid #303139;border-radius:18px;background:#191A20;color:#F5F5F7;box-shadow:0 3px 0 #24252C;font-size:24px;text-align:center}
+.quiz-top .quiz-heading{min-width:0;padding-left:4px}
+.quiz-heading b{display:block;font-size:clamp(19px,4vw,25px);line-height:1.2;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quiz-heading small{display:block;margin-top:2px;color:#A9AAB2;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quiz-top .quiz-grid{font-size:20px}
+.quiz-progress{height:8px;border:0;border-radius:99px;background:#292A30;margin:0 0 20px;overflow:hidden}
+.quiz-progress::-webkit-progress-bar{background:#292A30;border-radius:99px}
+.quiz-progress::-webkit-progress-value{background:#F6C64F;border-radius:99px}
+.quiz-progress::-moz-progress-bar{background:#F6C64F;border-radius:99px}
+.quiz-palette{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:-6px 0 16px}
+.quiz-palette[hidden]{display:none!important}
+.quiz-palette button{min-width:0;margin:0;padding:7px 2px;text-align:center;border-radius:9px;background:#1A1B20;border:1px solid #454650;box-shadow:none;font-size:13px}
+.quiz-palette button.a{background:#173B2A;border-color:#32945C;color:#BFF3D0}
+.quiz-palette button.w{background:#401D22;border-color:#B64C55;color:#FFD0D2}
+.quiz-palette button.c{outline:2px solid #F6C64F;outline-offset:1px}
+.quiz-card{width:100%;box-sizing:border-box;background:#1B1B1F;border:2px solid #303137;border-radius:30px;padding:clamp(18px,4vw,28px);margin:0 auto 18px;box-shadow:0 3px 0 #111216}
+.quiz-source{text-align:right;color:#A5A6AE;font-size:14px;font-style:italic;font-weight:600;margin:0 0 12px}
+.quiz-card .q{width:100%;box-sizing:border-box;margin:0 0 24px;padding:clamp(20px,4vw,30px);border:3px solid #6DA8FF;border-radius:28px;background:#172743;color:#F5F7FC;box-shadow:none;font-size:clamp(19px,3.6vw,27px);font-weight:500;line-height:1.55;white-space:pre-line}
+.quiz-card .o{width:100%;box-sizing:border-box;min-height:76px;display:flex;align-items:center;gap:18px;margin:0 0 16px;padding:14px 20px;border:2px solid #414149;border-radius:24px;background:#1B1B20;color:#F5F5F7;box-shadow:none;font-size:clamp(17px,3.2vw,23px);font-weight:600;line-height:1.4;text-align:left}
+.quiz-card .o:last-child{margin-bottom:0}
+.quiz-card .o i{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:2px solid #484A54;border-radius:50%;background:#111216;color:#F5F5F7;font-size:20px;font-style:normal;font-weight:800}
+.quiz-card .o span{min-width:0;overflow-wrap:anywhere}
+.quiz-card .o:active{transform:translateY(1px);box-shadow:none}
+.quiz-card .o.sel{border-color:#6DA8FF;background:#1B2A45}
+.quiz-card .o.ok{border-color:#36A66A;background:#173B2A;color:#E8FFF0}
+.quiz-card .o.no{border-color:#D65A62;background:#401D22;color:#FFECEE}
+.quiz-card .o.ok i{background:#1C7545;border-color:#3EBB78;color:white}
+.quiz-card .o.no i{background:#922E39;border-color:#D65A62;color:white}
+.quiz-card .c,.quiz-card input,.quiz-card .ex{width:100%;box-sizing:border-box;background:#172743;color:#F5F7FC;border:2px solid #6DA8FF;border-radius:18px;box-shadow:none}
+.quiz-tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.quiz-tools button{width:auto;flex:1 1 140px;margin:0;text-align:center;background:#191A20;border:1px solid #3B3D46;color:#D9DAE0;box-shadow:none}
+.quiz-footer{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;gap:18px;padding:16px clamp(16px,4.5vw,34px) calc(18px + env(safe-area-inset-bottom));background:#111319;border-top:1px solid #303139}
+.quiz-footer button{flex:1;max-width:none;min-height:76px;margin:0;padding:14px 10px;border:2px solid #303139;border-radius:24px;background:#191A20;color:#E5E5EA;box-shadow:0 4px 0 #08090C;text-align:center;font-size:21px;font-weight:800}
+.quiz-footer button:disabled{opacity:.42}
+.quiz-footer button.p{background:#F6C64F;color:#171717;border-color:#E3B43E;box-shadow:0 4px 0 #A77D20}
+@media(max-width:420px){.quiz-top{grid-template-columns:50px minmax(0,1fr) 46px 46px;gap:8px}.quiz-top button{width:46px;height:50px;border-radius:15px}.quiz-heading b{font-size:18px}.quiz-heading small{font-size:13px}.quiz-card{border-radius:24px;padding:15px}.quiz-card .q{border-radius:22px;padding:18px;font-size:19px}.quiz-card .o{min-height:64px;border-radius:19px;padding:10px 13px;gap:12px;font-size:17px}.quiz-card .o i{width:40px;height:40px;flex-basis:40px;font-size:17px}.quiz-footer{gap:12px}.quiz-footer button{min-height:66px;border-radius:20px;font-size:18px}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'Blue white',black:'Black',eye:'Eye comfort'};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -288,9 +330,7 @@ function render(){
   const l=qs(x),i=index(x),q=l[i],s=st(x),ch=s.a[id(q)],d=ch!=null,ex=q.explanation||q.ex?.[q.a]||'';
   if(S.lite.last!==x||s.at!==id(q)){S.lite.last=x;s.at=id(q);save()}
   const right=l.filter(z=>s.a[id(z)]===z.a).length,wr=l.filter(z=>{const k=s.a[id(z)];return k!=null&&k!==z.a}).length,w0=Math.max(0,Math.min(i-5,l.length-12)),pal=l.slice(w0,w0+12).map((z,k)=>{const a=s.a[id(z)],j=w0+k;return `<button data-pal="${j}" class="${a==null?'':a===z.a?'a':'w'}${j===i?' c':''}" aria-label="Question ${j+1}">${j+1}</button>`}).join('');
-  $.innerHTML=`<div class="h"><button data-go="g/${E(gs(x))}">‹ Topics</button><input type="number" inputmode="numeric" min="1" max="${l.length}" value="${i+1}" aria-label="Jump to question number" data-jump><span>of ${l.length}</span></div><small>${name(x)}. ${right} correct of ${got(x)} answered. ${got(x)>=l.length?'Topic complete ✓':(l.length-got(x))+' unattempted left'}</small><progress max="${l.length}" value="${i+1}"></progress><div class="pal">${pal}</div><div class="q">${E(q.q)}</div>`+
-  (q.acc?(d?`<div class="c ${ch===q.a?'ok':'no'}">${ch===q.a?'✓ Correct':'✗ Not correct'}<small>Answer: ${E(q.acc.join(' or '))}</small></div>`:'<input id="fb" aria-label="Your answer" placeholder="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="p" data-fill>Check answer</button>'):q.o.map((o,k)=>opt(o,k,d?(k===q.a?'ok':k===ch?'no':''):'',d&&k===q.a?'✓':d&&k===ch?'✗':'','data-pick')).join(''))+
-  `<button data-star="${E(id(q))}">${S.stars?.[id(q)]?'★ Saved':'☆ Save question'}</button>`+(d&&ex?`<p class="ex">${E(ex)}</p>`:'')+`${wr?`<button data-retry>Retry wrong only<small>${wr} wrong answers</small></button>`:''}<button data-go="rd/${E(x)}">Read this set with explanations</button>${cats[x]?.fill?'':'<button data-x="new">Take a timed test<small>20 questions, 1 minute each</small></button>'}<button data-restart>Start this topic again</button><nav><button data-step="-1">Previous</button><button class="p" data-step="1">Next</button></nav>`;return}
+  $.innerHTML=`<section class="quiz-screen"><header class="quiz-top"><button aria-label="Back to topics" data-go="g/${E(gs(x))}">×</button><div class="quiz-heading"><b>Q ${i+1} of ${l.length}</b><small>${E(name(x))}</small></div><button aria-label="Save question" data-star="${E(id(q))}">${S.stars?.[id(q)]?'★':'☆'}</button><button class="quiz-grid" aria-label="Show question palette" data-pal-toggle>▦</button></header><progress class="quiz-progress" max="${l.length}" value="${i+1}"></progress><div class="quiz-palette pal" hidden>${pal}</div><section class="quiz-card"><div class="quiz-source">${E(q.source||q.exam||name(x))}</div><div class="q">${E(q.q)}</div>${q.acc?(d?`<div class="c ${ch===q.a?'ok':'no'}">${ch===q.a?'✓ Correct':'✗ Not correct'}<small>Answer: ${E(q.acc.join(' or '))}</small></div>`:'<input id="fb" aria-label="Your answer" placeholder="Type the word" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="p" data-fill>Check answer</button>'):q.o.map((o,k)=>opt(o,k,d?(k===q.a?'ok':k===ch?'no':''):'',d&&k===q.a?'✓':d&&k===ch?'✗':'','data-pick')).join('')}</section><div class="quiz-tools"><button data-star="${E(id(q))}">${S.stars?.[id(q)]?'★ Saved':'☆ Save question'}</button>${wr?`<button data-retry>Retry wrong only · ${wr}</button>`:''}<button data-go="rd/${E(x)}">Read explanations</button>${cats[x]?.fill?'':'<button data-x="new">Timed test</button>'}<button data-restart>Restart topic</button></div><footer class="quiz-footer"><button data-step="-1" ${i===0?'disabled':''}>‹ Prev</button><button class="p" data-step="1" ${i===l.length-1?'disabled':''}>Next ›</button></footer></section>`;return}
  const last=S.lite.last,day=t=>new Date(t).toDateString(),days=new Set(S.answerLog.map(a=>day(a.t))),n=S.answerLog.filter(a=>day(a.t)===day(Date.now())).length,goal=+S.dailyGoal||50;
  let k=Date.now(),streak=0;if(!days.has(day(k)))k-=864e5;while(days.has(day(k))){streak++;k-=864e5}
  const a2=A2(),tot=a2.reduce((t,c)=>t+Q[c].length,0),gd=a2.reduce((t,c)=>t+got(c),0),next=a2.find(c=>got(c)<Q[c].length)||a2[0],full=Math.min(20,Math.floor(n/goal*20));
@@ -309,6 +349,7 @@ $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,
  if(d.au){auth(d.au);return}
  if(d.x){testAct(d,x);return}
  if(d.star){S.stars=S.stars||{};S.stars[d.star]=S.stars[d.star]?0:Date.now();save();render();return}
+ if('palToggle'in d){const p=$.querySelector('.quiz-palette');if(p)p.hidden=!p.hidden;return}
  if(d.sp){spAct(d,b);return}
  if(d.bk){bkAct(d.bk);return}
  if(d.go!=null){location.hash=d.go;return}
