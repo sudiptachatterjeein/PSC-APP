@@ -35,6 +35,44 @@ main:has([data-jump]) .pal{margin:8px 0 2px}
 main:has([data-jump]) .q{font-size:18px;padding:11px 14px;margin:8px 0 10px}
 main:has([data-jump]) .o{min-height:48px;font-size:16px;line-height:1.3;padding:7px 12px;margin:0 0 9px}
 main:has([data-jump]) .o i{width:30px;height:30px;font-size:14px}
+
+/* result screen (v263): gold ring, coloured stat cards, time-per-question chart */
+.res{--g:#F2B01E;--gb:#FFF1CC;--gt:var(--ln);--cb:var(--s);--cl:var(--ln);--gr:#15803D;--grb:#E6F6EC;--rd:#D84848;--rdb:#FDEAEA;--sk:#7B8494;--skb:var(--s);--tm:var(--mu);--bk:#14161B}
+[data-t=black] .res{--g:#F6C453;--gb:#3A301A;--gt:#2D3038;--cb:#1B1D23;--cl:#2E3139;--gr:#34D07A;--grb:#17261F;--rd:#F27575;--rdb:#2A1E20;--sk:#A8ADB8;--skb:#202228;--tm:#A8ADB8}
+[data-t=eye] .res{--g:#D4962B;--gb:#F3E4BE;--gr:#2F6B3A;--grb:#DBE5C4;--rd:#9C3B2E;--rdb:#F1D8C6;--sk:#7A6E58;--skb:#EFE6CF}
+[data-t=black] body:has(.res){background:#13151A}
+.res button{margin:0;width:auto;box-shadow:none;border:0;background:none;padding:0;border-radius:0;text-align:center;font:inherit;color:inherit;display:block;cursor:pointer}
+.res button:active{transform:none;box-shadow:none}
+.res .rh{display:flex;align-items:center;gap:14px;margin:2px 0 4px}
+.res .rh h1{margin:0;font-size:26px}.res .rh small{font-size:17px;color:var(--tm);margin:2px 0 0}
+.res .rback{flex:none;width:54px;height:54px;border:2px solid var(--cl);border-radius:16px;background:var(--cb);display:grid;place-items:center}
+.res .ring{display:block;width:min(64vw,250px);margin:12px auto 0}
+.res .ring text{fill:var(--tx);font-family:inherit;font-weight:800;text-anchor:middle}
+.res .msg{text-align:center;font-size:24px;font-weight:800;margin:6px 0 18px;letter-spacing:-.01em}
+.res .st{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.res .st div{border:2.5px solid var(--bc);background:var(--bb);border-radius:22px;padding:18px 4px 14px;text-align:center}
+.res .st b{display:block;font-size:40px;line-height:1.1}.res .st span{display:block;color:var(--tm);font-size:18px;font-weight:700;margin-top:4px}
+.res .tm{display:flex;margin:14px 0 18px;border:2px solid var(--cl);border-radius:22px;background:var(--cb);padding:16px 0}
+.res .tm div{flex:1;text-align:center}.res .tm b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.res .tm span{display:block;color:var(--tm);font-size:18px;font-weight:700}
+.res .sc{text-align:center;color:var(--tm);font-size:14px;margin:-6px 0 16px}
+.res .go{width:100%;background:var(--g);color:#14161B;font-size:23px;font-weight:800;padding:19px 16px;border-radius:24px;box-shadow:0 6px 0 color-mix(in srgb,var(--g) 45%,#000)}
+.res .go:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--g) 45%,#000)}
+.res .nx{border:2px solid var(--cl);border-radius:26px;background:var(--cb);padding:20px 18px 18px;margin:22px 0 18px}
+.res .nx h2{margin:0 0 14px;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.res .nxb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--gb);border:2px solid var(--cl);border-radius:22px;padding:18px 20px}
+.res .nxb b{display:block;font-size:23px;line-height:1.2}.res .nxb small{font-size:18px;color:var(--tm);margin:4px 0 0}
+.res .ch{border:2px solid var(--cl);border-radius:26px;background:var(--cb);padding:20px 18px 16px;margin:0 0 20px}
+.res .ch h2{margin:0 0 10px;font-size:24px}.res .ch .sel{font-size:24px;font-weight:800;color:var(--bc);margin:0 0 8px;font-variant-numeric:tabular-nums}
+.res .bars{display:flex;align-items:flex-end;gap:5px;height:190px;border-bottom:2px solid var(--cl);padding-top:6px}
+.res .bars button{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;border:2px solid transparent;border-radius:9px}
+.res .bars button.on{border-color:var(--tx)}
+.res .bars i{display:block;width:100%;border-radius:5px;background:var(--bc)}
+.res .ch small{font-size:17px;margin-top:12px}
+.res .fine{font-size:26px;font-weight:800;margin:22px 0 8px}
+.res .mc{border:2px solid var(--cl);border-left:7px solid var(--bc);border-radius:18px;background:var(--cb);padding:14px 16px;margin:12px 0;white-space:pre-line}
+.res .mc b{display:block;font-size:18px;line-height:1.35}.res .mc small{font-size:16px;margin-top:8px}.res .mc .gk{color:var(--gr)}.res .mc p{margin:8px 0 0;font-size:16px;font-weight:600;color:var(--tm)}
+.res .more{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:800;padding:20px 0 6px}
+.res .opts button{width:100%;margin:10px 0;border:2px solid var(--cl);border-radius:18px;background:var(--cb);padding:16px 18px;text-align:left;font-size:18px;font-weight:800}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'Blue white',black:'Black',eye:'Eye comfort'};
@@ -61,13 +99,34 @@ const opt=(o,k,cls,mark,attr)=>`<button ${attr}="${k}" class="o ${cls}"><i>${mar
 const clock=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 if(S.lite.test&&!S.lite.test.done)S.lite.test.paused=true;
 const tq=T=>T.ids.map(i=>B[i]).filter(Boolean);
+
+function resultView(T,l){
+ const n=l.length,ans=Object.keys(T.ch).length,r=l.filter(q=>T.ch[id(q)]===q.a).length,w=ans-r,sk=n-ans,miss=n-r,pct=n?Math.round(r/n*100):0,acc=ans?Math.round(r/ans*100):0,sc=Math.round((r-w*.25)*100)/100;
+ const stt=l.map(q=>{const k=T.ch[id(q)];return k==null?'s':k===q.a?'c':'w'}),one=new Set(l.map(q=>q.c)).size===1,kind=T.kind||(one?'new':'daily');
+ const top=one?name(l[0].c):kind==='mock'?'Math mock':'Daily mix';
+ const msg=pct>=90?'Excellent work!':pct>=75?'Great job!':pct>=50?'Good effort. Keep going.':'Keep practising. You will improve.';
+ const C=2*Math.PI*86,dash=(C*pct/100).toFixed(1),col={c:'var(--gr)',w:'var(--rd)',s:'var(--sk)'};
+ const card=(q,k)=>{const a=T.ch[id(q)],ex=q.explanation||q.ex?.[q.a]||'';return `<div class="mc" style="--bc:${col[stt[k]]}"><b>${k+1}. ${E(q.q)}</b><small>Your answer: ${a==null?'Skipped':E(q.o[a])}</small><small class="gk">Correct: ${E(q.o[q.a])}</small>${ex?`<p>${E(ex)}</p>`:''}</div>`};
+ const nx=miss?['Review '+miss+' missed question'+(miss>1?'s':''),'Retry the ones you got wrong or skipped','retry','']:kind==='mock'?['Another math mock','25 questions, 25 minutes','mock','']:kind==='new'?['Next 20 questions','More from '+top,'new',` data-c="${E(l[0].c)}"`]:['Another daily mix','20 questions from all subjects','daily',''];
+ const tm=l.map(q=>T.qt?.[id(q)]||0),mx=Math.max(0,...tm),sel=T.sel!=null&&T.sel<n?T.sel:Math.max(0,tm.indexOf(mx));
+ const chart=mx>0?`<div class="ch" style="--bc:${col[stt[sel]]}"><h2>Time on each question</h2><div class="sel" aria-live="polite">Q.${sel+1} · ${tm[sel]} s</div><div class="bars">${tm.map((t,k)=>`<button data-x="bar" data-k="${k}" class="${k===sel?'on':''}" style="--bc:${col[stt[k]]}" aria-label="Question ${k+1}, ${t} seconds, ${{c:'correct',w:'wrong',s:'skipped'}[stt[k]]}"><i style="height:${Math.max(5,Math.round(t/mx*100))}%"></i></button>`).join('')}</div><small>Bar height = seconds (top ≈ ${mx} s) · questions left to right · green correct, red wrong, grey skipped</small></div>`:'';
+ const arrow='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+ return `<div class="res"><div class="rh"><button class="rback" data-go="" aria-label="Back to Home">${arrow}<path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div><h1>Result</h1><small>${top}</small></div></div>`+
+ `<svg class="ring" viewBox="0 0 200 200" role="img" aria-label="${r} of ${n} correct, ${pct} percent"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--gt)" stroke-width="18"/>${pct?`<circle cx="100" cy="100" r="86" fill="none" stroke="var(--g)" stroke-width="18" ${pct<100?'stroke-linecap="round" ':''}stroke-dasharray="${dash} ${C.toFixed(1)}" transform="rotate(-90 100 100)"/>`:''}<text x="100" y="108" font-size="46">${r}/${n}</text><text x="100" y="140" font-size="24" style="fill:var(--tm)">${pct}%</text></svg><div class="msg">${msg}</div>`+
+ `<div class="st"><div style="--bc:var(--gr);--bb:var(--grb)"><b>${r}</b><span>Correct</span></div><div style="--bc:var(--rd);--bb:var(--rdb)"><b>${w}</b><span>Wrong</span></div><div style="--bc:var(--sk);--bb:var(--skb)"><b>${sk}</b><span>Skipped</span></div></div>`+
+ `<div class="tm"><div><b>${T.el?clock(T.el):'–'}</b><span>Time</span></div><div><b>${acc}%</b><span>Accuracy</span></div></div><div class="sc">Exam score ${sc} of ${n} · +1 correct, −0.25 wrong</div>`+
+ `<button class="go" data-x="review" aria-expanded="${!!T.rv}">${T.rv?'Hide answers':'Review answers'}</button>`+
+ `<div class="nx"><h2>Next for you</h2><button class="nxb" data-x="${nx[2]}"${nx[3]}><span><b>${nx[0]}</b><small>${nx[1]}</small></span>${arrow}<path d="M9 6l6 6-6 6"/></svg></button></div>`+chart+
+ (T.rv?`<div id="rvl"><div class="fine">All answers</div>${l.map(card).join('')}</div>`:w?`<div class="fine">${w} mistake${w>1?'s':''} to fix</div>${l.map((q,k)=>stt[k]==='w'?card(q,k):'').join('')}`:'<div class="fine">No mistakes. Well done!</div>')+
+ `<button class="more" data-x="more" aria-expanded="${!!T.mo}">${arrow}<path d="${T.mo?'M6 15l6-6 6 6':'M6 9l6 6 6-6'}"/></svg>More options</button>`+
+ (T.mo?`<div class="opts">${miss?'<button data-x="retry">Retry missed questions</button>':''}${kind==='new'?`<button data-x="new" data-c="${E(l[0].c)}">Practise this topic again</button>`:''}<button data-go="">Home</button><button data-x="quit">Done</button></div>`:'')+'</div>';
+}
 function testView(){
  const T=S.lite.test;if(!T)return '<button data-go="">Home</button><p>No test running. Open a topic to start one.</p>';
  const l=tq(T);if(l.length<T.ids.length)return loading?'Loading test…':'<p>This test could not load.</p><button data-x="quit">Discard test</button>';
  const n=Object.keys(T.ch).length;
  if(T.done){const r=l.filter(q=>T.ch[id(q)]===q.a).length,w=n-r;
-  return `<h1>Test result</h1><div class="p c">Score<b style="display:block;font-size:34px">${r-w*.25} of ${l.length}</b></div><div class="c">${r} correct, ${w} wrong, ${l.length-n} skipped<small>+1 for correct, −0.25 for wrong</small></div>`+
-  l.map((q,k)=>`<div class="c">${k+1}. ${E(q.q)}<small>Your answer: ${T.ch[id(q)]==null?'Skipped':E(q.o[T.ch[id(q)]])}. Correct: ${E(q.o[q.a])}</small></div>`).join('')+'<button class="p" data-x="quit">Done</button>'}
+  return resultView(T,l)}
  if(T.paused)return `<h1>Test paused</h1><div class="c">${clock(T.left)} left<small>${n} of ${l.length} answered</small></div><button class="p" data-x="resume">Resume test</button><button data-x="ask">Submit test</button><button data-go="">Home</button>`;
  if(T.ask)return `<h1>Submit test?</h1><div class="c">${n} answered, ${l.length-n} unanswered<small>${clock(T.left)} left</small></div><button class="p" data-x="submit">Submit</button><button data-x="back">Keep answering</button>`;
  const q=l[T.i];
@@ -78,9 +137,13 @@ function submit(){const T=S.lite.test;T.done=true;T.paused=false;tq(T).forEach(q
 const isM=c=>cats[c]?.g==='sp-math',A2=()=>Object.keys(Q).filter(c=>c.startsWith('a2k'));
 const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v};
 const pickQ=(l,n)=>shuffle(l).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,n);
-function testAct(d,c){let T=S.lite.test;
- if(d.x==='daily'||d.x==='mock'){if(T&&!T.done){location.hash='x';return}const n=d.x==='daily'?20:25,l=pickQ(Object.keys(Q).filter(k=>!cats[k]?.fill&&(d.x==='daily'||isM(k))).flatMap(k=>Q[k]),n);if(!l.length)return;S.lite.test={c:l[0].c,ids:l.map(id),ch:{},i:0,left:n*60};save();location.hash='x';return}
- if(d.x==='new'){if(T&&!T.done){location.hash='x';return}const l=shuffle(Q[c]).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,20);S.lite.test={c,ids:l.map(id),ch:{},i:0,left:l.length*60};save();location.hash='x';return}
+function testAct(d,c){c=d.c||c;let T=S.lite.test;
+ if(d.x==='daily'||d.x==='mock'){if(T&&!T.done){location.hash='x';return}const n=d.x==='daily'?20:25,l=pickQ(Object.keys(Q).filter(k=>!cats[k]?.fill&&(d.x==='daily'||isM(k))).flatMap(k=>Q[k]),n);if(!l.length)return;S.lite.test={c:l[0].c,kind:d.x,ids:l.map(id),ch:{},i:0,left:n*60};save();location.hash='x';return}
+ if(d.x==='new'){if(T&&!T.done){location.hash='x';return}const l=shuffle(Q[c]).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,20);S.lite.test={c,kind:'new',ids:l.map(id),ch:{},i:0,left:l.length*60};save();location.hash='x';return}
+ if(d.x==='bar'&&T){T.sel=+d.k;render();return}
+ if(d.x==='more'&&T){T.mo=!T.mo;render();return}
+ if(d.x==='review'&&T){T.rv=!T.rv;render();if(T.rv)setTimeout(()=>document.getElementById('rvl')?.scrollIntoView(),30);return}
+ if(d.x==='retry'&&T){const m=tq(T).filter(q=>T.ch[id(q)]!==q.a);if(!m.length)return;S.lite.test={c:m[0].c,kind:T.kind,ids:m.map(id),ch:{},i:0,left:m.length*60};save();render();scrollTo(0,0);return}
  if(d.x==='quit'){delete S.lite.test;save();location.hash='';return}
  if(d.x==='pick'){const i=T.ids[T.i];T.ch[i]===+d.k?delete T.ch[i]:T.ch[i]=+d.k}
  else if(d.x==='prev'||d.x==='next')T.i=Math.max(0,Math.min(T.ids.length-1,T.i+(d.x==='next'?1:-1)));
@@ -92,7 +155,7 @@ function testAct(d,c){let T=S.lite.test;
  save();render();scrollTo(0,0)}
 function pause(){const T=S.lite.test;if(T&&!T.done&&!T.paused){T.paused=true;T.ask=false;save();render()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('pagehide',pause);
-setInterval(()=>{const T=S.lite.test;if(!T||T.done||T.paused||document.hidden||location.hash!=='#x'||!tq(T).length)return;if(--T.left<=0){T.left=0;submit();save();render()}else{const e=document.getElementById('clk');if(e)e.textContent=clock(T.left)}},1000);
+setInterval(()=>{const T=S.lite.test;if(!T||T.done||T.paused||document.hidden||location.hash!=='#x'||!tq(T).length)return;if(!T.ask){T.el=(T.el||0)+1;const cq=T.ids[T.i],qm=T.qt||(T.qt={});qm[cq]=(qm[cq]||0)+1}if(--T.left<=0){T.left=0;submit();save();render()}else{const e=document.getElementById('clk');if(e)e.textContent=clock(T.left)}},1000);
 const uniq=(a,b,key)=>[...new Map([...(a||[]),...(b||[])].map(v=>[key(v),v])).values()];
 function merge(C){
  const L=S,o={...L,...C},lt=L.lite,ct=C.lite||{t:{}},t={...ct.t};
@@ -177,7 +240,7 @@ function render(){
  (next?`<section class="feat"><h2>Top 2000 Arithmetic</h2><small>WBPSC Clerkship and WBCS, বাংলা ও English, with solutions</small><progress max="${tot}" value="${gd}"></progress><small>${gd} of ${tot} answered</small><div class="h"><button class="y" data-go="t/${next}">${gd?'Continue':'Start'} practice</button><button data-go="g/sp-math">Chapters</button></div></section>`:'')+
  (S.lite.test&&!S.lite.test.done?'<button class="p" data-go="x">Resume test</button>':'')+(Q[last]?`<button class="p" data-go="t/${E(last)}">Continue ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
  '<h2>Practice tools</h2><div class="g f4"><button data-x="mock">Math mock<small>25 questions, 25 minutes</small></button><button data-x="daily">Daily mix<small>20 from all subjects</small></button><button data-go="r">Fix mistakes<small>See wrong answers</small></button><button data-go="b">Saved<small>Your starred questions</small></button></div>'+
- '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<small style="text-align:center;margin-top:18px">Catalyst · Build v262</small>'+navbar('');
+ '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<small style="text-align:center;margin-top:18px">Catalyst · Build v263</small>'+navbar('');
 }
 $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=decodeURIComponent(location.hash.slice(3));
  if(d.au){auth(d.au);return}
