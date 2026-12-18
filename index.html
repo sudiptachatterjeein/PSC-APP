@@ -359,8 +359,8 @@ const syncLabel=()=>status||(user?'Signed in':'Sign in to sync');
 const js=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-'+u+'-compat.js';e.onload=ok;e.onerror=()=>{e.remove();no(Error('Could not load sign in. Check your internet.'))};document.head.append(e)});
 let fbP=null;
 const loadFb=()=>fbP=fbP||(async()=>{await js('app');await js('auth');await js('firestore');firebase.initializeApp(window.FIREBASE_CONFIG);fb={auth:firebase.auth(),db:firebase.firestore()};
- fb.auth.onAuthStateChanged(u=>{user=u;status='';try{u?localStorage.pscLiteSync='1':localStorage.removeItem('pscLiteSync')}catch{}if(u){sync();refreshCoinBalance()}render()})})().catch(e=>{fbP=null;throw e});
-let busy=false;
+ fb.auth.onAuthStateChanged(u=>{user=u;status='';try{u?localStorage.pscLiteSync='1':localStorage.removeItem('pscLiteSync')}catch{}if(u){sync().then(()=>refreshCoinBalance())}render()})})().catch(e=>{fbP=null;throw e});
+let busy=false,syncFailures=0;
 async function sync(){
  if(!user||busy)return;if(!navigator.onLine){setStatus('Offline, saved on phone');return}
  busy=true;clearTimeout(syncT);setStatus('Syncing…');const uid=user.uid;
@@ -376,9 +376,9 @@ async function sync(){
    tx.set(ref,{json,upd:m.upd},{merge:true});return m});
   const test=S.ownerUid&&S.ownerUid!==uid?null:S.lite.test;
   S=S.ownerUid&&S.ownerUid!==uid?merged:merge(merged);S.ownerUid=uid;S.lite.test=test;
-  localStorage[KEY]=JSON.stringify(S);dirtyActions=0;S.attemptedIds.forEach(i=>done.add(i));
+  localStorage[KEY]=JSON.stringify(S);dirtyActions=0;syncFailures=0;S.attemptedIds.forEach(i=>done.add(i));
   setStatus('Synced '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));if(!['#y','#x'].includes(location.hash))render();
- }catch(e){console.warn(e);setStatus('Sync failed: '+(e.code||e.message||e));if(user&&navigator.onLine){clearTimeout(syncT);syncT=setTimeout(()=>sync(),30000)}}finally{busy=false;if(dirtyActions>=6&&user){clearTimeout(syncT);syncT=setTimeout(()=>sync(),1200)}}
+ }catch(e){console.warn(e);setStatus('Sync failed: '+(e.code||e.message||e));if(user&&navigator.onLine){const wait=Math.min(120000,5000*Math.pow(2,syncFailures++));clearTimeout(syncT);syncT=setTimeout(()=>sync(),wait)}}finally{busy=false;if(dirtyActions>=6&&user){clearTimeout(syncT);syncT=setTimeout(()=>sync(),1200)}}
 }
 function syncView(){
  if(!fb)loadFb().then(render).catch(e=>setStatus(e.message));
@@ -391,7 +391,7 @@ async function auth(a){try{await loadFb();const em=document.getElementById('em')
  else if(a==='out'){await sync();await fb.auth.signOut()}
  else await sync()}catch(e){setStatus(e.message)}}
 if(localStorage.pscLiteSync)loadFb().catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(user)sync()});addEventListener('online',()=>{sync();refreshCoinBalance()});
+document.addEventListener('visibilitychange',()=>{if(user&&document.visibilityState==='hidden'&&dirtyActions)sync()});addEventListener('online',()=>{sync().then(()=>refreshCoinBalance())});
 const ICON=['<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>','<path d="M4 9l8-5 8 5M6 10v8M12 10v8M18 10v8M4 20h16"/>','<path d="M9 3h6M10 3v6l-5 10h14L14 9V3"/>','<path d="M5 8h6M8 5v6M14 8h5M6 15l4 4M10 15l-4 4M14 17h5"/>'];
 const icon=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[i%4]}</svg>`;
 const paint=()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor};
