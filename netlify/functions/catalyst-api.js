@@ -140,6 +140,8 @@ exports.handler = async event => {
         if (a.status !== 'in_progress') return a.result || { alreadySubmitted: true };
         const packSnap = await tx.get(db.collection('examPacks').doc(a.packId));
         if (!packSnap.exists) throw Object.assign(new Error('Exam pack is no longer available.'), { status: 409 });
+        const leaderboardRef = db.collection('leaderboard').doc(uid);
+        const leaderboardSnap = await tx.get(leaderboardRef);
         const all = packSnap.data().questions || [], byId = new Map(all.map((q, i) => [String(q.id || i), q]));
         let correct = 0, attempted = 0;
         const review = a.questionIds.map((id, i) => {
@@ -155,6 +157,14 @@ exports.handler = async event => {
         const result = { total, attempted, correct, wrong: attempted - correct, skipped: total - attempted, accuracy: total ? Math.round(correct / total * 100) : 0, submittedAtMs: now, timeExpired: now > a.expiresAtMs, review };
         tx.update(ref, { status: 'submitted', submittedAt: s.FieldValue.serverTimestamp(), result });
         tx.set(db.collection('users').doc(uid).collection('examResults').doc(attemptId), { packId: a.packId, ...result, review: review.map(x => ({ id: x.id, chosen: x.chosen, correct: x.correct, answer: x.answer, explanation: x.explanation })) });
+        const previous = leaderboardSnap.exists ? leaderboardSnap.data() : {};
+        const better = !leaderboardSnap.exists || correct > Number(previous.score || 0) ||
+          (correct === Number(previous.score || 0) && total > Number(previous.total || 0));
+        if (better) tx.set(leaderboardRef, {
+          uid, displayName: String(decoded.name || 'Learner').slice(0, 60),
+          score: correct, total, accuracy: total ? Math.round(correct / total * 100) : 0,
+          packId: a.packId, updatedAtMs: now, updatedAt: s.FieldValue.serverTimestamp()
+        }, { merge: true });
         return result;
       });
       return json(200, result);
