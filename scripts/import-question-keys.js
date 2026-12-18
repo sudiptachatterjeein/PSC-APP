@@ -19,7 +19,7 @@ async function main() {
   init();
   const db = admin.firestore();
   const packs = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'packs.json'), 'utf8'));
-  const keys = new Map();
+  const keys = new Map(), seenContent = new Set();
   let invalid = 0, duplicates = 0;
   for (const packName of packs) {
     const file = path.join(process.cwd(), packName + '.json');
@@ -31,10 +31,11 @@ async function main() {
       const questionId = String(q.id || q.q.slice(0, 80)).slice(0, 500);
       if (!questionId) { invalid++; continue; }
       const dedupe = String(q.c || '') + '|' + q.q + '|' + String(q.o[q.a]);
-      if ([...keys.values()].some(x => x.dedupe === dedupe)) { duplicates++; continue; }
+      if (seenContent.has(dedupe)) { duplicates++; continue; }
       const docId = crypto.createHash('sha256').update(questionId).digest('hex');
       if (keys.has(docId)) { duplicates++; continue; }
       keys.set(docId, { questionId, answer: q.a, category: String(q.c || '').slice(0, 100), sourcePack: packName, dedupe });
+      seenContent.add(dedupe);
     }
   }
   const all = [...keys.entries()];
