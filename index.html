@@ -249,18 +249,17 @@ async function refreshCoinBalance(){
   const r=await window.CatalystBackend.coinBalance();S.coins=Math.max(0,Number(r.balance)||0);
   S.coinLog=Array.isArray(r.transactions)?r.transactions.slice(-2000):S.coinLog;
   const pending=Array.isArray(S.pendingCoinClaims)?S.pendingCoinClaims:[];
-  for(const p of pending){try{const x=await window.CatalystBackend.claimCoin(p.questionId,p.selectedAnswer);S.coins=Math.max(0,Number(x.balance)||0);if(x.awarded)S.coinLog.push({t:Date.now(),delta:x.awarded,kind:'correct-first-attempt',questionId:p.questionId});S.pendingCoinClaims=S.pendingCoinClaims.filter(z=>z.questionId!==p.questionId)}catch{break}}
+  for(const p of pending){try{const x=await window.CatalystBackend.submitAnswer(p.questionId,p.selectedAnswer);S.coins=Math.max(0,Number(x.balance)||0);if(x.awarded)S.coinLog.push({t:Date.now(),delta:x.awarded,kind:'correct-first-attempt',questionId:p.questionId});S.pendingCoinClaims=S.pendingCoinClaims.filter(z=>z.questionId!==p.questionId)}catch{break}}
   save(false);if(!location.hash||location.hash==='#')render();
  }catch(e){console.warn('Coin balance refresh failed',e)}
 }
-function awardCoins(delta,kind,ts=Date.now(),questionId='',selectedAnswer=-1){
- if(!delta)return;
+function recordAnswer(questionId,selectedAnswer,correct,ts=Date.now()){
  if(user&&window.CatalystBackend){
   const pending=S.pendingCoinClaims=Array.isArray(S.pendingCoinClaims)?S.pendingCoinClaims:[];
   if(!pending.some(p=>p.questionId===questionId))pending.push({questionId,selectedAnswer,ts});
-  save(false);setStatus('Coin reward syncing…');refreshCoinBalance();return;
+  save(false);setStatus('Answer syncing…');refreshCoinBalance();return;
  }
- S.coins=Math.max(0,(+S.coins||0)+delta);S.coinLog=(Array.isArray(S.coinLog)?S.coinLog:[]).concat({t:ts,delta,kind,questionId}).slice(-2000)
+ if(correct){S.coins=Math.max(0,(+S.coins||0)+10);S.coinLog=(Array.isArray(S.coinLog)?S.coinLog:[]).concat({t:ts,delta:10,kind:'correct-first-attempt',questionId}).slice(-2000)}
 }
 function coinOverlay(){
  const logs=(Array.isArray(S.coinLog)?S.coinLog:[]).filter(a=>Number.isFinite(+a.t)&&Number.isFinite(+a.delta)).sort((a,b)=>a.t-b.t),balance=Math.max(0,+S.coins||0),earned=logs.filter(a=>a.delta>0).reduce((n,a)=>n+a.delta,0),spent=logs.filter(a=>a.delta<0).reduce((n,a)=>n+Math.abs(a.delta),0),last=logs.length?new Date(logs[logs.length-1].t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}):'No coin transaction recorded yet';
@@ -319,7 +318,7 @@ function testView(){
  return `<div class="h"><button data-x="pause">Pause</button><b id="clk">${clock(T.left)}</b></div><small>Question ${T.i+1} of ${l.length}</small><progress max="${l.length}" value="${T.i+1}"></progress><div class="q">${E(q.q)}</div>`+
  q.o.map((o,k)=>opt(o,k,T.ch[id(q)]===k?'sel':'','','data-x="pick" data-k')).join('')+'<button data-x="ask">Submit test</button><nav><button data-x="prev">Previous</button><button class="p" data-x="next">Next</button></nav>';
 }
-function submit(){const T=S.lite.test;T.done=true;T.paused=false;tq(T).forEach(q=>{const k=T.ch[id(q)];if(k==null)return;st(q.c).a[id(q)]=k;const first=!done.has(id(q)),ts=Date.now();if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(k===q.a){S.correct=(+S.correct||0)+1;if(first)awardCoins(10,'correct-answer',ts,id(q),k)}S.answerLog=S.answerLog.concat({t:ts,correct:k===q.a,questionId:id(q)}).slice(-2000)})}
+function submit(){const T=S.lite.test;T.done=true;T.paused=false;tq(T).forEach(q=>{const k=T.ch[id(q)];if(k==null)return;st(q.c).a[id(q)]=k;const first=!done.has(id(q)),ts=Date.now();if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(k===q.a)S.correct=(+S.correct||0)+1;if(first)recordAnswer(id(q),k,k===q.a,ts);S.answerLog=S.answerLog.concat({t:ts,correct:k===q.a,questionId:id(q)}).slice(-2000)})}
 const isM=c=>cats[c]?.g==='sp-math',A2=()=>Object.keys(Q).filter(c=>c.startsWith('a2k'));
 const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v};
 const pickQ=(l,n)=>shuffle(l).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,n);
@@ -392,7 +391,7 @@ async function auth(a){try{await loadFb();const em=document.getElementById('em')
  else if(a==='out'){await sync();await fb.auth.signOut()}
  else await sync()}catch(e){setStatus(e.message)}}
 if(localStorage.pscLiteSync)loadFb().catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(user)sync()});addEventListener('online',()=>sync());
+document.addEventListener('visibilitychange',()=>{if(user)sync()});addEventListener('online',()=>{sync();refreshCoinBalance()});
 const ICON=['<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>','<path d="M4 9l8-5 8 5M6 10v8M12 10v8M18 10v8M4 20h16"/>','<path d="M9 3h6M10 3v6l-5 10h14L14 9V3"/>','<path d="M5 8h6M8 5v6M14 8h5M6 15l4 4M10 15l-4 4M14 17h5"/>'];
 const icon=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[i%4]}</svg>`;
 const paint=()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor};
@@ -431,7 +430,7 @@ function spAct(d,b){let sp=S.sprint;
  if(d.sp==='reset'){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to reset the sprint';return}delete S.sprint;save();render();return}
  if(d.sp==='next'){sp2Cur=null;render();scrollTo(0,0);return}
  if(d.sp==='pick'){if(sp2Cur)return;const q=sp2Queue().queue[0];if(!q)return;const k=+d.k,ok=k===q.a,first=!done.has(id(q)),ts=Date.now();sp.p2=sp.p2||{};sp.p2[id(q)]=ok?1:2;sp2Cur={id:id(q),k};
-  if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(ok){S.correct=(+S.correct||0)+1;if(first)awardCoins(10,'correct-answer',ts,id(q),k)}S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:id(q)}).slice(-2000);save();render();
+  if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(ok)S.correct=(+S.correct||0)+1;if(first)recordAnswer(id(q),k,ok,ts);S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:id(q)}).slice(-2000);save();render();
   if(sp.auto&&ok){const me=sp2Cur;setTimeout(()=>{if(sp2Cur===me&&location.hash==='#sp2'){sp2Cur=null;render();scrollTo(0,0)}},700)}}}
 let loading=true;
 function render(){
@@ -484,7 +483,7 @@ $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,
  if(d.go!=null){location.hash=d.go;return}
  if(d.mode){localStorage.pscMode=d.mode;render();return}  if(d.theme){theme(d.theme);render();return}
  const s=st(x),l=qs(x),i=index(x),q=l[i];
- if(d.pick!=null||'fill'in d){if(s.a[id(q)]!=null)return;const t=document.getElementById('fb')?.value.trim().toLowerCase();if('fill'in d&&!t)return;const k='fill'in d?(q.acc.some(v=>v.toLowerCase()===t)?0:1):+d.pick,ok=k===q.a,ts=Date.now(),first=!done.has(id(q));s.a[id(q)]=k;if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(ok){S.correct=(+S.correct||0)+1;if(first)awardCoins(10,'correct-answer',ts,id(q),k)}S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:id(q)}).slice(-2000)}
+ if(d.pick!=null||'fill'in d){if(s.a[id(q)]!=null)return;const t=document.getElementById('fb')?.value.trim().toLowerCase();if('fill'in d&&!t)return;const k='fill'in d?(q.acc.some(v=>v.toLowerCase()===t)?0:1):+d.pick,ok=k===q.a,ts=Date.now(),first=!done.has(id(q));s.a[id(q)]=k;if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(ok)S.correct=(+S.correct||0)+1;if(first)recordAnswer(id(q),k,ok,ts);S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:id(q)}).slice(-2000)}
  else if(d.step){s.at=id(l[Math.max(0,Math.min(l.length-1,i+ +d.step))]);scrollTo(0,0)}
  else if(d.pal!=null){s.at=id(l[+d.pal]);scrollTo(0,0)}
  else if('retry'in d){const w=l.filter(z=>{const k=s.a[id(z)];return k!=null&&k!==z.a}).map(id);if(!w.length)return;w.forEach(k=>delete s.a[k]);ORD[x]={n:l.length,k:[...w,...l.map(id).filter(k=>!w.includes(k))]};s.at=w[0];scrollTo(0,0)}
