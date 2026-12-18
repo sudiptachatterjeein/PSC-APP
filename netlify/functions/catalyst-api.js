@@ -165,11 +165,13 @@ exports.handler = async event => {
         tx.update(ref, { status: 'submitted', submittedAt: s.FieldValue.serverTimestamp(), result });
         tx.set(db.collection('users').doc(uid).collection('examResults').doc(attemptId), { packId: a.packId, ...result, review: review.map(x => ({ id: x.id, chosen: x.chosen, correct: x.correct, answer: x.answer, explanation: x.explanation })) });
         const previous = leaderboardSnap.exists ? leaderboardSnap.data() : {};
-        const better = !leaderboardSnap.exists || correct > Number(previous.score || 0) ||
-          (correct === Number(previous.score || 0) && total > Number(previous.total || 0));
+        const accuracy = total ? Math.round(correct / total * 100) : 0;
+        const previousAccuracy = Number(previous.accuracy ?? previous.score ?? 0);
+        const better = !leaderboardSnap.exists || accuracy > previousAccuracy ||
+          (accuracy === previousAccuracy && correct > Number(previous.correct || 0));
         if (better) tx.set(leaderboardRef, {
           uid, displayName: String(decoded.name || 'Learner').slice(0, 60),
-          score: correct, total, accuracy: total ? Math.round(correct / total * 100) : 0,
+          score: accuracy, correct, total, accuracy,
           packId: a.packId, updatedAtMs: now, updatedAt: s.FieldValue.serverTimestamp()
         }, { merge: true });
         return result;
