@@ -3,8 +3,14 @@
   "private": true,
   "version": "1.0.0",
   "description": "Catalyst competitive-exam platform backend",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "firebase-admin": "^13.0.2"
+  },
+  "scripts": {
+    "import:question-keys": "node scripts/import-question-keys.js",
+    "migrate:legacy-coins": "node scripts/migrate-legacy-coins.js"
   }
 }
