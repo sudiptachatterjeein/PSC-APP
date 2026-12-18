@@ -1,3 +1,8 @@
+# v271 — Concept UI
+- New look: calm solid cards, thin borders, no hard shadows. Daylight theme is indigo on cream, AMOLED theme is teal on black (new installs default to AMOLED; existing users keep their theme).
+- Home: daily-goal card, thin progress bars, quieter subject tiles, bottom tabs with a top indicator, teal/indigo Resume bar.
+- Quiz: borderless question text, slim progress bar, softer green/red answer states, rounded Prev/Next bar. Quiz logic, data and sync are unchanged.
+
 # v249 — Coin Centre + Subject Learning Report
 - Added a compact Coin Centre to the full Catalyst app with current balance, daily/7-day earnings, daily practice progress and a clear explanation of existing coin rules.
 - Added a transaction-history view and subject-level analytics: question-bank size, unique questions attempted, attempts, accuracy, correct/wrong answers, due reviews and topic-by-topic breakdown.
