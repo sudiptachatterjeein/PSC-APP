@@ -1,0 +1,116 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index e440fea..0e751ef 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,8 @@
++# v271 — Concept UI
++- New look: calm solid cards, thin borders, no hard shadows. Daylight theme is indigo on cream, AMOLED theme is teal on black (new installs default to AMOLED; existing users keep their theme).
++- Home: daily-goal card, thin progress bars, quieter subject tiles, bottom tabs with a top indicator, teal/indigo Resume bar.
++- Quiz: borderless question text, slim progress bar, softer green/red answer states, rounded Prev/Next bar. Quiz logic, data and sync are unchanged.
++
+ # v249 — Coin Centre + Subject Learning Report
+ - Added a compact Coin Centre to the full Catalyst app with current balance, daily/7-day earnings, daily practice progress and a clear explanation of existing coin rules.
+ - Added a transaction-history view and subject-level analytics: question-bank size, unique questions attempted, attempts, accuracy, correct/wrong answers, due reviews and topic-by-topic breakdown.
+diff --git a/app-version.js b/app-version.js
+index c457cc4..cbc096c 100644
+--- a/app-version.js
++++ b/app-version.js
+@@ -1 +1 @@
+-window.APP_VERSION='v242';
++window.APP_VERSION='v271';
+diff --git a/index.html b/index.html
+index 64e8386..d4ac5b2 100644
+--- a/index.html
++++ b/index.html
+@@ -182,15 +182,68 @@ main:has(.quiz-screen){width:100%;max-width:none;margin:0;padding:calc(16px + en
+ .quiz-footer button:disabled{opacity:.42}
+ .quiz-footer button.p{background:#F6C64F;color:#171717;border-color:#E3B43E;box-shadow:0 4px 0 #A77D20}
+ @media(max-width:420px){.quiz-top{grid-template-columns:50px minmax(0,1fr) 46px 46px;gap:8px}.quiz-top button{width:46px;height:50px;border-radius:15px}.quiz-heading b{font-size:18px}.quiz-heading small{font-size:13px}.quiz-card{border-radius:24px;padding:15px}.quiz-card .q{border-radius:22px;padding:18px;font-size:19px}.quiz-card .o{min-height:64px;border-radius:19px;padding:10px 13px;gap:12px;font-size:17px}.quiz-card .o i{width:40px;height:40px;flex-basis:40px;font-size:17px}.quiz-footer{gap:12px}.quiz-footer button{min-height:66px;border-radius:20px;font-size:18px}}
+-</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script>
+-const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'Blue white',black:'Black',eye:'Eye comfort'};
++/* v271 · Catalyst concept UI: calm solid cards, thin borders, no hard shadows. Daylight = indigo on cream, AMOLED = teal on black */
++:root:not([data-t=black]):not([data-t=eye]){--bg:#F7F4EE;--s:#fff;--ln:#E6E0D4;--ink:#CFC8B8;--sh:transparent;--tx:#1B1A2E;--mu:#5B5870;--ac:#4338CA;--on:#fff;--om:#4338CA;--hl:#FBBF24;--tr:#6E64E0;--ok:#166534;--okb:#DCFCE7;--no:#B91C1C;--nob:#FEE2E2}
++[data-t=black]{--bg:#000;--s:#0E1413;--ln:#1C2826;--ink:#2A3A37;--sh:transparent;--tx:#F2F5F4;--mu:#9AAFAB;--ac:#2DD4BF;--on:#001512;--om:#5EEAD4;--hl:#FBBF24;--tr:#1C2826;--ok:#34D399;--okb:#0F2A22;--no:#F87171;--nob:#2D1416}
++h1,h2,.goal b,.res .st b,.res .tm b{font-family:'Space Grotesk','Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif}
++h1{font-size:26px;font-weight:700}h2{font-size:18px;font-weight:700;margin:24px 0 8px}
++button,input,.c,.ex,.q{border:1px solid var(--ln);border-radius:16px;box-shadow:none;font-weight:600}
++button:active{transform:scale(.985);box-shadow:none}
++.p{background:var(--ac);color:var(--on);border-color:transparent;font-weight:700}
++.h small{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
++progress{height:8px;border:0;border-radius:4px;background:var(--ln)}progress::-webkit-progress-bar{background:var(--ln);border-radius:4px}progress::-webkit-progress-value{background:var(--ac);border-radius:4px}progress::-moz-progress-bar{background:var(--ac);border-radius:4px}
++.goal,.feat{border:1px solid var(--ln);box-shadow:none;border-radius:20px;background:var(--s);color:var(--tx)}
++.goal small,.feat small{color:var(--mu);opacity:1}
++.goal svg circle:nth-child(2){stroke:var(--ac)}
++:root:not([data-t=black]):not([data-t=eye]) .goal{background:var(--ac);color:#fff;border-color:transparent}
++:root:not([data-t=black]):not([data-t=eye]) .goal small{color:#E0E7FF}
++:root:not([data-t=black]):not([data-t=eye]) .goal svg circle:nth-child(2){stroke:#fff}
++.feat h2{font-size:22px;margin:0 0 4px}
++.feat progress,.feat progress::-webkit-progress-bar{background:var(--ln)}.feat progress::-webkit-progress-value{background:var(--ac)}.feat progress::-moz-progress-bar{background:var(--ac)}
++.feat .h button{border-color:var(--ln);color:var(--tx)}
++.feat .h .y{background:var(--ac);color:var(--on);border-color:transparent;box-shadow:none}
++.g button{border-radius:18px;padding:16px;font-size:16px}.g small{font-size:12px}
++.lm-tile,.lm-topic{background:var(--s)!important;color:var(--tx)!important;border-color:var(--ln)!important;box-shadow:none!important}.lm-tile small,.lm-topic small{color:var(--mu)!important}
++nav{background:var(--bg);border-top:1px solid var(--ln);gap:0;padding:0 8px calc(6px + env(safe-area-inset-bottom))}
++nav button{max-width:none;border:0;border-top:3px solid transparent;border-radius:0;min-height:56px;font-size:13px;font-weight:600;color:var(--mu)}
++nav .on{background:transparent;color:var(--ac);border-top-color:var(--ac);font-weight:700}
++.rs{bottom:calc(72px + env(safe-area-inset-bottom));background:var(--ac);color:var(--on);border-color:transparent;border-radius:16px}
++.seg{border:1px solid var(--ln)}.wk{border:1px solid var(--ln)}.rq .ro,.ro{border-width:1px}
++.pal button{border:1px solid var(--ln)}.pal .c{outline:2px solid var(--ac)}
++.o{min-height:56px;font-size:16px;font-weight:600;border-radius:14px}
++.o i{width:30px;height:30px;font-size:14px;border:1.5px solid var(--mu);color:var(--mu);background:transparent}
++.sel{background:color-mix(in srgb,var(--ac) 14%,var(--s));border-color:var(--ac)}.sel i{background:var(--ac);border-color:var(--ac);color:var(--on)}
++.ok{border-color:var(--ok);background:var(--okb)}.ok i{background:var(--ok);border-color:var(--ok);color:var(--bg)}
++.no{border-color:var(--no);background:var(--nob)}.no i{background:var(--no);border-color:var(--no);color:var(--bg)}
++/* quiz screen (always dark, as before) */
++.quiz-top button{width:44px;height:44px;border:1px solid #1C2826;border-radius:22px;background:#0E1413;box-shadow:none;font-size:18px}
++.quiz-heading b{font-size:15px;font-weight:700}.quiz-heading small{font-size:12px;color:#9AAFAB}
++.quiz-progress{height:6px;background:#1C2826}.quiz-progress::-webkit-progress-bar{background:#1C2826}.quiz-progress::-webkit-progress-value{background:#2DD4BF}.quiz-progress::-moz-progress-bar{background:#2DD4BF}
++.quiz-palette button{border:1px solid #1C2826;background:#0E1413}.quiz-palette button.a{background:#0F2A22;border-color:#1F7A5A;color:#D1FAE5}.quiz-palette button.w{background:#2D1416;border-color:#7F2A2E;color:#FECACA}.quiz-palette button.c{outline:2px solid #2DD4BF}
++.quiz-card{background:transparent;border:0;box-shadow:none;padding:0}
++.quiz-source{text-align:left;font-style:normal;font-size:13px;font-weight:600;color:#5EEAD4}
++.quiz-card .q{border:0;background:transparent;padding:0;color:#F2F5F4;font-family:'Space Grotesk','Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;font-size:clamp(18px,2.9vh,23px);font-weight:600;line-height:1.4}
++.quiz-card .o{min-height:clamp(46px,7.4vh,58px);padding:8px 14px;gap:12px;margin:0 0 10px;border:1px solid #1C2826;border-radius:14px;background:#0E1413;color:#F2F5F4;font-size:clamp(15px,2.3vh,17px);font-weight:600}
++.quiz-card .o i{width:28px;height:28px;flex-basis:28px;font-size:13px;border:1.5px solid #5B7470;background:transparent;color:#9AAFAB}
++.quiz-card .o.sel{border-color:#2DD4BF;background:#0B2B27}.quiz-card .o.sel i{background:#2DD4BF;border-color:#2DD4BF;color:#001512}
++.quiz-card .o.ok{border-color:#1F7A5A;background:#0F2A22;color:#D1FAE5}.quiz-card .o.ok i{background:#34D399;border-color:#34D399;color:#001512}
++.quiz-card .o.no{border-color:#7F2A2E;background:#2D1416;color:#FECACA}.quiz-card .o.no i{background:#F87171;border-color:#F87171;color:#2D1416}
++.quiz-card .c,.quiz-card input,.quiz-card .ex{background:#0E1413;color:#C5D3D0;border:1px solid #1C2826;border-radius:14px;font-size:14px;line-height:1.5}
++.quiz-card input:focus{border-color:#2DD4BF}
++.quiz-tools button{background:#0E1413;border:1px solid #1C2826;border-radius:14px;color:#C5D3D0}
++.quiz-footer{background:#000;border-top:1px solid #1C2826;gap:12px}
++.quiz-footer button{min-height:clamp(44px,7.4vh,50px);border:1px solid #1C2826;border-radius:25px;background:#0E1413;color:#F2F5F4;box-shadow:none;font-size:15px;font-weight:700}
++.quiz-footer button.p{background:#2DD4BF;color:#001512;border-color:transparent;box-shadow:none}
++@media(max-height:650px){.quiz-card .o{min-height:40px;padding:5px 10px;margin-bottom:5px;font-size:14px}.quiz-card .q{font-size:16px}}
++</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script>
++const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'Daylight',black:'AMOLED',eye:'Eye comfort'};
+ const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let S={};try{S=JSON.parse(localStorage[KEY])||{}}catch{}
+ S.lite=S.lite||{last:'',t:{}};S.attemptedIds=S.attemptedIds||[];S.answerLog=S.answerLog||[];
+ let syncT=0,user=null,fb=null,status='',dirtyActions=0;
+ const save=(meaningful=true)=>{S.upd=Date.now();if(meaningful){dirtyActions++;if(user){clearTimeout(syncT);syncT=setTimeout(()=>sync(),dirtyActions>=6?1200:15000)}}try{localStorage[KEY]=JSON.stringify(S)}catch{setStatus('Device storage is full. Free space before continuing.')}};
+-const theme=t=>{t={soft:'eye',night:'black'}[t]||(TH[t]?t:'white');document.documentElement.dataset.t=t;try{localStorage.pscLiteTheme=t}catch{}};
+-theme(localStorage.pscLiteTheme||'white');
++const theme=t=>{t={soft:'eye',night:'black'}[t]||(TH[t]?t:'white');document.documentElement.dataset.t=t;document.querySelector('meta[name=theme-color]')?.setAttribute('content',{black:'#000000',eye:'#EDE3CC'}[t]||'#F7F4EE');try{localStorage.pscLiteTheme=t}catch{}};
++theme(localStorage.pscLiteTheme||'black');
+ const done=new Set(S.attemptedIds),cats={},groups={'sp-math':'Math'},B={},Q={},seen=new Set();
+ const id=q=>String(q.id||q.q.slice(0,80));
+ function add(p){(p.groups||[]).forEach(g=>{if(g.id!=='sp-math')groups[g.id]=g.name});(p.cats||[]).forEach(c=>cats[c.id]=c);
+@@ -391,7 +444,7 @@ function render(){
+  spCard+(next?`<section class="feat"><h2>Top 2000 Arithmetic</h2><small>WBPSC Clerkship and WBCS, বাংলা ও English, with solutions</small><progress max="${tot}" value="${gd}"></progress><small>${gd} of ${tot} answered</small><div class="h"><button class="y" data-go="t/${next}">${gd?'Continue':'Start'} practice</button><button data-go="g/sp-math">Chapters</button></div></section>`:'')+
+  (S.lite.test&&!S.lite.test.done?'<button class="p" data-go="x">Resume test</button>':'')+(Q[last]?`<button class="p" data-go="t/${E(last)}">Continue ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
+  '<h2>Practice tools</h2>'+(weak?`<button class="p" data-go="t/${E(weak.c)}">Weakest topic<small>${name(weak.c)} · ${Math.round(weak.k*100)}% correct</small></button>`:'')+'<div class="g f4"><button data-x="mock">Math mock<small>25 questions, 25 minutes</small></button><button data-x="daily">Daily mix<small>20 from all subjects</small></button><button data-go="r">Fix mistakes<small>See wrong answers</small></button><button data-go="b">Saved<small>Your starred questions</small></button></div>'+
+- '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<div class="set"><h2>Appearance</h2><div class="seg" role="group" aria-label="Theme">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" class="${document.documentElement.dataset.t===k?'on':''}">${m}</button>`).join('')+'</div><h2>Your data</h2><div class="g"><button data-bk="export">Back up progress<small>Save a file to this phone</small></button><button data-bk="import">Restore backup<small>Load a saved file</small></button></div><input id="bkf" type="file" accept="application/json,.json" hidden></div><small style="text-align:center;margin-top:18px">Catalyst · Build v270</small>'+navbar('');
++ '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<div class="set"><h2>Appearance</h2><div class="seg" role="group" aria-label="Theme">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" class="${document.documentElement.dataset.t===k?'on':''}">${m}</button>`).join('')+'</div><h2>Your data</h2><div class="g"><button data-bk="export">Back up progress<small>Save a file to this phone</small></button><button data-bk="import">Restore backup<small>Load a saved file</small></button></div><input id="bkf" type="file" accept="application/json,.json" hidden></div><small style="text-align:center;margin-top:18px">Catalyst · Build v271</small>'+navbar('');
+ }
+ $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=decodeURIComponent(location.hash.slice(3));
+  if(d.au){auth(d.au);return}
+diff --git a/sw.js b/sw.js
+index 4904ecc..80ea256 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const C='psc-lite-v270';
++const C='psc-lite-v271';
+ self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/index.html','/packs.json','/config.js'])).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('psc-shell-')||n.startsWith('psc-quiz-arena-')||n.startsWith('psc-lite-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
