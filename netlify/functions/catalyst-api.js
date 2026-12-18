@@ -60,6 +60,38 @@ exports.handler = async event => {
       }).sort((x,y)=>y.coins-x.coins);
       return json(200,{totalUsers:countSnap.data().count,totalMockTests,totalQuestionAttempts,totalCoins,users,profileSampleSize:userSnap.size,generatedAt:Date.now(),bandwidth:{status:'not_configured',uploadBytes:null,downloadBytes:null}});
     }
+    if (action === 'coin-claim') {
+      await rateLimit(db, uid, 'coin-claim', 120, 60 * 60 * 1000);
+      const questionId = String(b.questionId || '').slice(0, 500);
+      const selected = Number(b.selectedAnswer);
+      if (!questionId || !Number.isInteger(selected) || selected < 0 || selected > 5) return json(400, { error: 'Invalid answer claim.' });
+      const keyId = require('node:crypto').createHash('sha256').update(questionId).digest('hex');
+      const keyRef = db.collection('questionKeys').doc(keyId);
+      const accountRef = db.collection('users').doc(uid).collection('private').doc('coinAccount');
+      const ledgerRef = db.collection('users').doc(uid).collection('coinLedger').doc(keyId);
+      const result = await db.runTransaction(async tx => {
+        const [keySnap, accountSnap, ledgerSnap] = await Promise.all([tx.get(keyRef), tx.get(accountRef), tx.get(ledgerRef)]);
+        const balance = Math.max(0, Number(accountSnap.exists ? accountSnap.data().balance : 0) || 0);
+        if (ledgerSnap.exists) return { balance, alreadyClaimed: true, awarded: 0 };
+        if (!keySnap.exists) throw Object.assign(new Error('This question is not yet registered for secure rewards. Please sync later.'), { status: 409 });
+        const key = keySnap.data();
+        if (key.questionId !== questionId || selected !== Number(key.answer)) return { balance, alreadyClaimed: false, awarded: 0, correct: false };
+        const now = Date.now(), next = balance + 10;
+        tx.create(ledgerRef, { questionId, delta: 10, kind: 'correct-first-attempt', createdAt: s.FieldValue.serverTimestamp(), createdAtMs: now });
+        tx.set(accountRef, { balance: next, updatedAt: s.FieldValue.serverTimestamp(), updatedAtMs: now }, { merge: true });
+        return { balance: next, alreadyClaimed: false, awarded: 10, correct: true };
+      });
+      return json(200, result);
+    }
+    if (action === 'coin-balance') {
+      const accountRef = db.collection('users').doc(uid).collection('private').doc('coinAccount');
+      const [accountSnap, ledgerSnap] = await Promise.all([
+        accountRef.get(),
+        db.collection('users').doc(uid).collection('coinLedger').orderBy('createdAtMs', 'desc').limit(100).get()
+      ]);
+      const transactions = ledgerSnap.docs.map(d => { const x=d.data(); return { t:Number(x.createdAtMs)||0, delta:Number(x.delta)||0, kind:String(x.kind||''), questionId:String(x.questionId||'') }; });
+      return json(200, { balance: Math.max(0, Number(accountSnap.exists ? accountSnap.data().balance : 0) || 0), transactions });
+    }
     if (action === 'tutor') {
       await rateLimit(db, uid, 'tutor', 20, 60 * 60 * 1000);
       const apiKey = process.env.OPENAI_API_KEY;
