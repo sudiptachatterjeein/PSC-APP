@@ -84,7 +84,7 @@ exports.handler = async event => {
         if (!correct) return { balance, alreadyAttempted: false, awarded: 0, correct: false };
         const next = balance + 10;
         tx.create(ledgerRef, { questionId, delta: 10, kind: 'correct-first-attempt', createdAt: s.FieldValue.serverTimestamp(), createdAtMs: now });
-        tx.set(accountRef, { balance: next, updatedAt: s.FieldValue.serverTimestamp(), updatedAtMs: now }, { merge: true });
+        tx.set(accountRef, { balance: next, earnedTotal: Math.max(0, Number(accountSnap.exists ? accountSnap.data().earnedTotal : 0) || 0) + 10, spentTotal: Math.max(0, Number(accountSnap.exists ? accountSnap.data().spentTotal : 0) || 0), transactionCount: Math.max(0, Number(accountSnap.exists ? accountSnap.data().transactionCount : 0) || 0) + 1, updatedAt: s.FieldValue.serverTimestamp(), updatedAtMs: now }, { merge: true });
         return { balance: next, alreadyAttempted: false, awarded: 10, correct: true };
       });
       return json(200, result);
@@ -96,7 +96,8 @@ exports.handler = async event => {
         db.collection('users').doc(uid).collection('coinLedger').orderBy('createdAtMs', 'desc').limit(100).get()
       ]);
       const transactions = ledgerSnap.docs.map(d => { const x=d.data(); return { t:Number(x.createdAtMs)||0, delta:Number(x.delta)||0, kind:String(x.kind||''), questionId:String(x.questionId||'') }; });
-      return json(200, { balance: Math.max(0, Number(accountSnap.exists ? accountSnap.data().balance : 0) || 0), transactions });
+      const account = accountSnap.exists ? accountSnap.data() : {};
+      return json(200, { balance: Math.max(0, Number(account.balance) || 0), earnedTotal: Math.max(0, Number(account.earnedTotal) || 0), spentTotal: Math.max(0, Number(account.spentTotal) || 0), transactionCount: Math.max(0, Number(account.transactionCount) || 0), transactions });
     }
     if (action === 'tutor') {
       await rateLimit(db, uid, 'tutor', 20, 60 * 60 * 1000);
