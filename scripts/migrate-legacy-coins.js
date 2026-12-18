@@ -38,6 +38,8 @@ async function main() {
       const logs=Array.isArray(state.coinLog)?state.coinLog:[];
       const balance=Math.max(0,Number(state.coins)||0);
       const ops=[];
+      const earnedTotal=logs.reduce((n,x)=>n+Math.max(0,Number(x&&x.delta)||0),0);
+      const spentTotal=logs.reduce((n,x)=>n+Math.max(0,-(Number(x&&x.delta)||0)),0);
       for(const questionId of ids) {
         ops.push({ref:doc.ref.collection('questionAttempts').doc(hash(questionId)),data:{questionId,selectedAnswer:-1,correct:false,legacy:true,createdAtMs:0}});
       }
@@ -51,7 +53,7 @@ async function main() {
       });
       if(APPLY) {
         await commitOps(ops);
-        await accountRef.create({balance,legacyOpeningBalance:balance,legacyImported:true,updatedAt:admin.firestore.FieldValue.serverTimestamp(),updatedAtMs:Date.now()});
+        await accountRef.create({balance,legacyOpeningBalance:balance,earnedTotal,spentTotal,transactionCount:logs.filter(x=>Number(x&&x.delta)).length,legacyImported:true,updatedAt:admin.firestore.FieldValue.serverTimestamp(),updatedAtMs:Date.now()});
       }
       attempts+=ids.length;transactions+=logs.length;legacyCoins+=balance;
     }
