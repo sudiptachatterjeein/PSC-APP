@@ -26,6 +26,8 @@ jobs:
           node --check catalyst-redesign.js
           node --check coin-learning-hub.js
           node --check netlify/functions/catalyst-api.js
+          node --check scripts/import-question-keys.js
+          node --check scripts/migrate-legacy-coins.js
           python - <<'PY'
           import re, pathlib, subprocess, tempfile
           html = pathlib.Path("index.html").read_text(encoding="utf-8")
