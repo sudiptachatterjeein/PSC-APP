@@ -243,23 +243,41 @@ let S={};try{S=JSON.parse(localStorage[KEY])||{}}catch{}
 S.lite=S.lite||{last:'',t:{}};S.attemptedIds=S.attemptedIds||[];S.answerLog=S.answerLog||[];S.coinLog=Array.isArray(S.coinLog)?S.coinLog:[];S.coins=+S.coins||0;
 let syncT=0,user=null,fb=null,status='',dirtyActions=0,coinOverlayOpen=false;
 const save=(meaningful=true)=>{S.upd=Date.now();if(meaningful){dirtyActions++;if(user){clearTimeout(syncT);syncT=setTimeout(()=>sync(),dirtyActions>=6?1200:15000)}}try{localStorage[KEY]=JSON.stringify(S)}catch{setStatus('Device storage is full. Free space before continuing.')}};
+let coinBusy=false;
+async function flushPendingCoinClaims(){
+ if(!user||!window.CatalystBackend||!navigator.onLine||coinBusy)return;
+ coinBusy=true;
+ try{
+  const pending=Array.isArray(S.pendingCoinClaims)?S.pendingCoinClaims:[];
+  for(const p of [...pending]){
+   const x=await window.CatalystBackend.submitAnswer(p.questionId,p.selectedAnswer);
+   S.coins=Math.max(0,Number(x.balance)||0);
+   if(x.awarded){S.coinEarnedTotal=Math.max(0,Number(S.coinEarnedTotal)||0)+Number(x.awarded);S.coinLog=(S.coinLog||[]).concat({t:Date.now(),delta:x.awarded,kind:'correct-first-attempt',questionId:p.questionId}).slice(-2000)}
+   S.pendingCoinClaims=S.pendingCoinClaims.filter(z=>z.questionId!==p.questionId);
+  }
+  save(false);setStatus('Coin balance synced');
+  if(!location.hash||location.hash==='#')render();
+ }catch(e){console.warn('Pending answer sync failed',e);setStatus('Answer saved; coin reward will retry when connected')}
+ finally{coinBusy=false}
+}
 async function refreshCoinBalance(){
  if(!user||!window.CatalystBackend)return;
  try{
-  const r=await window.CatalystBackend.coinBalance();S.coins=Math.max(0,Number(r.balance)||0);S.coinEarnedTotal=Math.max(0,Number(r.earnedTotal)||0);S.coinSpentTotal=Math.max(0,Number(r.spentTotal)||0);
+  const r=await window.CatalystBackend.coinBalance();
+  S.coins=Math.max(0,Number(r.balance)||0);
+  S.coinEarnedTotal=Math.max(0,Number(r.earnedTotal)||0);S.coinSpentTotal=Math.max(0,Number(r.spentTotal)||0);
   S.coinLog=Array.isArray(r.transactions)?r.transactions.slice(-2000):S.coinLog;
-  const pending=Array.isArray(S.pendingCoinClaims)?S.pendingCoinClaims:[];
-  for(const p of pending){try{const x=await window.CatalystBackend.submitAnswer(p.questionId,p.selectedAnswer);S.coins=Math.max(0,Number(x.balance)||0);if(x.awarded)S.coinLog.push({t:Date.now(),delta:x.awarded,kind:'correct-first-attempt',questionId:p.questionId});S.pendingCoinClaims=S.pendingCoinClaims.filter(z=>z.questionId!==p.questionId)}catch{break}}
-  save(false);if(!location.hash||location.hash==='#')render();
+  save(false);await flushPendingCoinClaims();
+  if(!location.hash||location.hash==='#')render();
  }catch(e){console.warn('Coin balance refresh failed',e)}
 }
 function recordAnswer(questionId,selectedAnswer,correct,ts=Date.now()){
  if(user&&window.CatalystBackend){
   const pending=S.pendingCoinClaims=Array.isArray(S.pendingCoinClaims)?S.pendingCoinClaims:[];
   if(!pending.some(p=>p.questionId===questionId))pending.push({questionId,selectedAnswer,ts});
-  save(false);setStatus('Answer syncing…');refreshCoinBalance();return;
+  save(false);setStatus('Answer syncing…');flushPendingCoinClaims();return;
  }
- if(correct){S.coins=Math.max(0,(+S.coins||0)+10);S.coinLog=(Array.isArray(S.coinLog)?S.coinLog:[]).concat({t:ts,delta:10,kind:'correct-first-attempt',questionId}).slice(-2000)}
+ if(correct){S.coins=Math.max(0,(+S.coins||0)+10);S.coinEarnedTotal=Math.max(0,(+S.coinEarnedTotal||0)+10);S.coinLog=(Array.isArray(S.coinLog)?S.coinLog:[]).concat({t:ts,delta:10,kind:'correct-first-attempt',questionId}).slice(-2000)}
 }
 function coinOverlay(){
  const logs=(Array.isArray(S.coinLog)?S.coinLog:[]).filter(a=>Number.isFinite(+a.t)&&Number.isFinite(+a.delta)).sort((a,b)=>a.t-b.t),balance=Math.max(0,+S.coins||0),earned=Number.isFinite(+S.coinEarnedTotal)?Math.max(0,+S.coinEarnedTotal):logs.filter(a=>a.delta>0).reduce((n,a)=>n+a.delta,0),spent=Number.isFinite(+S.coinSpentTotal)?Math.max(0,+S.coinSpentTotal):logs.filter(a=>a.delta<0).reduce((n,a)=>n+Math.abs(a.delta),0),last=logs.length?new Date(logs[logs.length-1].t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}):'No coin transaction recorded yet';
