@@ -33,5 +33,5 @@
     try { return await Promise.race([request,timeout]); }
     finally { clearTimeout(timeoutId); }
   }
-  window.CatalystBackend={tutor:(question,context='')=>call('tutor',{question,context}),startExam:packId=>call('exam-start',{packId}),submitExam:(attemptId,answers)=>call('exam-submit',{attemptId,answers}),getRevision:()=>call('revision-get',{}),saveRevision:items=>call('revision-save',{items}),adminOverview:()=>call('admin-overview',{})};
+  window.CatalystBackend={tutor:(question,context='')=>call('tutor',{question,context}),startExam:packId=>call('exam-start',{packId}),submitExam:(attemptId,answers)=>call('exam-submit',{attemptId,answers}),getRevision:()=>call('revision-get',{}),saveRevision:items=>call('revision-save',{items}),adminOverview:()=>call('admin-overview',{}),claimCoin:(questionId,selectedAnswer)=>call('coin-claim',{questionId,selectedAnswer}),coinBalance:()=>call('coin-balance',{})};
 })();
