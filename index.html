@@ -236,14 +236,32 @@ nav .on{background:transparent;color:var(--ac);border-top-color:var(--ac);font-w
 .quiz-footer button.p{background:#2DD4BF;color:#001512;border-color:transparent;box-shadow:none}
 @media(max-height:650px){.quiz-card .o{min-height:40px;padding:5px 10px;margin-bottom:5px;font-size:14px}.quiz-card .q{font-size:16px}}
 .coin-home-btn{width:auto!important;flex:none;margin:0!important;padding:8px 11px!important;border:1px solid #B98724!important;border-radius:999px!important;background:linear-gradient(135deg,#FFF0B8,#E8B94E)!important;color:#382707!important;box-shadow:0 3px 0 #9A6A1A!important;font-size:14px!important;font-weight:900!important;white-space:nowrap}.coin-overlay{position:fixed;inset:0;z-index:1000;display:grid;align-items:end;justify-items:center;padding:14px 12px calc(12px + env(safe-area-inset-bottom));font-family:inherit}.coin-backdrop{position:absolute;inset:0;width:100%;height:100%;margin:0!important;border:0!important;border-radius:0!important;background:rgba(0,0,0,.72)!important;box-shadow:none!important}.coin-sheet{position:relative;z-index:1;width:min(100%,520px);max-height:min(88dvh,760px);overflow:auto;border:1px solid var(--ln);border-radius:26px;background:var(--s);color:var(--tx);padding:18px;box-shadow:0 24px 80px rgba(0,0,0,.4);animation:coinRise .32s cubic-bezier(.2,.8,.2,1) both}.coin-sheet-head{display:flex;align-items:center;justify-content:space-between}.coin-sheet-head small,.coin-last small{display:block;color:var(--mu);font-size:11px;letter-spacing:.1em;font-weight:900}.coin-sheet-head h2{margin:4px 0 12px;font-size:24px}.coin-close{width:40px!important;height:40px!important;flex:none;margin:0!important;padding:0!important;text-align:center!important;border-radius:50%!important;background:var(--ln)!important;border:0!important;box-shadow:none!important;font-size:26px!important}.coin-total{border:1px solid #B98724;border-radius:20px;padding:16px;background:linear-gradient(135deg,#FFF0B8,#E8B94E);color:#382707}.coin-total span,.coin-total small{display:block;font-weight:800}.coin-total strong{display:block;font-size:36px;line-height:1.2;margin:4px 0}.coin-total small{font-size:11px;opacity:.75}.coin-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.coin-stats>div{background:var(--bg);border:1px solid var(--ln);border-radius:15px;padding:12px}.coin-stats small{display:block;color:var(--mu);font-size:11px}.coin-stats b{display:block;font-size:20px;margin-top:4px}.coin-chart-card{border:1px solid var(--ln);border-radius:18px;padding:12px 10px 8px}.coin-chart-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.coin-chart-title small{font-size:10px;color:var(--mu);text-align:right}.coin-chart{width:100%;height:auto;display:block;margin-top:8px;overflow:visible}.coin-line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:coinDraw 1.2s ease-out forwards}.coin-chart-labels{display:flex;justify-content:space-between;color:var(--mu);font-size:10px;padding:0 2px}.coin-last{padding:12px 2px 4px}.coin-last b{display:block;font-size:13px;margin-top:4px}.coin-note{display:block;color:var(--mu);font-size:10px;line-height:1.4;margin-top:8px}@keyframes coinDraw{to{stroke-dashoffset:0}}@keyframes coinRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.coin-sheet,.coin-line{animation:none!important}.coin-line{stroke-dashoffset:0!important}}html,body,#v,#v *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}input,textarea,select,[contenteditable="true"],[contenteditable=""]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
-</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script>
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script src="/catalyst-backend.js"></script><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'Daylight',black:'AMOLED',eye:'Eye comfort'};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S={};try{S=JSON.parse(localStorage[KEY])||{}}catch{}
 S.lite=S.lite||{last:'',t:{}};S.attemptedIds=S.attemptedIds||[];S.answerLog=S.answerLog||[];S.coinLog=Array.isArray(S.coinLog)?S.coinLog:[];S.coins=+S.coins||0;
 let syncT=0,user=null,fb=null,status='',dirtyActions=0,coinOverlayOpen=false;
 const save=(meaningful=true)=>{S.upd=Date.now();if(meaningful){dirtyActions++;if(user){clearTimeout(syncT);syncT=setTimeout(()=>sync(),dirtyActions>=6?1200:15000)}}try{localStorage[KEY]=JSON.stringify(S)}catch{setStatus('Device storage is full. Free space before continuing.')}};
-function awardCoins(delta,kind,ts=Date.now(),questionId=''){if(!delta)return;S.coins=Math.max(0,(+S.coins||0)+delta);S.coinLog=(Array.isArray(S.coinLog)?S.coinLog:[]).concat({t:ts,delta,kind,questionId}).slice(-2000)}
+async function refreshCoinBalance(){
+ if(!user||!window.CatalystBackend)return;
+ try{
+  const r=await window.CatalystBackend.coinBalance();S.coins=Math.max(0,Number(r.balance)||0);
+  S.coinLog=Array.isArray(r.transactions)?r.transactions.slice(-2000):S.coinLog;
+  const pending=Array.isArray(S.pendingCoinClaims)?S.pendingCoinClaims:[];
+  for(const p of pending){try{const x=await window.CatalystBackend.claimCoin(p.questionId,p.selectedAnswer);S.coins=Math.max(0,Number(x.balance)||0);if(x.awarded)S.coinLog.push({t:Date.now(),delta:x.awarded,kind:'correct-first-attempt',questionId:p.questionId});S.pendingCoinClaims=S.pendingCoinClaims.filter(z=>z.questionId!==p.questionId)}catch{break}}
+  save(false);if(!location.hash||location.hash==='#')render();
+ }catch(e){console.warn('Coin balance refresh failed',e)}
+}
+function awardCoins(delta,kind,ts=Date.now(),questionId='',selectedAnswer=-1){
+ if(!delta)return;
+ if(user&&window.CatalystBackend){
+  const pending=S.pendingCoinClaims=Array.isArray(S.pendingCoinClaims)?S.pendingCoinClaims:[];
+  if(!pending.some(p=>p.questionId===questionId))pending.push({questionId,selectedAnswer,ts});
+  save(false);setStatus('Coin reward syncing…');refreshCoinBalance();return;
+ }
+ S.coins=Math.max(0,(+S.coins||0)+delta);S.coinLog=(Array.isArray(S.coinLog)?S.coinLog:[]).concat({t:ts,delta,kind,questionId}).slice(-2000)
+}
 function coinOverlay(){
  const logs=(Array.isArray(S.coinLog)?S.coinLog:[]).filter(a=>Number.isFinite(+a.t)&&Number.isFinite(+a.delta)).sort((a,b)=>a.t-b.t),balance=Math.max(0,+S.coins||0),earned=logs.filter(a=>a.delta>0).reduce((n,a)=>n+a.delta,0),spent=logs.filter(a=>a.delta<0).reduce((n,a)=>n+Math.abs(a.delta),0),last=logs.length?new Date(logs[logs.length-1].t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}):'No coin transaction recorded yet';
  const days=Array.from({length:30},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(29-i));return d}),windowSum=logs.filter(a=>a.t>=days[0].getTime()).reduce((n,a)=>n+a.delta,0),opening=Math.max(0,balance-windowSum),daily=new Map();logs.forEach(a=>{const d=new Date(a.t);d.setHours(0,0,0,0);const k=d.getTime();daily.set(k,(daily.get(k)||0)+a.delta)});let run=opening;const points=days.map(d=>{run+=daily.get(d.getTime())||0;return{v:Math.max(0,run),label:d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}}),max=Math.max(1,...points.map(p=>p.v)),path=points.map((p,i)=>`${i?'L':'M'}${12+i*316/29},${130-p.v/max*105}`).join(' '),area=path+` L328,134 L12,134 Z`,has=logs.length>0;
@@ -301,7 +319,7 @@ function testView(){
  return `<div class="h"><button data-x="pause">Pause</button><b id="clk">${clock(T.left)}</b></div><small>Question ${T.i+1} of ${l.length}</small><progress max="${l.length}" value="${T.i+1}"></progress><div class="q">${E(q.q)}</div>`+
  q.o.map((o,k)=>opt(o,k,T.ch[id(q)]===k?'sel':'','','data-x="pick" data-k')).join('')+'<button data-x="ask">Submit test</button><nav><button data-x="prev">Previous</button><button class="p" data-x="next">Next</button></nav>';
 }
-function submit(){const T=S.lite.test;T.done=true;T.paused=false;tq(T).forEach(q=>{const k=T.ch[id(q)];if(k==null)return;st(q.c).a[id(q)]=k;const first=!done.has(id(q)),ts=Date.now();if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(k===q.a){S.correct=(+S.correct||0)+1;if(first)awardCoins(10,'correct-answer',ts,id(q))}S.answerLog=S.answerLog.concat({t:ts,correct:k===q.a,questionId:id(q)}).slice(-2000)})}
+function submit(){const T=S.lite.test;T.done=true;T.paused=false;tq(T).forEach(q=>{const k=T.ch[id(q)];if(k==null)return;st(q.c).a[id(q)]=k;const first=!done.has(id(q)),ts=Date.now();if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(k===q.a){S.correct=(+S.correct||0)+1;if(first)awardCoins(10,'correct-answer',ts,id(q),k)}S.answerLog=S.answerLog.concat({t:ts,correct:k===q.a,questionId:id(q)}).slice(-2000)})}
 const isM=c=>cats[c]?.g==='sp-math',A2=()=>Object.keys(Q).filter(c=>c.startsWith('a2k'));
 const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v};
 const pickQ=(l,n)=>shuffle(l).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,n);
@@ -342,7 +360,7 @@ const syncLabel=()=>status||(user?'Signed in':'Sign in to sync');
 const js=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-'+u+'-compat.js';e.onload=ok;e.onerror=()=>{e.remove();no(Error('Could not load sign in. Check your internet.'))};document.head.append(e)});
 let fbP=null;
 const loadFb=()=>fbP=fbP||(async()=>{await js('app');await js('auth');await js('firestore');firebase.initializeApp(window.FIREBASE_CONFIG);fb={auth:firebase.auth(),db:firebase.firestore()};
- fb.auth.onAuthStateChanged(u=>{user=u;status='';try{u?localStorage.pscLiteSync='1':localStorage.removeItem('pscLiteSync')}catch{}if(u)sync();render()})})().catch(e=>{fbP=null;throw e});
+ fb.auth.onAuthStateChanged(u=>{user=u;status='';try{u?localStorage.pscLiteSync='1':localStorage.removeItem('pscLiteSync')}catch{}if(u){sync();refreshCoinBalance()}render()})})().catch(e=>{fbP=null;throw e});
 let busy=false;
 async function sync(){
  if(!user||busy)return;if(!navigator.onLine){setStatus('Offline, saved on phone');return}
@@ -413,7 +431,7 @@ function spAct(d,b){let sp=S.sprint;
  if(d.sp==='reset'){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to reset the sprint';return}delete S.sprint;save();render();return}
  if(d.sp==='next'){sp2Cur=null;render();scrollTo(0,0);return}
  if(d.sp==='pick'){if(sp2Cur)return;const q=sp2Queue().queue[0];if(!q)return;const k=+d.k,ok=k===q.a,first=!done.has(id(q)),ts=Date.now();sp.p2=sp.p2||{};sp.p2[id(q)]=ok?1:2;sp2Cur={id:id(q),k};
-  if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(ok){S.correct=(+S.correct||0)+1;if(first)awardCoins(10,'correct-answer',ts,id(q))}S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:id(q)}).slice(-2000);save();render();
+  if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(ok){S.correct=(+S.correct||0)+1;if(first)awardCoins(10,'correct-answer',ts,id(q),k)}S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:id(q)}).slice(-2000);save();render();
   if(sp.auto&&ok){const me=sp2Cur;setTimeout(()=>{if(sp2Cur===me&&location.hash==='#sp2'){sp2Cur=null;render();scrollTo(0,0)}},700)}}}
 let loading=true;
 function render(){
@@ -452,12 +470,12 @@ function render(){
  spCard+(next?`<section class="feat"><h2>Top 2000 Arithmetic</h2><small>WBPSC Clerkship and WBCS, বাংলা ও English, with solutions</small><progress max="${tot}" value="${gd}"></progress><small>${gd} of ${tot} answered</small><div class="h"><button class="y" data-go="t/${next}">${gd?'Continue':'Start'} practice</button><button data-go="g/sp-math">Chapters</button></div></section>`:'')+
  (S.lite.test&&!S.lite.test.done?'<button class="p" data-go="x">Resume test</button>':'')+(Q[last]?`<button class="p" data-go="t/${E(last)}">Continue ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
  '<h2>Practice tools</h2>'+(weak?`<button class="p" data-go="t/${E(weak.c)}">Weakest topic<small>${name(weak.c)} · ${Math.round(weak.k*100)}% correct</small></button>`:'')+'<div class="g f4"><button data-x="mock">Math mock<small>25 questions, 25 minutes</small></button><button data-x="daily">Daily mix<small>20 from all subjects</small></button><button data-go="r">Fix mistakes<small>See wrong answers</small></button><button data-go="b">Saved<small>Your starred questions</small></button></div>'+
- '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<div class="set"><h2>Appearance</h2><div class="seg" role="group" aria-label="Theme">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" class="${document.documentElement.dataset.t===k?'on':''}">${m}</button>`).join('')+'</div><h2>Your data</h2><div class="g"><button data-bk="export">Back up progress<small>Save a file to this phone</small></button><button data-bk="import">Restore backup<small>Load a saved file</small></button></div><input id="bkf" type="file" accept="application/json,.json" hidden></div><small style="text-align:center;margin-top:18px">Catalyst · Build v272</small>'+navbar('')+(coinOverlayOpen?coinOverlay():'');
+ '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<div class="set"><h2>Appearance</h2><div class="seg" role="group" aria-label="Theme">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" class="${document.documentElement.dataset.t===k?'on':''}">${m}</button>`).join('')+'</div><h2>Your data</h2><div class="g"><button data-bk="export">Back up progress<small>Save a file to this phone</small></button><button data-bk="import">Restore backup<small>Load a saved file</small></button></div><input id="bkf" type="file" accept="application/json,.json" hidden></div><small style="text-align:center;margin-top:18px">Catalyst · Build v273</small>'+navbar('')+(coinOverlayOpen?coinOverlay():'');
 }
 $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=decodeURIComponent(location.hash.slice(3));
  if(d.au){auth(d.au);return}
  if('coinClose'in d){coinOverlayOpen=false;render();return}
- if('coins'in d){coinOverlayOpen=true;render();return}
+ if('coins'in d){coinOverlayOpen=true;if(user)refreshCoinBalance();render();return}
  if(d.x){testAct(d,x);return}
  if(d.star){S.stars=S.stars||{};S.stars[d.star]=S.stars[d.star]?0:Date.now();save();render();return}
  if('palToggle'in d){const p=$.querySelector('.quiz-palette');if(p)p.hidden=!p.hidden;return}
@@ -466,7 +484,7 @@ $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,
  if(d.go!=null){location.hash=d.go;return}
  if(d.mode){localStorage.pscMode=d.mode;render();return}  if(d.theme){theme(d.theme);render();return}
  const s=st(x),l=qs(x),i=index(x),q=l[i];
- if(d.pick!=null||'fill'in d){if(s.a[id(q)]!=null)return;const t=document.getElementById('fb')?.value.trim().toLowerCase();if('fill'in d&&!t)return;const k='fill'in d?(q.acc.some(v=>v.toLowerCase()===t)?0:1):+d.pick,ok=k===q.a,ts=Date.now(),first=!done.has(id(q));s.a[id(q)]=k;if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(ok){S.correct=(+S.correct||0)+1;if(first)awardCoins(10,'correct-answer',ts,id(q))}S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:id(q)}).slice(-2000)}
+ if(d.pick!=null||'fill'in d){if(s.a[id(q)]!=null)return;const t=document.getElementById('fb')?.value.trim().toLowerCase();if('fill'in d&&!t)return;const k='fill'in d?(q.acc.some(v=>v.toLowerCase()===t)?0:1):+d.pick,ok=k===q.a,ts=Date.now(),first=!done.has(id(q));s.a[id(q)]=k;if(first){done.add(id(q));S.attemptedIds.push(id(q))}S.answered=(+S.answered||0)+1;if(ok){S.correct=(+S.correct||0)+1;if(first)awardCoins(10,'correct-answer',ts,id(q),k)}S.answerLog=S.answerLog.concat({t:ts,correct:ok,questionId:id(q)}).slice(-2000)}
  else if(d.step){s.at=id(l[Math.max(0,Math.min(l.length-1,i+ +d.step))]);scrollTo(0,0)}
  else if(d.pal!=null){s.at=id(l[+d.pal]);scrollTo(0,0)}
  else if('retry'in d){const w=l.filter(z=>{const k=s.a[id(z)];return k!=null&&k!==z.a}).map(id);if(!w.length)return;w.forEach(k=>delete s.a[k]);ORD[x]={n:l.length,k:[...w,...l.map(id).filter(k=>!w.includes(k))]};s.at=w[0];scrollTo(0,0)}
