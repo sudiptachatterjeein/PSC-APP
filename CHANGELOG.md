@@ -259,3 +259,9 @@ The following are ongoing app capabilities, not newly introduced in every versio
 - Includes 2,000 grammar fill-in-the-blank questions, 1,500 vocabulary questions and 1,500 phrasal-verb questions.
 - Added the pack to the question index, highlighted its topic tiles and updated the Last Minute total to 21,300 MCQs.
 - Bumped the service-worker cache version so updated files are fetched after deployment.
+
+
+## v274 — Last-minute Blitz, zoom lock, hardening
+- New **Blitz** mode (`#z`): balanced, unseen-first practice across 78k+ questions. Modes: Mixed, Fresh only, Weak spots, Mistake marathon; sizes 25–500 or endless; optional speed timer; auto-next; exam countdown and daily goal.
+- Zoom lock: viewport `maximum-scale=1, user-scalable=no`, `touch-action: manipulation`, iOS gesture blocking, 16px inputs.
+- Guards against crashes from stray test/topic actions; stuck coin-claim queue capped at 300; Blitz session excluded from cloud sync.
