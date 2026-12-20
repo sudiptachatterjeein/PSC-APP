@@ -501,6 +501,37 @@ nav button{font-size:12px;font-weight:650}
 :focus-visible{outline:2px solid var(--om);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){button,.o{transition:background-color .12s ease,border-color .12s ease,transform .12s ease}}
 
+
+/* v280 · calm, consistent dashboard */
+main:has(.goal){max-width:760px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom))}
+main:has(.goal)>.h{gap:8px;margin-bottom:14px}
+main:has(.goal)>.h>div small{font-size:11px;letter-spacing:.04em}
+main:has(.goal)>.h h1{font-size:24px;margin:3px 0}
+main:has(.goal)>.h button:not(.coin-home-btn){border:1px solid var(--ln);background:var(--s);color:var(--tx);border-radius:10px;padding:8px 10px;font-size:13px}
+main:has(.goal) .goal{max-width:none;gap:12px;padding:12px 14px;background:#EEF3FF;color:#172033;border:1px solid #DCE6FF}
+main:has(.goal) .goal .rg{width:48px;height:48px}
+main:has(.goal) .goal .rg svg{width:48px;height:48px}
+main:has(.goal) .goal .rg span{font-size:12px}
+main:has(.goal) .goal b{font-size:16px;margin:0}
+main:has(.goal) .goal small{font-size:11px;color:#53627D}
+main:has(.goal) input[data-find]{border:1px solid var(--ln);border-radius:10px;background:var(--s);padding:11px 13px;margin:8px 0 12px}
+main:has(.goal) .feat{padding:14px;margin:10px 0 14px;border:1px solid var(--ln);border-radius:13px;background:var(--s);color:var(--tx)}
+main:has(.goal) .feat h2{font-size:17px;margin:0 0 4px}
+main:has(.goal) .feat .h button{margin:7px 0 0;padding:10px;border-radius:9px;font-size:13px}
+main:has(.goal) .feat .h .y{background:var(--ac);color:#fff}
+main:has(.goal) h2{font-size:17px;margin:20px 0 9px}
+main:has(.goal) .g{gap:8px}
+main:has(.goal) .g button,main:has(.goal)>button:not(.rs){border:1px solid var(--ln);background:var(--s);color:var(--tx);border-radius:11px;box-shadow:none;padding:11px 12px;font-size:14px;font-weight:650}
+main:has(.goal) .g button small,main:has(.goal)>button small{font-size:11px;color:var(--mu);font-weight:500;margin-top:3px}
+main:has(.goal) .g button.lm-tile,main:has(.goal) .g button.history-top-tile,main:has(.goal) .g button.static-gk-tile,main:has(.goal) .g button.geography-rank4-tile{background:var(--s)!important;color:var(--tx)!important;border:1px solid var(--ln)!important;box-shadow:none!important}
+main:has(.goal) .g button.lm-tile small,main:has(.goal) .g button.history-top-tile small,main:has(.goal) .g button.static-gk-tile small,main:has(.goal) .g button.geography-rank4-tile small{color:var(--mu)!important}
+main:has(.goal) .g button progress{height:4px;border:0;margin:7px 0 0}
+main:has(.goal) .set{margin-top:18px;border-top:1px solid var(--ln)}
+main:has(.goal) nav{gap:4px;padding:7px 8px calc(9px + env(safe-area-inset-bottom))}
+main:has(.goal) nav button{min-height:44px;padding:8px 2px;font-size:12px;border-radius:9px}
+main:has(.goal) .coin-home-btn{box-shadow:none!important;border:1px solid #E6C66B!important}
+@media(max-width:380px){main:has(.goal){padding-left:12px;padding-right:12px}main:has(.goal) .g{gap:6px}main:has(.goal) .g button{padding:10px;font-size:13px}}
+
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script src="/catalyst-backend.js"></script><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'Daylight',black:'AMOLED',eye:'Eye comfort'};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -759,7 +790,7 @@ function render(){
  (next&&!spS?`<section class="feat"><h2>Top 2000 Arithmetic</h2><small>WBPSC Clerkship and WBCS, বাংলা ও English, with solutions</small><progress max="${tot}" value="${gd}"></progress><small>${gd} of ${tot} answered</small><div class="h"><button class="y" data-go="t/${next}">${gd?'Continue':'Start'} practice</button><button data-go="g/sp-math">Chapters</button></div></section>`:'')+
  (S.lite.test&&!S.lite.test.done?'<button class="p" data-go="x">Resume test</button>':'')+(Q[last]?`<button class="p" data-go="t/${E(last)}">Continue ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
  '<h2>Practice tools</h2>'+(weak?`<button class="p" data-go="t/${E(weak.c)}">Weakest topic<small>${name(weak.c)} · ${Math.round(weak.k*100)}% correct</small></button>`:'')+'<div class="g f4"><button data-x="mock">Math mock<small>25 questions, 25 minutes</small></button><button data-x="daily">Daily mix<small>20 from all subjects</small></button><button data-go="r">Fix mistakes<small>See wrong answers</small></button><button data-go="b">Saved<small>Your starred questions</small></button></div>'+
- '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<details class="set"><summary>Settings and backup</summary><h2>Appearance</h2><div class="seg" role="group" aria-label="Theme">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" class="${document.documentElement.dataset.t===k?'on':''}">${m}</button>`).join('')+'</div><h2>Your data</h2><div class="g"><button data-bk="export">Back up progress<small>Save a file to this phone</small></button><button data-bk="import">Restore backup<small>Load a saved file</small></button></div><input id="bkf" type="file" accept="application/json,.json" hidden></details><small style="text-align:center;margin-top:18px">Catalyst · Build v279</small>'+navbar('')+(coinOverlayOpen?coinOverlay():'');
+ '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<details class="set"><summary>Settings and backup</summary><h2>Appearance</h2><div class="seg" role="group" aria-label="Theme">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" class="${document.documentElement.dataset.t===k?'on':''}">${m}</button>`).join('')+'</div><h2>Your data</h2><div class="g"><button data-bk="export">Back up progress<small>Save a file to this phone</small></button><button data-bk="import">Restore backup<small>Load a saved file</small></button></div><input id="bkf" type="file" accept="application/json,.json" hidden></details><small style="text-align:center;margin-top:18px">Catalyst · Build v280</small>'+navbar('')+(coinOverlayOpen?coinOverlay():'');
 }
 $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=decodeURIComponent(location.hash.slice(3));
  if(d.au){auth(d.au);return}
