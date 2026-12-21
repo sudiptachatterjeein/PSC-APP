@@ -267,6 +267,26 @@ input,select,textarea,.quiz-card input{font-size:16px!important}
 @media(max-width:420px){.zq .quiz-top{grid-template-columns:50px minmax(0,1fr) 46px}}
 .zq .quiz-footer button.p:disabled{background:#1C2826;color:#6B7B78}
 .zs .more{display:none}
+
+.gk-red-tile,.gk-red-topic{background:#7f1d1d!important;color:#fff!important;border-color:#f87171!important;box-shadow:0 4px 0 #450a0a!important}
+.gk-red-tile small,.gk-red-topic small{color:#fee2e2!important}
+.gk-desktop{max-width:1200px;margin:auto}
+main:has(.gk-desktop){max-width:1260px}
+.gk-desktop .exam-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid #b91c1c;padding:12px 0;margin-bottom:18px}
+.gk-desktop .exam-head b{font-size:22px;font-variant-numeric:tabular-nums}
+.gk-desktop .exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.gk-desktop .exam-panel,.gk-desktop aside{border:1px solid var(--ln);border-radius:14px;padding:18px;background:var(--s)}
+.gk-desktop .exam-option{display:flex;gap:12px;align-items:center;box-shadow:none;border:1px solid var(--ln);border-radius:10px;font-weight:600}
+.gk-desktop .exam-option.selected{background:#7f1d1d;color:white;border-color:#f87171}
+.gk-desktop .exam-palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.gk-desktop .exam-palette button{margin:0;padding:8px 2px;text-align:center;border:1px solid var(--ln);box-shadow:none;border-radius:6px}
+.gk-desktop .exam-palette .answered{background:#166534;color:white}
+.gk-desktop .exam-palette .marked{background:#6b21a8;color:white}
+.gk-desktop .exam-palette .current{outline:2px solid #f87171;outline-offset:1px}
+.gk-desktop .exam-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gk-desktop .exam-actions button{width:auto;flex:1;min-width:110px;margin:0;text-align:center}
+.gk-desktop select{font:inherit;width:100%;padding:12px;background:var(--s);color:var(--tx);border:1px solid var(--ln);border-radius:8px;margin:8px 0}
+@media(max-width:760px){.gk-desktop .exam-layout{grid-template-columns:1fr}.gk-desktop .exam-panel,.gk-desktop aside{padding:12px}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script src="/catalyst-backend.js"></script><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'Daylight',black:'AMOLED',eye:'Eye comfort'};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -328,7 +348,7 @@ const ORD={},RD=()=>localStorage.pscMode==='r';
 function qs(c){const l=Q[c],s=st(c);let o=ORD[c];if(!o||o.n!==l.length){const u=l.filter(q=>s.a[id(q)]==null),w=l.filter(q=>s.a[id(q)]!=null);o=ORD[c]={n:l.length,k:[...u,...w].map(id)};if(u.length)s.at=id(u[0])}return o.k.map(k=>B[k])}
 function index(c){const l=qs(c),s=st(c),i=l.findIndex(q=>id(q)===s.at);return i<0?0:i}
 const got=c=>{const a=st(c).a;return Q[c].filter(q=>a[id(q)]!=null).length};
-const row=c=>{const n=Q[c].length,g=got(c),ok=g>=n,historyHot=c.startsWith('ht'),mixedEnglish=c.startsWith('en-lm-mix-'),hot=historyHot||mixedEnglish||c==='lm-preposition'||c==='lm-subject-verb-agreement'||c==='lm-idioms'||c==='lm-ows',cls=[ok?'dn':'',hot?(historyHot?'history-topic':'lm-topic'):''].filter(Boolean).join(' '),sub=mixedEnglish?'MIXED ENGLISH · 5,000 MCQs':c==='lm-preposition'?'RANK 1 · 5,000 fresh questions':c==='lm-subject-verb-agreement'?'RANK 2 · 5,000 moderate–advanced questions':c==='lm-idioms'?'RANK 3 · 200 idiom & phrase MCQs':c==='lm-ows'?'RANK 4 · 100 one-word substitution MCQs':historyHot?'TOP 1000 · MOST ASKED HISTORY MCQs':ok?'Completed · '+n+' of '+n+' answered':g+' of '+n+' answered';return `<button data-go="${RD()?'rd':'t'}/${E(c)}"${cls?` class="${cls}"`:''}>${ok?'✓ ':''}${name(c)}<small>${sub}</small><progress max="${n}" value="${g}"></progress></button>`};
+const row=c=>{const n=Q[c].length,g=got(c),ok=g>=n,historyHot=c.startsWith('ht'),mixedEnglish=c.startsWith('en-lm-mix-'),hot=historyHot||mixedEnglish||c==='lm-preposition'||c==='lm-subject-verb-agreement'||c==='lm-idioms'||c==='lm-ows',cls=[c.startsWith('gkr-')?'gk-red-topic':'',ok?'dn':'',hot?(historyHot?'history-topic':'lm-topic'):''].filter(Boolean).join(' '),sub=mixedEnglish?'MIXED ENGLISH · 5,000 MCQs':c==='lm-preposition'?'RANK 1 · 5,000 fresh questions':c==='lm-subject-verb-agreement'?'RANK 2 · 5,000 moderate–advanced questions':c==='lm-idioms'?'RANK 3 · 200 idiom & phrase MCQs':c==='lm-ows'?'RANK 4 · 100 one-word substitution MCQs':historyHot?'TOP 1000 · MOST ASKED HISTORY MCQs':ok?'Completed · '+n+' of '+n+' answered':g+' of '+n+' answered';return `<button data-go="${RD()?'rd':'t'}/${E(c)}"${cls?` class="${cls}"`:''}>${ok?'✓ ':''}${name(c)}<small>${sub}</small><progress max="${n}" value="${g}"></progress></button>`};
 const navbar=on=>{const L=S.lite.last,r=Q[L]&&on!==''?`<button class="rs" data-go="t/${E(L)}"><span>Resume · ${name(L)} · Q${index(L)+1}</span><span>›</span></button>`:'';return r+'<nav>'+[['','Home'],['s','Subjects'],['p','Progress'],['r','Mistakes'],['b','Saved']].map(([h,n])=>`<button data-go="${h}" class="${on===h?'on':''}">${n}</button>`).join('')+'</nav>'};
 const opt=(o,k,cls,mark,attr)=>`<button ${attr}="${k}" class="o ${cls}"><i>${mark||'ABCDEF'[k]||k+1}</i><span>${E(o)}</span></button>`;
 const clock=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
@@ -356,6 +376,17 @@ function resultView(T,l){
  `<button class="more" data-x="more" aria-expanded="${!!T.mo}">${arrow}<path d="${T.mo?'M6 15l6-6 6 6':'M6 9l6 6 6-6'}"/></svg>More options</button>`+
  (T.mo?`<div class="opts">${miss?'<button data-x="retry">Retry missed questions</button>':''}${kind==='new'?`<button data-x="new" data-c="${E(l[0].c)}">Practise this topic again</button>`:''}<button data-go="">Home</button><button data-x="quit">Done</button></div>`:'')+'</div>';
 }
+
+function gkDeskSetup(){
+ const cs=Object.keys(Q).filter(c=>cats[c]?.g==='gk-red');
+ if(!cs.length)return '<p>Loading GK questions…</p><button data-go="">Home</button>';
+ return `<section class="gk-desktop"><h1>GK desktop mock test</h1><div class="exam-panel"><p>Choose a subject or a mixed paper. The timer starts when you begin.</p><label for="gk-subject">Subject</label><select id="gk-subject"><option value="">All GK subjects</option>${cs.map(c=>`<option value="${E(c)}">${name(c)} (${Q[c].length})</option>`).join('')}</select><label for="gk-count">Questions</label><select id="gk-count"><option>25</option><option>50</option><option>100</option></select><small>One minute per question. Practice scoring +1 correct, −0.25 incorrect.</small><button class="p" data-x="gkstart">Start desktop mock</button><button data-go="">Home</button></div></section>`;
+}
+function gkDeskView(T,l){
+ const q=l[T.i],marked=T.marked||{},count=Object.keys(T.ch).length;
+ return `<section class="gk-desktop"><header class="exam-head"><div><h1>GK Mock Test</h1><small>Practice examination</small></div><b id="clk">${clock(T.left)}</b></header><div class="exam-layout"><section class="exam-panel"><small>Question ${T.i+1} of ${l.length}</small><div class="q">${E(q.q)}</div>${q.o.map((o,k)=>`<button class="exam-option ${T.ch[id(q)]===k?'selected':''}" data-x="pick" data-k="${k}"><b>${'ABCD'[k]}</b><span>${E(o)}</span></button>`).join('')}<div class="exam-actions"><button data-x="prev" ${T.i===0?'disabled':''}>Previous</button><button data-x="gkclear">Clear response</button><button data-x="gkmark">${marked[id(q)]?'Unmark review':'Mark for review'}</button><button class="p" data-x="gknext">Save &amp; next</button></div></section><aside><h2>Question palette</h2><small>${count} answered · ${Object.keys(marked).length} marked</small><div class="exam-palette">${l.map((v,i)=>`<button data-x="gkjump" data-k="${i}" class="${marked[id(v)]?'marked':T.ch[id(v)]!=null?'answered':''} ${i===T.i?'current':''}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div><small>Green · answered<br>Purple · marked for review</small><button class="p" data-x="ask">Submit test</button><button data-x="pause">Pause</button></aside></div></section>`;
+}
+
 function testView(){
  const T=S.lite.test;if(!T)return '<button data-go="">Home</button><p>No test running. Open a topic to start one.</p>';
  const l=tq(T);if(l.length<T.ids.length)return loading?'Loading test…':'<p>This test could not load.</p><button data-x="quit">Discard test</button>';
@@ -364,6 +395,7 @@ function testView(){
   return resultView(T,l)}
  if(T.paused)return `<h1>Test paused</h1><div class="c">${clock(T.left)} left<small>${n} of ${l.length} answered</small></div><button class="p" data-x="resume">Resume test</button><button data-x="ask">Submit test</button><button data-go="">Home</button>`;
  if(T.ask)return `<h1>Submit test?</h1><div class="c">${n} answered, ${l.length-n} unanswered<small>${clock(T.left)} left</small></div><button class="p" data-x="submit">Submit</button><button data-x="back">Keep answering</button>`;
+ if(T.kind==='gkdesk')return gkDeskView(T,l);
  const q=l[T.i];
  return `<div class="h"><button data-x="pause">Pause</button><b id="clk">${clock(T.left)}</b></div><small>Question ${T.i+1} of ${l.length}</small><progress max="${l.length}" value="${T.i+1}"></progress><div class="q">${E(q.q)}</div>`+
  q.o.map((o,k)=>opt(o,k,T.ch[id(q)]===k?'sel':'','','data-x="pick" data-k')).join('')+'<button data-x="ask">Submit test</button><nav><button data-x="prev">Previous</button><button class="p" data-x="next">Next</button></nav>';
@@ -373,6 +405,18 @@ const isM=c=>cats[c]?.g==='sp-math',A2=()=>Object.keys(Q).filter(c=>c.startsWith
 const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v};
 const pickQ=(l,n)=>shuffle(l).sort((a,b)=>done.has(id(a))-done.has(id(b))).slice(0,n);
 function testAct(d,c){c=d.c||c;let T=S.lite.test;
+ if(d.x==='gkstart'){
+  if(T&&!T.done){location.hash='x';return}
+  const c=document.getElementById('gk-subject')?.value||'',n=+document.getElementById('gk-count')?.value||25;
+  const pool=Object.keys(Q).filter(k=>cats[k]?.g==='gk-red'&&(!c||k===c)).flatMap(k=>Q[k]);
+  const l=pickQ(pool,n);if(!l.length)return;
+  S.lite.test={c:l[0].c,kind:'gkdesk',ids:l.map(id),ch:{},marked:{},i:0,left:l.length*60};save();location.hash='x';return
+ }
+ if(T&&T.kind==='gkdesk'&&!T.done&&!T.paused){
+  if(d.x==='gkclear'){delete T.ch[T.ids[T.i]];save();render();return}
+  if(d.x==='gkmark'){T.marked=T.marked||{};const k=T.ids[T.i];T.marked[k]?delete T.marked[k]:T.marked[k]=true;save();render();return}
+  if(d.x==='gkjump'||d.x==='gknext'){T.i=d.x==='gkjump'?Math.max(0,Math.min(T.ids.length-1,+d.k)):Math.min(T.ids.length-1,T.i+1);save();render();scrollTo(0,0);return}
+ }
  if(!T&&!['daily','mock','new'].includes(d.x))return;
  if(T&&(T.done||T.paused)&&['pick','prev','next'].includes(d.x))return;
  if(d.x==='new'&&!Q[c])return;
@@ -603,8 +647,9 @@ function render(){
  if(v==='sp2'){$.innerHTML=sp2View();return}
  if(v==='y'){$.innerHTML=syncView();return}
  if(v==='x'){$.innerHTML=testView();return}
+ if(v==='gkdesk'){$.innerHTML=gkDeskSetup();return}
  if(v==='z'){$.innerHTML=blitzView();return}
- const G0=[...new Set(ids.map(gs))].sort((a,b)=>(b==='en-last-minute')-(a==='en-last-minute')||(b==='hist-top1000')-(a==='hist-top1000')||(b==='static-gk')-(a==='static-gk')||(b==='geography-rank4')-(a==='geography-rank4')||(b==='sp-math')-(a==='sp-math')),tiles='<div class="g">'+G0.map((g,i)=>`<button class="${g==='en-last-minute'?'lm-tile':g==='hist-top1000'?'history-top-tile':g==='static-gk'?'static-gk-tile':g==='geography-rank4'?'geography-rank4-tile':''}" data-go="g/${E(g)}">${E(groups[g]||g)}<small>${g==='en-last-minute'?'ENGLISH · RANK 1 · 21,300 MCQs':g==='hist-top1000'?'TOP 1000 · MOST ASKED HISTORY MCQs':g==='static-gk'?'RANK 3 · 3,000 MCQs · 54 TOPICS':g==='geography-rank4'?'RANK 4 · 1,760 MCQs · 18 TOPICS':ids.filter(c=>gs(c)===g).length+' topics'}</small></button>`).join('')+'</div>';
+ const G0=[...new Set(ids.map(gs))].sort((a,b)=>(b==='en-last-minute')-(a==='en-last-minute')||(b==='hist-top1000')-(a==='hist-top1000')||(b==='static-gk')-(a==='static-gk')||(b==='geography-rank4')-(a==='geography-rank4')||(b==='sp-math')-(a==='sp-math')),tiles='<div class="g">'+G0.map((g,i)=>`<button class="${g==='gk-red'?'gk-red-tile':g==='en-last-minute'?'lm-tile':g==='hist-top1000'?'history-top-tile':g==='static-gk'?'static-gk-tile':g==='geography-rank4'?'geography-rank4-tile':''}" data-go="g/${E(g)}">${E(groups[g]||g)}<small>${g==='gk-red'?'816 MCQs · 20 SUBJECTS':g==='en-last-minute'?'ENGLISH · RANK 1 · 21,300 MCQs':g==='hist-top1000'?'TOP 1000 · MOST ASKED HISTORY MCQs':g==='static-gk'?'RANK 3 · 3,000 MCQs · 54 TOPICS':g==='geography-rank4'?'RANK 4 · 1,760 MCQs · 18 TOPICS':ids.filter(c=>gs(c)===g).length+' topics'}</small></button>`).join('')+'</div>';
  if(v==='s'){$.innerHTML='<h1>Subjects</h1>'+tiles+navbar('s');return}
  if(v==='p'){const wk=Array.from({length:7},(_,i)=>{const t=dayStart(Date.now()-(6-i)*864e5),l=S.answerLog.filter(a=>dayStart(a.t)===t);return{t,n:l.length,r:l.filter(a=>a.correct).length}}),wm=Math.max(1,...wk.map(d=>d.n)),
  chart=`<h2>Last 7 days</h2><div class="wk" role="img" aria-label="Questions answered per day for the last 7 days">${wk.map(d=>`<div><b>${d.n||''}</b><div class="wb"><i style="height:${d.n?Math.max(6,Math.round(d.n/wm*100)):0}%"></i></div><span>${new Date(d.t).toLocaleDateString([],{weekday:'narrow'})}</span></div>`).join('')}</div><small>${wk.reduce((t,d)=>t+d.n,0)} answered this week · ${wk.reduce((t,d)=>t+d.r,0)} correct</small>`,
@@ -631,7 +676,7 @@ function render(){
  '<input type="search" data-find placeholder="Search all questions" aria-label="Search all questions"><div id="found"></div>'+
  spCard+(next?`<section class="feat"><h2>Top 2000 Arithmetic</h2><small>WBPSC Clerkship and WBCS, বাংলা ও English, with solutions</small><progress max="${tot}" value="${gd}"></progress><small>${gd} of ${tot} answered</small><div class="h"><button class="y" data-go="t/${next}">${gd?'Continue':'Start'} practice</button><button data-go="g/sp-math">Chapters</button></div></section>`:'')+
  (S.lite.test&&!S.lite.test.done?'<button class="p" data-go="x">Resume test</button>':'')+(Q[last]?`<button class="p" data-go="t/${E(last)}">Continue ${name(last)}<small>Question ${index(last)+1} of ${Q[last].length}</small></button>`:'')+
- '<h2>Practice tools</h2>'+(weak?`<button class="p" data-go="t/${E(weak.c)}">Weakest topic<small>${name(weak.c)} · ${Math.round(weak.k*100)}% correct</small></button>`:'')+'<div class="g f4"><button data-x="mock">Math mock<small>25 questions, 25 minutes</small></button><button data-x="daily">Daily mix<small>20 from all subjects</small></button><button data-go="r">Fix mistakes<small>See wrong answers</small></button><button data-go="b">Saved<small>Your starred questions</small></button></div>'+
+ '<h2>Practice tools</h2><button class="gk-red-tile" data-go="gkdesk">GK desktop mock test<small>Timed exam · question palette · review controls</small></button>' +(weak?`<button class="p" data-go="t/${E(weak.c)}">Weakest topic<small>${name(weak.c)} · ${Math.round(weak.k*100)}% correct</small></button>`:'')+'<div class="g f4"><button data-x="mock">Math mock<small>25 questions, 25 minutes</small></button><button data-x="daily">Daily mix<small>20 from all subjects</small></button><button data-go="r">Fix mistakes<small>See wrong answers</small></button><button data-go="b">Saved<small>Your starred questions</small></button></div>'+
  '<h2>Subjects</h2>'+tiles+(loading?'<small>Loading more topics…</small>':'')+'<div class="set"><h2>Appearance</h2><div class="seg" role="group" aria-label="Theme">'+Object.entries(TH).map(([k,m])=>`<button data-theme="${k}" class="${document.documentElement.dataset.t===k?'on':''}">${m}</button>`).join('')+'</div><h2>Your data</h2><div class="g"><button data-bk="export">Back up progress<small>Save a file to this phone</small></button><button data-bk="import">Restore backup<small>Load a saved file</small></button></div><input id="bkf" type="file" accept="application/json,.json" hidden></div><small style="text-align:center;margin-top:18px">Catalyst · Build v274</small>'+navbar('')+(coinOverlayOpen?coinOverlay():'');
 }
 $.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=decodeURIComponent(location.hash.slice(3));
