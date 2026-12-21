@@ -1,5 +1,5 @@
-const C='psc-lite-v277';
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/index.html','/packs.json','/config.js'])).then(()=>self.skipWaiting())));
+const C='psc-lite-v278';
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/index.html','/packs.json','/config.js','/gk_red_816_pack.json'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('psc-shell-')||n.startsWith('psc-quiz-arena-')||n.startsWith('psc-lite-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
 const fresh=r.mode==='navigate'||u.pathname==='/'||/\.(html|js|css)$/.test(u.pathname);
