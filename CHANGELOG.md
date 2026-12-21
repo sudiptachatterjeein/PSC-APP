@@ -1,3 +1,10 @@
+# v275 — 5000 Most Asked General Knowledge
+
+- Added a dedicated 5,000-question General Knowledge collection in the practice library.
+- Compiled 3,608 high-frequency BlackBook General Awareness MCQs plus 1,392 non-duplicate Static GK MCQs.
+- Preserved available answer options, explanations, source tags and topic-wise categorisation.
+- Registered the new question pack for lazy/background loading and bumped the service-worker cache to v275.
+
 # v271 — Concept UI
 - New look: calm solid cards, thin borders, no hard shadows. Daylight theme is indigo on cream, AMOLED theme is teal on black (new installs default to AMOLED; existing users keep their theme).
 - Home: daily-goal card, thin progress bars, quieter subject tiles, bottom tabs with a top indicator, teal/indigo Resume bar.
