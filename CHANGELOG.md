@@ -1,3 +1,8 @@
+# v276 — GK bank deduplication and release cache
+
+- Validated the 5,000-question General Knowledge pack for unique question text; removed repeated questions and backfilled from Static GK.
+- Updated the app and service-worker cache version to v276.
+
 # v275 — 5000 Most Asked General Knowledge
 
 - Added a dedicated 5,000-question General Knowledge collection in the practice library.
