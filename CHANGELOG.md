@@ -1,3 +1,10 @@
+# v277 — Remove duplicate Last Minute English questions
+
+- Deduplicated the Last Minute Grammar Mix pack by normalized question text, retaining the first occurrence and updating topic counts.
+- Deduplicated the Last Minute English Mixed pack by normalized question text, retaining the first occurrence and updating topic counts.
+- Confirmed no exact normalized question-text overlap between the seven Last Minute English packs.
+- Updated the service-worker cache and app version to v277.
+
 # v276 — GK bank deduplication and release cache
 
 - Validated the 5,000-question General Knowledge pack for unique question text; removed repeated questions and backfilled from Static GK.
