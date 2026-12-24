@@ -287,6 +287,61 @@ main:has(.gk-desktop){max-width:1260px}
 .gk-desktop .exam-actions button{width:auto;flex:1;min-width:110px;margin:0;text-align:center}
 .gk-desktop select{font:inherit;width:100%;padding:12px;background:var(--s);color:var(--tx);border:1px solid var(--ln);border-radius:8px;margin:8px 0}
 @media(max-width:760px){.gk-desktop .exam-layout{grid-template-columns:1fr}.gk-desktop .exam-panel,.gk-desktop aside{padding:12px}}
+
+/* v275 — spacious desktop workspace; mobile layout remains unchanged */
+@media (min-width: 900px){
+ html{scroll-behavior:smooth}
+ body{min-height:100vh;background:var(--bg);font-size:15px}
+ main{width:calc(100% - 260px);max-width:1560px;margin:0 0 0 260px;padding:34px 48px 64px}
+ h1{font-size:32px;margin:8px 0 18px}
+ h2{font-size:21px;margin:30px 0 14px}
+ small{font-size:13px}
+ button,input,.c,.ex,.q{border-radius:12px;padding:13px 16px}
+ button{transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+ button:hover{border-color:var(--ac)}
+ .g{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .g.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .g button{min-height:92px;padding:18px;font-size:15px}
+ .feat,.goal{max-width:none;border-radius:16px}
+ .feat{padding:24px 26px 16px}
+ .feat h2{font-size:34px}
+ .goal{max-width:560px}
+ nav{inset:0 auto 0 0;width:232px;height:100vh;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px;padding:34px 18px;background:var(--s);border-top:0;border-right:1px solid var(--ln);box-shadow:4px 0 24px #0b102008}
+ nav:before{content:"CATALYST";display:block;font-size:20px;font-weight:800;letter-spacing:.08em;color:var(--ac);padding:8px 12px 30px}
+ nav button{width:100%;max-width:none;flex:none;min-height:48px;text-align:left;padding:13px 16px;font-size:14px;border-radius:10px}
+ nav .on{background:color-mix(in srgb,var(--hl) 35%,var(--s));color:var(--tx);border-color:var(--ln)}
+ nav .p{background:var(--ac);color:var(--on)}
+ .rs{left:252px;right:24px;bottom:20px;width:auto;max-width:460px;box-shadow:0 8px 30px #0b102022}
+ main:has([data-jump]),main:has(.sp2){width:calc(100% - 260px);max-width:1560px;margin-left:260px;padding:28px 48px 48px}
+ main:has([data-jump]) .q,main:has(.sp2) .q{font-size:24px;padding:24px 28px;margin:18px 0}
+ main:has([data-jump]) .o,main:has(.sp2) .o{min-height:62px;font-size:17px;padding:14px 18px;margin:0 0 12px}
+ main:has([data-jump]) .g,main:has(.sp2) .g{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main:has([data-jump]) .h,main:has(.sp2) .h{gap:14px}
+ main:has([data-jump]) .h button,main:has([data-jump]) .h input,main:has(.sp2) .h button,main:has(.sp2) .h input{height:44px;min-height:44px}
+ .quiz-screen{max-width:1120px;margin:0 auto}
+ .quiz-card{padding:22px 26px}
+ .quiz-footer{position:sticky;bottom:12px;background:var(--bg);padding:12px 0;z-index:4}
+ .quiz-footer button{max-width:220px;text-align:center}
+ .res{max-width:1120px;margin:0 auto}
+ .res .ring{width:210px}
+ .res .st{grid-template-columns:repeat(3,1fr)}
+ .res .nx,.res .ch{border-radius:16px}
+ .res .go{max-width:540px;display:block;margin:20px auto}
+ .wk{max-width:900px}
+ .set{max-width:1100px}
+ .zq,.zs{max-width:1120px;margin:0 auto}
+ .zsetup,.zSetup{max-width:1120px;margin:0 auto}
+ #gkbookframe{height:calc(100vh - 300px)!important;min-height:640px}
+ .h{gap:14px}
+}
+@media (min-width: 900px) and (max-width: 1200px){
+ main{padding-left:30px;padding-right:30px}
+ .g.f4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce){
+ *{scroll-behavior:auto!important;transition:none!important}
+}
+
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"></head><body><main id="v">Loading…</main><script src="/config.js"></script><script src="/catalyst-backend.js"></script><script>
 const KEY='sscq_v2',$=document.getElementById('v'),TH={white:'Daylight',black:'AMOLED',eye:'Eye comfort'};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
